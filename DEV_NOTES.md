@@ -216,3 +216,5 @@ PC 8658225C66E2CBB1 / 手机 90453AE855682E98，双端 0 警告错误，包 11/6
 - 当前源码 manifest v3.47.14，正式工坊仍为 v3.47.4，本次只整理版本控制，没有改变游戏代码、打包、安装或上传 Steam。
 - 已在项目根目录新增 README.md、严格白名单 .gitignore 并初始化 main；GitHub 私有仓库： https://github.com/zhz120666603-creator/DredgeFishing 。初始提交包含 PC / Mobile 源码、测试、内嵌资源、设计和开发文档；不上传游戏程序集、反编译目录、账号凭据、Steam 发布目录、缓存、备份、成品 ZIP。
 - 后续每次提交前先用 git status / git diff 审核改动；保持本地原有开发与安装流程，不能把 GitHub push 当作 Steam 发布。
+- 08:18 首次推送成功：main 的初始提交 87e1eb19b4aa7d2cbea085292eaba9c826318f23，GitHub API 核对远端 SHA 完全相同，PRIVATE、默认 main；2348 文件（工作树约 223.4 MiB，Git 传输约 120.88 MiB）。
+- Git HTTPS 直接连接 github.com 曾报 HTTP100 / curl55 / connection reset；客户端 Windows 当前已启用系统代理，使用 git -c http.proxy=<当前系统代理地址> -c http.version=HTTP/1.1 push 后成功。代理应每次读当前配置，不写入全局 Git。GitHub CLI 以用户自行设备授权登录，使用官方 gh auth git-credential 凭据助手（不记录或导出令牌）进行本次推送。
