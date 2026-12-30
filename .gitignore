@@ -2,6 +2,9 @@
 /*
 !/.gitignore
 !/README.md
+!/.github/
+/.github/*
+!/.github/FUNDING.yml
 !/AGENTS.md
 !/DEV_NOTES.md
 !/00-最新接手必读.md
