@@ -1,0 +1,2289 @@
+# DredgeFishing (深空暗涌) Russian strings,
+# Format: key,value  (# starts a comment; \n inside a value means a line break; wrap in double quotes to keep leading/trailing spaces)
+common.locked,???
+# ---- mod name & mod list blurb (the game shows manifest.Name / manifest.Description as-is; swapped at runtime by current language) ----,
+mod.name,Глубинный улов
+manifest.desc,Рыбачьте по ночам, разводите аномальных рыб и исследуйте зал приливов. Создавайте диковинки и запечатанные ящики из аномальных материалов и выполняйте заказы коллекционера.
+# ---- quality tiers (0..7) ----,
+grade.0,Обычный
+grade.1,Хороший
+grade.2,Отличный
+grade.3,Редкий
+grade.4,Эпический
+grade.5,Призматический
+grade.6,Легендарный
+grade.7,Мутация
+# ---- fish tooltip ----,
+active.short.day,День
+active.short.night,Ночь
+active.short.both,День и ночь
+active.short.unknown,Неизвестно
+info.grade,Качество: 
+info.size,Длина: 
+info.active,Активность: 
+info.yield.label,Даёт при разделке: 
+info.yield.value,Выпадает {0}
+info.yield.part,{0} × {1}
+# ---- roe / hatching ----,
+roe.name.roe,Икра ({0})
+roe.name.fry,Малёк ({0})
+roe.desc,Молодняк живородящей рыбы. Нельзя использовать напрямую — поместите его в аквакультурный резервуар или Tech-рыбоконтейнер и кормите; примерно через 2–3 ночи он вырастет во взрослую рыбу.
+hatch.fail,Вывод не удался: рыба так и не появилась...
+hatch.bagFull,В сумке не хватает места для вывода (освободите ячейку)
+hatch.aberrant,★ ДЖЕКПОТ! Выведена мутация: {0} ★
+hatch.ok,Выведено: {0}
+# ---- galaxy fishing ground ----,
+location.title,Галактическая рыбалка
+gf.castButton,Забросить удочку ({0} кр.)
+gf.empty,На этот раз ничего не клюнуло...
+gf.escaped,Рыба сорвалась...
+gf.bagFull,Сумка полна — пойманную рыбу не удалось унести...
+gf.caught,Поймано: {0}
+gf.remaining,Осталось забросов сегодня: {0} / {1}
+gf.noFish,В этом месте больше не осталось рыбы.
+gf.noCredit,Недостаточно кредитов (заброс стоит {0} кр.)
+gf.credit,Кредиты: {0}
+gf.tools,Удочка ур.{0} (крупная рыба +{1}%)    Аквариум ур.{2} (редкие/мутации +{3}%)
+# ---- tools / fish buyer ----,
+tool.name.dredge_rod,Удочка
+tool.name.dredge_basket,Техно-аквариум
+tool.maxLevel,{0} уже максимального уровня
+tool.upgraded,{0} улучшена до ур.{1} ({2})
+tool.effect.big,Шанс крупной рыбы +{0}%
+tool.effect.rare,Шанс редких рыб/мутаций +{0}%
+tool.effect.capacity,Внутренний объём {0}×{0}
+tool.global,Работает глобально — не нужно выносить из магазина.
+tool.upgradeHint,Перетащите <color=#FFD27A>{0}</color> на инструмент, чтобы улучшить (1 шт. за уровень).
+tool.tankPanel,Аквариум
+tool.tank.nestable,Можно вынуть из набора и хранить в других рюкзаках или ящиках.
+tool.name.dredge_angler_kit,Набор рыбака
+kit.desc,Старый рюкзак, с которым отставной рыбовод ходил в молодости: выцветший брезент, отполированная годами деревянная удочка и тех-аквариум с тусклым голубым свечением в боковом кармане. В нём побывали улов, сухой паёк и немало долгих ночей на морском ветру. Закинь его на плечи — и ночью можно спокойно выходить наружу, собирая всё, что попадётся по пути.
+kit.slotPanel,Отдельные слоты
+kit.slotRod,Слот удочки
+kit.slotBasket,Слот аквариума
+kit.storage,Хранилище
+mat.scrap_metal,Металлолом
+mat.metal_ingot,Слиток металла
+mat.cotton,Прочная хлопковая ткань
+npc.buyer,Скупщик рыбы и материалов
+npc.farmerOffer,Отставной рыбный фермер привёз товар: {0}
+npc.buyerArrived,"Пришёл скупщик рыбы и материалов: он покупает рыбу, материалы и пустые морские сундуки. Выложите то, что хотите продать, на полку за прилавком."
+npc.buyerLine1,"Я скупщик рыбы и материалов, прихожу по вторникам. Рыба, креветки, крабы, ракушки и всякие материалы — беру всё. Но я только скупаю, сам ничего не продаю."
+npc.buyerLine2,"Что продать — решайте сами: просто положите рыбу или материалы на полку за прилавком. Но предупреждаю: денег у меня немного, слишком дорогой товар разом не возьму."
+npc.buyerLine3,"Кстати, морские сундуки я очень люблю — когда сундук открыт и опустошён, я беру сам пустой ящик и плачу по его качеству."
+npc.typeFish,Рыба
+npc.typeChest,Морские сундуки
+# ---- specialty meats ----,
+meat.compose,{0} {1}
+meat.size.small,Маленькое
+meat.size.tiny,Крошечное
+meat.crab.name,Мясо краба
+meat.crab.desc,Свежее мясо морского краба — плотное и нежирное.
+meat.urchin.name,Мясо морского ежа
+meat.urchin.desc,Съедобная часть морских звёзд и ежей — сладкая и насыщенная.
+meat.squid.name,Мясо кальмара
+meat.squid.desc,Мясо кальмара — нежное и упругое.
+meat.shrimp.name,Мясо креветки
+meat.shrimp.desc,Очищенные свежие креветки.
+meat.snail.name,Мясо трубача
+meat.snail.desc,Съедобное мясо трубачей и улиток с солёным привкусом моря.
+meat.fillet.large,Большое рыбное филе
+meat.fillet.normal,Рыбное филе
+meat.fillet.small,Маленькое рыбное филе
+meat.fillet.tiny,Крошечное рыбное филе
+meat.fillet.eel,Филе угря
+meat.fillet.eelSmall,Маленькое филе угря
+meat.scrap,Рыбные обрезки
+meat.fish,Рыбное мясо
+# ---- catch showcase ----,
+showcase.badge.new,НОВОЕ
+showcase.badge.found,НАЙДЕНО
+showcase.price,Цена
+showcase.chance,Шанс
+showcase.confirm,Подтвердить
+# ---- Dredge Codex ----,
+codex.name,Кодекс глубин
+codex.desc,Кодекс рыб Галактической рыбалки: пойманные рыбы, мутации и рекордная длина. Нажмите, чтобы открыть.
+codex.catches,Поймано
+codex.value,Базовая стоимость
+codex.credits,кредитов
+codex.record,Рекордная длина
+codex.noRecord,Пока нет записей
+codex.aberrationLabel,МУТАЦИИ
+codex.noAberration,— Мутаций нет —
+codex.active.day,Активна днём
+codex.active.night,Активна ночью
+codex.active.both,Активна днём и ночью
+# ---- tech fish tank UI ----,
+# ---- seabed chests ----,
+chest.wood.name,Деревянный морской сундук
+chest.wood.desc,Старый деревянный сундук, выбеленный морской водой; медная застёжка всё ещё крепка. Нужен «Ключ глубин».
+chest.wood.flavor,Обломок какого-то затонувшего корабля — в щелях ещё песок.
+chest.stone.name,Каменный морской сундук
+chest.stone.desc,Сундук, вырубленный из цельного рифа и заросший водорослями. Нужен «Ключ глубин».
+chest.stone.flavor,Спит в тёмных рифах столько лет, что никто уже не помнит.
+chest.silver.name,Серебряный морской сундук
+chest.silver.desc,Тяжёлый сундук из серебристой стали с заклёпками и замком, блестящими холодным лунным светом. Нужен «Ключ глубин».
+chest.silver.flavor,Серебряный сейф из трюма затонувшего грузовоза; ржавчина и морские жёлуди хранят его историю.
+chest.gold.name,Золочёный морской сундук
+chest.gold.desc,Роскошный золочёный сундук, который сияет даже на дне. Нужен «Ключ глубин».
+chest.gold.flavor,Говорят, морские аристократы древности запирали здесь свои лучшие сокровища.
+chest.key.name,Ключ глубин
+chest.key.desc,Тяжёлый золотой ключ с резными волнами. Открывает любой морской сундук.
+chest.key.flavor,На зубцах ещё осталось немного морской соли.
+# ---- chest opening show ----,
+chest.reveal.opening,ОТКРЫТИЕ
+chest.reveal.item,{0} / {1}
+chest.reveal.next,ДАЛЕЕ
+chest.reveal.finish,К ДОБЫЧЕ
+chest.reveal.showall,ПОКАЗАТЬ ВСЁ
+chest.reveal.summary,СУНДУК ОТКРЫТ
+chest.reveal.total,ОБЩАЯ СТОИМОСТЬ
+chest.reveal.credits,кредитов
+chest.reveal.done,ПОДТВЕРДИТЬ
+chest.reveal.got,ПОЛУЧЕНО
+chest.reveal.watermark,СОКРОВИЩА ГЛУБИН
+# ---- special treasures (v3.6) ----,
+treasure.bonus,В витрине: привлекательность магазина +{0}
+treasure.pearl.name,Жемчужина бездны
+treasure.pearl.desc,Установите в фиксированном слоте Зала приливов, чтобы активировать: Шанс крупной рыбы +4%. Можно продать или поставить в витрину для повышения привлекательности лавки.
+treasure.pearl.flavor,Внутри жемчужины выцарапан крошечный номер: ZHS-0714. Отдел глубоководного подъёма ZhongHua Shipbuilding использовал жемчуг как балласт и сваливал целые ящики в разлом за станцией. Говорят, в ту ночь вода рядом беспричинно потеплела.
+treasure.shell.name,Перламутровая ракушка
+treasure.shell.desc,Установите в фиксированном слоте Зала приливов, чтобы активировать: Общая привлекательность лавки +10%. Можно продать или поставить в витрину для повышения привлекательности лавки.
+treasure.shell.flavor,Говорят, если стереть её перламутр в порошок, «Фента» обретает блеск, который уже не исчезает. Дамы с верхних уровней делают это тихо — а в рецептуре «Фенты», опубликованной Ignition Lab, такого ингредиента никогда не было.
+treasure.compass.name,Компас затонувшего корабля
+treasure.compass.desc,Установите в фиксированном слоте Зала приливов, чтобы активировать: Шанс сундуков и ключей +20%; 3% шанс, что предмет из сундука выпадет из диапазона стоимости 250+. Можно продать или поставить в витрину для повышения привлекательности лавки.
+treasure.compass.flavor,В списке возврата Republic Naval Requisition седьмая строка гласит: «Компас один. Стрелка не указывает на север. Не приближайтесь к тому, куда указывает стрелка.» Из тринадцати номеров только он до сих пор не найден.
+treasure.bell.name,Призрачный колокол
+treasure.bell.desc,Установите в фиксированном слоте Зала приливов, чтобы активировать: Первый заброс дня бесплатен и никогда не даёт мусор. Можно продать или поставить в витрину для повышения привлекательности лавки.
+treasure.bell.flavor,Транспортное судно стёрли из реестра, но его колокол остался. Спасатели говорят: повесь его за борт — и ровно в три часа ночи он звонит сам, один раз. Не больше, не меньше.
+treasure.lantern.name,Фонарь-призрак
+treasure.lantern.desc,Установите в фиксированном слоте Зала приливов, чтобы активировать: 12% шанс повысить ранг новой пойманной рыбы на +1. Можно продать или поставить в витрину для повышения привлекательности лавки.
+treasure.lantern.flavor,Ночные возчики Благотворительного магазина носили с этим фонарём «Призрачную» воду. Потом всё судно-транспорт стёрли из реестра, и официально его никогда не существовало. Лишь фонарь всё ещё горит.
+treasure.pipe.name,Трубка смотрителя маяка
+treasure.pipe.desc,Установите в фиксированном слоте Зала приливов, чтобы активировать: Проверка крупной рыбы и редкости/мутации +3 п.п. каждая. Можно продать или поставить в витрину для повышения привлекательности лавки.
+treasure.pipe.flavor,Трубка последнего смотрителя старого маяка. На дне чаши вырезано: «Тому, кто заступит на следующую вахту». Маяк погас семнадцать лет назад — а в трубке всё ещё лежит полчаши несожжённого табака.
+treasure.helmet.name,Глубинный водолазный шлем
+treasure.helmet.desc,Установите в фиксированном слоте Зала приливов, чтобы активировать: Стоимость заброса -2 кредита. Можно продать или поставить в витрину для повышения привлекательности лавки.
+treasure.helmet.flavor,Водолазный шлем № 13 глубоководного спасательного отдела ZhongHua Shipbuilding. На подкладке ножом выцарапано: «Не спускайся больше». Имя тринадцатого водолаза выжгли сварочным аппаратом.
+treasure.conch.name,Раковина сирены
+treasure.conch.desc,Установите в фиксированном слоте Зала приливов, чтобы активировать: Шанс мутации из икры +2 п.п.; продажа мутированных рыб +5%. Можно продать или поставить в витрину для повышения привлекательности лавки.
+treasure.conch.flavor,ZhongHua Shipbuilding скопировал её полость один в один как обтекатель сонара. Через три месяца все сторожевики класса «Сентинел» вернули на завод. Матросы говорили, что в сонаре кто-то поёт. В официальных бумагах это первый случай синдрома коллапса Сентинеля.
+treasure.emblem.name,Эмблема Wild's Rides
+treasure.emblem.desc,Установите в фиксированном слоте Зала приливов, чтобы активировать: Продажа новой пойманной рыбы +5%. Можно продать или поставить в витрину для повышения привлекательности лавки.
+treasure.emblem.flavor,Хромированная эмблема раннего парящего автомобиля Wild's Rides, на обороте выгравирован номер шасси WR-0017. В списке вещдоков по аварии «Глубинный прилив» семнадцать лет назад эта машина значилась как «никогда не покидала завод». Теперь она стоит напротив твоей лавки и не двигается уже три дня.
+treasure.cylinders.name,Спаренные баллоны
+treasure.cylinders.desc,Установите в фиксированном слоте Зала приливов, чтобы активировать: 20% шанс сделать заброс бесплатно. Можно продать или поставить в витрину для повышения привлекательности лавки.
+treasure.cylinders.flavor,Спаренные баллоны глубоководного спасательного отдела ZhongHua Shipbuilding. На левом выбито «13», на правом нет никакого номера. Один манометр давно на нуле, второй до сих пор полон — и никто не решается открыть вентиль.
+treasure.crown.name,Корона бездны
+treasure.crown.desc,Установите в фиксированном слоте Зала приливов, чтобы активировать: Ранг новой пойманной рыбы не ниже «Отличная». Можно продать или поставить в витрину для повышения привлекательности лавки.
+treasure.crown.flavor,Семнадцать лет назад в списке вещдоков отчёта об аварии «Глубинный прилив» она шла под номером 0. После того как отчёт переписали, она исчезла. Теперь она в вашей витрине — а чёрный парящий автомобиль напротив не двигается уже три дня.
+treasure.recorder.name,Чёрный ящик «Глубинного прилива»
+treasure.recorder.desc,Установите в фиксированном слоте Зала приливов, чтобы активировать: 50% шанс превратить пойманный мусор в обычную рыбу. Можно продать или поставить в витрину для повышения привлекательности лавки.
+treasure.recorder.flavor,Бортовой самописец, поднятый с места аварии «Глубинный прилив». На семнадцати секундах записи — только шум воды, а в самом конце кто-то тихо напевает мелодию из рекламы «Фенты». Ignition Lab уверяет, что такая модель самописца никогда не стояла на том судне.
+treasure.cross.name,Крест затонувшей часовни
+treasure.cross.desc,Установите в фиксированном слоте Зала приливов, чтобы активировать: Сундуки дают +1 предмет и всегда содержат хотя бы один предмет «Отличный» (цена ≥60). Можно продать или поставить в витрину для повышения привлекательности лавки.
+treasure.cross.flavor,От старой портовой часовни, поглощённой морем при осушении берега, остался лишь этот крест в кораллах. На обратной стороне табличка: «Пожертвовано Wild's Rides» — но в тот год Wild's ещё делала кареты.
+# ---- 潮汐收藏室 (Tidal Collection Room) ----,
+room.title,Зал приливов
+room.back,Назад в лавку
+room.status,Реликвии {0}/13 · Аквариум {1}/{2}
+room.entryTitle,Зал приливов
+room.entryHint,Нажмите, чтобы войти · Удерживайте, чтобы перетащить
+room.entryTipTitle,Вход в Зал приливов
+room.entryTip,Этот тунец на стене — вход: кликните чтобы войти; удерживайте и тяните чтобы переместить (можно правой кнопкой)
+room.tankName,Центральный аквариум
+room.tankHint,Рыб внутри: {0}/{1} · Нажмите для управления
+room.tankTitle,Центральный аквариум · {0}/{1}
+room.tabAdd,Добавить рыбу ({0})
+room.tabTank,В аквариуме ({0}/{1})
+room.noBagFish,В сумке нет живой рыбы
+room.noTankFish,Аквариум пуст
+room.btnAdd,Добавить
+room.btnTake,Забрать
+room.prevPage,Назад
+room.nextPage,Далее
+room.page,Стр. {0} / {1}
+room.placeHint,Нажмите, чтобы поставить в зал
+room.retrieveHint,Нажмите, чтобы забрать в сумку
+room.valueShort,Цена {0}
+room.toast.placed,Установлено: {0} ({1})
+room.toast.retrieved,Забрано: {0}
+room.toast.bagFull,Сумка заполнена — нельзя забрать
+room.toast.fishAdded,Добавлено в аквариум: {0}
+room.toast.fishTaken,Забрано: {0}
+room.toast.tankFull,Аквариум заполнен (макс. {0})
+room.bellFree,Призрачный колокол тихо звенит: первый заброс сегодня бесплатный
+room.effect.pearl,Шанс крупной рыбы +4%
+room.effect.shell,Общая привлекательность лавки +10%
+room.effect.compass,Шанс сундуков и ключей +20%; 3% шанс, что предмет из сундука выпадет из диапазона стоимости 250+
+room.effect.bell,Первый заброс дня бесплатен и никогда не даёт мусор
+room.effect.lantern,12% шанс повысить ранг новой пойманной рыбы на +1
+room.effect.pipe,Проверка крупной рыбы и редкости/мутации +3 п.п. каждая
+room.effect.helmet,Стоимость заброса -2 кредита
+room.effect.conch,Шанс мутации из икры +2 п.п.; продажа мутированных рыб +5%
+room.effect.emblem,Продажа новой пойманной рыбы +5%
+room.effect.cylinders,20% шанс сделать заброс бесплатно
+room.effect.crown,Ранг новой пойманной рыбы не ниже «Отличная»
+room.effect.recorder,50% шанс превратить пойманный мусор в обычную рыбу
+room.effect.cross,Сундуки дают +1 предмет и всегда содержат хотя бы один предмет «Отличный» (цена ≥60)
+altar.name,Stone Altar
+altar.desc,A Cthulhu-style stone altar that can only be hooked while fishing at a very low chance. Place fish and sacrifice them to build up offering points for deep-sea blessings; sacrificed fish turn into fish bones.
+altar.acc,Offering points: {0}/{1}
+altar.chance,Extremely rare fishing catch
+altar.title,Stone Altar · Deep Offering
+altar.gridHint,Click an empty slot to add a fish · Click a placed fish to take it back
+altar.barLabel,Offering
+altar.points,Offering points {0}/{1}
+altar.total,Lifetime offerings {0}
+altar.blessTitle,Current Blessing
+altar.blessingNone,No blessing yet
+altar.blessingReady,The bar is full - click Seek Blessing for a random blessing
+altar.blessingNeed,{0} more points until the next random blessing
+altar.blessingLeft,Uses left: {0}
+altar.blessMore,{0} more blessings active
+altar.addFish,Add Fish
+altar.sacrifice,Sacrifice
+altar.claim,Seek Blessing
+altar.close,Back
+altar.pickTitle,Choose fish to sacrifice
+altar.pickHint,Можно выбрать несколько рыб сразу — они попадут на алтарь только после нажатия «Подтвердить»
+altar.pickEmpty,No fish available to sacrifice
+altar.pickMeta,{0} · Value {1} · Offering +{2}
+altar.tipValue,Ценность жертвы +{0}
+altar.btnAdd,Add
+altar.page,Page {0} / {1}
+altar.prev,Prev
+altar.next,Next
+altar.toast.added,Added: {0}
+altar.toast.sacrificed,Sacrificed {0} fish for {1} offering points
+altar.toast.note,and found {0} torn page(s) in the ashes
+altar.toast.claimed,Blessing received: {0}
+altar.toast.notEnough,Not enough offering points yet
+altar.toast.noStaged,Place some fish on the altar first
+altar.toast.full,The altar grid is full
+altar.freeCast,Altar blessing: this cast is free
+altar.bless.1.name,Tide Boon · Fine
+altar.bless.1.desc,The first fish caught during the next fish tide is at least Fine grade.
+altar.bless.2.name,Tide Boon · Rare
+altar.bless.2.desc,The first fish caught during the next fish tide is at least Rare grade.
+altar.bless.3.name,Deep Exemption
+altar.bless.3.desc,Your next 3 casts are free.
+altar.bless.4.name,Pact of the Giant
+altar.bless.4.desc,Your next catch is guaranteed to be a large fish.
+altar.bless.5.name,Abyssal Restlessness
+altar.bless.5.desc,Rare and aberration chances are increased for your next 3 catches.
+altar.bless.6.name,Calm Tide Prayer
+altar.bless.6.desc,Rare and aberration chances are reduced for your next 3 catches.
+altar.bless.7.name,Touch of Ascension
+altar.bless.7.desc,Your next catch gains +1 grade.
+fishbones.name,Fish Bones
+fishbones.desc,"Рыбий скелет, остающийся после жертвоприношения. Перетащите его на другой скелет, чтобы собрать маленькую кучу, а затем добавляйте ещё — получится средняя и большая куча."
+note.name,Torn Page #{0}
+note.desc,A soaked torn note whose writing seems to fit the last page of the Dredge Codex. Try dragging it onto the codex.
+note.drop,A torn page fell out of the fish!
+note.absorbed,Torn page pieced into the codex ({0}/{1})
+note.0.text,"Семнадцатая ночная смена. Этого прилива нет в таблице, а море уже у моего окна на четвёртом этаже. Внизу нет воды — только тени, что поднимаются наверх."
+note.1.text,"Часы обсерватории отставали на одиннадцать минут. Едва я перевёл стрелки, все трубы в здании тихо вдохнули воздух."
+note.2.text,Директор назвал это «стрессом морского тумана» и наутро переехал на верхний этаж. Грузчики вынесли его кресло. Не его.
+note.3.text,В вентиляции — половина старого графика. «После седьмого прилива не отвечай на стук — особенно если стучат из шкафа».
+note.4.text,2:40 ночи. Аквариум в дежурке загорелся сам. Рыба отвернулась и указала хвостом на окно. А мы на первом этаже.
+note.5.text,Я сдал отчёт. Через три часа он вернулся с одной пометкой: «В этой обсерватории никогда не было ночных смен».
+note.6.text,Поэтому я разорвал этот журнал на семь частей и спрятал по чужим полкам. Если ты собрал его — сегодня ночью не включай свет. Взгляни на рыбу на стене своей лавки. Её хвост указывает на море?
+codex.trail.page,Torn Pages
+codex.trail.title,The Torn Pages of the Dredge
+codex.trail.hint,Torn pages {0}/{1} · Drag paper notes onto the Dredge Codex to piece them together
+tide.kind.0,Малый прилив
+tide.kind.1,Сизигийный прилив
+tide.kind.2,Бездонный прилив
+tide.news.title,Галактические угодья · Прогноз приливов
+tide.news.now,"Рыбный прилив начнётся сегодня ночью: {0} и {1} соберутся в стаи ({2}). Сегодня ночью их шанс появления, класс и вероятность редких и изменённых особей повышены."
+tide.news.second,Рыбный прилив продолжается сегодня ночью: {0} и {1} всё ещё в стае ({2}). Сегодня ночью — последний шанс.
+tide.news.lull,Сегодня море спокойно.
+spirit.appear,After the shutter falls， a faint spirit glow seems to stir in the collection room's tank...
+spirit.clickHint,Spirit Fish · Click to collect
+spirit.collected,The spirit fish melts into the tank. In 2 days it will bless one fish
+spirit.status,Spirit glow: {0} day(s) left
+spirit.enchantDone,The glow fades: {0} is enchanted with {1}!
+spirit.boost.1,Grade Up
+spirit.boost.2,Weight Up
+spirit.boost.3,Length Up
+spirit.boost.4,Value Up
+spirit.enchantTag,Spirit Enchant
+codex.spirit.title,Рыба-дух
+codex.spirit.tag,НОЧНОЙ ГОСТЬ ИЗ ГЛУБИН
+codex.spirit.desc,В ночи, когда ставень опущен, в аквариуме зала приливов порой дрожит бледно-голубой свет. С маленьким фонарём у плавника она скользит из разлома, чтобы вернуть сияние, унесённое приливом.
+codex.spirit.condLabel,ПОЯВЛЯЕТСЯ ПРИ
+codex.spirit.cond,Ставень опущен + размещён Призрачный фонарь
+codex.spirit.durLabel,СВЕЧЕНИЕ ДЛИТСЯ
+codex.spirit.dur,2 дня
+codex.spirit.effect,Подобранная, она освещает аквариум 2 дня: по окончании одна рыба в нём (не выше «Редкой») получает чары: качество, вес, длину или цену.
+codex.spirit.caught,ПОЙМАНО: {0}
+room.info.size,Длина: {0} см (кодекс {1}–{2} см)
+room.info.weight,Вес: {0} г
+room.info.value,Стоимость: {0}
+room.info.enchant,Духовные чары: {0}
+# ---- v3.11.40 鱼缸喂食生态 ----,
+room.feed.btn,Кормить
+room.feed.done,Горсть корма для рыб падает в аквариум~
+room.feed.empty,В аквариуме пока нет рыб
+room.feed.full,Все рыбы сегодня сыты (каждая рыба ест не более 2 раз в день)
+room.info.feed,Покормлено сегодня: {0}/{1}
+# ---- v3.11.41 鱼骨头堆合成 ----,
+fishbones.small.name,Маленькая куча костей
+fishbones.small.desc,"Два скелета для начала, поставленных друг на друга, — и вот уже маленький костяной холмик ({0}/5 костей). Добавьте ещё 3, чтобы собрать среднюю кучу. Старые рыбаки говорят: чем выше куча, тем крупнее была рыба — только не спрашивайте, куда делось мясо."
+fishbones.medium.name,Средняя куча костей
+fishbones.medium.desc,"Когда наберётся пять скелетов, из них выйдет приличный холм ({0}/9 костей). Положите сверху ещё 4 — получится большая куча. Сосед учил: кости складывай, пока свежие, а счёты своди пораньше — рыба всё равно не вернётся."
+fishbones.big.name,Большая куча костей
+fishbones.big.desc,"Гора из девяти рыбьих скелетов — хоть сам алтарь одобрительно кивнёт, а смотрится это куда приличнее половины комнатных растений в лавке. Крепче всех лежит верхняя косточка — похоже, она уже смирилась."
+room.info.grow,Рост: +{0}%
+# ---- v3.11.44 受精鱼卵 / 未受精鱼卵 ----,
+roe.name.fert,Оплодотворённая икра ({0})
+roe.name.unfert,Неоплодотворённая икра ({0})
+roe.fert.desc,Оплодотворенная икра. Нельзя использовать напрямую — держите её в аквакультурном резервуаре или Tech-рыбоконтейнере: примерно через 2 ночи вылупится малек, еще через 2 ночи вырастет взрослая рыба. Шанс получить аберрацию у взрослой рыбы выше в 1,5 раза.
+roe.unfert.desc,Неоплодотворенная икра. Нельзя использовать напрямую — держите её в аквакультурном резервуаре или Tech-рыбоконтейнере: примерно через 2 ночи вылупится малек, еще через 2 ночи вырастет взрослая рыба. После ночи с накормленным самцом того же вида она оплодотворяется.
+roe.name.fryling,Малек: {0}
+roe.fry.desc,Юный малек. Нельзя использовать напрямую — поместите его в аквакультурный резервуар или Tech-рыбоконтейнер и кормите; примерно через 2 ночи он вырастет во взрослую рыбу.
+# ---- v3.11.49 科技鱼箱养殖玩法 / 领地鱼群 ----,
+info.tankFeed,Кормление в аквариуме:
+info.tankFeed.value,Сегодня {0}/{1} · Всего {2}
+info.tankGrade,Прогресс качества:
+info.tankGrade.value,{0}/{1} (может повыситься до {2})
+# ---- v3.11.51 钓鱼草料海草 / 科技鱼箱提示更新 ----,
+seaweed.name,Морские водоросли
+seaweed.name.small,Мелкие водоросли
+seaweed.desc,Пучок широколистных водорослей, вырванный подводным течением: по краям листьев кристаллики соли, между корнями песок. Они всё ещё пахнут чистой солёной отмелью; травоядные рыбы считают их желанным зелёным кормом.
+seaweed.desc.small,Гибкая узкая лента водорослей, которая часто цепляется за крючок при забросе. Вблизи пахнет влажными водорослями, и травоядные рыбы с удовольствием её обгладывают.
+room.toast.saved,Автосохранено
+# ---- fish names & descriptions (v3.11.57: fish.<Id>.name / fish.<Id>.desc, exposed for Localization/*.csv + ModHelper.GetLocalized) ----
+fish.dredge_sea_scorpion.name,Морской скорпион
+fish.dredge_sea_scorpion.desc,"Способные впрыскивать в свою добычу яд, эти гигантские скорпионы являются грозными хищниками морского дна."
+fish.dredge_coral_grouper.name,Красноперый групер
+fish.dredge_coral_grouper.desc,"Обычно эти крупные рыбы плавают над шельфовыми рифами, подстерегая более мелких рыбешек, что осмелятся покинуть кораллы."
+fish.dredge_anchovy_ab_1.name,Король анчоусов
+fish.dredge_anchovy_ab_1.desc,"...и поднимутся они, и будет им несть числа."
+fish.dredge_searobin_ab_1.name,Окостенелый морской петух
+fish.dredge_searobin_ab_1.desc,"Острые мандибулы секут воду перед этим обитателем морских глубин, а его тело покрыто плотным костяным панцирем."
+fish.dredge_colossal_squid.name,Гигантский кальмар
+fish.dredge_colossal_squid.desc,Огромный кальмар с напоминающими крюки щупальцами может обхватить даже глубоководных гигантов.
+fish.dredge_black_grouper.name,Черный групер
+fish.dredge_black_grouper.desc,Крепко сбитая рыбешка темного цвета с крапинками на спине - идеальный камуфляж для ночных вод.
+fish.dredge_colossal_squid_ab_1.name,Бледный рвач
+fish.dredge_colossal_squid_ab_1.desc,"Ледяные руки тянутся вперед, оставляя колючий иней на всем, к чему прикасаются."
+fish.dredge_firefly_squid.name,Светлячковый кальмар
+fish.dredge_firefly_squid.desc,"Этот маленький светящийся кальмар большую часть своей жизни проводит на глубине океана, поднимаясь к поверхности лишь перед смертью."
+fish.dredge_xiphactinus.name,Ксифактин
+fish.dredge_xiphactinus.desc,"Похожий на гигантского клыкастого тарпона, этот доисторический хищник может целиком проглотить добычу размером с человека."
+fish.dredge_goliath_tigerfish_ab_1.name,Сущность зверства
+fish.dredge_goliath_tigerfish_ab_1.desc,"Демонический дух болот. И растут рога, и вьются, и крепнут. Череп, способный сокрушить любую преграду."
+fish.dredge_tarpon_ab_1.name,Волдырейный тарпон
+fish.dredge_tarpon_ab_1.desc,"Лучи солнца нашли и причастили этого обитателя поверхностных вод, заменив чешую набухшими волдырями."
+fish.dredge_kerygmachela.name,Керигмахела
+fish.dredge_kerygmachela.desc,"У основания каждого ярко выраженного когтя расположены глазные щели. Крошечный размер рта не позволяет этому существу потреблять ничего, кроме самой мелкой добычи."
+fish.dredge_giant_amphipod.name,Гигантский бокоплав
+fish.dredge_giant_amphipod.desc,"Это ракообразное достигло необычайных размеров, годами обгладывая затонувшие корабли."
+fish.dredge_osteostracan_ab_1.name,Костяной остеострак
+fish.dredge_osteostracan_ab_1.desc,Костяной панцирь пронизан отростками чего-то еще более прочного. Рогатый костяной колпак скрывает под собой безглазые глазницы.
+fish.dredge_deep_form_ab_1.name,Облик бездны
+fish.dredge_deep_form_ab_1.desc,"Глубина собрала воедино то, чему не следовало существовать. Его чешуя похожа на молчаливые надгробия, а сквозь перепонки плавников сочится тусклое красное свечение."
+fish.dredge_giant_mud_crab.name,Гигантский болотный краб
+fish.dredge_giant_mud_crab.desc,"Эти крабы известны склонностью к каннибализму и нередко поедают своих собратьев, оставшихся без панциря после линьки."
+fish.dredge_spiny_lobster_ab_1.name,Императорский лобстер
+fish.dredge_spiny_lobster_ab_1.desc,Переливчатые сиреневые щупальца вздрагивают от сухого воздуха. Торчащие из панциря мешочки с фиолетовой жидкостью начинают опустошаться.
+fish.dredge_eel_ab_1.name,Колкий угорь
+fish.dredge_eel_ab_1.desc,Изогнутый под острыми углами и скрученный хребет. Полная зубов пасть жаждет мести.
+fish.dredge_arapaima_ab_1.name,Изломанная арапайма
+fish.dredge_arapaima_ab_1.desc,Ее кожа потеряла всю чешую и стала похожа мясистый мешок. Глаза побледнели от агонии узловатых мышц. Выкорчеванные из скелета кости беспорядочно торчат в стороны.
+fish.dredge_sailfish_ab_1.name,Землистый парусник
+fish.dredge_sailfish_ab_1.desc,"Обычно блестящая и лоснящаяся чешуя выглядит безжизненной. Судя по замутненным глазам, болезнь явно разошлась по всему телу."
+fish.dredge_giant_dragonfish_ab_1.name,Неприкасаемая рыба-змей
+fish.dredge_giant_dragonfish_ab_1.desc,"Немыслимый обитатель мрачных глубин. Это существо ползает по дну, поедая опадающий на дно морской снег."
+fish.dredge_squid_ab_1.name,Кальмар-матка
+fish.dredge_squid_ab_1.desc,Его щупальца растут из светящегося ядра в студенистом мешочке. Рядом видны и другие нераскрывшиеся ядра.
+fish.dredge_mahi_mahi_ab_1.name,Потусторонняя корифена
+fish.dredge_mahi_mahi_ab_1.desc,"Костяные рога впиваются во вздувшиеся вакуоли. Рудиментарные плавники и изувеченный хвост - это всё, что осталось от прежнего тела."
+fish.dredge_king_crab.name,Королевский краб
+fish.dredge_king_crab.desc,"Считается, что они произошли от раков-отшельников. Их асимметричные тела скручены, словно в попытке заполнить давно утраченную раковину."
+fish.dredge_sawfish.name,Пилорыл
+fish.dredge_sawfish.desc,"Эти акулы используют свои пиловидные носы, чтобы выкашивать добычу. Потерянные в охоте зубы больше не заменяются."
+fish.dredge_anglerfish_ab_1.name,Двухчелюстной удильщик
+fish.dredge_anglerfish_ab_1.desc,"В пучинах своих законы выживания. Во тьме лучше всего приспосабливается тот, кто сильнее."
+fish.dredge_hammerhead_shark.name,Молотоголовая акула
+fish.dredge_hammerhead_shark.desc,Большая акула с узнаваемым силуэтом. Ее глаза прекрасно приспособлены для охоты.
+fish.dredge_mackerel_ab_1.name,Гротескная скумбрия
+fish.dredge_mackerel_ab_1.desc,Болезненного вида синюшная чешуя и выпученные глаза. Вы никогда не видели ничего подобного.
+fish.dredge_flounder_ab_1.name,Камбала-циклоп
+fish.dredge_flounder_ab_1.desc,"Из ее единственной глазницы сочится студенистая масса. То, что кажется черным зрачком, на самом деле является центральной частью яйца."
+fish.dredge_sturgeon.name,Осетр
+fish.dredge_sturgeon.desc,По телу этой примитивной на вид рыбы идут несколько рядов твердых шипастых пластин.
+fish.dredge_fiddler_crab_ab_1.name,Опухолевый клешневик
+fish.dredge_fiddler_crab_ab_1.desc,"Поверх множественных трещин из сине-зеленых опухолей сочится слизь. Огромная клешня вздрагивает, пытаясь вернуть контроль над телом."
+fish.dredge_stargazer_ab_1.name,Кратерный наблюдатель
+fish.dredge_stargazer_ab_1.desc,В глубокой глазнице вращается одинокий яркий глаз. Ответ свыше.
+fish.dredge_cusk_eel_ab_1.name,Адский конгрио
+fish.dredge_cusk_eel_ab_1.desc,"Разжирел на бесчисленных трупах, что покоятся в пучине, и несет извращенное милосердие заблудшим душам."
+fish.dredge_eagle_shark.name,Орлиная акула
+fish.dredge_eagle_shark.desc,"Скользя на плавниках-крыльях, длина которых не уступает длине самой акулы, этот древний реликт напоминает современных скатов манта и других биофильтраторов."
+fish.dredge_sunfish.name,Рыба-солнце
+fish.dredge_sunfish.desc,"Эта громадина - самая тяжелая из известных костных рыб, но ее медлительное мягкое тело не защищает ее от острых зубов голодных хищников."
+fish.dredge_sawfish_ab_1.name,Пластинчатый шипорот
+fish.dredge_sawfish_ab_1.desc,"Прирожденный охотник, покрытый переливающейся чешуей. Как только его шипы вонзаются в добычу, спасения ей больше нет."
+fish.dredge_moonfish.name,Луна-рыба
+fish.dredge_moonfish.desc,Получили свое название за яркий серебряный отлив чешуи. Это единственные известные теплокровные рыбы.
+fish.dredge_king_crab_ab_1.name,Королевский венец
+fish.dredge_king_crab_ab_1.desc,Механический венец из когтей. Вечная сменяемость власти в глубинах.
+fish.dredge_snailfish.name,Морской слизень
+fish.dredge_snailfish.desc,"Эти рыбы так адаптировались к высокому давлению морских глубин, что схлопываются, если их вытащить на поверхность."
+fish.dredge_grey_mullet.name,Кефаль
+fish.dredge_grey_mullet.desc,"Обычная рыбешка для запесоченных или мутных вод. Один из немногих видов, который может выжить в солоноватых водоемах."
+fish.dredge_trilobite_ab_1.name,Кистозный трилобит
+fish.dredge_trilobite_ab_1.desc,"Древняя зараза, пронесенная сквозь толщу времени. Пробудившись ото сна, она с нетерпением поднимается из-под скал."
+fish.dredge_mahi_mahi.name,Большая корифена
+fish.dredge_mahi_mahi.desc,"В первое время после вылова от этой мощной хищной рыбы исходит золотистое свечение, однако спустя пару часов после смерти ее чешуя становится бледно-серой."
+fish.dredge_viperfish_ab_2.name,Лопнувшая рыба-гадюка
+fish.dredge_viperfish_ab_2.desc,Отринул ли ее свет или так она возвращается к пучине?
+fish.dredge_glowing_octopus_ab_1.name,Осьминог-медуза
+fish.dredge_glowing_octopus_ab_1.desc,"Восемь зубастых пастей колышутся одним большим клубком, подчиняясь воле своего безмолвного хозяина."
+fish.dredge_lizardfish_ab_1.name,Дикий ящероголов
+fish.dredge_lizardfish_ab_1.desc,Тело с двумя примитивными конечностями готовится всплыть на поверхность.
+fish.dredge_stonefish_ab_1.name,Кисельная бородавчатка
+fish.dredge_stonefish_ab_1.desc,"Кажется, что плоть и чешуя вот-вот отвалятся кусками, будто рыба через силу поддерживает жизнь в своей оболочке."
+fish.dredge_tripod_spiderfish_ab_1.name,Таящаяся рыба-тренога
+fish.dredge_tripod_spiderfish_ab_1.desc,"На конце сморщенного трубчатого тела расположена пасть. Похожие на руки плавники взведены, словно крючки, готовые совершить молниеносный выпад."
+fish.dredge_opabinia_ab_1.name,Ползающая кутикула
+fish.dredge_opabinia_ab_1.desc,"Складки плоти сокращаются ритмичными волнами, непрерывно двигаясь к цели."
+fish.dredge_red_snapper_ab_1.name,Кровавый луциан
+fish.dredge_red_snapper_ab_1.desc,"Кровь нескончаемым потоком сочится из-под его чешуи и скапливается в лужах под телом, куда бы его ни положили."
+fish.dredge_black_grouper_ab_2.name,Электрический групер
+fish.dredge_black_grouper_ab_2.desc,По чешуе этой рыбы пробегают разряды неизвестной зеленой энергии. Она продолжает постоянно подрагивать даже через несколько часов после вылова.
+fish.dredge_horseshoe_crab.name,Мечехвост
+fish.dredge_horseshoe_crab.desc,"Несмотря на пугающий и неестественный облик, этот дошедший до наших дней древний вид хорошо продается."
+fish.dredge_pale_skate_ab_1.name,Обезображенный хвостокол
+fish.dredge_pale_skate_ab_1.desc,"Хрящи этой рыбы превратились в кости, что прорываются сквозь тонкую кожу и обнажают новый пугающий облик хозяина."
+fish.dredge_horseshoe_crab_ab_1.name,Чучельный краб
+fish.dredge_horseshoe_crab_ab_1.desc,"Пучки желтого света мерцают внутри жуткого панциря, напоминающего кричащий череп с похожим на позвоночник хвостом."
+fish.dredge_coelacanth.name,Целакант
+fish.dredge_coelacanth.desc,"Древний гигант, побитый временем. Его медленные глаза поворачиваются и горестно смотрят на вас."
+fish.dredge_coral_grouper_ab_1.name,Обглоданный групер
+fish.dredge_coral_grouper_ab_1.desc,Некогда броская чешуя поблекла и разъедена. Рыба практически не цепляется за жизнь и рада скорому концу.
+fish.dredge_blue_crab_ab_1.name,Краб-узловик
+fish.dredge_blue_crab_ab_1.desc,"Из твердого камня топорщатся, сплетаясь и расплетаясь, лоснящиеся пурпурные усики. Те, что отросли, отпадают и высыхают, освобождая место для новых узлов."
+fish.dredge_black_grouper_ab_1.name,Клыкастый групер
+fish.dredge_black_grouper_ab_1.desc,"Из пасти этой ненасытной рыбы торчат поистине кабаньи клыки. Не имея глаз, она нападает на все без разбора."
+fish.dredge_bronze_whaler_ab_1.name,Кровавая акула
+fish.dredge_bronze_whaler_ab_1.desc,Жилы и сухожилия туго натянуты на плавниках этого окровавленного хищника. Оголенные мышцы обрамляют его мощные челюсти.
+fish.dredge_sunfish_ab_2.name,Пучеглазая рыба-солнце
+fish.dredge_sunfish_ab_2.desc,Шаровидные языки со зрачками наблюдают из ртов-глазниц. Каждый смотрит с разного рода глубокой жалостью.
+fish.dredge_opabinia.name,Опабиния
+fish.dredge_opabinia.desc,Увенчанный когтем хоботок передает пищу в сидящий позади рот. Движение в воде обеспечивают плавники вдоль сегментов тела.
+fish.dredge_nautilus_ab_1.name,Хваткий наутилус
+fish.dredge_nautilus_ab_1.desc,"Рука неизвестного моряка, укрывшаяся от давнего шторма. Наконец настал тот день, когда она может выйти на сушу."
+fish.dredge_fangtooth.name,Саблезуб
+fish.dredge_fangtooth.desc,Маленькая рыба с непропорционально большими зубами. На ее костях не очень-то много мяса.
+fish.dredge_sea_stars.name,Морские звезды
+fish.dredge_sea_stars.desc,"На краю каждого их луча поблескивают глазки. Глубинные звезды ползают в тусклом свете, сбиваясь в одно целое."
+fish.dredge_grey_mullet_ab_1.name,Кефаль-плетенка
+fish.dredge_grey_mullet_ab_1.desc,"Из жаберных пластин этой рыбешки растет клубок подвижных усиков. Вздымаясь в унисон, они заставляют рыбу двигаться против воли."
+fish.dredge_tarpon.name,Тарпон
+fish.dredge_tarpon.desc,"Мощная рыба, способная резко срываться с места - полезное умение, когда нужно спрятаться в корнях мангровых зарослей."
+fish.dredge_dunkleosteus_ab_1.name,Облезлое чудище
+fish.dredge_dunkleosteus_ab_1.desc,"Восхождение на вершину дается дорогой ценой, которую приходится платить кожей и чешуей."
+fish.dredge_oceanic_perch.name,Океанический клювач
+fish.dredge_oceanic_perch.desc,Яркая рыбка с острыми шипастыми плавниками.
+fish.dredge_blackfin_tuna_ab_1.name,Острозубый тунец
+fish.dredge_blackfin_tuna_ab_1.desc,Сплошные мышцы и острые зубы. Ее единственная цель - поймать добычу.
+fish.dredge_trilobite.name,Трилобит
+fish.dredge_trilobite.desc,Это трехдольное членистоногое считается одним из самых успешных первобытных существ. Их идеально сохраненные панцири часто встречаются в окаменелостях.
+fish.dredge_eagle_shark_ab_1.name,Кровяная акула
+fish.dredge_eagle_shark_ab_1.desc,"Мышцы вытягиваются в ленточные крылья, взмывая над темным царством глубин. Кожистые мешочки с неведомой жидкостью отцепляются от тела в поисках нового хозяина."
+fish.dredge_goblin_shark_ab_1.name,Зверская акула
+fish.dredge_goblin_shark_ab_1.desc,Зубы прорывают остатки кожи в самых неожиданных местах. Ей мало одной пасти.
+fish.dredge_sea_cucumber.name,Морской огурец
+fish.dredge_sea_cucumber.desc,"Кожистая оболочка - это все, что защищает тело этого существа от хищников. Внутренние ткани с вкраплениями кальция обеспечивают приятный хруст."
+fish.dredge_coelacanth_ab_1.name,Расцвет развития
+fish.dredge_coelacanth_ab_1.desc,"Доисторический идеал. Форма, защищенная броней эпох."
+fish.dredge_blue_crab.name,Голубой краб
+fish.dredge_blue_crab.desc,"Эти яркие крабы могут довольно быстро плавать благодаря сплющенной форме ног, которые они используют как ласты."
+fish.dredge_longfin_eel.name,Длинноперый угорь
+fish.dredge_longfin_eel.desc,"Длинный угорь с изящными плавниками. Днем сворачивается клубком вокруг корней мангровых деревьев, а ночью выходит на охоту."
+fish.dredge_swordfish_ab_1.name,Бледный протыкатель
+fish.dredge_swordfish_ab_1.desc,Полоски разорванной плоти срастаются вокруг длинного шипа из неестественного металла. Из-под переплетенных сухожилий проглядывает едва узнаваемая фигура.
+fish.dredge_decorator_crab.name,Краб-декоратор
+fish.dredge_decorator_crab.desc,Это покрытое всевозможным мусором создание с трудом напоминает краба.
+fish.dredge_conger_eel_ab_1.name,Шипастый угорь
+fish.dredge_conger_eel_ab_1.desc,"Чешуя топорщится острыми кристаллическими наростами, которые трутся и трещат в унисон."
+fish.dredge_char.name,Голец
+fish.dredge_char.desc,"Лучше всего эта выносливая рыба чувствует себя в глубоких озерах и холодном океане. Выглядит она по-разному, но чаще всего встречаются рыбешки с ярко-красной чешуей."
+fish.dredge_blacktip_reef_shark_ab_1.name,Акула - рваная пасть
+fish.dredge_blacktip_reef_shark_ab_1.desc,Огромную тушу этой рыбы рассекает невероятная ухмыляющаяся пасть. Зубы уходят вглубь бездонной глотки насколько хватает глаз.
+fish.dredge_barracuda.name,Барракуда
+fish.dredge_barracuda.desc,"Эта свирепая рыба способна развить огромную скорость, а во время охоты может раскусить свою добычу пополам."
+fish.dredge_tripod_spiderfish.name,Рыба-тренога
+fish.dredge_tripod_spiderfish.desc,"Рыба-тренога ожидает во мраке, застыв на длинных вертикальных плавниках. Встав против течения, она использует свои короткие передние плавники, чтобы направить добычу прямо в открытый рот."
+fish.dredge_boreaspis_ab_1.name,Склепное сияние
+fish.dredge_boreaspis_ab_1.desc,"Холодный ветер обдувает костяной каркас, силуэт которого проглядывается на фоне призрачного сияния."
+fish.dredge_sea_scorpion_ab_1.name,Вспухший скорпион
+fish.dredge_sea_scorpion_ab_1.desc,"Брюшные ножки вздрагивают, будто все еще суетливо мечутся по воображаемому морскому дну. Под сочащейся черной слизью проглядывается его хитиновая тюрьма."
+fish.dredge_ghost_shark_ab_1.name,Восторженная акула
+fish.dredge_ghost_shark_ab_1.desc,"Ее ухмыляющаяся пасть поднята вверх, а похожие на крылья плавники как будто готовы к взлету."
+fish.dredge_spiny_lobster.name,Шипастый лобстер
+fish.dredge_spiny_lobster.desc,"Когда эти вкусные создания чувствуют опасность, они трут свои длинные усики о тело, издавая громкий скрежет."
+fish.dredge_mackerel_ab_3.name,Многоокая скумбрия
+fish.dredge_mackerel_ab_3.desc,"Жаберные пластины этой рыбы покрыты лихорадочно движущимися глазами. Кажется, что она смотрит прямо в душу."
+fish.dredge_paddlefish.name,Веслонос
+fish.dredge_paddlefish.desc,Эти крупные медлительные рыбы обитают в равнинных реках и прибрежных водах. Их численность стремительно сокращается.
+fish.dredge_swordfish.name,Рыба-меч
+fish.dredge_swordfish.desc,"Эти сильные и ловкие рыбы имеют специальный орган, который подогревает их глаза и мозг, что улучшает их способность ловить добычу."
+fish.dredge_cod.name,Треска
+fish.dredge_cod.desc,"Простая рыба, водится в больших количествах."
+fish.dredge_oceanic_perch_ab_1.name,Ощерившийся клювач
+fish.dredge_oceanic_perch_ab_1.desc,"Он лишен глаз и разума и движим лишь жаждой пожирать. Голодом, который он уже не раз утолял."
+fish.dredge_sea_slug.name,Морской слизняк
+fish.dredge_sea_slug.desc,"Этот маленький слизняк проводит большую часть своей жизни, ползая по растительности и питаясь токсичными губками."
+fish.dredge_giant_amphipod_ab_1.name,Лопнувший сосуд
+fish.dredge_giant_amphipod_ab_1.desc,Несчастная жертва паразита или два мирно сосуществующих организма?
+fish.dredge_anchovy.name,Анчоус
+fish.dredge_anchovy.desc,"Маленьких анчоусов ловят в больших количествах как люди, так и обитатели морских глубин. Но они не сдаются."
+fish.dredge_icefish_ab_2.name,Оттаявшая белокровка
+fish.dredge_icefish_ab_2.desc,"В вытащенном из ледяной воды теле тут же начинается необратимая реакция, и куски плоти стекают с костей рыбы."
+fish.dredge_giant_mud_crab_ab_1.name,Болотный визгун
+fish.dredge_giant_mud_crab_ab_1.desc,Желтый напоминающий хлыст язык мечется в ощерившейся стесанными зубами пасти. Два похожих на человеческие глаза прорываются сквозь мокрые клешни.
+fish.dredge_blackfin_tuna.name,Черноперый тунец
+fish.dredge_blackfin_tuna.desc,"Популярная рыба среди рыбаков-любителей, но ее не так-то просто поймать. Из ее мясистой тушки можно приготовить сытный обед."
+fish.dredge_barreleye.name,Бочкоглаз
+fish.dredge_barreleye.desc,"Странное существо с прозрачной головой и двумя цилиндрическими глазами, которые могут смотреть как вверх, так и вперед."
+fish.dredge_vetulicolia_ab_1.name,Разинутая ветуликолия
+fish.dredge_vetulicolia_ab_1.desc,"Клюв треснут, а губы отслоились, обнажив беспорядочное скопление деформированных зубов, плотно сидящих на мясистых деснах."
+fish.dredge_oarfish_ab_1.name,Бремя повелителя
+fish.dredge_oarfish_ab_1.desc,"Величественный змей, увенчанный костями. Наследие вечности, наконец коронованное."
+fish.dredge_abyssal_gar.name,Пучинный панцирник
+fish.dredge_abyssal_gar.desc,"У него упругое узкое тело с длинными остроконечными челюстями. Плавает почти вертикально, размахивая плавниками против слабого течения, чтобы удерживаться на одном месте."
+fish.dredge_moonfish_ab_1.name,Скелетистая луна-рыба
+fish.dredge_moonfish_ab_1.desc,"Похрустывающие кости все еще носят призрачное тело. Глаза отказываются верить, что в нем нет органов."
+fish.dredge_wreckfish.name,Полиприон
+fish.dredge_wreckfish.desc,"Обычно обитают в пещерах и среди обломков кораблей. Способны вырасти настолько, что могут питаться небольшими акулами."
+fish.dredge_sailfish_ab_2.name,Парусник-крючконос
+fish.dredge_sailfish_ab_2.desc,Из обесцвеченных мышц торчат кости. Нос заканчивается обращенным к себе крюком. Эта приманка на более крупную дичь.
+fish.dredge_snake_mackerel_ab_2.name,Разодранная скумбрия
+fish.dredge_snake_mackerel_ab_2.desc,За темной головой этой рыбы тянется спутанный комок лент. Одна ленточка незаметно отрывается и погружается в глубину.
+fish.dredge_red_snapper.name,Красный луциан
+fish.dredge_red_snapper.desc,"Одна из наиболее часто употребляемых в пищу рыб, которая водится у прибрежных скал и рифов."
+fish.dredge_gar_ab_1.name,Когтистая щука
+fish.dredge_gar_ab_1.desc,Ее плавники оканчиваются изогнутыми когтями. Время от времени они подергиваются и будто сжимаются в кулак.
+fish.dredge_decorator_crab_ab_1.name,Кортикальный декоратор
+fish.dredge_decorator_crab_ab_1.desc,"Над головой краба возвышаются оранжевые извилины. Острые, как серпы, конечности царапают поверхность."
+fish.dredge_tullimonstrum.name,Туллимонстр
+fish.dredge_tullimonstrum.desc,Рот этого удивительного существа расположен на конце длинного хоботка. Из длинных и тонких отростков по бокам торчат два глаза.
+fish.dredge_barracuda_ab_1.name,Бешеная барракуда
+fish.dredge_barracuda_ab_1.desc,"Бездумно сеет разрушения на своем пути, а челюстями может разорвать собственную плоть. Чистое воплощение ненависти."
+fish.dredge_stonefish_ab_2.name,Закабаленная бородавчатка
+fish.dredge_stonefish_ab_2.desc,"Иссушенная оболочка, в которой угнездился кровожадный гость. Глаза внутри уже ищут дом побезопасней."
+fish.dredge_stingray_ab_1.name,Осколочный скат
+fish.dredge_stingray_ab_1.desc,Каменная кожа этого ската обросла вокруг осколка черного кристалла. Фрагменты кристалла образуют сочленения и трутся друг о друга.
+fish.dredge_gar_ab_2.name,Ухмыляющаяся щука
+fish.dredge_gar_ab_2.desc,Мощные десны трут друг об друга уже потрескавшиеся зубы. Мягкие ткани лопаются от натяжения.
+fish.dredge_tullimonstrum_ab_1.name,Матерь глубин
+fish.dredge_tullimonstrum_ab_1.desc,"Челюсть за челюстью, полость за полостью. Из смертельной хватки матери не вырваться никому."
+fish.dredge_abyssal_gar_ab_1.name,Бифуркальный панцирник
+fish.dredge_abyssal_gar_ab_1.desc,"Некогда крепкое тело теперь рассечено, еле сохраняя жизнь посредством спутанных сосудов, полных крови и желчи."
+fish.dredge_hammerhead_shark_ab_1.name,Пучеглазая акула
+fish.dredge_hammerhead_shark_ab_1.desc,"Большие шарообразные глаза на мясистых отростках лихорадочно движутся, отнимая немало сил у акулы. Но она продолжает поиски."
+fish.dredge_conger_eel.name,Морской угорь
+fish.dredge_conger_eel.desc,"Обычно он выходит на охоту лишь ночью, а днем предпочитает прятаться среди обломков кораблей или в пещерах."
+fish.dredge_black_sea_bass.name,Черный морской окунь
+fish.dredge_black_sea_bass.desc,Черное окаймление по бокам этой рыбы помогает ей лучше маскироваться и делает из нее грозного хищника... для маленьких креветок.
+fish.dredge_sollasina.name,Солласина
+fish.dredge_sollasina.desc,Дальний родственник современных морских огурцов и морских ежей. Это паукообразное существо бороздит морское дно в поисках пищи.
+fish.dredge_glowing_octopus.name,Светящийся осьминог
+fish.dredge_glowing_octopus.desc,Щупальца этого необычного осьминога испускают мерцающее сияние.
+fish.dredge_wreckfish_ab_2.name,Костяной полиприон
+fish.dredge_wreckfish_ab_2.desc,"Рыба с трудом передвигает плавниками в костяной клетке своих наростов, а ее жабры едва могут хватать воздух."
+fish.dredge_sailfish.name,Парусник
+fish.dredge_sailfish.desc,"Невероятно быстрая рыба, но ее парус и нос не очень-то дорого стоят."
+fish.dredge_mackerel.name,Голубая скумбрия
+fish.dredge_mackerel.desc,"Бросовая рыбешка, но сойдет, чтобы утолить голод."
+fish.dredge_sleeper_shark.name,Полярная акула
+fish.dredge_sleeper_shark.desc,"Хищник, который стремительно рассекает холодные глубины и незаметно подкрадывается к жертве во мраке. Некоторые особи живут дольше 400 лет."
+fish.dredge_xiphactinus_ab_1.name,Первобытная тень
+fish.dredge_xiphactinus_ab_1.desc,Шуршащие сумеречные чешуи вращаются вокруг внушающей ужас сердцевины. Пространство между ними заполнено призрачными тенями.
+fish.dredge_wreckfish_ab_1.name,Разбитый полиприон
+fish.dredge_wreckfish_ab_1.desc,Вместо кожи у нее растрескавшаяся оболочка из чешуйчатых пластин на пульсирующей плоти неестественного цвета.
+fish.dredge_scarlet_prawn_ab_1.name,Креветка-пиявочница
+fish.dredge_scarlet_prawn_ab_1.desc,"Этот крошечный паразит сдирает плоть с любого, к кому присосется. Его крючковатые лапки надежно обхватывают жертву."
+fish.dredge_aurora_jellyfish_ab_1.name,Паргелиевая медуза
+fish.dredge_aurora_jellyfish_ab_1.desc,"Внутри ее капюшона горят два конусовидных огонька, а за ним тянутся больно жалящие щупальца."
+fish.dredge_rock_crab_ab_1.name,Расколотый краб
+fish.dredge_rock_crab_ab_1.desc,Янтарный клей удерживает осколки панциря. Этот обитатель глубин треснул от давления.
+fish.dredge_cod_ab_3.name,Трехглавая треска
+fish.dredge_cod_ab_3.desc,Три головы беснуются и поворачиваются в унисон. Три рта раскрываются и захлопываются одновременно. Три жизни в одной. Одна судьба на троих.
+fish.dredge_frilled_shark_ab_1.name,Извивающаяся акула
+fish.dredge_frilled_shark_ab_1.desc,"Три извивающихся хвоста. Три тела за одной головой, которые нужно кормить."
+fish.dredge_sea_cucumber_ab_1.name,Вывернутая оболочка
+fish.dredge_sea_cucumber_ab_1.desc,"Плоть, опавшая и сброшенная на морское дно. Потеряв хозяина, она готова погрузить внутрь себя другого."
+fish.dredge_goblin_shark.name,Акула-домовой
+fish.dredge_goblin_shark.desc,Длинное рыло и выступающие челюсти помогают ей хватать добычу во тьме.
+fish.dredge_viperfish_ab_1.name,Истлевшая рыба-гадюка
+fish.dredge_viperfish_ab_1.desc,"Щелканье челюсти - единственный признак того, что в этом скелете еще есть жизнь. Жажда кусать будет с ним до конца."
+fish.dredge_snake_mackerel.name,Змеевидная скумбрия
+fish.dredge_snake_mackerel.desc,Тонкая рыбешка с тусклыми темными глазами и вытянутой головой. Ее жадные челюсти ощетинились длинными острыми зубами.
+fish.dredge_eel.name,Серый угорь
+fish.dredge_eel.desc,"Скользкое создание, измазанное илом и донной грязью."
+fish.dredge_sollasina_ab_1.name,Слоняющаяся солласина
+fish.dredge_sollasina_ab_1.desc,"Пять копьевидных щупалец рыщут по дну. Из панциря выступают два глазных стебля, позволяющих видеть то, чему не суждено быть увиденным."
+fish.dredge_mackerel_ab_2.name,Бугристая скумбрия
+fish.dredge_mackerel_ab_2.desc,Под чешуей этой рыбы бугрятся и колышутся комки плоти. Как долго она пробыла в таком состоянии?
+fish.dredge_grey_mullet_ab_2.name,Лоснящаяся кефаль
+fish.dredge_grey_mullet_ab_2.desc,"Чешуя набухла, превратившись в гроздья огромных гнойников. Внутри них блестит переливающаяся золотистая жидкость."
+fish.dredge_gulper_eel_ab_1.name,Предел голода
+fish.dredge_gulper_eel_ab_1.desc,Пожиратель глубин. Разверзатель пастей. Поглотитель заблудших.
+fish.dredge_arapaima.name,Арапайма
+fish.dredge_arapaima.desc,"Эти огромные рыбы обладают исключительно прочной чешуей, состоящей из слоев минерализованных волокон. Для выживания в стоячих водах они приспособились дышать атмосферным воздухом."
+fish.dredge_dunkleosteus.name,Дунклеостей
+fish.dredge_dunkleosteus.desc,"Будучи одним из древнейших высших хищников, этот костяной гигант сокрушает свою добычу самыми могучими челюстями, которые когда-либо существовали в природе."
+fish.dredge_osteostracan.name,Остеострак
+fish.dredge_osteostracan.desc,"Эта покрытая костным щитом бесчелюстная рыба охотится в сильных течениях, используя рот-присоску, которым она затягивает мелких рыб."
+fish.dredge_catfish.name,Сом
+fish.dredge_catfish.desc,"Крупный падальщик. Предпочитает держаться дна, выискивая в иле еду с помощью чувствительных усиков."
+fish.dredge_barracuda_ab_2.name,Барракуда-гармошка
+fish.dredge_barracuda_ab_2.desc,"Каждый судорожный вздох растягивает и схлопывает ее тело. Механизм, врезанный в творение природы."
+fish.dredge_vetulicolia.name,Ветуликолия
+fish.dredge_vetulicolia.desc,"Об этих безглазых, будто с чужой планеты, существах известно совсем немного. Согласно палеонтологической летописи, они впервые появились еще в кембрийский период."
+fish.dredge_cod_ab_1.name,Всевидящая треска
+fish.dredge_cod_ab_1.desc,"Смотрит вперед, не моргая. Эти глаза явно принадлежали более крупному существу, но рыбий мозг не может осознать то, что видит."
+fish.dredge_volcano_snail.name,Вулканическая улитка
+fish.dredge_volcano_snail.desc,"Это массивное создание обитает около гидротермальных источников. Его ""нога"" покрыта сотнями железных пластин, а значит, его можно поймать магнитом."
+fish.dredge_squat_lobster.name,Ракообразный лобстер
+fish.dredge_squat_lobster.desc,"Считается, что эти покрытые щетинками и наростами создания слепы. Перерабатывают токсины от гидротермальных источников."
+fish.dredge_cod_ab_2.name,Зубатая треска
+fish.dredge_cod_ab_2.desc,Меж ненормально острых зубов застряли останки более мелких рыбешек. В глазах горит вечный голод.
+fish.dredge_icefish_ab_1.name,Фрактальная белокровка
+fish.dredge_icefish_ab_1.desc,"Сквозь искореженную чешую, зубы и плавники прорастают кристаллы льда."
+fish.dredge_searobin.name,Панцирный морской петух
+fish.dredge_searobin.desc,"Маленькая рыба с толстыми шипастыми пластинами. Имеет чувствительные усики на брюшке, которые помогают ей находить на дне добычу."
+fish.dredge_squat_lobster_ab_1.name,Лобстер-сабельнник
+fish.dredge_squat_lobster_ab_1.desc,Мышцы натянулись перепонкой между чернильно-черных лап. В глубине панциря виднеется темное ядро.
+fish.dredge_crab_ab_1.name,Мозгокраб
+fish.dredge_crab_ab_1.desc,Набухшая масса бирюзового цвета распирает панцирь этого маленького краба. На солнце она пульсирует еще быстрее.
+fish.dredge_firefly_squid_ab_1.name,Светящийся кальмар
+fish.dredge_firefly_squid_ab_1.desc,"Светоч из морских пучин, маленькая частица нового неба."
+fish.dredge_longfin_eel_ab_1.name,Двуглавый угорь
+fish.dredge_longfin_eel_ab_1.desc,"Вечно тянут друг друга в разные стороны, но друг без друга не выживут. Близнецы, раздираемые на части собственной злобой."
+fish.dredge_sea_stars_ab_1.name,Павшие звезды
+fish.dredge_sea_stars_ab_1.desc,"Скопление морских звезд, сросшихся во тьме. Пальцеподобные лучи ощупывают дно."
+fish.dredge_nipponites_ab_1.name,Злосчастный щипатель
+fish.dredge_nipponites_ab_1.desc,Тупые зубы и раздвоенный язык ощупывают бока проплывающих мимо существ. Достаточно одной лишь недостающей чешуйки.
+fish.dredge_tiger_mackerel_ab_2.name,Оборчатая скумбрия
+fish.dredge_tiger_mackerel_ab_2.desc,"Из пасти и боков этой рыбы растут тонкие усики, которые продолжают извиваться даже после того, как рыба перестала биться."
+fish.dredge_spider_crab.name,Краб-паук
+fish.dredge_spider_crab.desc,Поистине гигантский краб из глубин океана.
+fish.dredge_goliath_tigerfish.name,Гигантский гидроцин
+fish.dredge_goliath_tigerfish.desc,"Этот гигантский хищник считается одним из самых агрессивных обитателей морских глубин. Его зубы настолько большие, что насквозь прокусывают собственные челюсти."
+fish.dredge_flounder_ab_2.name,Изрешеченная камбала
+fish.dredge_flounder_ab_2.desc,Под дряблой кожей со множеством дырок вздымается и опадает бесформенная масса.
+fish.dredge_kerygmachela_ab_1.name,Дрейфующий кокон
+fish.dredge_kerygmachela_ab_1.desc,"Осязательное щупальце подергивается, высунувшись впереди хозяина. Ищет. Изучает. Стенки кокона постепенно утончаются."
+fish.dredge_lancetfish_ab_1.name,Зеркальная ланцет-рыба
+fish.dredge_lancetfish_ab_1.desc,"Отражения внешнего мира, обращенные вовнутрь. Стремление к самопознанию, утерянное из-за чрезмерного чванства."
+fish.dredge_catfish_ab_1.name,Ночной сом
+fish.dredge_catfish_ab_1.desc,Усики с крюками выискивают добычу в мангровых зарослях. Алые плавники помогают некогда медлительному телу развить большую скорость.
+fish.dredge_eel_ab_2.name,Угорь-хозяин
+fish.dredge_eel_ab_2.desc,"Внутри его раздутой грудной клетки мерцает и подрагивает множество сфер, а остальная часть тела будто уменьшилась и усохла."
+fish.dredge_gar.name,Щука
+fish.dredge_gar.desc,Необычайно длинная и грациозная рыба. Все ее тело защищено крепкой чешуей.
+fish.dredge_viperfish.name,Рыба-гадюка
+fish.dredge_viperfish.desc,"Эти длинные рыбы парят над дном в ожидании добычи, а потом хватают зубами и пытаются проглотить все, что им попадется."
+fish.dredge_nautilus.name,Наутилус
+fish.dredge_nautilus.desc,"Плавает, прогоняя воду через свою многокамерную раковину. Это один из немногих видов, способных пережить резкое поднятие из глубины."
+fish.dredge_paddlefish_ab_1.name,Рыба-наковальня
+fish.dredge_paddlefish_ab_1.desc,Голова плашмя лежит в грунте мира. Всякий искусник нуждается в рабочей поверхности.
+fish.dredge_red_snapper_ab_2.name,Луциан-прилипала
+fish.dredge_red_snapper_ab_2.desc,Складки набухшей плоти прикрывают ей глаза. Из потрескавшихся и покрытых шрамами губ сочится кровь.
+fish.dredge_devil_ray_ab_1.name,Иссохший скат
+fish.dredge_devil_ray_ab_1.desc,"По плавникам этого огромного ската идут гниющие трещинки. Жилы тянутся и лопаются, пока он тщетно бьется в воде."
+fish.dredge_anglerfish.name,Удильщик
+fish.dredge_anglerfish.desc,"Этот хищный обитатель морских глубин заманивает в ловушку любопытных рыб светящейся приманкой, висящей перед его раскрытым ртом."
+fish.dredge_stargazer.name,Звездочет
+fish.dredge_stargazer.desc,"Из засады он всегда смотрит вверх, к небу в ожидании пищи."
+fish.dredge_lancetfish.name,Ланцет-рыба
+fish.dredge_lancetfish.desc,Этот хищник-засадчик с острыми как бритва зубами и высоким как парус плавником выжидает свою ничего не подозревающую добычу в открытой воде.
+fish.dredge_wolffish.name,Зубатка
+fish.dredge_wolffish.desc,"Зубатки не охотятся на другую рыбу, но своими внушительными зубами они разгрызают моллюсков и прочих ракообразных."
+fish.dredge_tiger_mackerel_ab_1.name,Освежеванная скумбрия
+fish.dredge_tiger_mackerel_ab_1.desc,Порванная плоть с оголенными костями и мышцами. Вряд ли кто-то может всегда жить в таком кошмарном состоянии.
+fish.dredge_sleeper_shark_ab_1.name,Угрызение спящего
+fish.dredge_sleeper_shark_ab_1.desc,Искатель кошмаров. Созерцатель забвения в бездне бодрствования.
+fish.dredge_snake_mackerel_ab_1.name,Серпентинная скумбрия
+fish.dredge_snake_mackerel_ab_1.desc,"Хватает жертву зубами и бьет хвостом. Из ее пасти исходит шипение, которое разносится по воде вокруг вас."
+fish.dredge_toothfish.name,Клыкач
+fish.dredge_toothfish.desc,Прожорливый хищник и одна из крупнейших рыб в ледяных водах. Конкурирует с акулами за добычу.
+fish.dredge_aurora_jellyfish.name,Ушастая аурелия
+fish.dredge_aurora_jellyfish.desc,Этот вид медуз быстро распространяется из-за отсутствия естественных хищников. Их тусклое сияние слегка освещает пучину.
+fish.dredge_devil_ray.name,Морской дьявол
+fish.dredge_devil_ray.desc,Эти редкие скаты медленно движутся и медленно растут. Почти не годятся для употребления в пищу.
+fish.dredge_rattail.name,Макрурус
+fish.dredge_rattail.desc,Наиболее распространенная глубоководная рыба. Собираются большими косяками вокруг различных образований в пучине.
+fish.dredge_stonefish.name,Бородавчатка
+fish.dredge_stonefish.desc,Эта с виду несчастная рыба несет опасное количество яда в своем спинальном плавнике. Обращаться с осторожностью.
+fish.dredge_flounder.name,Камбала
+fish.dredge_flounder.desc,"Жалкая и трусливая рыба, снующая по дну океана."
+fish.dredge_fangtooth_ab_1.name,Проклятый саблезуб
+fish.dredge_fangtooth_ab_1.desc,"Покорить безвольный разум довольно просто. Теперь, когда его достали из пучин, он может лишь бессильно лежать."
+fish.dredge_sergeant_fish_ab_1.name,Вихревой робало
+fish.dredge_sergeant_fish_ab_1.desc,"Медленный водоворот закручивает тело этой рыбы, будто засасывая ее в иное измерение."
+fish.dredge_stoplight_loosejaw.name,Иглорот
+fish.dredge_stoplight_loosejaw.desc,"Хищник с красными отметинами под глазами и похожими на иглы зубами. Его желудок может растянуться, чтобы вместить добычу крупнее его самого."
+fish.dredge_moonfish_ab_2.name,Клюворотая луна-рыба
+fish.dredge_moonfish_ab_2.desc,"Каменистое тело, на котором видны шрамы и царапины, оставленные обитателями глубин. Крепкий клюв наводит страх одним своим видом."
+fish.dredge_lizardfish.name,Ящероголов
+fish.dredge_lizardfish.desc,"Один из наиболее глубоководных высших хищников. Попытается сожрать все, что ему попадется, даже своих сородичей."
+fish.dredge_rattail_ab_1.name,Склизкий макрурус
+fish.dredge_rattail_ab_1.desc,"Плоть этого обитателя глубин превратилась в густую слизь, которая выделяет маслянистый налет, покрывающий все его тело."
+fish.dredge_spider_crab_ab_1.name,Теневой дергун
+fish.dredge_spider_crab_ab_1.desc,"Длинные конечности вяло свисают по бокам, на панцире возвышаются почерневшие сферы. Он ждет зова пустоты."
+fish.dredge_blackmouth_salmon.name,Черноротый лосось
+fish.dredge_blackmouth_salmon.desc,"Зов течения подхлестывает их и заставляет постоянно двигаться, чтобы однажды подняться вверх по реке."
+fish.dredge_squid_ab_2.name,Зубатый кальмар
+fish.dredge_squid_ab_2.desc,"Множество языков извиваются вокруг кривых желтых зубов, верхний ряд которых сплющен, как коренные зубы человека."
+fish.dredge_blackmouth_salmon_ab_1.name,Разлагающийся лосось
+fish.dredge_blackmouth_salmon_ab_1.desc,"Переливающаяся чернота расползается по плоти этой неутомимой рыбы. Ее мышцы атрофировались и разлагаются, но она все равно плывет."
+fish.dredge_snailfish_ab_2.name,Морской слизень-рвач
+fish.dredge_snailfish_ab_2.desc,"Пальцы, увенчанные зубами, хватают темную воду глубин, пытаясь нашарить жертву."
+fish.dredge_char_ab_1.name,Пузырчатый голец
+fish.dredge_char_ab_1.desc,Опаленная плоть накрывает раскаленные внутренности. Вокруг рыбы испаряется вода.
+fish.dredge_ghost_shark.name,Слоновая акула
+fish.dredge_ghost_shark.desc,"Этот фантом из глубин, также называемый химерой, вместо обычных акульих зубов имеет три дробящие пластины, растущие прямо из черепа."
+fish.dredge_fiddler_crab.name,Краб-скрипач
+fish.dredge_fiddler_crab.desc,"Обычного размера краб с нелепо большой клешней. Способен сжать ее с невероятной силой, но его хрупкие лапки можно легко сломать."
+fish.dredge_pale_skate.name,Белый хвостокол
+fish.dredge_pale_skate.desc,"Одни из самых глубоководных видов скатов. Считается, что они используют гидротермальные источники в качестве инкубаторов для кладок."
+fish.dredge_sunfish_ab_1.name,Обугленная рыба-солнце
+fish.dredge_sunfish_ab_1.desc,"Растрескавшееся тело с обгоревшей чешуей настолько горячее, что его невозможно коснуться."
+fish.dredge_barreleye_ab_1.name,Бездноглаз
+fish.dredge_barreleye_ab_1.desc,В ее глазах повторяется бесконечный узор - уходящая в никуда красная спираль с сине-зелеными проблесками. Из этих глаз смотрит бездна.
+fish.dredge_crown_of_thorns.name,Терновый венец
+fish.dredge_crown_of_thorns.desc,"Невероятно прочная морская звезда, тело которой покрыто множеством игл. Поганый вредитель, которого никто не купит."
+fish.dredge_giant_dragonfish.name,Гигантская рыба-дракон
+fish.dredge_giant_dragonfish.desc,"По ее телу рассыпаны бледные огоньки, пробивающиеся сквозь толщу воды."
+fish.dredge_snailfish_ab_1.name,Отвердевший морской слизень
+fish.dredge_snailfish_ab_1.desc,"Спит в ожидании, когда настанет его время."
+fish.dredge_sea_slug_ab_1.name,Злотворный слизняк
+fish.dredge_sea_slug_ab_1.desc,"Безмозглые создания глубин нелепо копошатся, даже не подозревая об ужасах, которые их поджидают."
+fish.dredge_scarlet_prawn.name,Креветка-огнемет
+fish.dredge_scarlet_prawn.desc,"Водятся на дне большинства океанов. Собравшись в стаю, они могут поглощать крабов и мелких рыб."
+fish.dredge_squid.name,Кальмар
+fish.dredge_squid.desc,"Выбирается из глубин по ночам, чтобы поесть... Или быть съеденным."
+fish.dredge_boreaspis.name,Бореаспис
+fish.dredge_boreaspis.desc,"Длинное костистое рыло помогает ему выкорчевывать добычу из донного субстрата, а толстый головной щит обеспечивает надежную защиту в случае нападения."
+fish.dredge_stingray.name,Скат
+fish.dredge_stingray.desc,"Вкусный, но требует крайней аккуратности при готовке."
+fish.dredge_volcano_snail_ab_1.name,Загребущая улитка
+fish.dredge_volcano_snail_ab_1.desc,"Костлявые пальцы тянутся сквозь оболочку из слизи, нащупывая свою цель. Вращающийся глаз на панцире упирается прямо в вас."
+fish.dredge_blacktip_reef_shark.name,Черноперая рифовая акула
+fish.dredge_blacktip_reef_shark.desc,"Днем эти хищники довольно миролюбивы, а ночью исступленно охотятся на все подряд."
+fish.dredge_bronze_whaler.name,Бронзовая узкозубая акула
+fish.dredge_bronze_whaler.desc,"Красивый, но смертельно опасный хищник."
+fish.dredge_icefish_ab_3.name,Звездная белокровка
+fish.dredge_icefish_ab_3.desc,"Созвездия света пронизывают ее от пасти до хвоста и сшивают плавники с телом, а хребет с костями."
+fish.dredge_gulper_eel.name,Пеликановидный большерот
+fish.dredge_gulper_eel.desc,"Мало кто видел его вживую. Его большой рот с мешком, как у пеликана, может открываться на ширину, превышающую длины тела."
+fish.dredge_cusk_eel.name,Конгрио
+fish.dredge_cusk_eel.desc,Эту печально выглядящую рыбу чаще всего можно заметить в расщелинах и изломах.
+fish.dredge_toothfish_ab_1.name,Шарообразный клыкач
+fish.dredge_toothfish_ab_1.desc,Вздутый и едва не лопающийся от жидкости пузырь питается от сосудов тела. Внутри пузыря шевелится тень.
+fish.dredge_crab.name,Обыкновенный краб
+fish.dredge_crab.desc,Обладатель твердого панциря и грозных клешней. Частый гость в поставленных у побережья ловушках.
+fish.dredge_wolffish_ab_1.name,Сцепленная зубатка
+fish.dredge_wolffish_ab_1.desc,"Зубы протыкают ее собственную плоть и формируют жестокую ловушку, которая принесет погибель еще многим обитателям глубин."
+fish.dredge_frilled_shark.name,Плащеносная акула
+fish.dredge_frilled_shark.desc,"Многие считают ее живым ископаемым. Эта акула плавает, как угорь, и раздирает жертву своими 300 иглоподобными зубами."
+fish.dredge_black_sea_bass_ab_1.name,Пучеглазый окунь
+fish.dredge_black_sea_bass_ab_1.desc,В затуманенных выпученных глазах что-то плавает. Свет поверхности ослепляет его - эти глаза созданы для прочесывания глубин.
+fish.dredge_stoplight_loosejaw_ab_1.name,Истлевший иглорот
+fish.dredge_stoplight_loosejaw_ab_1.desc,"С плавников этой рыбы свисает несколько лохмотьев кожи, будто паутина. В остатках мышц на костях копошатся белые личинки."
+fish.dredge_sergeant_fish.name,Обыкновенный робало
+fish.dredge_sergeant_fish.desc,"Эта тусклая сероватая рыба питается всем, что меньше ее размером, в том числе своими подрастающими сородичами."
+fish.dredge_sturgeon_ab_1.name,Полупрозрачный осетр
+fish.dredge_sturgeon_ab_1.desc,Работа поддерживающих жизнь механизмов и ажурное кружево костей видны как на ладони в этом хрупком теле.
+fish.dredge_rock_crab.name,Прибрежный краб
+fish.dredge_rock_crab.desc,Один из наиболее употребляемых в пищу видов крабов.
+fish.dredge_oarfish.name,Сельдяной король
+fish.dredge_oarfish.desc,Величественный морской змей с большим гребнем. Его длинное тело блестит и переливается в лучах солнца.
+fish.dredge_nipponites.name,Ниппонит
+fish.dredge_nipponites.desc,"Это маленькое существо прячется в своем извилистом панцире, высовывая из отверстия лишь глаза и щупальца."
+fish.dredge_tiger_mackerel.name,Тигровая скумбрия
+fish.dredge_tiger_mackerel.desc,"Чуть более питательная, чем другие представители семейства скумбриевых, но ее сложнее поймать."
+fish.dredge_crown_of_thorns_ab_1.name,Венец упадка
+fish.dredge_crown_of_thorns_ab_1.desc,"Фрактальные врата простираются за пределы бездны. Из глубин пасти, словно зов, доносится шепот."
+fish.dredge_icefish.name,Белокровка
+fish.dredge_icefish.desc,Одно из редких позвоночных с прозрачной кровью. Ее стекловидная плоть сливается с окружающими льдинами.
+# ---- end fish names & descriptions ----,
+# v3.14.0 relic free placement,
+room.putRelic,Разместить реликвию
+room.putRelicTitle,Разместить реликвии ({0})
+room.chestEmpty,В инвентаре нет реликвий для размещения
+room.relic.flip,Отразить
+room.relicHint,ЛКМ: выбрать · удерживайте для перетаскивания · тяните за углы для размера · ПКМ: забрать
+room.confirm.title,Забрать реликвию
+room.confirm.retrieve,Вернуть «{0}» в инвентарь?
+room.confirm.yes,Забрать
+room.confirm.no,Отмена
+ach.toast.label,Достижение получено!
+ach.first.title,Первая встреча: {0}
+ach.first.desc,Впервые поймайте «{0}».
+ach.ten.title,{0} · Старый знакомый
+ach.ten.desc,Поймайте «{0}» {1} раз(а) всего.
+ach.ab.title,Аберрантная встреча: {0}
+ach.ab.desc,Впервые поймайте аберрантного «{0}».
+ach.relic.title,Сокровище глубин · {0}
+ach.relic.desc,Впервые получите реликвию «{0}». Достижение останется, даже если вы её продадите или заберёте.
+ach.relic_all.title,Коллекционер реликвий
+ach.relic_all.desc,Соберите все реликвии глубин ({0} шт.).
+ach.window.title,Глубоководные достижения
+ach.window.subtitle,DredgeFishing · Коллекция достижений рыбака
+ach.window.progress,Получено {0} / {1}
+ach.window.points,Очки достижений  {0}
+ach.window.prev,Назад
+ach.window.next,Вперёд
+ach.window.page,Страница {0} / {1} · всего {2}
+ach.window.got,Получено
+ach.window.lock,Закрыто
+ach.window.empty,Под этот фильтр достижений нет.
+ach.window.hint,Esc или клик вне окна — закрыть
+ach.tab.all,Все
+ach.tab.first,Первые встречи
+ach.tab.ten,Старые знакомые ×10
+ach.tab.ab,Аберрации
+ach.tab.relic,Коллекция реликвий
+ach.tab.mile,Вехи похода
+ach.filter.all,Все
+ach.filter.got,Получено
+ach.filter.lock,Закрыто
+ach.tab.side.ach,Достижения
+ach.tab.side.ach.tip,Достижения
+ach.tab.side.lb,Рейтинг
+ach.tab.side.lb.tip,Рейтинг
+lb.window.title,Рейтинг
+lb.window.subtitle,Глубоководные рыбаки · Глобальный рейтинг Steam
+lb.window.refresh,Обновить
+lb.window.prev,Назад
+lb.window.next,Вперёд
+lb.board.casts,Всего забросов
+lb.board.catches,Всего уловов
+lb.board.rare,Редкие уловы
+lb.board.maxsize,Макс. длина
+lb.board.codex,Виды в кодексе
+lb.board.achpts,Очки достижений
+lb.col.rank,Место
+lb.col.player,Игрок
+lb.col.score,Результат
+lb.my.label,Мой результат
+lb.my.loading,Загрузка
+lb.my.rank,Место в мире #{0} / {1}
+lb.my.boardScore,Запись в Steam {0}
+lb.my.unranked,Пока не в рейтинге · нажмите «Обновить»
+lb.my.noscore,Пока не в рейтинге · сначала порыбачьте
+lb.page,Страница {0} / {1} · рыбаков: {2}
+lb.loading,Загрузка рейтинга Steam…
+lb.empty,Пока нет записей. Идите ловить рыбу!
+lb.status.synced,Синхронизировано с последними данными Steam
+lb.err.notReady,Steam не готов. Запустите игру через Steam и повторите попытку.
+lb.err.offline,Steam не выполнен вход или сеть недоступна.
+lb.err.unknown,Steam временно недоступен: 
+lb.err.timeout,Время ожидания рейтинга Steam истекло. Обновите позже.
+lb.err.find,Не удалось запросить рейтинг Steam. Повторите позже.
+lb.err.create,Steam не создал рейтинг, или приложение не разрешает его создание.
+lb.err.mismatch,Параметры рейтинга не совпали, чтение отменено.
+lb.err.download,Не удалось загрузить рейтинг Steam. Повторите позже.
+lb.err.mobile,Глобальные рейтинги недоступны в мобильной версии (функции Steam есть только на ПК). Ваш локальный результат по-прежнему показан выше.
+lb.notice.uploadFailed,Steam не подтвердил отправку результата; показан текущий рейтинг.
+lb.notice.rateLimit,Слишком частые отправки (не более 10 за 10 минут); показан текущий рейтинг.
+lb.score.codex,{0} / {1} видов
+lb.score.points,{0} очк.
+ach.m_cast_1.title,Первый заброс
+ach.m_cast_1.desc,Сделан первый заброс.
+ach.m_cast_25.title,Ритм найден
+ach.m_cast_25.desc,25 забросов всего.
+ach.m_cast_100.title,Сто забросов
+ach.m_cast_100.desc,100 забросов всего.
+ach.m_cast_500.title,Пристрастие к ловле
+ach.m_cast_500.desc,500 забросов всего.
+ach.m_cast_1500.title,Ветеран глубин
+ach.m_cast_1500.desc,1500 забросов всего.
+ach.m_catch_1.title,Первый улов
+ach.m_catch_1.desc,Поймана первая рыба.
+ach.m_catch_10.title,Небольшой улов
+ach.m_catch_10.desc,Поймано 10 рыб всего.
+ach.m_catch_50.title,Богатый улов
+ach.m_catch_50.desc,Поймано 50 рыб всего.
+ach.m_catch_200.title,Полный трюм
+ach.m_catch_200.desc,Поймано 200 рыб всего.
+ach.m_catch_500.title,Король глубин
+ach.m_catch_500.desc,Поймано 500 рыб всего.
+ach.m_species_10.title,Первые знакомые
+ach.m_species_10.desc,10 обычных видов в кодексе.
+ach.m_species_30.title,Взгляд натуралиста
+ach.m_species_30.desc,30 обычных видов в кодексе.
+ach.m_species_60.title,Морской учёный
+ach.m_species_60.desc,60 обычных видов в кодексе.
+ach.m_species_103.title,Живая энциклопедия
+ach.m_species_103.desc,Все 103 обычных вида в кодексе.
+ach.m_ab_1.title,Первая аномалия
+ach.m_ab_1.desc,1 аберрантный вариант в кодексе.
+ach.m_ab_10.title,Коллекционер аномалий
+ach.m_ab_10.desc,10 аберрантных вариантов в кодексе.
+ach.m_ab_50.title,Следопыт аномалий
+ach.m_ab_50.desc,50 аберрантных вариантов в кодексе.
+ach.m_ab_127.title,Каталог бездны
+ach.m_ab_127.desc,Все 127 аберрантных вариантов в кодексе.
+ach.m_grade_excellent.title,Начало мастерства
+ach.m_grade_excellent.desc,Впервые поймана рыба качества «Отличное».
+ach.m_grade_rare.title,Редкая находка
+ach.m_grade_rare.desc,Впервые поймана рыба качества «Редкое».
+ach.m_grade_epic.title,Эпическая нотка
+ach.m_grade_epic.desc,Впервые поймана рыба качества «Эпическое».
+ach.m_grade_prism.title,Призматический блеск
+ach.m_grade_prism.desc,Впервые поймана рыба качества «Призматическое».
+ach.m_grade_legend.title,Рождение легенды
+ach.m_grade_legend.desc,Впервые поймана рыба качества «Легендарное».
+ach.m_grade_legend_10.title,Коллекционер легенд
+ach.m_grade_legend_10.desc,Поймано 10 легендарных рыб всего.
+ach.m_giant_100.title,Гигант в метр
+ach.m_giant_100.desc,Поймайте рыбу длиной от 100 см.
+ach.m_giant_300.title,Трёхметровый монстр
+ach.m_giant_300.desc,Поймайте рыбу длиной от 300 см.
+ach.m_giant_700.title,Титанида бездны
+ach.m_giant_700.desc,Поймайте рыбу длиной от 700 см.
+ach.m_day_10.title,Дневной рыбак
+ach.m_day_10.desc,Поймано 10 дневных рыб.
+ach.m_night_10.title,Ночной мореход
+ach.m_night_10.desc,Поймано 10 ночных рыб.
+ach.m_daily_15.title,Полный день ловли
+ach.m_daily_15.desc,15 забросов за один день.
+ach.m_feed_1.title,Первое лакомство
+ach.m_feed_1.desc,Покормите рыбу 1 раз.
+ach.m_feed_25.title,Заботливый хозяин
+ach.m_feed_25.desc,Покормите рыб 25 раз всего.
+ach.m_feed_100.title,Гурман-кормилец
+ach.m_feed_100.desc,Покормите рыб 100 раз всего.
+ach.m_feed_species_5.title,Пир для пяти видов
+ach.m_feed_species_5.desc,Дайте лакомство 5 разным видам рыб.
+ach.m_gradeup_1.title,Скачок качества
+ach.m_gradeup_1.desc,Впервые рыба повысила качество после лакомства.
+ach.m_gradeup_10.title,Путь преображения
+ach.m_gradeup_10.desc,10 повышений качества всего.
+ach.m_seaweed_bite_1.title,Первый укус водорослей
+ach.m_seaweed_bite_1.desc,Впервые рыба укусила водоросли в аквариуме.
+ach.m_seaweed_bite_30.title,Косильщик водорослей
+ach.m_seaweed_bite_30.desc,30 укусов водорослей всего.
+ach.m_seaweed_grow_1.title,Первые ростки
+ach.m_seaweed_grow_1.desc,В техноаквариуме впервые выросли водоросли.
+ach.m_territory_1.title,Защитник территории
+ach.m_territory_1.desc,Впервые изгнан чужак с территории.
+ach.m_death_1.title,Прощание в пучине
+ach.m_death_1.desc,Впервые рыба погибла в техноаквариуме.
+ach.m_ach_25.title,Первые лавры
+ach.m_ach_25.desc,Получено 25 достижений всего.
+ach.m_ach_100.title,Охотник за достижениями
+ach.m_ach_100.desc,Получено 100 достижений всего.
+ach.m_ach_250.title,Знаменитость глубин
+ach.m_ach_250.desc,Получено 250 достижений всего.
+ach.m_first_103.title,Все первые встречи
+ach.m_first_103.desc,Пойманы все 103 обычных вида.
+altar.btnPick,Выбрать
+altar.btnSelected,Выбрано
+altar.btnPickConfirm,Подтвердить
+altar.btnPickClear,Сбросить
+altar.pickStatus,Выбрано {0} · свободно мест на алтаре {1}
+altar.toast.capacity,На алтарь можно положить не более 9 рыб
+altar.toast.nonePicked,Сначала выберите хотя бы одну рыбу
+altar.toast.stagedMany,На алтарь положено рыб: {0}
+gf.panelSubtitle,Ловля в звёздном море · выкуп на месте
+gf.costLabel,Цена заброса
+gf.costValue,{0} кредитов
+gf.remainLabel,Осталось забросов
+gf.remainValue,{0} / {1}
+gf.rodTitle,Удочка ур.{0}
+gf.rodSub,Крупные рыбы +{0}%
+gf.basketTitle,Ящик ур.{0}
+gf.basketSub,Редкие/Аномальные +{0}%
+gf.returnButton,Назад
+gf.recycleButton,Сбыть улов
+gf.recycleButtonN,Сбыть улов ({0})
+gf.recycleSummary,Улов за вылазку: {0} · выкуп {1} кредитов
+gf.recycleSummaryEmpty,Улов за вылазку: 0 · выкуп 0 кредитов
+gf.recycleTitle,Выкуп на месте
+gf.recycleHint,Продайте пойманную за эту вылазку рыбу на месте за 80% номинала (на 20% меньше) — кредиты сразу на счету; в ломбарде можно получить полную цену
+gf.recycleStatus,Выбрано {0} · {1} кредитов
+gf.recycleMeta,Качество: {0}
+gf.recycleMetaCm,Качество: {0} · {1} см
+gf.priceText,{0} кредитов
+gf.recycleEmpty,Пока нечего продавать
+gf.recycleNone,Пока нечего продавать
+gf.recycleNoneSelected,Сначала отметьте рыбу для продажи
+gf.recycleSelectAll,Выбрать все
+gf.recycleUnselectAll,Снять выбор
+gf.recycleSell,Продать {0} ({1} кредитов)
+gf.recycleSellNone,Продать выбранное
+gf.recycleToast,Продано рыб: {0} за {1} кредитов
+altar.bless.8.name,Дар раздвоенного хвоста
+altar.bless.8.desc,Ваш следующий улов рыбы даёт ещё одну рыбу того же вида и качества.
+altar.bless.9.name,Завет чистых вод
+altar.bless.9.desc,Следующие 3 заброса гарантированно принесут рыбу — без мусора, водорослей, икры, сундуков и реликвий.
+altar.bless.10.name,Завет затонувшего корабля
+altar.bless.10.desc,Следующий заброс гарантированно принесёт морской сундук.
+altar.bless.11.name,Абиссальное шевеление
+altar.bless.11.desc,Следующий малёк, выросший в нерестовом резервуаре, станет аномалией.
+altar.bless.12.name,Звёздный покров
+altar.bless.12.desc,Качество следующего улова будет не ниже Призматического.
+altar.bless.13.name,Игра морского бога
+altar.bless.13.desc,Качество следующего улова — либо Обычное, либо Легендарное (50/50).
+altar.bless.14.name,Позолоченная чешуя
+altar.bless.14.desc,Следующие 3 пойманные рыбы будут проданы на +50% дороже.
+altar.bless.15.name,Прилив преображения
+altar.bless.15.desc,Следующие 3 ручных кормления в техническом аквариуме гарантированно повышают качество при достижении порога.
+altar.bless.16.name,Прилив жизни
+altar.bless.16.desc,Следующий заброс гарантированно принесёт оплодотворённую икру.
+altar.twinCaught,Дар раздвоенного хвоста: добавлена ещё одна рыба того же качества
+altar.twinBagFull,Дар раздвоенного хвоста: сумка полна, дополнительная рыба не поместилась
+bless.rarity.0,Серебро
+bless.rarity.1,Позолота
+bless.rarity.2,Призма
+bless.card.title,Благословение Бездны
+bless.card.subtitle,Из тьмы тянется щупальце и предлагает три карты судьбы — выберите одну.
+bless.card.hint,Наведите для просмотра · Нажмите на карту · Esc — отказаться
+bless.card.charges,Зарядов ×{0}
+bless.card.once,Только 1 раз
+bless.card.instant,Сразу
+ach.tab.altar,Алтарь и благословения
+altar.dualHookCaught,Двойной крючок: попалась дополнительная рыба
+altar.dualHookBagFull,Двойной крючок: сумка полна, рыба осталась в море
+altar.mirrorCaught,Зеркало аберраций: получена дополнительная аберрация
+altar.mirrorBagFull,Зеркало аберраций: сумка полна, аберрация упущена
+altar.bless.17.name,Двойной крючок
+altar.bless.17.desc,Следующие 3 улова приносят дополнительную случайную рыбу (со своими редкостью и размером).
+altar.bless.18.name,Преимущество
+altar.bless.18.desc,Следующие 5 уловов: редкость бросается дважды и берётся лучший результат.
+altar.bless.19.name,Дар бездны
+altar.bless.19.desc,Следующие 3 заброса: шанс сундуков, ключей и реликвий ×3.
+altar.bless.20.name,Договор с гигантом
+altar.bless.20.desc,Следующий улов получит максимальный размер (100%).
+altar.bless.21.name,Мгновенная выгода
+altar.bless.21.desc,Немедленно верните 60 очков алтаря (не занимает ячейку благословения).
+altar.bless.22.name,Эхо жертвы
+altar.bless.22.desc,Следующие 2 жертвоприношения принесут вдвое больше очков алтаря.
+altar.bless.23.name,Зов неизведанного
+altar.bless.23.desc,Следующие 5 забросов чаще попадаются ещё не открытые виды рыб (после полного открытия — обычный выбор).
+altar.bless.24.name,Зеркало аберраций
+altar.bless.24.desc,При следующей обычной рыбе вы получите в подарок её аберрантный вариант (свой размер и цена).
+altar.bless.25.name,Золотая рука
+altar.bless.25.desc,Следующие 5 уловов продаются на 35% дороже.
+altar.bless.26.name,Прилив изобилия
+altar.bless.26.desc,Следующие 3 ручных кормления в техноаквариуме дают вдвое больший прирост (длина и вес).
+altar.bless.27.name,Счастливый удар
+altar.bless.27.desc,Следующий улов продаётся вдвое дороже.
+altar.bless.28.name,Глубинный ритм
+altar.bless.28.desc,Следующие 3 заброса гарантированно дают рыбу редкости не ниже «Редкая».
+ach.altar.sac_first.title,Первая жертва
+ach.altar.sac_first.desc,Впервые принесите рыбу в жертву на каменном алтаре.
+ach.altar.sac_10.title,Десять хвостов
+ach.altar.sac_10.desc,Принесите в жертву {0} рыб на каменном алтаре.
+ach.altar.sac_50.title,Пир бездны
+ach.altar.sac_50.desc,Принесите в жертву {0} рыб на каменном алтаре.
+ach.altar.sac_150.title,Бесконечный ритуал
+ach.altar.sac_150.desc,Принесите в жертву {0} рыб на каменном алтаре.
+ach.altar.sac_rare.title,Жертва редкости
+ach.altar.sac_rare.desc,Принесите в жертву рыбу редкости «Редкая» (ур. ≥ 4) или выше.
+ach.altar.sac_legend.title,Жертва легенды
+ach.altar.sac_legend.desc,Принесите в жертву легендарную рыбу (ур. ≥ 6).
+ach.altar.sac_ab.title,Аберрантная жертва
+ach.altar.sac_ab.desc,Принесите в жертву аберрантную рыбу (ур. 7).
+ach.altar.points_100.title,Первый дар
+ach.altar.points_100.desc,Накопите {0} очков жертвоприношения.
+ach.altar.points_1000.title,Благочестивый
+ach.altar.points_1000.desc,Накопите {0} очков жертвоприношения.
+ach.altar.points_5000.title,Адепт бездны
+ach.altar.points_5000.desc,Накопите {0} очков жертвоприношения.
+ach.altar.bless_first.title,Взор Бездны
+ach.altar.bless_first.desc,Впервые выберите благословение из трёх карт.
+ach.altar.bless_5.title,Растущая милость
+ach.altar.bless_5.desc,Получите благословения {0} раз.
+ach.altar.bless_25.title,Постоянное покровительство
+ach.altar.bless_25.desc,Получите благословения {0} раз.
+ach.altar.bless_100.title,Особое расположение
+ach.altar.bless_100.desc,Получите благословения {0} раз.
+ach.altar.bless_epic.title,Призматический дар
+ach.altar.bless_epic.desc,Впервые выберите призматическую карту благословения.
+ach.altar.bless_gamble.title,Сделка с богом
+ach.altar.bless_gamble.desc,Выберите благословение «Сделка с морем».
+ach.altar.bless_combo_3.title,Три милости
+ach.altar.bless_combo_3.desc,Одновременно имейте {0} разных благословения.
+ach.altar.bless_combo_5.title,Пять благословений
+ach.altar.bless_combo_5.desc,Одновременно имейте {0} разных благословений.
+ach.altar.distinct_5.title,Широкий выбор
+ach.altar.distinct_5.desc,Соберите {0} разных вида благословений.
+ach.altar.distinct_10.title,Каталог чудес
+ach.altar.distinct_10.desc,Соберите {0} разных видов благословений.
+ach.altar.distinct_20.title,Море благодати
+ach.altar.distinct_20.desc,Соберите {0} разных видов благословений.
+ach.altar.distinct_all.title,Полный пантеон
+ach.altar.distinct_all.desc,Соберите все {0} видов благословений.
+# ---- v3.22.0: display tanks / specimen room / mutagen / extractor / abyssal specimen dealer / artificial aberrations ----,
+pick.prev,Назад
+pick.next,Вперёд
+pick.count,Всего {0}
+pick.page,Стр. {0}/{1} · всего {2}
+ui.close,Закрыть
+mutagen.empty,Эта склянка мутагена уже пуста
+mutagen.fail.invalid,Эту цель больше нельзя мутировать
+mutagen.fail.nospace,В сумке недостаточно места для мутировавшей рыбы
+mutagen.applied,{0} мутировала (ур.{1}), в склянке осталось {2} примен.
+mutagen.applied.usedUp,{0} мутировала (ур.{1}), склянка опустела
+item.dredge_mutagen.name,Склянка мутагена
+item.dredge_mutagen.desc,Используйте на оплодотворённой икре или взрослой рыбе с ветвью мутации: икра со 100% вероятностью вылупится аберрацией; взрослая рыба сразу переходит в следующую форму (многоступенчатую ветвь можно продолжать). В склянке 3 применения.\nОсталось: {0}. ПКМ «Использовать», затем кликните цель; «Экипировать» позволяет применять подряд; в экипировке клик по себе — выпить (−25 рассудка).
+item.dredge_mutagen.flavor,На склянке ещё держится старая этикетка «Свиной стероидный сыворотки», но содержимое интересуется лишь рыбой.
+item.dredge_mutagen_extractor.name,Экстрактор Мутаций
+item.dredge_mutagen_extractor.desc,Оставьте аберрантную рыбу внутри на ночь — она превратится в 1 флакон мутагена.
+item.dredge_mutagen_extractor.flavor,Латунный корпус тихо гудит, по трубкам течёт сиреневый свет — он верит, что аберрацию можно переработать.
+item.dredge_eel_roe.name,Икра угря
+item.dredge_eel_roe.desc,Неоплодотворённая икра угря. В нерестовом баке ей нужен взрослый самец угря, чтобы оплодотвориться.
+item.dredge_eel_roe.fert.name,Оплодотворённая икра угря
+item.dredge_eel_roe.fert.desc,Оплодотворённая икра угря вылупляется в нерестовом баке примерно через 2 ночи. Если её обработали мутагеном, вылупится искусственно мутированный угорь.
+extractor.title,Экстрактор Мутаций
+extractor.hint.empty,Внутри машины пусто.
+extractor.hint.empty2,Посадите аберрантную рыбу — за ночь извлечётся 1 склянка мутагена.
+extractor.btn.put,Посадить аберрантную рыбу
+extractor.btn.collect,Забрать мутаген
+extractor.state.processing,Экстракция…
+extractor.state.processingTip,После закрытия магазина машина работает сама; оставьте её в ломбарде.
+extractor.state.done,Экстракция завершена
+extractor.state.doneDesc,Свежая склянка мутагена уже выпала в осадок и ждёт.
+extractor.remaining,Ещё {0} ноч.
+extractor.pick.title,Выберите аберрантную рыбу
+extractor.pick.sub,В сумке {0} аберрантных рыб
+extractor.pick.empty,В сумке нет аберрантных рыб
+extractor.pick.subItem,Длина {0} см
+extractor.pick.subItemNoCm,Аберрантная рыба
+extractor.status.processing,{0} в экстракции (осталось {1} ноч.)
+extractor.status.done,{0}: экстракция завершена, ждёт выдачи
+extractor.status.empty,Пусто
+extractor.fail.busy,В машине ещё рыба на экстракции
+extractor.fail.notAberrated,Сюда можно сажать только аберрантных рыб
+extractor.fail.bagFull,Сумка заполнена, склянка мутагена не помещается
+extractor.started,«{0}» помещена в экстрактор
+extractor.collected,Забрано 1 склянка мутагена
+extractor.panel.input,ВХОД
+extractor.panel.output,ВЫХОД
+extractor.panel.status,СТАТУС
+extractor.panel.idle,ОЖИДАНИЕ
+extractor.panel.wait,ЖДЁТ НОЧИ
+extractor.panel.ready,ГОТОВО
+extractor.panel.full,ВЫХОД ЗАПОЛНЕН
+extractor.panel.tipIdle,Перетащите рыбу слева
+extractor.panel.tipReady,Заберите флакон справа
+extractor.panel.counts,Рыба {0} · Флаконы {1}
+extractor.status.waitingCount,В воде: {0} аберрантных рыб. За ночь расходуется 1 рыба.
+extractor.status.readyCount,В выходе: {0} флакон(ов) мутагена — заберите.
+merchant.name,Торговец Реликвиями Бездны
+merchant.node.title,Торговец Реликвиями Бездны
+merchant.node.subtitle,Сеть Уайлда · Таинственный торговец
+merchant.node.desc,После разблокировки номер «Торговца реликвиями Бездны» появляется в телефонной книге ломбарда. Он продаёт мутаген и экстракторы мутаций, а также искусственно мутированную икру тилапии и угря; позвоните — и он придёт на следующий день.
+merchant.node.bought,Разблокировано · есть в книге
+merchant.unlocked,Вы связались с Торговцем реликвиями Бездны — его номер добавлен в телефонную книгу.
+merchant.line1,Хм… наконец-то кто-то прошёл по проводам Уайлда до меня. Смотрите; всё это в воде существовать не должно.
+merchant.offer,Торговец реликвиями Бездны выставил «{0}»
+merchant.roeName,Оплодотворённая икра тилапии
+merchant.phone.line1,Алло?.. Не вешайте трубку. Я Торговец реликвиями Бездны — специализируюсь на рыбах, которых «не должно существовать».
+merchant.phone.line2,Мутаген, экстракторы… и свежая оплодотворённая икра угря и тилапии.
+merchant.phone.line3,Хотите меня увидеть? Приду завтра. Только на один день.
+merchant.phone.orderYes,Принеси всё завтра (записаться на визит)
+merchant.phone.orderNo,Сегодня не надо
+merchant.phone.ordered,Договорились. Готовьте кредиты на завтра — я приду.
+merchant.phone.already,Мы же уже договорились? До завтра.
+merchant.phone.goodbye,Не хотите видеть? Тогда ловите свою рыбу дальше.
+fish.dredge_tilapia_mut_1.name,Светожильная Тилапия
+fish.dredge_tilapia_mut_1.desc,Мутаген первым делом зажёг в её боковой линии нить фиолетового света. Спокойная и почти красивая — она больше не обычная тилапия.
+fish.dredge_tilapia_mut_2.name,Двухголовая Тилапия
+fish.dredge_tilapia_mut_2.desc,Из плеч раздваивается вторая голова, и две пасти спорят за одно тело — ещё один шедевр брака в склянке.
+fish.dredge_tilapia_mut_3.name,Тысячеглазая Тилапия
+fish.dredge_tilapia_mut_3.desc,После дозы за дозой по плоти её проступают бесчисленные глаза — и каждый смотрит на вас.
+fish.dredge_eel_mut_1.name,Бородавчатый Угорь
+fish.dredge_eel_mut_1.desc,Некогда гладкая кожа ощетинилась бородавчатыми шипами; каждый — затвердевший узел, оставленный мутагеном.
+fish.dredge_eel_mut_2.name,Разорванная Челюсть
+fish.dredge_eel_mut_2.desc,Пасть раскрывается до самого горла: там, где были жаберные щели, теперь частокол зубов.
+fish.dredge_eel_mut_3.name,Коронованный Костями
+fish.dredge_eel_mut_3.desc,Над черепом торчит корона голой кости; глубже мутаген угря уже не загонит.
+altar.bless.29.name,Призматическое знамение
+altar.bless.29.desc,В следующем благословении все три карты будут призматическими.
+altar.bless.30.name,Трансмутация
+altar.bless.30.desc,Немедленно превратить все имеющиеся у вас благословения в столько же случайных новых (если их нет, даруются 2 случайных благословения).
+altar.bless.31.name,Счастливый прилив
+altar.bless.31.desc,В следующем благословении шанс призматических карт сильно возрастает (вес ×6), а редких — повышается (вес ×2).
+altar.bless.32.name,Устройство обновления
+altar.bless.32.desc,Навсегда: при каждом благословении каждую карту можно обновить ещё 1 раз.
+altar.bless.33.name,Позолоченный договор
+altar.bless.33.desc,В следующем благословении все три карты будут не ниже редкого качества.
+altar.toast.transmuted,Трансмутация завершена — получены новые благословения: {0}
+ach.altar.transmute_1.title,Переплавка судьбы
+ach.altar.transmute_1.desc,Впервые выберите благословение «Трансмутация» и перекуйте все свои благословения.
+ach.altar.refresh_10.title,Мастер подмены
+ach.altar.refresh_10.desc,Обновите карты благословений в сумме {0} раз.
+ach.altar.refresh_epic.title,Призматическая удача
+ach.altar.refresh_epic.desc,Получите призматическую карту благословения при обновлении.
+bless.card.subtitle.ocean,Из глубин доносится шум прилива, и три карты, обвитые водорослями, всплывают на поверхность — выберите одну.
+bless.card.subtitle.abyss,Из тьмы тянется щупальце и предлагает три карты судьбы — выберите одну.
+bless.card.hint.ocean,Наведите для просмотра · Клик — выбор · «Обновить» — заменить карту · Esc — отказаться
+bless.card.hint.abyss,Наведите для просмотра · Клик — выбор · «Обновить» — испытать судьбу · Esc — отказаться
+bless.card.refresh,Обновить ×{0}
+bless.card.refreshed,Обновлено
+bless.card.skin,Стиль · {0}
+bless.skin.ocean,Дыхание моря
+bless.skin.abyss,Бездна-божество
+item.blueblood.name,Пробирка синей крови
+item.blueblood.desc,Пробирка кобальтово-синей крови, взятой у мечехвоста. Предмет роскоши, ценится на чёрном рынке.
+item.blueblood.flavor,Его кровь синяя, потому что течёт в нём не совсем кровь.
+blueblood.drawn,Взята пробирка синей крови у мечехвоста.
+blueblood.bagfull,В сумке нет места для пробирки синей крови.
+meat.tuna.name,Мясо тунца
+meat.tuna.desc,Тёмно-красное мясо с жировыми прожилками — ингредиент высокой кухни.
+meat.salmon.name,Филе лосося
+meat.salmon.desc,Оранжево-розовое филе с жировыми полосками, тает во рту.
+mutagen.drink,Drink it yourself (−25 Sanity)
+sanity.enterDeep,The light dims around you... something is watching from the dark.
+sanity.enterMad,Your mind is breaking — Security will not ignore this.
+sanity.castOver,Cast {0} times today: −1 Sanity
+sanity.drinkMutagen,You drank the mutagen: −25 Sanity, aberrant fish draw closer.
+sanity.drug.dream,Dream Dust lifts you up: −12 Sanity
+sanity.drug.nightmare,Nightmare Dust crawls through your veins: −20 Sanity
+sanity.drug.blackInjector,Black injector: −15 Sanity
+sanity.drug.whiteInjector,Experimental white injector: −12 Sanity
+sanity.drug.pinkInjector,Pink injector: −6 Sanity
+sanity.drug.fanta,Fentanyl pill: −8 Sanity
+sanity.drug.zyanide,The pill numbs your tongue: −12 Sanity
+sanity.drug.alcohol,Rubbing alcohol: −5 Sanity
+sanity.immunivax,Immunivax does its work; the world falls quiet again. (Sanity {0})
+sanity.rehabLog,Security inspection: sent to forced rehab for insanity — one business day skipped.
+sanity.rehabToast,Security inspection: forced rehab, one day skipped.
+sanity.hud,Sanity {0}
+npc.cultist,Hooded Stranger
+npc.cultistLine1,...You smell of Them. I only buy that kind of fish. The deformed ones. The ones that should not live.
+npc.cultistLine2,Do not ask what I do with them. We do not talk when the things under the sea are awake.
+npc.cultistLine3,If you ever see eyes in the dark — do not blink, do not look back — and bring it to me.
+npc.cultistArrived,K кассе подходит человек в капюшоне - он скупает только мутировавшую рыбу.
+npc.cultistTag,Aberrant fish
+npc.cultistRewardReport,Security took the cultist away. Report bounty +{0} credits.
+npc.cultistRewardShoot,You shot the cultist down. Security claimed the scene and paid you +{0} credits. The smell of blood leaves you dazed...
+npc.cultistUiTitle,A hooded stranger is here, buying only aberrant fish
+npc.cultistBtnReport,Report (bounty 350)
+npc.cultistBtnShoot,Shoot to kill (bounty 600)
+npc.cultistBtnHide,Hide
+npc.cultistMut,Crawling One
+npc.cultistMutLine1,Hee... hee... those fish... they took root in my belly and grew me new eyes...
+npc.cultistMutLine2,Now I can see what sleeps beneath the sea. They say bring more of them - more.
+npc.cultistMutLine3,Why do you step back? ...Give me the aberrant fish. My teeth are no longer teeth.
+npc.cultistMutArrived,Нечто едва похожее на человека подходит к кассе - оно скупает мутировавшую рыбу.
+npc.cultistMutating,As the hooded one swallows the fish, something tears in his throat... next time he comes, he will not be a man.
+npc.cultistMutUiTitle,The Crawling One is here, buying only aberrant fish
+npc.cultistRewardReportMut,Security takes that "thing" away. Report bounty +{0} credits.
+npc.cultistRewardShootMut,You shoot the "thing" down. Security claims the scene and pays you +{0} credits. You cannot forget the sound it made.
+npc.noble,Noble Collector
+npc.nobleArrived,The Noble Collector has arrived - he buys only aberrant fish, and pays more than anyone.
+npc.nobleArrivedOrder,The Noble Collector arrives with an order: one {0} at least {1} cm long. A separate bonus awaits.
+npc.nobleLine1,Brought something good? I only deal in two things now: aberrant materials and the crafts made from them.
+npc.nobleLine2,No fish, not even mutated ones. I buy materials at 20% off and crafts at a 50% premium.
+npc.nobleLine3,Bring me the craft I name and the bonus is yours.
+npc.nobleOrderLine,This time I want a "{0}". Bring it to me for an extra {1} gold.
+npc.nobleOrderLine2,Remember: no fish. Only materials and crafts.
+npc.nobleOrderDone,That "{0}" is exactly right. Your extra {1} gold is paid.
+npc.poor,Destitute Fisher
+npc.poorArrived,A ragged fellow has come with a creel of fish - he sells cheap, so you can resell at a profit.
+npc.poorLine1,Boss... spare me a thought. Caught just this morning. Cheap - whatever you can spare.
+npc.poorLine2,I need the money, you need the goods. Sell these to your rich customers - you will not lose out.
+npc.farmwife,Farmwife
+npc.farmwifeArrived,The farmwife brings a creel from her pond - she sells cheap and buys aberrant fish to feed her craving.
+npc.farmwifeLine1,Fresh from my pond, boss, cheap for you. And... do you still have those "strange-looking" fish?
+npc.farmwifeLine2,Ever since I ate one of those aberrant fish, I feel warm all over - even my dreams smell sweet.
+npc.farmwifeLine3,If you have any, I pay by the scale. ...Call it a craving I borrowed from my husband.
+npc.farmwifeLight,Gaunt Farmwife
+npc.farmwifeLightArrived,"The farmwife looks pale and worn out - she wants only aberrant fish, and nothing else catches her eye."
+npc.farmwifeLightLine1,Shopkeeper... do you have any of those strange-looking fish? I've been so tired lately. Maybe one would perk me up.
+npc.farmwifeLightLine2,The fish from my pond... they don't taste like anything lately. I can't explain why.
+npc.farmwifeLightLine3,"As many as you have, I'll pay by weight. ...Don't stare at my face. I know I look awful."
+npc.farmwifeBecomeLight,"After swallowing the aberrant fish, the farmwife turns pale and worn out... something seems to have appeared on her cheek."
+npc.farmwifeMut,Mutated Farmwife
+npc.farmwifeMutArrived,Фермерша полностью мутировала... Охрана или ваше оружие разберутся с ней.
+npc.farmwifeMutLine1,(She no longer speaks. Only a sound like gills opening and closing comes from her throat.)
+npc.farmwifeMutLine2,(Splits like gill slits open across her skin; her fingers lengthen into webbed claws. She tilts her head toward the counter.)
+npc.farmwifeMutLine3,(Scaled drool drips from her mouth. She has not come to buy fish - she is hungry.)
+npc.farmwifeBecomeMut,The farmwife's body begins to twist... next time she comes, she will not be human.
+npc.farmwifeUiTitle,The mutated farmwife is in the shop. What will you do?
+npc.farmwifeReportReward,Security drags the mutated farmwife away. Report bounty +{0} credits.
+npc.farmwifeShootReward,You gun down the mutated farmwife. Security claims the scene and pays you +{0} credits. Her shape will not leave your mind...
+npc.cultistArrestClient1,Что вы делаете?! Я просто покупатель - отпустите меня!
+npc.cultistArrestSec1,Охрана. Поступил донос: вы скупаете запрещённую мутировавшую рыбу. Идёмте с нами.
+npc.cultistArrestSec2,Донос подтверждён. Награда будет перечислена торговцу. Забираем его.
+npc.cultistMutArrestClient1,Ш-ш... не трогайте меня! Вы что; не видите... стены полны глаз...
+npc.cultistMutArrestSec1,Охрана! Цель серьёзно мутировала. Нужна поддержка - не смотрите ей в глаза!
+npc.cultistMutArrestSec2,Изоляция завершена. Торговец - награда за донос зафиксирована. Остальное мы сделаем сами.
+npc.cultistShotSec1,Охрана подтверждает место. Цель уничтожена; признаков распространения нет.
+npc.cultistShotSec2,Награда будет перечислена на ваш счёт. Уберите оружие; зачистку мы возьмём на себя.
+npc.cultistMutShotSec1,Охрана подтверждает. Серьёзно мутировавшая цель убита; угроза снята.
+npc.cultistMutShotSec2,Группа изоляции займётся останками. Награда зафиксирована. Хорошая работа; торговец.
+npc.farmwifeMutArrestClient1,Я... просто была голодна... рыбы говорят у меня в животе... пустите меня назад...
+npc.farmwifeMutArrestSec1,Охрана. Поступил донос о серьёзно мутировавшей женщине без нормального сознания.
+npc.farmwifeMutArrestSec2,Машина изоляции прибыла. Награда будет зафиксирована. Остальное мы сделаем сами.
+npc.farmwifeMutShotSec1,Охрана подтверждает: мутировавшая цель убита; место безопасно.
+npc.farmwifeMutShotSec2,Награда зафиксирована. Остальную зачистку мы возьмём на себя.
+# ---- 科技鱼箱界面词条（v3.42.0 清理展示鱼缸时误删，现恢复）----,
+tank.roster,Рыбы в аквариуме
+tank.view,Осмотр
+tank.manage,Уход
+tank.status.view,Режим просмотра\nДля перемещения включите управление
+tank.status.manage,Режим управления\nПеретаскивайте рыб, икру, мальков и корм
+tank.putDown,Сначала положите предмет из рук
+tank.empty,Рыб нет
+tank.total,Всего {0}
+tank.hint.aqua,Кнопка «Кормить» даёт лакомство (макс. 2 раза на рыбу в день; ночью всё ещё нужны кормушка/корм/мясо)\nГруппы из 3-5 рыб играют · Территории травоядных атакуют одиночек\nНа дне иногда растут водоросли, которые постепенно объедают
+tank.gradeUp,Повышение качества! {0}
+tank.float.grow,+{0} см
+tank.float.dead,Забит стаей...
+tank.cat.meat,Хищ. / Всеяд.
+tank.cat.herb,Травояд.
+tank.cat.roe,Икра / Мальки
+tank.cat.food,Водоросли / Корм
+sanity.tab.title,Рассудок
+sanity.tab.lucid,Ясен
+sanity.tab.unease,Тревога
+sanity.tab.distort,Искажение
+sanity.tab.deep,Взгляд бездны
+sanity.tab.mad,Безумие
+sanity.tab.hint,"Чем ниже рассудок, тем чаще попадаются мутанты. Ниже 10 — принудительное лечение от Службы безопасности."
+npc.hooded,Одрик Вейн
+npc.hoodedArrived,"В лавку пришёл верующий в капюшоне по имени Одрик Вейн — он принёс несколько мутировавших рыб, а покупать их или нет, решать тебе."
+npc.hoodedLine1,"…Говори тише. Меня зовут Одрик, а кто-то называет просто «Капюшоном». Я выполняю поручения того, что внизу."
+npc.hoodedLine2,"Этим рыбам не место среди обычных людей. Я выложил их на прилавок, цена обычная."
+npc.hoodedLine3,"Покупай или нет. Если откажешься, они сами найдут дорогу обратно ночью."
+npc.farmwifeMedium,Marked Farmwife
+npc.farmwifeMediumArrived,"Something is growing on the farmwife's face and neck - she wants only aberrant fish, and her eyes look less human every day."
+npc.farmwifeMediumLine1,"The fish... that fish... something is moving under my cheek. Quick, give me one."
+npc.farmwifeMediumLine2,The pond fish are not enough any more. The gills on my neck... they keep opening and closing for that kind of fish.
+npc.farmwifeMediumLine3,"Bring me as many as you have. If the money runs short, take my wedding bangle."
+npc.farmwifeBecomeMedium,"After swallowing the aberrant fish, several gill slits split open along the farmwife's neck... she starts licking her lips."
+npc.cultistLight,Pale Hooded Stranger
+npc.cultistMedium,Half-Worm Walker
+npc.cultistBecomeLight,"The hooded stranger coughs as he swallows the fish; deep in his hood, a faint yellow glimmer seems to appear."
+npc.cultistBecomeMedium,The hooded stranger lifts a corner of his hood - three yellow eyes shine in the dark. He is turning into something else.
+npc.buyerLight,Sickly Buyer
+npc.buyerMedium,Marked Buyer
+npc.buyerHeavy,Monster Buyer
+npc.buyerBecomeLight,"The buyer's face pales as he takes the aberrant fish, and a faint gill slit seems to open on his neck... he will still come back."
+npc.buyerBecomeMedium,A cloudy yellow eye gleams under the buyer's hood and grey scales rise on his skin - he is still buying fish.
+npc.buyerBecomeHeavy,"The buyer's head is no longer human... trailing tentacles, he will still come to the shop for fish."
+npc.cultistLightLine1,Cough... there is always something stuck in my throat lately. Got any of those deformed fish? I only take those.
+npc.cultistLightLine2,Don't stare. I just haven't slept. Something keeps calling me from downstairs at night.
+npc.cultistLightLine3,"I won't even look at normal fish. Bring me the kind that should not be alive, and I'll pay."
+npc.cultistMediumLine1,"Heh... Does my hood look tighter to you? Something is growing inside, and I have to feed it."
+npc.cultistMediumLine2,"I can hear it clearer now - beneath the sea, inside the walls, under your counter. They are all hungry."
+npc.cultistMediumLine3,Give me the aberrant fish. Don't be afraid. My jaw just... doesn't close properly anymore.
+npc.buyerLightLine1,"Ahem... same as usual. Fish, materials, empty chests - I take them all. My throat is a little sore today, but the price is the same."
+npc.buyerLightLine2,"I keep feeling cold lately, and my neck itches strangely... Never mind. Lay out your goods and let me have a look."
+npc.buyerLightLine3,"Empty sea chests still count, of course. ...Don't stare behind my ear. Probably just the damp - a touch of rash."
+npc.buyerMediumLine1,"Huff... you're here. Fish, materials, empty chests - I'll take them. Only I need to sit closer today; I can't see well in the lamplight."
+npc.buyerMediumLine2,"The doctor says it's nothing, just eczema. But look - these scales are getting harder, and I can't scrape them clean."
+npc.buyerMediumLine3,"Don't worry, I still know how to work the scales. Bring the empty chests; I'll count your money the same as always."
+npc.buyerHeavyLine1,...Fish... chests... heh. I can smell the coin in your pouch. Lay it all out.
+npc.buyerHeavyLine2,"I used to buy only dead fish. Now they whisper in my throat - bring more, bring more."
+npc.buyerHeavyLine3,Leave the empty chests too... urp. They'll make a fine nest for the little things in my head.
+npc.poorLine3,"...Still, if money is tight today, boss, just pretend I never came. I'll leave the basket here; give what you can."
+item.dredge_mat_scale_1.name,Coarse Scale
+item.dredge_mat_scale_1.desc,Aberrant material harvested from mutated fish. Base value 25 gold.
+item.dredge_mat_scale_2.name,Glossy Scale
+item.dredge_mat_scale_2.desc,Aberrant material harvested from mutated fish. Base value 65 gold.
+item.dredge_mat_scale_3.name,Verdigris-Eaten Scale
+item.dredge_mat_scale_3.desc,Aberrant material harvested from mutated fish. Base value 140 gold.
+item.dredge_mat_scale_4.name,Regal Heavy Scale
+item.dredge_mat_scale_4.desc,Aberrant material harvested from mutated fish. Base value 260 gold.
+item.dredge_mat_shell_1.name,Shattered Shell
+item.dredge_mat_shell_1.desc,Aberrant material harvested from mutated fish. Base value 30 gold.
+item.dredge_mat_shell_2.name,Green-Pincer Shell
+item.dredge_mat_shell_2.desc,Aberrant material harvested from mutated fish. Base value 75 gold.
+item.dredge_mat_shell_3.name,Ossified Carapace
+item.dredge_mat_shell_3.desc,Aberrant material harvested from mutated fish. Base value 150 gold.
+item.dredge_mat_shell_4.name,Crown Carapace
+item.dredge_mat_shell_4.desc,Aberrant material harvested from mutated fish. Base value 240 gold.
+item.dredge_mat_spine_1.name,Broken Spine
+item.dredge_mat_spine_1.desc,Aberrant material harvested from mutated fish. Base value 25 gold.
+item.dredge_mat_spine_2.name,Venom Spine
+item.dredge_mat_spine_2.desc,Aberrant material harvested from mutated fish. Base value 75 gold.
+item.dredge_mat_spine_3.name,Spine Cluster
+item.dredge_mat_spine_3.desc,Aberrant material harvested from mutated fish. Base value 140 gold.
+item.dredge_mat_spine_4.name,Thousand-Needle Ball
+item.dredge_mat_spine_4.desc,Aberrant material harvested from mutated fish. Base value 260 gold.
+item.dredge_mat_tendril_1.name,Slimy Tendril Thread
+item.dredge_mat_tendril_1.desc,Aberrant material harvested from mutated fish. Base value 25 gold.
+item.dredge_mat_tendril_2.name,Tough Tendril Cartilage
+item.dredge_mat_tendril_2.desc,Aberrant material harvested from mutated fish. Base value 70 gold.
+item.dredge_mat_tendril_3.name,Ashen-Purple Tentacle
+item.dredge_mat_tendril_3.desc,Aberrant material harvested from mutated fish. Base value 135 gold.
+item.dredge_mat_tendril_4.name,Giant Tendon Rope
+item.dredge_mat_tendril_4.desc,Aberrant material harvested from mutated fish. Base value 250 gold.
+item.dredge_mat_jaw_1.name,Serrated Tooth Shard
+item.dredge_mat_jaw_1.desc,Aberrant material harvested from mutated fish. Base value 30 gold.
+item.dredge_mat_jaw_2.name,Hooked Jaw Tooth
+item.dredge_mat_jaw_2.desc,Aberrant material harvested from mutated fish. Base value 80 gold.
+item.dredge_mat_jaw_3.name,Ancient Jaw Plate
+item.dredge_mat_jaw_3.desc,Aberrant material harvested from mutated fish. Base value 155 gold.
+item.dredge_mat_jaw_4.name,Behemoth Jawbone
+item.dredge_mat_jaw_4.desc,Aberrant material harvested from mutated fish. Base value 280 gold.
+item.dredge_mat_fin_1.name,Torn Fin Membrane
+item.dredge_mat_fin_1.desc,Aberrant material harvested from mutated fish. Base value 20 gold.
+item.dredge_mat_fin_2.name,Translucent Fin Membrane
+item.dredge_mat_fin_2.desc,Aberrant material harvested from mutated fish. Base value 60 gold.
+item.dredge_mat_fin_3.name,Spiny Fan Fin
+item.dredge_mat_fin_3.desc,Aberrant material harvested from mutated fish. Base value 120 gold.
+item.dredge_mat_fin_4.name,Oarfish Fin Crest
+item.dredge_mat_fin_4.desc,Aberrant material harvested from mutated fish. Base value 240 gold.
+item.dredge_mat_gland_1.name,Luminous Gland Granule
+item.dredge_mat_gland_1.desc,Aberrant material harvested from mutated fish. Base value 30 gold.
+item.dredge_mat_gland_2.name,Swollen Light Sac
+item.dredge_mat_gland_2.desc,Aberrant material harvested from mutated fish. Base value 70 gold.
+item.dredge_mat_gland_3.name,Active Light Gland
+item.dredge_mat_gland_3.desc,Aberrant material harvested from mutated fish. Base value 140 gold.
+item.dredge_mat_gland_4.name,Starlight Gland Marrow
+item.dredge_mat_gland_4.desc,Aberrant material harvested from mutated fish. Base value 260 gold.
+item.dredge_mat_eye_1.name,Cloudy Eye Crystal
+item.dredge_mat_eye_1.desc,Aberrant material harvested from mutated fish. Base value 35 gold.
+item.dredge_mat_eye_2.name,Slit-Pupil Core
+item.dredge_mat_eye_2.desc,Aberrant material harvested from mutated fish. Base value 85 gold.
+item.dredge_mat_eye_3.name,Many-Eye Cluster
+item.dredge_mat_eye_3.desc,Aberrant material harvested from mutated fish. Base value 160 gold.
+item.dredge_mat_eye_4.name,Old-One Eye Marrow
+item.dredge_mat_eye_4.desc,Aberrant material harvested from mutated fish. Base value 300 gold.
+item.dredge_mat_fossil_1.name,Ancient Bone Shard
+item.dredge_mat_fossil_1.desc,Aberrant material harvested from mutated fish. Base value 35 gold.
+item.dredge_mat_fossil_2.name,Fossil Bone Plate
+item.dredge_mat_fossil_2.desc,Aberrant material harvested from mutated fish. Base value 85 gold.
+item.dredge_mat_fossil_3.name,Primeval Spine Plate
+item.dredge_mat_fossil_3.desc,Aberrant material harvested from mutated fish. Base value 165 gold.
+item.dredge_mat_fossil_4.name,Origin Armor Core
+item.dredge_mat_fossil_4.desc,Aberrant material harvested from mutated fish. Base value 300 gold.
+item.dredge_mat_ex_frost_tendril.name,Frostbound Giant Tentacle
+item.dredge_mat_ex_frost_tendril.desc,A colossal frost-crusted tentacle cut from a mutated squid.
+item.dredge_mat_ex_amorphous_embryo.name,Amorphous Embryo Mass
+item.dredge_mat_ex_amorphous_embryo.desc,A shapeless embryo mass that still twitches faintly.
+item.dredge_mat_ex_flayed_plate.name,Flayed Armor Plate
+item.dredge_mat_ex_flayed_plate.desc,A stripped armored plate veined with old vessel scars.
+item.dredge_mat_ex_shaper_notochord.name,Shaper's Notochord
+item.dredge_mat_ex_shaper_notochord.desc,A flexible luminous notochord said to reshape living flesh.
+item.dredge_mat_ex_crown_finray.name,Crown-Bearing Fin Ray
+item.dredge_mat_ex_crown_finray.desc,A long hard fin ray whose tip forks into a tiny crown.
+item.dredge_mat_ex_gaze_hammerbone.name,Gaze Hammerbone
+item.dredge_mat_ex_gaze_hammerbone.desc,A hammer-shaped bone set with an eye that never blinks.
+item.dredge_mat_ex_primal_jawbone.name,Primal Jawbone
+item.dredge_mat_ex_primal_jawbone.desc,A complete jawbone of a primeval mutant, its teeth still sharp.
+item.dredge_mat_ex_sleeper_shieldscale.name,Sleeper's Shield Scale
+item.dredge_mat_ex_sleeper_shieldscale.desc,The largest shield scale of the sleeper shark, thick as a buckler.
+item.dredge_mat_ex_abyss_crownspine.name,Abyssal Crown Spine
+item.dredge_mat_ex_abyss_crownspine.desc,A natural crown of spines weeping dark marrow.
+item.dredge_mat_ex_myriad_eyecluster.name,Myriad-Eye Cluster
+item.dredge_mat_ex_myriad_eyecluster.desc,A fleshy cluster of countless tiny eyes, each slowly turning.
+item.dredge_mat_ex_splitjaw_ring.name,Split-Jaw Tooth Ring
+item.dredge_mat_ex_splitjaw_ring.desc,A ring formed from locked upper and lower jaws.
+item.dredge_mat_ex_marrow_crown.name,Bone-Crown Marrow
+item.dredge_mat_ex_marrow_crown.desc,Marrow drawn from the bone-crowned fish, warm as if still alive.
+item.dredge_craft_jaw_pistol.name,Jawbone Blunderbuss
+item.dredge_craft_jaw_pistol.desc,A short blunderbuss built from a primal jawbone and hammerbone.
+item.dredge_craft_gaze_lamp.name,Gaze Searchlight
+item.dredge_craft_gaze_lamp.desc,A searchlight set with a many-eyed cluster that never stops staring.
+item.dredge_craft_acid_sprayer.name,Acid Sac Sprayer
+item.dredge_craft_acid_sprayer.desc,A sprayer built from an amorphous embryo and glowing glands.
+item.dredge_craft_fin_chakram.name,Finbone Chakram
+item.dredge_craft_fin_chakram.desc,A chakram woven from crown fin rays and a shaper's notochord.
+item.dredge_craft_bone_saw.name,Bone-Crown Saw
+item.dredge_craft_bone_saw.desc,A bone saw set with split-jaw teeth and marrow.
+item.dredge_craft_tendril_lockpick.name,Living Tendril Lockpick
+item.dredge_craft_tendril_lockpick.desc,Select and click a locked container or sea chest to unlock it. 5 uses.
+item.dredge_craft_rainbow_inlay.name,Iridescent Scale Inlay
+item.dredge_craft_rainbow_inlay.desc,An inlay of polished aberrant scales and shell.
+item.dredge_craft_gland_bottle.name,Glandlight Glass Bottle
+item.dredge_craft_gland_bottle.desc,A glass bottle holding a dimly glowing living gland.
+item.dredge_craft_tentacle_specimen.name,Tentacle Specimen Ornament
+item.dredge_craft_tentacle_specimen.desc,A preserved tentacle floating in a jar as unsettling decor.
+item.dredge_craft_bone_windchime.name,Bone Wind Chime
+item.dredge_craft_bone_windchime.desc,A wind chime strung from aberrant jaw plates and fins.
+item.dredge_craft_multieye_orb.name,Many-Eyed Orb
+item.dredge_craft_multieye_orb.desc,A crystal orb embedded with many tiny eyes.
+item.dredge_craft_sleeper_shield.name,Sleeper Scale Shield
+item.dredge_craft_sleeper_shield.desc,A round shield made from sleeper shield scales and origin bone.
+item.dredge_craft_abyss_crown.name,Abyssal Crown
+item.dredge_craft_abyss_crown.desc,A crown of abyssal spines and rare materials, coveted by collectors.
+item.dredge_craft_tendril_lockpick.spentName,Spent Tendril Lockpick
+item.dredge_craft_tendril_lockpick.spentDesc,Its living tendrils have gone dormant; now only a collectible.
+lockpick.uses,Uses remaining: {0}
+lockpick.unlocked,Unlocked. Uses remaining: {0}
+item.dredge_mach_armory.name,Арсенал Иных Останков
+item.dredge_mach_armory.desc,Вложите материалы по рецепту; за ночь станок изготовит коллекционный предмет или инструмент.
+item.dredge_mach_armory.flavor,Мастерская для коллекционных изделий и необычных инструментов из аберраций.
+item.dredge_mach_curio.name,Станок Кровавого Прилива
+item.dredge_mach_curio.desc,За ночь превращает материалы аберраций в ремесленный товар или коллекционный предмет по выбранному рецепту.
+item.dredge_mach_curio.flavor,Старинный станок превращает причудливые части рыб в ещё более причудливые изделия.
+item.dredge_mach_boxpress.name,Пресс Древних Ящиков
+item.dredge_mach_boxpress.desc,За ночь спрессовывает восемь материалов с базовой ценой ≤50 и минимум двумя назначениями в запечатанный ящик.
+item.dredge_mach_boxpress.flavor,Спрессованные материалы превращаются в запечатанный ящик с неизвестной наградой.
+item.dredge_old_sealed_box.name,Древний запечатанный ящик
+item.dredge_old_sealed_box.desc,Двойной или правый щелчок открывает ящик. Базовая цена новых ящиков — сумма цен восьми материалов (96–400); старые сохраняют свою цену. При неудачном открытии выпавшая награда сохраняется.
+item.dredge_old_sealed_box.flavor,"Старый деревянный ящик запечатан медной патиной и ракушками; замочная скважина проржавела до чёрной дыры, но изнутри временами доносится тихий стук."
+chest.oldseal.name,Old-Day Sealed Box
+chest.oldseal.desc,The lid opens in a cloud of old dust.
+chest.oldseal.flavor,Some things should not sleep so long beneath the sea.
+sealedbox.bagfull,Not enough space to open the sealed box.
+type.dredge_material,Aberrant Material
+type.dredge_crafted,Aberrant Craft
+type.dredge_aberrant,Aberrant
+info.materialDropLabel,Material drop: 
+info.materialDrop,{0} x1 (plus random drops)
+info.materialDropExLabel,Material drop: 
+info.materialDropEx,{0} x1 + same-tier main {1} x1 (plus random drops)
+info.farmDropLabel,Farming yield: 
+info.farmDrop,Adult fish yields {0} every {1} nights
+info.farmPendingLabel,Pending: 
+info.farmPending,{0} (pending; dropped when harvested)
+machine.title.armory,Old-Day Armory Bench
+machine.title.curio,Brackish Curio Lathe
+machine.title.boxpress,Old-Day Box Press
+machine.panel.input,INPUT
+machine.panel.output,OUTPUT
+machine.panel.status,STATUS
+machine.status.idle,Waiting for material
+machine.status.tipIdle,Processes once per night, up to 1 item
+machine.status.ready,Tonight's output: {0}
+machine.status.readySub,Will consume {0} materials
+machine.status.need,Need a matching recipe
+machine.status.have,{0} materials in input
+machine.status.full,Выходной отсек заполнен
+machine.status.clear,Освободите место для {0}
+
+guide.open,Руководство ремесленника
+spirit.received,Дух рыбы получен
+altar.tableSpace,Освободите 2×1 клетки на верхнем прилавке. Остальные рыбы сохранены.
+forgebook.name,Руководство торговца из Бездны
+forgebook.desc,"Дважды щёлкните для просмотра работы станков, источников материалов и рецептов."
+forgebook.story,Все страницы сухие. Даже водоросли между ними высохли.
+forgebook.received,Торговец подарил вам руководство. Дважды щёлкните по книге в инвентаре.
+forgebook.noSpace,Освободите 2×3 клетки и нажмите на вкладку с книгой в справочнике.
+forgebook.how,Откройте торговца в сети и позвоните ему. Вы получите книгу при первой выкладке товаров.
+kit.nightCarry,Аквариум можно вынуть. Ночью его можно брать только в наборе рыболова. Набор можно взять и без него.
+
+# v3.47.5 fishing risk
+gf.riskSubtitle,Берегись атак рыб · Продажа улова
+gf.castCountLabel,Забросов сегодня
+gf.castCountValue,{0} забросов
+gf.castCountOver,{0} забросов · Следующий: -1 рассудок
+gf.woundBlock,"Вылечите свежую рану, прежде чем снова рыбачить."
+gf.sanityBlock,Рассудок исчерпан. Рыбачить нельзя.
+gf.woundBtn,Ранение · Заброс невозможен
+gf.sanityBtn,Нет рассудка · Заброс невозможен
+gf.attackLucky,"Удача спасла от атаки, но рыба ускользнула."
+gf.attackMinor,"Рыба напала! Вы получили лёгкую рану, а рыба ускользнула."
+gf.attackMajor,"Рыба яростно напала! Вы получили тяжёлую рану, а рыба ускользнула."
+
+# v3.47.7 dedicated material registry (translated labels provisional)
+item.dredge_mat_spec_anchovy_ab_1.name,Стройные отолиты
+item.dredge_mat_spec_anchovy_ab_1.desc,"Назначение: Оптика. Рецепты: Калейдоскоп приливов, Звонок наблюдателя."
+item.dredge_mat_spec_anchovy_ab_1.flavor,Разложили все три по отдельности. Утром они снова сбились вместе.
+item.dredge_mat_spec_searobin_ab_1.name,Алый костяной серп
+item.dredge_mat_spec_searobin_ab_1.desc,"Назначение: Резка. Рецепты: Кусающий нож для бумаги, Застёжка для сетей."
+item.dredge_mat_spec_searobin_ab_1.flavor,"Рыбник лишился серпа, зато завёл новое правило."
+item.dredge_mat_spec_colossal_squid_ab_1.name,Морозный цветок щупальца
+item.dredge_mat_spec_colossal_squid_ab_1.desc,"Назначение: Энергия. Рецепты: Лампа прилива, Распылитель инея."
+item.dredge_mat_spec_colossal_squid_ab_1.flavor,"Когда всё растаяло, вода всё ещё держала маленький цветок зимы."
+item.dredge_mat_spec_goliath_tigerfish_ab_1.name,Пробивной лобный таран
+item.dredge_mat_spec_goliath_tigerfish_ab_1.desc,"Назначение: Опора. Рецепты: Кусающий нож для бумаги, Экран теней кораблекрушения."
+item.dredge_mat_spec_goliath_tigerfish_ab_1.flavor,Вмятина на нижнем шлюзе подходит ему в точности.
+item.dredge_mat_spec_tarpon_ab_1.name,Выжженные солнцем пузыри
+item.dredge_mat_spec_tarpon_ab_1.desc,"Назначение: Мембрана. Рецепты: Калейдоскоп приливов, Экран теней кораблекрушения, Мешочек дождя."
+item.dredge_mat_spec_tarpon_ab_1.flavor,"Если сутки продержать их на солнце, ночью слышны голоса с пляжа."
+item.dredge_mat_spec_osteostracan_ab_1.name,Шлем пустых глазниц
+item.dredge_mat_spec_osteostracan_ab_1.desc,"Назначение: Опора. Рецепты: Кусающий нож для бумаги, Экран теней кораблекрушения."
+item.dredge_mat_spec_osteostracan_ab_1.flavor,"Все, кто его носил, говорили, что глаза выросли не на своих местах."
+item.dredge_mat_spec_deep_form_ab_1.name,Ширма надгробных плавников
+item.dredge_mat_spec_deep_form_ab_1.desc,"Назначение: Мембрана. Рецепты: Калейдоскоп приливов, Экран теней кораблекрушения, Мешочек дождя."
+item.dredge_mat_spec_deep_form_ab_1.flavor,На самом низком надгробии выгравирована дата следующего года.
+item.dredge_mat_spec_spiny_lobster_ab_1.name,Светящийся усик
+item.dredge_mat_spec_spiny_lobster_ab_1.desc,"Назначение: Тяга. Рецепты: Самосматывающая катушка, Застёжка для сетей."
+item.dredge_mat_spec_spiny_lobster_ab_1.flavor,"Торговец связывает им мелочь. Чтобы дать сдачу, ус нужно уговорить отпустить монеты."
+item.dredge_mat_spec_eel_ab_1.name,Изломанный спинной шип
+item.dredge_mat_spec_eel_ab_1.desc,"Назначение: Резка. Рецепты: Кусающий нож для бумаги, Застёжка для сетей."
+item.dredge_mat_spec_eel_ab_1.flavor,"Последний сегмент изогнулся к человеку, вырывавшему зубы."
+item.dredge_mat_spec_arapaima_ab_1.name,Скрученная сырая кожа
+item.dredge_mat_spec_arapaima_ab_1.desc,"Назначение: Мембрана. Рецепты: Калейдоскоп приливов, Экран теней кораблекрушения, Мешочек дождя."
+item.dredge_mat_spec_arapaima_ab_1.flavor,"Кожевник развязал узел, но его собственное плечо болело три дня."
+item.dredge_mat_spec_sailfish_ab_1.name,Меловая кость флага
+item.dredge_mat_spec_sailfish_ab_1.desc,"Назначение: Опора. Рецепты: Кусающий нож для бумаги, Экран теней кораблекрушения."
+item.dredge_mat_spec_sailfish_ab_1.flavor,Кто-то однажды провёл им в тумане линию обратно в порт.
+item.dredge_mat_spec_giant_dragonfish_ab_1.name,Челюстное сито морского снега
+item.dredge_mat_spec_giant_dragonfish_ab_1.desc,"Назначение: Мембрана. Рецепты: Калейдоскоп приливов, Экран теней кораблекрушения, Мешочек дождя."
+item.dredge_mat_spec_giant_dragonfish_ab_1.flavor,Иногда на мелкой сетке остаётся половина незнакомой звёздной карты.
+item.dredge_mat_spec_squid_ab_1.name,Пробудившаяся икра-светильник
+item.dredge_mat_spec_squid_ab_1.desc,Назначение: Энергия. Рецепты: Лампа прилива.
+item.dredge_mat_spec_squid_ab_1.flavor,"Когда вспыхнул первый огонёк, сторож услышал стук по стеклу."
+item.dredge_mat_spec_mahi_mahi_ab_1.name,Шаровой сосудистый обруч
+item.dredge_mat_spec_mahi_mahi_ab_1.desc,"Назначение: Опора. Рецепты: Кусающий нож для бумаги, Экран теней кораблекрушения."
+item.dredge_mat_spec_mahi_mahi_ab_1.flavor,С каждым оборотом внутри раздаётся недовольный голос.
+item.dredge_mat_spec_anglerfish_ab_1.name,Челюстная пружина капкана
+item.dredge_mat_spec_anglerfish_ab_1.desc,"Назначение: Передача. Рецепты: Самосматывающая катушка, Звонок наблюдателя."
+item.dredge_mat_spec_anglerfish_ab_1.flavor,Захлопнуть его — мгновение. Разжимали его три смены матросов.
+item.dredge_mat_spec_mackerel_ab_1.name,Глаз-подшипник
+item.dredge_mat_spec_mackerel_ab_1.desc,"Назначение: Оптика. Рецепты: Калейдоскоп приливов, Звонок наблюдателя."
+item.dredge_mat_spec_mackerel_ab_1.flavor,После закрытия ломбарда оно продолжает осматривать прилавок.
+item.dredge_mat_spec_flounder_ab_1.name,Ложнозрачковое желе
+item.dredge_mat_spec_flounder_ab_1.desc,"Назначение: Клей. Рецепты: Лампа прилива, Мешочек дождя."
+item.dredge_mat_spec_flounder_ab_1.flavor,Оценщик трижды менял заключение. В итоге написал: «Кладка».
+item.dredge_mat_spec_fiddler_crab_ab_1.name,Бирюзовая смазка клешней
+item.dredge_mat_spec_fiddler_crab_ab_1.desc,"Назначение: Клей. Рецепты: Лампа прилива, Мешочек дождя."
+item.dredge_mat_spec_fiddler_crab_ab_1.flavor,Мастер крабовых ловушек смазывал им шарниры. В том числе свои.
+item.dredge_mat_spec_stargazer_ab_1.name,Звездочётный глазной диск
+item.dredge_mat_spec_stargazer_ab_1.desc,"Назначение: Оптика. Рецепты: Калейдоскоп приливов, Звонок наблюдателя, Корона бездны."
+item.dredge_mat_spec_stargazer_ab_1.flavor,Направьте диск на небо — глаз моргнёт первым.
+item.dredge_mat_spec_cusk_eel_ab_1.name,Свеча из трупного жира
+item.dredge_mat_spec_cusk_eel_ab_1.desc,Назначение: Энергия. Рецепты: Лампа прилива.
+item.dredge_mat_spec_cusk_eel_ab_1.flavor,"У кораблей, зажигавших эту свечу, никогда не было недостатка в пассажирах."
+item.dredge_mat_spec_sawfish_ab_1.name,Радужный крючок шипа
+item.dredge_mat_spec_sawfish_ab_1.desc,"Назначение: Резка. Рецепты: Кусающий нож для бумаги, Застёжка для сетей, Восьмиротый арбалет."
+item.dredge_mat_spec_sawfish_ab_1.flavor,"Леска рвалась трижды, но на крючке всё ещё висит первая."
+item.dredge_mat_spec_king_crab_ab_1.name,Заводная пружина наследия
+item.dredge_mat_spec_king_crab_ab_1.desc,"Назначение: Передача. Рецепты: Самосматывающая катушка, Звонок наблюдателя, Резонансная пила."
+item.dredge_mat_spec_king_crab_ab_1.flavor,Клешни прежнего владельца всё ещё заводят пружину преемника.
+item.dredge_mat_spec_trilobite_ab_1.name,Окаменелый зародыш болезни
+item.dredge_mat_spec_trilobite_ab_1.desc,"Назначение: Клей. Рецепты: Лампа прилива, Мешочек дождя."
+item.dredge_mat_spec_trilobite_ab_1.flavor,"Геологи настаивали, что его нужно вернуть в его собственную эпоху."
+item.dredge_mat_spec_viperfish_ab_2.name,Светобоязненная кровяная прядь
+item.dredge_mat_spec_viperfish_ab_2.desc,"Назначение: Тяга. Рецепты: Самосматывающая катушка, Застёжка для сетей."
+item.dredge_mat_spec_viperfish_ab_2.flavor,"Измерили в темноте. Длина оказалась на две ступни больше, чем в ведомости."
+item.dredge_mat_spec_glowing_octopus_ab_1.name,Восьмиротая лебёдка
+item.dredge_mat_spec_glowing_octopus_ab_1.desc,"Назначение: Передача. Рецепты: Самосматывающая катушка, Звонок наблюдателя, Восьмиротый арбалет."
+item.dredge_mat_spec_glowing_octopus_ab_1.flavor,"Из восьми ртов семь торговались, а последний вцепился в весы."
+item.dredge_mat_spec_lizardfish_ab_1.name,Береговой плюсневый коготь
+item.dredge_mat_spec_lizardfish_ab_1.desc,"Назначение: Опора. Рецепты: Кусающий нож для бумаги, Экран теней кораблекрушения."
+item.dredge_mat_spec_lizardfish_ab_1.flavor,"Сапожник взглянул и спросил, где второй."
+item.dredge_mat_spec_stonefish_ab_1.name,Чешуйчатый клейстер
+item.dredge_mat_spec_stonefish_ab_1.desc,"Назначение: Клей. Рецепты: Лампа прилива, Мешочек дождя."
+item.dredge_mat_spec_stonefish_ab_1.flavor,"У сети, починенной вчера, сегодня вырос маленький жаберный лоскут."
+item.dredge_mat_spec_tripod_spiderfish_ab_1.name,Засадный ладонный парус
+item.dredge_mat_spec_tripod_spiderfish_ab_1.desc,"Назначение: Мембрана. Рецепты: Калейдоскоп приливов, Экран теней кораблекрушения, Мешочек дождя."
+item.dredge_mat_spec_tripod_spiderfish_ab_1.flavor,В безветренный день он сам машет вам рукой.
+item.dredge_mat_spec_opabinia_ab_1.name,Ползучий мех
+item.dredge_mat_spec_opabinia_ab_1.desc,"Назначение: Передача. Рецепты: Самосматывающая катушка, Звонок наблюдателя."
+item.dredge_mat_spec_opabinia_ab_1.flavor,"Пока он здесь, кто-то в складе всегда бодрствует."
+item.dredge_mat_spec_red_snapper_ab_1.name,Алая соляная слеза
+item.dredge_mat_spec_red_snapper_ab_1.desc,Назначение: Энергия. Рецепты: Лампа прилива.
+item.dredge_mat_spec_red_snapper_ab_1.flavor,Морская вода испарилась. Эта капля всё ещё сочится наружу.
+item.dredge_mat_spec_black_grouper_ab_2.name,Изумрудный дуговой мост
+item.dredge_mat_spec_black_grouper_ab_2.desc,"Назначение: Энергия. Рецепты: Лампа прилива, Двуглавое электрокопьё."
+item.dredge_mat_spec_black_grouper_ab_2.flavor,Старый электрик узнал этот звук. Он слышал его за секунду до отключения всего города.
+item.dredge_mat_spec_pale_skate_ab_1.name,Костяное шило-кожепробой
+item.dredge_mat_spec_pale_skate_ab_1.desc,"Назначение: Резка. Рецепты: Кусающий нож для бумаги, Застёжка для сетей."
+item.dredge_mat_spec_pale_skate_ab_1.flavor,"Кость проколола плоть, как спица старый зонт."
+item.dredge_mat_spec_horseshoe_crab_ab_1.name,Хвостовой фитиль мёртвых
+item.dredge_mat_spec_horseshoe_crab_ab_1.desc,Назначение: Энергия. Рецепты: Лампа прилива.
+item.dredge_mat_spec_horseshoe_crab_ab_1.flavor,"Погребальные лодки освещают им путь. Возвращаясь, они всегда несут на один огонь больше."
+item.dredge_mat_spec_coral_grouper_ab_1.name,Протравленная сеть
+item.dredge_mat_spec_coral_grouper_ab_1.desc,"Назначение: Мембрана. Рецепты: Калейдоскоп приливов, Экран теней кораблекрушения, Мешочек дождя."
+item.dredge_mat_spec_coral_grouper_ab_1.flavor,"Она пропустила всех рыб, но поймала пригоршню выцветших теней."
+item.dredge_mat_spec_blue_crab_ab_1.name,Саморазвязывающийся узел
+item.dredge_mat_spec_blue_crab_ab_1.desc,"Назначение: Тяга. Рецепты: Самосматывающая катушка, Застёжка для сетей, Восьмиротый арбалет, Живая щупальце-отмычка."
+item.dredge_mat_spec_blue_crab_ab_1.flavor,"Не смотрите на него, и он развяжется сам."
+item.dredge_mat_spec_black_grouper_ab_1.name,Клык слепого броска
+item.dredge_mat_spec_black_grouper_ab_1.desc,"Назначение: Резка. Рецепты: Кусающий нож для бумаги, Застёжка для сетей."
+item.dredge_mat_spec_black_grouper_ab_1.flavor,"Его нашли за столбом на причале, когда обновляли краску."
+item.dredge_mat_spec_bronze_whaler_ab_1.name,Тетива кровавого плавника
+item.dredge_mat_spec_bronze_whaler_ab_1.desc,"Назначение: Тяга. Рецепты: Самосматывающая катушка, Застёжка для сетей."
+item.dredge_mat_spec_bronze_whaler_ab_1.flavor,При натяжении пальцы чувствуют пульс чужой руки.
+item.dredge_mat_spec_sunfish_ab_2.name,Милосердное языковое зеркало
+item.dredge_mat_spec_sunfish_ab_2.desc,"Назначение: Оптика. Рецепты: Калейдоскоп приливов, Звонок наблюдателя."
+item.dredge_mat_spec_sunfish_ab_2.flavor,"Из трёх глаз только один жалеет вас настолько, что отводит взгляд."
+item.dredge_mat_spec_nautilus_ab_1.name,Кость ладони возвращения
+item.dredge_mat_spec_nautilus_ab_1.desc,"Назначение: Опора. Рецепты: Кусающий нож для бумаги, Экран теней кораблекрушения."
+item.dredge_mat_spec_nautilus_ab_1.flavor,По старому шраму на ладони вдова узнала мужа.
+item.dredge_mat_spec_grey_mullet_ab_1.name,Волочащаяся коса усов
+item.dredge_mat_spec_grey_mullet_ab_1.desc,"Назначение: Тяга. Рецепты: Самосматывающая катушка, Застёжка для сетей."
+item.dredge_mat_spec_grey_mullet_ab_1.flavor,Всю ночь оно тащило себя к морю. Не хватило последнего дюйма.
+item.dredge_mat_spec_dunkleosteus_ab_1.name,Обнажённая лопатка
+item.dredge_mat_spec_dunkleosteus_ab_1.desc,"Назначение: Опора. Рецепты: Кусающий нож для бумаги, Экран теней кораблекрушения."
+item.dredge_mat_spec_dunkleosteus_ab_1.flavor,Вместе с кожей содрали и клеймо старой флотилии.
+item.dredge_mat_spec_blackfin_tuna_ab_1.name,Стальная зубная гребёнка
+item.dredge_mat_spec_blackfin_tuna_ab_1.desc,"Назначение: Резка. Рецепты: Кусающий нож для бумаги, Застёжка для сетей, Двуглавое электрокопьё."
+item.dredge_mat_spec_blackfin_tuna_ab_1.flavor,Первую партию стальных рыболовных лесок извлекли из его пасти.
+item.dredge_mat_spec_eagle_shark_ab_1.name,Кровяной мешок-искатель
+item.dredge_mat_spec_eagle_shark_ab_1.desc,"Назначение: Клей. Рецепты: Лампа прилива, Мешочек дождя."
+item.dredge_mat_spec_eagle_shark_ab_1.flavor,"Чуть ослабьте пробку, и он начнёт выбирать нового хозяина."
+item.dredge_mat_spec_goblin_shark_ab_1.name,Ветвистый зубной репей
+item.dredge_mat_spec_goblin_shark_ab_1.desc,"Назначение: Резка. Рецепты: Кусающий нож для бумаги, Застёжка для сетей."
+item.dredge_mat_spec_goblin_shark_ab_1.flavor,"Труднее всего уберечься от зуба, выросшего из рукояти."
+item.dredge_mat_spec_coelacanth_ab_1.name,Древняя спинная плитка
+item.dredge_mat_spec_coelacanth_ab_1.desc,"Назначение: Опора. Рецепты: Кусающий нож для бумаги, Экран теней кораблекрушения, Щит чешуи спящего."
+item.dredge_mat_spec_coelacanth_ab_1.flavor,"Морские карты переиздали семь раз, а узор песка на пластине не изменился."
+item.dredge_mat_spec_swordfish_ab_1.name,Безымянный прокалывающий штифт
+item.dredge_mat_spec_swordfish_ab_1.desc,"Назначение: Резка. Рецепты: Кусающий нож для бумаги, Застёжка для сетей."
+item.dredge_mat_spec_swordfish_ab_1.flavor,Надпись стёрта. Но пальцем всё ещё можно различить фамилию.
+item.dredge_mat_spec_conger_eel_ab_1.name,Кристаллическая вилка эха
+item.dredge_mat_spec_conger_eel_ab_1.desc,"Назначение: Энергия. Рецепты: Лампа прилива, Резонансная пила."
+item.dredge_mat_spec_conger_eel_ab_1.flavor,Ударьте раз — издали ответят дважды. Третий звук донесётся из ящика.
+item.dredge_mat_spec_blacktip_reef_shark_ab_1.name,Пила глубокой глотки
+item.dredge_mat_spec_blacktip_reef_shark_ab_1.desc,"Назначение: Резка. Рецепты: Кусающий нож для бумаги, Застёжка для сетей."
+item.dredge_mat_spec_blacktip_reef_shark_ab_1.flavor,Дошли пилой до конца и обнаружили ещё один ряд.
+item.dredge_mat_spec_boreaspis_ab_1.name,Полярная дуга рёбер
+item.dredge_mat_spec_boreaspis_ab_1.desc,Назначение: Энергия. Рецепты: Лампа прилива.
+item.dredge_mat_spec_boreaspis_ab_1.flavor,Дети в рыбацкой деревне держат его навстречу ветру и ждут зелёного света в небе.
+item.dredge_mat_spec_sea_scorpion_ab_1.name,Ночная ядовитая смола
+item.dredge_mat_spec_sea_scorpion_ab_1.desc,"Назначение: Клей. Рецепты: Лампа прилива, Мешочек дождя."
+item.dredge_mat_spec_sea_scorpion_ab_1.flavor,Чернильная лавка больше его не берёт. Последний счёт уполз сам.
+item.dredge_mat_spec_ghost_shark_ab_1.name,Парус вознесения
+item.dredge_mat_spec_ghost_shark_ab_1.desc,"Назначение: Мембрана. Рецепты: Калейдоскоп приливов, Экран теней кораблекрушения, Мешочек дождя."
+item.dredge_mat_spec_ghost_shark_ab_1.flavor,Повесьте на верхушку мачты — падающие за борт посмотрят на небо.
+item.dredge_mat_spec_mackerel_ab_3.name,Блуждающие жаберные бусины
+item.dredge_mat_spec_mackerel_ab_3.desc,"Назначение: Оптика. Рецепты: Калейдоскоп приливов, Звонок наблюдателя."
+item.dredge_mat_spec_mackerel_ab_3.flavor,"Сделать их общий снимок труднее, чем сфотографировать всю улицу."
+item.dredge_mat_spec_oceanic_perch_ab_1.name,Голодный засов
+item.dredge_mat_spec_oceanic_perch_ab_1.desc,"Назначение: Передача. Рецепты: Самосматывающая катушка, Звонок наблюдателя."
+item.dredge_mat_spec_oceanic_perch_ab_1.flavor,После закрытия двери поздний ужин исчез в щели.
+item.dredge_mat_spec_giant_amphipod_ab_1.name,Паразитарный сургуч
+item.dredge_mat_spec_giant_amphipod_ab_1.desc,"Назначение: Клей. Рецепты: Лампа прилива, Мешочек дождя."
+item.dredge_mat_spec_giant_amphipod_ab_1.flavor,"На обеих половинках раковины остались следы ладоней, давивших наружу."
+item.dredge_mat_spec_icefish_ab_2.name,Талая мясная паста
+item.dredge_mat_spec_icefish_ab_2.desc,"Назначение: Клей. Рецепты: Лампа прилива, Мешочек дождя."
+item.dredge_mat_spec_icefish_ab_2.flavor,"Лёд ещё не растаял, а рыба уже растеклась."
+item.dredge_mat_spec_giant_mud_crab_ab_1.name,Визжащий язык-кнут
+item.dredge_mat_spec_giant_mud_crab_ab_1.desc,"Назначение: Тяга. Рецепты: Самосматывающая катушка, Застёжка для сетей."
+item.dredge_mat_spec_giant_mud_crab_ab_1.flavor,Туманный гудок в порту отключили. Кто-то повесил эту штуку на сквозняке.
+item.dredge_mat_spec_vetulicolia_ab_1.name,Жернова обнажённых дёсен
+item.dredge_mat_spec_vetulicolia_ab_1.desc,"Назначение: Передача. Рецепты: Самосматывающая катушка, Звонок наблюдателя."
+item.dredge_mat_spec_vetulicolia_ab_1.flavor,Перемолол три монеты и выплюнул молочный зуб.
+item.dredge_mat_spec_oarfish_ab_1.name,Небодержная коронная балка
+item.dredge_mat_spec_oarfish_ab_1.desc,"Назначение: Опора. Рецепты: Кусающий нож для бумаги, Экран теней кораблекрушения."
+item.dredge_mat_spec_oarfish_ab_1.flavor,"Носитель короны постепенно становился ниже. История записала лишь, что корона выросла."
+item.dredge_mat_spec_moonfish_ab_1.name,Лунное колесо холостого хода
+item.dredge_mat_spec_moonfish_ab_1.desc,"Назначение: Передача. Рецепты: Самосматывающая катушка, Звонок наблюдателя."
+item.dredge_mat_spec_moonfish_ab_1.flavor,Между рёбрами ничего нет. Но она всё равно раз в месяц становится полной луной.
+item.dredge_mat_spec_sailfish_ab_2.name,Обратный крючок-приманка
+item.dredge_mat_spec_sailfish_ab_2.desc,"Назначение: Резка. Рецепты: Кусающий нож для бумаги, Застёжка для сетей."
+item.dredge_mat_spec_sailfish_ab_2.flavor,"Приманка, оставшаяся на крючке, тоже когда-то была рыбаком."
+item.dredge_mat_spec_snake_mackerel_ab_2.name,Лента утраченной тени
+item.dredge_mat_spec_snake_mackerel_ab_2.desc,"Назначение: Мембрана. Рецепты: Калейдоскоп приливов, Экран теней кораблекрушения, Мешочек дождя."
+item.dredge_mat_spec_snake_mackerel_ab_2.flavor,Рыба проплыла под фонарём и лишилась кусочка тени.
+item.dredge_mat_spec_gar_ab_1.name,Пучок приливных когтей
+item.dredge_mat_spec_gar_ab_1.desc,"Назначение: Передача. Рецепты: Самосматывающая катушка, Звонок наблюдателя."
+item.dredge_mat_spec_gar_ab_1.flavor,Перед рукопожатием снимите кольца.
+item.dredge_mat_spec_decorator_crab_ab_1.name,Оранжевая складчатая подушка
+item.dredge_mat_spec_decorator_crab_ab_1.desc,"Назначение: Мембрана. Рецепты: Калейдоскоп приливов, Экран теней кораблекрушения, Мешочек дождя."
+item.dredge_mat_spec_decorator_crab_ab_1.flavor,Снимайте слой за слоем — внутри скрыта старая складка.
+item.dredge_mat_spec_barracuda_ab_1.name,Самопожирающее лезвие
+item.dredge_mat_spec_barracuda_ab_1.desc,"Назначение: Резка. Рецепты: Кусающий нож для бумаги, Застёжка для сетей."
+item.dredge_mat_spec_barracuda_ab_1.flavor,Щербины в точности совпадают с его собственными зубами.
+item.dredge_mat_spec_stonefish_ab_2.name,Зонд сменщика панцирей
+item.dredge_mat_spec_stonefish_ab_2.desc,"Назначение: Оптика. Рецепты: Калейдоскоп приливов, Звонок наблюдателя."
+item.dredge_mat_spec_stonefish_ab_2.flavor,Она давно присматривается к пустой бутылке в вашем кармане.
+item.dredge_mat_spec_stingray_ab_1.name,Чернокристальная наковальня
+item.dredge_mat_spec_stingray_ab_1.desc,"Назначение: Опора. Рецепты: Кусающий нож для бумаги, Экран теней кораблекрушения."
+item.dredge_mat_spec_stingray_ab_1.flavor,"Каменщик расколол его, и обе половины стиснулись к центру."
+item.dredge_mat_spec_gar_ab_2.name,Улыбающийся клиновидный зуб
+item.dredge_mat_spec_gar_ab_2.desc,"Назначение: Резка. Рецепты: Кусающий нож для бумаги, Застёжка для сетей."
+item.dredge_mat_spec_gar_ab_2.flavor,Вставьте его в дверную щель — вся дверь будто улыбается.
+item.dredge_mat_spec_tullimonstrum_ab_1.name,Двойное горло в футляре
+item.dredge_mat_spec_tullimonstrum_ab_1.desc,"Назначение: Передача. Рецепты: Самосматывающая катушка, Звонок наблюдателя."
+item.dredge_mat_spec_tullimonstrum_ab_1.flavor,"Когда внутренний рот извлекли, внешний принялся жаловаться на голод."
+item.dredge_mat_spec_abyssal_gar_ab_1.name,Двухпоточный желчный проток
+item.dredge_mat_spec_abyssal_gar_ab_1.desc,"Назначение: Тяга. Рецепты: Самосматывающая катушка, Застёжка для сетей."
+item.dredge_mat_spec_abyssal_gar_ab_1.flavor,"Красный конец кровоточит, зелёный чувствует горечь."
+item.dredge_mat_spec_hammerhead_shark_ab_1.name,Двухглазный прицел охотника
+item.dredge_mat_spec_hammerhead_shark_ab_1.desc,"Назначение: Оптика. Рецепты: Калейдоскоп приливов, Звонок наблюдателя."
+item.dredge_mat_spec_hammerhead_shark_ab_1.flavor,"Один ищет добычу, второй неустанно смотрит назад."
+item.dredge_mat_spec_wreckfish_ab_2.name,Каменный жаберный затвор
+item.dredge_mat_spec_wreckfish_ab_2.desc,"Назначение: Опора. Рецепты: Кусающий нож для бумаги, Экран теней кораблекрушения."
+item.dredge_mat_spec_wreckfish_ab_2.flavor,"Осталась тонкая щель, но мелкие пузырьки по-прежнему выходят вереницей."
+item.dredge_mat_spec_xiphactinus_ab_1.name,Шепчущее плавучее ядро
+item.dredge_mat_spec_xiphactinus_ab_1.desc,Назначение: Энергия. Рецепты: Лампа прилива.
+item.dredge_mat_spec_xiphactinus_ab_1.flavor,Прислушайтесь. Оно шепчет названия заложенных вещей.
+item.dredge_mat_spec_wreckfish_ab_1.name,Дрожащий осколок кожи
+item.dredge_mat_spec_wreckfish_ab_1.desc,"Назначение: Мембрана. Рецепты: Калейдоскоп приливов, Экран теней кораблекрушения, Мешочек дождя."
+item.dredge_mat_spec_wreckfish_ab_1.flavor,"Сожмите его, и дребезжащее оконное стекло затихнет."
+item.dredge_mat_spec_scarlet_prawn_ab_1.name,Плотоядная защёлка
+item.dredge_mat_spec_scarlet_prawn_ab_1.desc,"Назначение: Передача. Рецепты: Самосматывающая катушка, Звонок наблюдателя, Живая щупальце-отмычка."
+item.dredge_mat_spec_scarlet_prawn_ab_1.flavor,"Когда оторвёте его, не забудьте пересчитать пальцы."
+item.dredge_mat_spec_aurora_jellyfish_ab_1.name,Зонт ложного солнца
+item.dredge_mat_spec_aurora_jellyfish_ab_1.desc,"Назначение: Оптика. Рецепты: Калейдоскоп приливов, Звонок наблюдателя."
+item.dredge_mat_spec_aurora_jellyfish_ab_1.flavor,"Два луча падают на стену, а между ними стоит тень третьего человека."
+item.dredge_mat_spec_rock_crab_ab_1.name,Янтарный ремонтный клей
+item.dredge_mat_spec_rock_crab_ab_1.desc,"Назначение: Клей. Рецепты: Лампа прилива, Мешочек дождя."
+item.dredge_mat_spec_rock_crab_ab_1.flavor,Панцирь краба разбивался шесть раз. В клее запечатаны шесть приливов.
+item.dredge_mat_spec_cod_ab_3.name,Хоровой глоточный свисток
+item.dredge_mat_spec_cod_ab_3.desc,"Назначение: Передача. Рецепты: Самосматывающая катушка, Звонок наблюдателя."
+item.dredge_mat_spec_cod_ab_3.flavor,Капитан велел дать согласный сигнал. Три голоса прозвучали в трёх направлениях.
+item.dredge_mat_spec_frilled_shark_ab_1.name,Трёхвостая скрутка
+item.dredge_mat_spec_frilled_shark_ab_1.desc,"Назначение: Тяга. Рецепты: Самосматывающая катушка, Застёжка для сетей."
+item.dredge_mat_spec_frilled_shark_ab_1.flavor,"Каждое из трёх сухожилий уверено, что именно оно правит рулём."
+item.dredge_mat_spec_sea_cucumber_ab_1.name,Вывернутый кожаный мешок
+item.dredge_mat_spec_sea_cucumber_ab_1.desc,"Назначение: Мембрана. Рецепты: Калейдоскоп приливов, Экран теней кораблекрушения, Мешочек дождя."
+item.dredge_mat_spec_sea_cucumber_ab_1.flavor,Выверните его — на ярлыке для стирки написан человеческий размер.
+item.dredge_mat_spec_viperfish_ab_1.name,Неутомимая игла укуса
+item.dredge_mat_spec_viperfish_ab_1.desc,"Назначение: Резка. Рецепты: Кусающий нож для бумаги, Застёжка для сетей."
+item.dredge_mat_spec_viperfish_ab_1.flavor,"Даже когда старый рыбак ушёл, его вставные зубы нужно было кормить ежедневно."
+item.dredge_mat_spec_sollasina_ab_1.name,Пятикраевой компас-копьё
+item.dredge_mat_spec_sollasina_ab_1.desc,"Назначение: Оптика. Рецепты: Калейдоскоп приливов, Звонок наблюдателя."
+item.dredge_mat_spec_sollasina_ab_1.flavor,Пять стрелок указывают в разные стороны. Только одна всегда указывает домой.
+item.dredge_mat_spec_mackerel_ab_2.name,Крадущийся мясной ком
+item.dredge_mat_spec_mackerel_ab_2.desc,"Назначение: Клей. Рецепты: Лампа прилива, Мешочек дождя."
+item.dredge_mat_spec_mackerel_ab_2.flavor,"Положите на весы и подождите, пока оно само доползёт до середины."
+item.dredge_mat_spec_grey_mullet_ab_2.name,Переполненная золотая капля
+item.dredge_mat_spec_grey_mullet_ab_2.desc,Назначение: Энергия. Рецепты: Лампа прилива.
+item.dredge_mat_spec_grey_mullet_ab_2.flavor,Торговец попробовал одну каплю и с тех пор ни разу не кусал золотые монеты.
+item.dredge_mat_spec_gulper_eel_ab_1.name,Пасть последней трапезы
+item.dredge_mat_spec_gulper_eel_ab_1.desc,"Назначение: Резка. Рецепты: Кусающий нож для бумаги, Застёжка для сетей."
+item.dredge_mat_spec_gulper_eel_ab_1.flavor,"Круг зубов на дне тарелки оставлен тому, кто съест последний кусок."
+item.dredge_mat_spec_barracuda_ab_2.name,Шестигранный телескоп
+item.dredge_mat_spec_barracuda_ab_2.desc,"Назначение: Передача. Рецепты: Самосматывающая катушка, Звонок наблюдателя, Распылитель инея."
+item.dredge_mat_spec_barracuda_ab_2.flavor,При каждом звуке прилива он выдвигается на одно деление.
+item.dredge_mat_spec_cod_ab_1.name,Бессонная широкоугольная линза
+item.dredge_mat_spec_cod_ab_1.desc,"Назначение: Оптика. Рецепты: Калейдоскоп приливов, Звонок наблюдателя."
+item.dredge_mat_spec_cod_ab_1.flavor,"Он видел весь судебный процесс, но не запомнил лицо подсудимого."
+item.dredge_mat_spec_cod_ab_2.name,Игольная гребёнка приманки
+item.dredge_mat_spec_cod_ab_2.desc,"Назначение: Резка. Рецепты: Кусающий нож для бумаги, Застёжка для сетей."
+item.dredge_mat_spec_cod_ab_2.flavor,Между зубами застряла рыба. У неё во рту тоже рыба.
+item.dredge_mat_spec_icefish_ab_1.name,Ледяной клин трещины
+item.dredge_mat_spec_icefish_ab_1.desc,"Назначение: Опора. Рецепты: Кусающий нож для бумаги, Экран теней кораблекрушения."
+item.dredge_mat_spec_icefish_ab_1.flavor,Пролежал ночь у камина — дверцу печи покрыла корка льда.
+item.dredge_mat_spec_squat_lobster_ab_1.name,Рогатка тёмной перепонки
+item.dredge_mat_spec_squat_lobster_ab_1.desc,"Назначение: Мембрана. Рецепты: Калейдоскоп приливов, Экран теней кораблекрушения, Мешочек дождя."
+item.dredge_mat_spec_squat_lobster_ab_1.flavor,"Между двумя рычагами натянуто так туго, будто только что выпустили камень."
+item.dredge_mat_spec_crab_ab_1.name,Солнечный пульсирующий мешок
+item.dredge_mat_spec_crab_ab_1.desc,Назначение: Энергия. Рецепты: Лампа прилива.
+item.dredge_mat_spec_crab_ab_1.flavor,"Подвиньте к окну, и часы в лавке пойдут быстрее."
+item.dredge_mat_spec_firefly_squid_ab_1.name,Покров путеводного огня
+item.dredge_mat_spec_firefly_squid_ab_1.desc,"Назначение: Мембрана. Рецепты: Калейдоскоп приливов, Экран теней кораблекрушения, Мешочек дождя."
+item.dredge_mat_spec_firefly_squid_ab_1.flavor,В отчёте о крушении указаны два маяка. На карте отмечен лишь один.
+item.dredge_mat_spec_longfin_eel_ab_1.name,Отталкивающиеся сухожилия
+item.dredge_mat_spec_longfin_eel_ab_1.desc,"Назначение: Тяга. Рецепты: Самосматывающая катушка, Застёжка для сетей."
+item.dredge_mat_spec_longfin_eel_ab_1.flavor,"Завяжите узел с каждого конца, и они перестанут спорить."
+item.dredge_mat_spec_sea_stars_ab_1.name,Пальцы упавшей звезды
+item.dredge_mat_spec_sea_stars_ab_1.desc,"Назначение: Тяга. Рецепты: Самосматывающая катушка, Застёжка для сетей."
+item.dredge_mat_spec_sea_stars_ab_1.flavor,"Когда я поднял его из песка, мизинец слегка зацепил мой палец."
+item.dredge_mat_spec_nipponites_ab_1.name,Раздвоенный язык-пробник
+item.dredge_mat_spec_nipponites_ab_1.desc,"Назначение: Тяга. Рецепты: Самосматывающая катушка, Застёжка для сетей."
+item.dredge_mat_spec_nipponites_ab_1.flavor,"Ему понадобилась вся ночь, чтобы отодрать один кусочек краски в лавке."
+item.dredge_mat_spec_tiger_mackerel_ab_2.name,Усик-водомер
+item.dredge_mat_spec_tiger_mackerel_ab_2.desc,"Назначение: Тяга. Рецепты: Самосматывающая катушка, Застёжка для сетей."
+item.dredge_mat_spec_tiger_mackerel_ab_2.flavor,"Вода успокоилась, но конец нити всё ещё проверяет глубину."
+item.dredge_mat_spec_flounder_ab_2.name,Сотнопористая кожа-фильтр
+item.dredge_mat_spec_flounder_ab_2.desc,"Назначение: Мембрана. Рецепты: Калейдоскоп приливов, Экран теней кораблекрушения, Мешочек дождя."
+item.dredge_mat_spec_flounder_ab_2.flavor,Каждую дыру заделали. Она лишь перенесла отверстия в другие места.
+item.dredge_mat_spec_kerygmachela_ab_1.name,Пробная нить куколки
+item.dredge_mat_spec_kerygmachela_ab_1.desc,"Назначение: Тяга. Рецепты: Самосматывающая катушка, Застёжка для сетей."
+item.dredge_mat_spec_kerygmachela_ab_1.flavor,Коснитесь воды — кончик нити выведет маленький знак вопроса.
+item.dredge_mat_spec_lancetfish_ab_1.name,Отражающий серебряный парус
+item.dredge_mat_spec_lancetfish_ab_1.desc,"Назначение: Оптика. Рецепты: Калейдоскоп приливов, Звонок наблюдателя."
+item.dredge_mat_spec_lancetfish_ab_1.flavor,В этом серебряном парусе вы видите только собственную спину.
+item.dredge_mat_spec_catfish_ab_1.name,Охотничий крюк ночного крыла
+item.dredge_mat_spec_catfish_ab_1.desc,"Назначение: Резка. Рецепты: Кусающий нож для бумаги, Застёжка для сетей."
+item.dredge_mat_spec_catfish_ab_1.flavor,"Красный огонёк скрыт под чёрным крылом. Когда он вспыхивает, уже поздно."
+item.dredge_mat_spec_eel_ab_2.name,Гнездо светлячков
+item.dredge_mat_spec_eel_ab_2.desc,Назначение: Энергия. Рецепты: Лампа прилива.
+item.dredge_mat_spec_eel_ab_2.flavor,"Стоит погасить свет, как в груди начинается переселение."
+item.dredge_mat_spec_paddlefish_ab_1.name,Илистая наковальная плита
+item.dredge_mat_spec_paddlefish_ab_1.desc,"Назначение: Опора. Рецепты: Кусающий нож для бумаги, Экран теней кораблекрушения."
+item.dredge_mat_spec_paddlefish_ab_1.flavor,С каждым отливом на поверхности наковальни появляется ещё одна отметина молота.
+item.dredge_mat_spec_red_snapper_ab_2.name,Кровяная корка молчания
+item.dredge_mat_spec_red_snapper_ab_2.desc,"Назначение: Клей. Рецепты: Лампа прилива, Мешочек дождя."
+item.dredge_mat_spec_red_snapper_ab_2.flavor,Аптекарь запечатал им рот. Даже слух о долге больше не вышел наружу.
+item.dredge_mat_spec_devil_ray_ab_1.name,Бахрома увядшего крыла
+item.dredge_mat_spec_devil_ray_ab_1.desc,"Назначение: Мембрана. Рецепты: Калейдоскоп приливов, Экран теней кораблекрушения, Мешочек дождя."
+item.dredge_mat_spec_devil_ray_ab_1.flavor,Оторвите одну нить — остальные склонятся к пустому месту.
+item.dredge_mat_spec_tiger_mackerel_ab_1.name,Катушка обнажённых рёбер
+item.dredge_mat_spec_tiger_mackerel_ab_1.desc,"Назначение: Опора. Рецепты: Кусающий нож для бумаги, Экран теней кораблекрушения."
+item.dredge_mat_spec_tiger_mackerel_ab_1.flavor,"Снимая последний виток, портной нащупал биение рыбьего сердца."
+item.dredge_mat_spec_sleeper_shark_ab_1.name,Челнок кошмаров
+item.dredge_mat_spec_sleeper_shark_ab_1.desc,"Назначение: Тяга. Рецепты: Самосматывающая катушка, Застёжка для сетей, Щит чешуи спящего."
+item.dredge_mat_spec_sleeper_shark_ab_1.flavor,"Проснувшись, рядом с подушкой нашли недотканный кошмар."
+item.dredge_mat_spec_snake_mackerel_ab_1.name,Шипящий хвостовой свисток
+item.dredge_mat_spec_snake_mackerel_ab_1.desc,Назначение: Энергия. Рецепты: Лампа прилива.
+item.dredge_mat_spec_snake_mackerel_ab_1.flavor,"Прислушайтесь, прежде чем дуть. Возможно, по ту сторону кто-то тоже собирается свистнуть."
+item.dredge_mat_spec_fangtooth_ab_1.name,Безмолвная мембрана горла
+item.dredge_mat_spec_fangtooth_ab_1.desc,"Назначение: Мембрана. Рецепты: Калейдоскоп приливов, Экран теней кораблекрушения, Мешочек дождя."
+item.dredge_mat_spec_fangtooth_ab_1.flavor,Через мембрану слышен последний крик рыбы на поверхности воды.
+item.dredge_mat_spec_sergeant_fish_ab_1.name,Турбина медленного прилива
+item.dredge_mat_spec_sergeant_fish_ab_1.desc,"Назначение: Передача. Рецепты: Самосматывающая катушка, Звонок наблюдателя."
+item.dredge_mat_spec_sergeant_fish_ab_1.flavor,Вращается очень медленно. Но лодка уже трижды обошла по кругу.
+item.dredge_mat_spec_moonfish_ab_2.name,Клюв для резьбы по камню
+item.dredge_mat_spec_moonfish_ab_2.desc,"Назначение: Резка. Рецепты: Кусающий нож для бумаги, Застёжка для сетей."
+item.dredge_mat_spec_moonfish_ab_2.flavor,"Самую глубокую царапину на клюве оставил другой, совершенно такой же рот."
+item.dredge_mat_spec_rattail_ab_1.name,Застывший жировой бальзам
+item.dredge_mat_spec_rattail_ab_1.desc,"Назначение: Клей. Рецепты: Лампа прилива, Мешочек дождя, Распылитель инея."
+item.dredge_mat_spec_rattail_ab_1.flavor,Вылейте в море — на масляной плёнке отразится днище затонувшего судна.
+item.dredge_mat_spec_spider_crab_ab_1.name,Нити марионетки
+item.dredge_mat_spec_spider_crab_ab_1.desc,"Назначение: Тяга. Рецепты: Самосматывающая катушка, Застёжка для сетей."
+item.dredge_mat_spec_spider_crab_ab_1.flavor,"Нити свисают вниз. Кукловод, должно быть, живёт ещё глубже."
+item.dredge_mat_spec_squid_ab_2.name,Кольцевой зубчатый языковой ролик
+item.dredge_mat_spec_squid_ab_2.desc,"Назначение: Передача. Рецепты: Самосматывающая катушка, Звонок наблюдателя."
+item.dredge_mat_spec_squid_ab_2.flavor,"Старый зубной врач сказал, что сам пломбировал верхний ряд."
+item.dredge_mat_spec_blackmouth_salmon_ab_1.name,Неугасимая чёрная мышца
+item.dredge_mat_spec_blackmouth_salmon_ab_1.desc,Назначение: Энергия. Рецепты: Лампа прилива.
+item.dredge_mat_spec_blackmouth_salmon_ab_1.flavor,"Корабельщик заводил им часы. Часы сломались, а мышца не остановилась."
+item.dredge_mat_spec_snailfish_ab_2.name,Кровяная нить клыка
+item.dredge_mat_spec_snailfish_ab_2.desc,"Назначение: Тяга. Рецепты: Самосматывающая катушка, Застёжка для сетей."
+item.dredge_mat_spec_snailfish_ab_2.flavor,"Каждый раз, когда кто-то лжёт, нить становится короче."
+item.dredge_mat_spec_char_ab_1.name,Искра кипящего моря
+item.dredge_mat_spec_char_ab_1.desc,Назначение: Энергия. Рецепты: Лампа прилива.
+item.dredge_mat_spec_char_ab_1.flavor,"Одной крупинки хватило, чтобы вскипятить чайник. Вторая прожгла его насквозь."
+item.dredge_mat_spec_sunfish_ab_1.name,Угольная плитка тлеющих углей
+item.dredge_mat_spec_sunfish_ab_1.desc,"Назначение: Опора. Рецепты: Кусающий нож для бумаги, Экран теней кораблекрушения, Щит чешуи спящего."
+item.dredge_mat_spec_sunfish_ab_1.flavor,"Когда гаснет свет, между плитками остаётся полоска закатного солнца."
+item.dredge_mat_spec_barreleye_ab_1.name,Кольцо встречного вращения зрачка
+item.dredge_mat_spec_barreleye_ab_1.desc,"Назначение: Оптика. Рецепты: Калейдоскоп приливов, Звонок наблюдателя."
+item.dredge_mat_spec_barreleye_ab_1.flavor,"Левый глаз видит, как кольцо вращается внутрь. Закройте оба — оно всё ещё вращается."
+item.dredge_mat_spec_snailfish_ab_1.name,Спящий каменный кокон
+item.dredge_mat_spec_snailfish_ab_1.desc,"Назначение: Опора. Рецепты: Кусающий нож для бумаги, Экран теней кораблекрушения."
+item.dredge_mat_spec_snailfish_ab_1.flavor,Музей заменил табличку «Окаменелость» на «Не будить».
+item.dredge_mat_spec_sea_slug_ab_1.name,Кожа ложной улыбки
+item.dredge_mat_spec_sea_slug_ab_1.desc,"Назначение: Мембрана. Рецепты: Калейдоскоп приливов, Экран теней кораблекрушения, Мешочек дождя."
+item.dredge_mat_spec_sea_slug_ab_1.flavor,"Маску сняли, но улыбка осталась на перчатке."
+item.dredge_mat_spec_volcano_snail_ab_1.name,Пальцевой мембранный напёрсток
+item.dredge_mat_spec_volcano_snail_ab_1.desc,"Назначение: Передача. Рецепты: Самосматывающая катушка, Звонок наблюдателя, Живая щупальце-отмычка."
+item.dredge_mat_spec_volcano_snail_ab_1.flavor,Этот жест похож на требование вернуть давно просроченный залог.
+item.dredge_mat_spec_icefish_ab_3.name,Серебряная звёздная нить
+item.dredge_mat_spec_icefish_ab_3.desc,"Назначение: Тяга. Рецепты: Самосматывающая катушка, Застёжка для сетей, Зонд ста глаз."
+item.dredge_mat_spec_icefish_ab_3.flavor,"Недостающий штрих на звёздной карте использовали, чтобы сшить рыбьи плавники."
+item.dredge_mat_spec_toothfish_ab_1.name,Плавучий пузырь пленённой тени
+item.dredge_mat_spec_toothfish_ab_1.desc,"Назначение: Клей. Рецепты: Лампа прилива, Мешочек дождя."
+item.dredge_mat_spec_toothfish_ab_1.flavor,Встряхните бутылку — тень внутри вытянет руку и упрётся в стекло.
+item.dredge_mat_spec_wolffish_ab_1.name,Дверная петля волчьей пасти
+item.dredge_mat_spec_wolffish_ab_1.desc,"Назначение: Передача. Рецепты: Самосматывающая катушка, Звонок наблюдателя."
+item.dredge_mat_spec_wolffish_ab_1.flavor,Слесарь изготовил только наружную ручку.
+item.dredge_mat_spec_black_sea_bass_ab_1.name,Линза глубинного следопыта
+item.dredge_mat_spec_black_sea_bass_ab_1.desc,"Назначение: Оптика. Рецепты: Калейдоскоп приливов, Звонок наблюдателя, Зонд ста глаз."
+item.dredge_mat_spec_black_sea_bass_ab_1.flavor,Выключите свет над прилавком — в нём проступят улицы на дне моря.
+item.dredge_mat_spec_stoplight_loosejaw_ab_1.name,Паутинная ткань белых червей
+item.dredge_mat_spec_stoplight_loosejaw_ab_1.desc,"Назначение: Мембрана. Рецепты: Калейдоскоп приливов, Экран теней кораблекрушения, Мешочек дождя."
+item.dredge_mat_spec_stoplight_loosejaw_ab_1.flavor,Черви пытаются сшить рыбу обратно.
+item.dredge_mat_spec_sturgeon_ab_1.name,Прозрачная костяная направляющая
+item.dredge_mat_spec_sturgeon_ab_1.desc,"Назначение: Опора. Рецепты: Кусающий нож для бумаги, Экран теней кораблекрушения."
+item.dredge_mat_spec_sturgeon_ab_1.flavor,"Половина первого ящика пропала. Нашли её лишь после того, как вытерли прилавок насухо."
+item.dredge_mat_spec_crown_of_thorns_ab_1.name,Корона шепчущего горла
+item.dredge_mat_spec_crown_of_thorns_ab_1.desc,"Назначение: Энергия. Рецепты: Лампа прилива, Корона бездны."
+item.dredge_mat_spec_crown_of_thorns_ab_1.flavor,Говорите тише. Оно разнесёт услышанное далеко-далеко.
+item.dredge_mat_spec_tilapia_mut_1.name,Призрачная лента света
+item.dredge_mat_spec_tilapia_mut_1.desc,"Назначение: Мембрана. Рецепты: Калейдоскоп приливов, Экран теней кораблекрушения, Мешочек дождя."
+item.dredge_mat_spec_tilapia_mut_1.flavor,После первой бутылочки лекарства в аквариуме появилась фиолетовая линия курса.
+item.dredge_mat_spec_tilapia_mut_2.name,Двойной спуск борьбы за пищу
+item.dredge_mat_spec_tilapia_mut_2.desc,"Назначение: Передача. Рецепты: Самосматывающая катушка, Звонок наблюдателя, Двуглавое электрокопьё."
+item.dredge_mat_spec_tilapia_mut_2.flavor,Две пасти три дня спорили из-за последнего кусочка корма. Спусковых крючков тоже два.
+item.dredge_mat_spec_tilapia_mut_3.name,Матрица ста глаз
+item.dredge_mat_spec_tilapia_mut_3.desc,"Назначение: Оптика. Рецепты: Калейдоскоп приливов, Звонок наблюдателя, Зонд ста глаз."
+item.dredge_mat_spec_tilapia_mut_3.flavor,В журнале было написано: «Наблюдать семь дней». На восьмой регистратор задёрнул шторы.
+item.dredge_mat_spec_eel_mut_1.name,Бородавчатый напильник
+item.dredge_mat_spec_eel_mut_1.desc,"Назначение: Резка. Рецепты: Кусающий нож для бумаги, Застёжка для сетей."
+item.dredge_mat_spec_eel_mut_1.flavor,Осадок со дна флакона выстроился аккуратными рядами на его спине.
+item.dredge_mat_spec_eel_mut_2.name,Зубная цепь рассечённого горла
+item.dredge_mat_spec_eel_mut_2.desc,"Назначение: Резка. Рецепты: Кусающий нож для бумаги, Застёжка для сетей, Резонансная пила."
+item.dredge_mat_spec_eel_mut_2.flavor,"Если считать вдоль жаберной щели, следы зубов доходят до горлышка флакона."
+item.dredge_mat_spec_eel_mut_3.name,Костяной трон белого короля
+item.dredge_mat_spec_eel_mut_3.desc,"Назначение: Опора. Рецепты: Кусающий нож для бумаги, Экран теней кораблекрушения, Корона бездны."
+item.dredge_mat_spec_eel_mut_3.flavor,Торговец поставил пустую бутылку под короной и торжественно поклонился.
+
+# v3.47.7 reworked craft designs
+item.dredge_craft_v2_kaleidoscope.name,Калейдоскоп приливов
+item.dredge_craft_v2_kaleidoscope.desc,Сквозь тонкую мембрану видны призрачные картины морского дна. Только для торговли.
+item.dredge_craft_v2_kaleidoscope.flavor,Корабль дедушки виден только при третьем повороте.
+item.dredge_craft_v2_paper_cutter.name,Кусающий нож для бумаги
+item.dredge_craft_v2_paper_cutter.desc,При закрытии крышки лезвие втягивается само. Только для торговли.
+item.dredge_craft_v2_paper_cutter.flavor,Бухгалтер разрезал им долговую расписку. Назавтра должник прислал палец.
+item.dredge_craft_v2_line_reel.name,Самосматывающая катушка
+item.dredge_craft_v2_line_reel.desc,"Стоит коснуться крышки, и леска наматывается сама. Только для торговли."
+item.dredge_craft_v2_line_reel.flavor,"Леска уже смотана, а катушка всё ещё тянет к берегу."
+item.dredge_craft_v2_palm_lamp.name,Лампа прилива
+item.dredge_craft_v2_palm_lamp.desc,В геле висит светящийся фитиль. Только для торговли.
+item.dredge_craft_v2_palm_lamp.flavor,"Когда в старом порту погас свет, всю улицу заполнили сжатые кулаки."
+item.dredge_craft_v2_doorbell.name,Звонок наблюдателя
+item.dredge_craft_v2_doorbell.desc,"Когда кто-то подходит к двери, зеркальный глаз звонит в колокольчик. Только для торговли."
+item.dredge_craft_v2_doorbell.flavor,Через час после закрытия звонок всегда звонит за последнего посетителя.
+item.dredge_craft_v2_shadow_screen.name,Экран теней кораблекрушения
+item.dredge_craft_v2_shadow_screen.desc,На просвет видны силуэты морских чудовищ. Только для торговли.
+item.dredge_craft_v2_shadow_screen.flavor,Дети больше всего любят сцену кораблекрушения. Капитан никогда не смотрит.
+item.dredge_craft_v2_net_clasp.name,Застёжка для сетей
+item.dredge_craft_v2_net_clasp.desc,Тонкий шнурок протягивает лезвие сквозь запутанные сети. Только для торговли.
+item.dredge_craft_v2_net_clasp.flavor,"Спасённый матрос помнит лишь, что кто-то потянул с другой стороны сети."
+item.dredge_craft_v2_rain_bag.name,Мешочек дождя
+item.dredge_craft_v2_rain_bag.desc,При лёгком встряхивании слышен шум дождя. Только для торговли.
+item.dredge_craft_v2_rain_bag.flavor,Два месяца стояла засуха. Сосед снизу снова пожаловался на протечку.
+item.dredge_craft_v2_sleeper_shield.name,Щит чешуи спящего
+item.dredge_craft_v2_sleeper_shield.desc,Ценный коллекционный предмет.
+item.dredge_craft_v2_sleeper_shield.flavor,"Когда глаз на щите закрывается, кошмар ночного сторожа только начинается."
+item.dredge_craft_v2_abyss_crown.name,Корона бездны
+item.dredge_craft_v2_abyss_crown.desc,Ценный коллекционный предмет.
+item.dredge_craft_v2_abyss_crown.flavor,"Когда прежний покупатель пришёл выкупить корону, его голова стала на размер меньше."
+item.dredge_craft_v2_octomouth_bow.name,Восьмиротый арбалет
+item.dredge_craft_v2_octomouth_bow.desc,Коллекционный предмет только для торговли; без активного эффекта и рыболовной функции.
+item.dredge_craft_v2_octomouth_bow.flavor,Восьмая пасть слушается лишь свиста первого владельца.
+item.dredge_craft_v2_frost_sprayer.name,Распылитель инея
+item.dredge_craft_v2_frost_sprayer.flavor,"В доках им однажды сохранили рыбу, с которой не успели попрощаться."
+item.dredge_craft_v2_resonant_saw.name,Резонансная пила
+item.dredge_craft_v2_resonant_saw.flavor,Разрезали одну рыбу — соседний аквариум ответил звоном.
+item.dredge_craft_v2_twin_spear.name,Двуглавое электрокопьё
+item.dredge_craft_v2_twin_spear.desc,Коллекционный предмет только для торговли; без активного эффекта и рыболовной функции.
+item.dredge_craft_v2_twin_spear.flavor,"Два спусковых крючка нажали по очереди, а под водой вспыхнул третий свет."
+item.dredge_craft_v2_living_lockpick.name,Живая щупальце-отмычка
+item.dredge_craft_v2_living_lockpick.desc,Открывает запертые контейнеры и подводные сундуки. 5 применений.
+item.dredge_craft_v2_living_lockpick.flavor,Оно вскрывает только замки. Тот сейф сам раскрыл рот.
+item.dredge_craft_v2_living_lockpick.spentName,Живая щупальце-отмычка (0)
+item.dredge_craft_v2_living_lockpick.spentDesc,Применения исчерпаны. Можно только продать.
+item.dredge_craft_v2_eye_probe.name,Зонд ста глаз
+item.dredge_craft_v2_eye_probe.flavor,При последнем обнаружении все глаза повернулись к берегу.
+machine.rework.legacy,Старые рецепты · Авто
+machine.rework.selectHint,Выбор продукта (нажмите)
+machine.rework.stock,Восемь ячеек запаса
+machine.use.observe,Оптика
+machine.use.cut,Резка
+machine.use.membrane,Мембрана
+machine.use.support,Опора
+machine.use.traction,Тяга
+machine.use.drive,Передача
+machine.use.energy,Энергия
+machine.use.adhesive,Клей
+machine.rework.mixHint,"8 материалов, каждый ≤50, минимум 2 назначения"
+machine.rework.readyValue,Расход {0} · Базовая цена {1}
+item.dredge_craft_v2_frost_sprayer.desc,Сохраняет живую рыбу вне аквариума на две ночи; не суммируется. 3 применения.
+item.dredge_craft_v2_resonant_saw.desc,Вручную разделывает мёртвую аберрацию и даёт дополнительный основной материал базовой ценой до 45. 3 применения.
+item.dredge_craft_v2_eye_probe.desc,Коллекционный предмет только для торговли; без активного эффекта и рыболовной функции.
+rework.tool.uses,Осталось применений: {0}
+rework.tool.frosted,Рыба сохранена на две ночи.
+rework.tool.sawed,Получен дополнительный особый материал.
+rework.tool.bagfull,Нет места; инструмент не использован.
+rework.tool.probed,Возможная рыба: {0} (не гарантировано).
+machine.rework.withdraw,Вернуть материалы
+machine.rework.withdrawHint,Возвращает доступные материалы из входа и запаса в сумки. При нехватке места они остаются в машине.
+machine.rework.withdrawResult,Возвращено материалов: {0}.
+
+# ---- Forge guide (v3.47.8) ----
+guide.title,Руководство торговца из Бездны
+guide.catalog,Атлас материалов аберраций
+guide.catalog.short,Атлас
+guide.close,Закрыть
+guide.footer,"← → листать страницы / Наведите или нажмите, чтобы узнать подробности"
+guide.tab.intro,Начало
+guide.tab.curio,Ремесло
+guide.tab.armory,Арсенал
+guide.tab.box,Пресс
+guide.tab.farm,Разведение
+guide.intro.name,Запись и начало
+guide.farm.name,Добыча при разведении
+guide.merchant,Торговец из Бездны
+guide.instructions,Инструкция
+guide.recipes,Изделия и рецепты
+guide.prev,Назад
+guide.next,Далее
+guide.back,Вернуться
+guide.jump,Перейти к рецепту
+guide.intro.title,Вызов торговца из Бездны
+guide.intro.step1,"1. Потратьте {0} в сети Уайльда, чтобы открыть торговца из Бездны."
+guide.intro.step2,2. Откройте телефонную книгу ломбарда и запишитесь на визит.
+guide.intro.step3,3. Торговец придёт завтра и подарит руководство при первой выкладке товара.
+guide.intro.prices,Цены на станки
+guide.intro.view,Рецепты
+guide.intro.size,Каждый станок занимает 3×3 клетки и не требует питания.
+guide.intro.first,Первое изделие · {0}
+guide.intro.harvest,Разделайте рыбу или соберите материал после указанного числа ночей выращивания.
+guide.intro.lamp1,1. В станке «{0}» выберите «{1}».
+guide.intro.lamp2,2. Вложите по одному: {0} и {1}.
+guide.intro.lamp3,3. Оставьте место 2×2 и заберите изделие на следующий день.
+guide.intro.recipe,Открыть рецепт
+guide.intro.note,Изделия принимает коллекционер Вивиан. За новые изделия она платит 150% базовой цены.
+guide.kill,Разделка
+guide.killOrFarm,Разделка или выращивание: {0} ночей
+guide.all,Смотреть все
+guide.farm.collect,Сбор и хранение
+guide.farm.rule1,"Взрослая или старая рыба: здоровье не ниже 60%, сытость выше 0. Иначе отсчёт приостанавливается. За раз — один материал."
+guide.farm.rule2,Каждая рыба хранит один материал. После сбора отсчёт начинается заново; при разделке материал тоже извлекается. Остальные виды дают материал только при разделке.
+guide.nights,{0} ноч.
+guide.machine.rule,3×3 клетки · Без питания · 1 изделие за ночь
+guide.machine.step1,Выберите изделие и вложите материалы по рецепту справа.
+guide.machine.step2,По одному из каждой категории; допустимы материалы того же назначения.
+guide.machine.stepSpecific,Вложите каждый указанный материал по одному; замена невозможна.
+guide.machine.step3,"Освободите место и заберите изделие завтра. Если места нет, материалы не расходуются."
+guide.box.step1,Выберите 8 материалов с базовой ценой не выше 50 каждый.
+guide.box.step2,Нужно хотя бы два назначения; материалы можно добавлять партиями.
+guide.box.step3,Оставьте место 2×2 и заберите запечатанный ящик завтра.
+guide.box.example,Пример: {0} × 4 + {1} × 4
+guide.farm.view,Источники из разведения
+guide.box.loot,Содержимое ящика
+guide.box.common,Обычное 60% · 4–6 материалов
+guide.box.fine,Отличное 28% · 3–5 материалов
+guide.box.rare,"Редкое 10% · 1 изделие, 2–3 материала"
+guide.box.legend,"Легендарное 2% · 1 коллекционный предмет, 3–5 материалов"
+guide.box.note,"Редкая награда гарантирована к 10 успешным открытиям, легендарная — к 60. При неудачной попытке результат сохраняется; гарантии не дублируются. Заберите материалы до разборки."
+guide.recipe.material,{0} × 1 · Любой материал этой категории
+guide.recipe.curio,Изделие занимает 2×2 клетки. Базовая цена равна сумме базовых цен двух материалов плюс 48.
+guide.recipe.collectible,Коллекционный предмет занимает 3×3 клетки. Его принимает Вивиан.
+guide.recipe.trade,"Только для торговли и коллекции; не участвует в рыбалке, без расходуемых применений."
+guide.recipe.tool,Используется только вне места рыбалки; цена выкупа снижается с каждым применением.
+guide.catalog.hint,"На картинках — рыбы-источники, золотые клетки — занимаемое место. Наведите или нажмите на название материала для подробностей."
+guide.catalog.search,"Поиск рыбы, материала или изделия"
+guide.catalog.all,Все назначения
+guide.catalog.farm,Только разведение
+guide.catalog.reset,Сброс
+guide.catalog.back,К текущему рецепту
+guide.catalog.type,Назначение
+guide.catalog.empty,Ничего не найдено. Попробуйте сбросить фильтры.
+guide.catalog.count,{0} поз.
+guide.catalog.stats,{0} · Баз. цена {1} · {2} / {3} кл. · {4}
+guide.catalog.killOnly,Только разделка
+guide.catalog.every,1 шт. каждые {0} ноч.
+guide.catalog.component,Ремесленный компонент. Используется для: {0}.
+guide.box.desc,Двойной или правый щелчок открывает ящик. Базовая цена новых ящиков равна сумме цен восьми материалов (96–400); старые сохраняют прежнюю цену. Нераспечатанный ящик можно продать Барлоу во вторник.
+machine.rework.dismantleConfirm,"При разборке станок превратится в обычный продукт разборки. Все предметы сначала вернутся в сумки. Если места не хватает или есть заблокированные предметы, разборка отменится. Разобрать?"
+machine.rework.dismantleBlocked,Разборка отменена: недостаточно места или в станке есть неизвлекаемые предметы. Всё содержимое сохранено.
+machine.rework.dismantleReady,Все предметы из станка возвращены в сумки.
+machine.rework.dismantleHint,"Сначала заберите всё содержимое; если места мало, разборка отменится."
+
+# ---- Guide material appearances ----
+guide.appearance.dredge_anchovy_ab_1,Три мелкие рыбы образуют тёмное кольцо с бежевыми точками внутри; срез похож на три глаза с общим зрачком.
+guide.appearance.dredge_searobin_ab_1,"Тёмно-красная верхняя челюсть изгибается серпом, на обухе видны два белых костяных шипа."
+guide.appearance.dredge_colossal_squid_ab_1,Морозные веточки щупальца расходятся во все стороны; на изломе виднеется малиновая точка.
+guide.appearance.dredge_goliath_tigerfish_ab_1,Коричневый рог и клиновидный череп образуют таран с отполированной серой поверхностью удара.
+guide.appearance.dredge_tarpon_ab_1,Под чешуёй вздулись два медно-коричневых пузыря с уголком чёрной чешуйки снизу.
+guide.appearance.dredge_osteostracan_ab_1,Бело-голубые рога прикрывают пустые глазницы; чёрная трещина доходит до переносицы.
+guide.appearance.dredge_deep_form_ab_1,"Спинные чешуйки, похожие на надгробия, сложены ширмой и соединены тёмно-красной плавниковой перепонкой."
+guide.appearance.dredge_spiny_lobster_ab_1,Высохший фиолетовый ус свернулся; последние два сегмента светятся холодным розовым светом.
+guide.appearance.dredge_eel_ab_1,"Чёрный позвоночник изогнут молнией; на углу расположен ряд шипов, направленных назад."
+guide.appearance.dredge_arapaima_ab_1,Оранжево-коричневая кожа скручена узлом сухожилий; сбоку тянется белый обрывок.
+guide.appearance.dredge_sailfish_ab_1,Из-под бледного парусного плавника тянется тонкая кость рыла с жёлтым участком посередине.
+guide.appearance.dredge_giant_dragonfish_ab_1,Мятные челюсти сжимают серо-голубую сетку с белыми хлопьями в углах.
+guide.appearance.dredge_squid_ab_1,Из золотого ядра капсулы выступает короткий усик; два других ядра ещё тёмные.
+guide.appearance.dredge_mahi_mahi_ab_1,Два рога цвета слоновой кости сцеплены; изнутри выступает зелёная жилка.
+guide.appearance.dredge_anglerfish_ab_1,Два ряда длинных игольчатых зубов направлены внутрь и соединены с красно-коричневой осью.
+guide.appearance.dredge_mackerel_ab_1,Шарообразный синий глаз выступает из гнилой чешуи; янтарный зрачок смещён вбок.
+guide.appearance.dredge_flounder_ab_1,Чёрно-коричневое ядро икринки погружено в розовое желе; с края свисает прозрачная капля.
+guide.appearance.dredge_fiddler_crab_ab_1,Сине-зелёная смазка сочится из сустава и удерживает два ржавых обломка.
+guide.appearance.dredge_stargazer_ab_1,Один глаз встроен в углубление медного диска; четыре насечки направлены к зрачку.
+guide.appearance.dredge_cusk_eel_ab_1,Фиолетовый жир застыл в кривой свече с тёмным сухожильным фитилём.
+guide.appearance.dredge_sawfish_ab_1,Длинный ледяно-голубой шип образует фиолетовый крючок с бледным кончиком.
+guide.appearance.dredge_king_crab_ab_1,Три стально-серых крючковатых когтя образуют корону; внутреннее кольцо цепляется за наружное.
+guide.appearance.dredge_trilobite_ab_1,Из щели панциря трилобита выглядывает ржавый пузырь с двумя золотыми усиками на конце.
+guide.appearance.dredge_viperfish_ab_2,Из разорванной змеиной пасти тянется алая мягкая ткань; на свету она сокращается в короткую прядь.
+guide.appearance.dredge_glowing_octopus_ab_1,Восемь зубастых ртов сплетены в красно-коричневый барабан с отверстием для каната посередине.
+guide.appearance.dredge_lizardfish_ab_1,Оливковая передняя конечность согнута ступнёй; на кончиках пальцев видна полоска ила.
+guide.appearance.dredge_stonefish_ab_1,Отслоившиеся тёмно-зелёные чешуйки погружены в густую массу с восковыми краями.
+guide.appearance.dredge_tripod_spiderfish_ab_1,К золотисто-коричневой трубчатой пасти приделан тонкий ладонный плавник с пятью прямыми костями.
+guide.appearance.dredge_opabinia_ab_1,Розовые складки растягиваются и сжимаются; на обоих концах виднеются чёрные точки.
+guide.appearance.dredge_red_snapper_ab_1,Под чешуёй кровь кристаллизуется тёмно-красной солью с белой линией в центре.
+guide.appearance.dredge_black_grouper_ab_2,"Между двумя обугленными чешуйками висит угловатая зелёная дуга, напоминающая сломанный мост."
+guide.appearance.dredge_pale_skate_ab_1,Молочно-белый позвоночник пробил остатки кожи; последний сегмент заострён треугольником.
+guide.appearance.dredge_horseshoe_crab_ab_1,Из-под черепного панциря тянется короткий сегментированный хвост с серно-жёлтым огнём у основания.
+guide.appearance.dredge_coral_grouper_ab_1,Бледно-зелёная кожа разъедена тремя соединёнными отверстиями с почти белыми краями.
+guide.appearance.dredge_blue_crab_ab_1,"Два фиолетовых щупальца завязаны скользящим узлом; один конец усох, на другом появился росток."
+guide.appearance.dredge_black_grouper_ab_1,Каштановый клык изогнут вверх; его корень оброс толстой тёмно-красной плотью.
+guide.appearance.dredge_bronze_whaler_ab_1,Два красных сухожилия из акульего плавника образуют дугу; у корня расположен треугольный хрящ.
+guide.appearance.dredge_sunfish_ab_2,Три белых языка-глаза смотрят в разные стороны и соединяются с одной сине-зелёной мышцей.
+guide.appearance.dredge_nautilus_ab_1,В раковине зажата кость человеческой ладони с вытянутым большим пальцем.
+guide.appearance.dredge_grey_mullet_ab_1,Чёрно-синие плавниковые щупальца сплетены в короткую косу с тремя загнутыми назад концами.
+guide.appearance.dredge_dunkleosteus_ab_1,Под красной мышцей видна широкая лопатка с дугообразным следом укуса на боку.
+guide.appearance.dredge_blackfin_tuna_ab_1,Из синевато-зелёной верхней челюсти свисают стальные иглы разной длины с жёлтыми кончиками.
+guide.appearance.dredge_eagle_shark_ab_1,"Из красного мешка с жидкостью растут два сосуда-крючка, которые шевелятся даже вне тела."
+guide.appearance.dredge_goblin_shark_ab_1,"На серо-голубой коже растут пучки раздвоенных клыков, направленных в три стороны."
+guide.appearance.dredge_coelacanth_ab_1,Тяжёлые пластины цвета слоновой кости охватывают чёрный позвоночник; сверху две длинные дугообразные пластины-крыла.
+guide.appearance.dredge_swordfish_ab_1,Металлический шип проходит сквозь розовые сухожилия; у основания стёртый след надписи.
+guide.appearance.dredge_conger_eel_ab_1,Два фиолетовых кристалла имеют общее тёмное основание; при соприкосновении их концов остаётся серебряная точка.
+guide.appearance.dredge_blacktip_reef_shark_ab_1,Длинная серая челюсть тянется от губ до глотки; промежутки между зубами постепенно уменьшаются.
+guide.appearance.dredge_boreaspis_ab_1,"Тонкие белые рёбра образуют полумесяц, внутри которого висит слабое бирюзовое сияние."
+guide.appearance.dredge_sea_scorpion_ab_1,Чёрная густая жидкость прорвала жёлтый панцирь и застыла двумя блестящими комками смолы.
+guide.appearance.dredge_ghost_shark_ab_1,Розово-белые крыловидные плавники поднялись двумя парусами; между ними загнутая красная спина.
+guide.appearance.dredge_mackerel_ab_3,Три чёрных глаза встроены в медно-красную жаберную крышку и смотрят в разные стороны.
+guide.appearance.dredge_oceanic_perch_ab_1,"Два квадратных зуба сходятся как засов, оставляя красную щель."
+guide.appearance.dredge_giant_amphipod_ab_1,Восково-жёлтый паразит выползает между белыми половинами раковины; на срезе тонкие оранжевые нити.
+guide.appearance.dredge_icefish_ab_2,Молочно-голубая мясная масса осела мягким комком с твёрдой ледяной белой кромкой сверху.
+guide.appearance.dredge_giant_mud_crab_ab_1,Жёлтый язык выбрасывается между сточенными зубами; его конец свёрнут как хлыст.
+guide.appearance.dredge_vetulicolia_ab_1,"Два ряда широких коренных зубов вывернуты на толстых губах, как сцепленные жернова."
+guide.appearance.dredge_oarfish_ab_1,Высокий змеиный венец удерживает кровавый позвоночный стержень с бело-золотыми шипами по бокам.
+guide.appearance.dredge_moonfish_ab_1,Белые рёбра образуют неполную луну; в её разрыве висят две маленькие косточки.
+guide.appearance.dredge_sailfish_ab_2,Бледно-золотая верхняя челюсть изогнута обратно к тонкой костяной рукояти; внутри красная нить-червяк.
+guide.appearance.dredge_snake_mackerel_ab_2,Обугленная лента развёрнута как маленький флаг без угла; конец крошится серыми точками.
+guide.appearance.dredge_gar_ab_1,Три чёрно-серых плавниковых когтя сцеплены в обратном хвате; между ними виден ладонный сустав.
+guide.appearance.dredge_decorator_crab_ab_1,Оранжево-красные извилины наложены слоями; сзади лежит тёмно-коричневая изогнутая опора панциря.
+guide.appearance.dredge_barracuda_ab_1,На обеих сторонах фиолетовой кости следы собственных зубов; излом образует лезвие рубанка.
+guide.appearance.dredge_stonefish_ab_2,Два маленьких глаза прячутся в пустом рыбьем черепе; из нижней челюсти растут фиолетовые усики жильца.
+guide.appearance.dredge_stingray_ab_1,Чёрный кристалл вмурован в центр плоской лазурной треугольной плиты с белыми рёбрами по краям.
+guide.appearance.dredge_gar_ab_2,Два широких треснувших зуба сдавлены клином разросшимися розовыми дёснами.
+guide.appearance.dredge_tullimonstrum_ab_1,Два слоя зелёной глотки охватывают короткую трубку; внутри есть маленькое зубчатое кольцо.
+guide.appearance.dredge_abyssal_gar_ab_1,"Из раздвоенной талии выступают две чёрно-фиолетовые тонкие трубки, одна зеленоватая, другая красноватая."
+guide.appearance.dredge_hammerhead_shark_ab_1,Два огромных малиновых глаза соединены поперечной костью с короткими сухожилиями снизу.
+guide.appearance.dredge_wreckfish_ab_2,Серые каменные кости вдоль жабр сложены створкой с одной узкой дыхательной щелью.
+guide.appearance.dredge_xiphactinus_ab_1,"Фиолетовый панцирь двумя дугами охватывает почти чёрное ядро, оставив тёмную фиолетовую щель."
+guide.appearance.dredge_wreckfish_ab_1,На лопнувшей коже дрожат несколько сине-серых чешуек; трещины тёмно-зелёные.
+guide.appearance.dredge_scarlet_prawn_ab_1,Креветочные лапки свернулись в плотное зелёное кольцо с розово-белыми присосками внутри.
+guide.appearance.dredge_aurora_jellyfish_ab_1,Из-под малинового зонта расходятся два белых луча с маленькими шипами на концах.
+guide.appearance.dredge_rock_crab_ab_1,Два осколка раковины соединены каплей ярко-оранжевого клея с пузырьком внутри.
+guide.appearance.dredge_cod_ab_3,Три тресковые глотки входят в серебристый мундштук с тремя алыми точками снаружи.
+guide.appearance.dredge_frilled_shark_ab_1,Три сине-серых хвостовых сухожилия разной кривизны сходятся в толстом общем узле.
+guide.appearance.dredge_sea_cucumber_ab_1,Розовый кожаный мешок вывернут наизнанку; из отворота выходят две пустые мягкие трубки.
+guide.appearance.dredge_viperfish_ab_1,Длинный игольчатый зуб выступает из тёмно-зелёной губы; у основания кольцо старой чёрной плоти.
+guide.appearance.dredge_sollasina_ab_1,Пять жёлто-зелёных усов-копий смотрят в пять сторон; из чёрного центра выступают два глазных стебелька.
+guide.appearance.dredge_mackerel_ab_2,Три коричневые опухоли сдавлены в ком; тёмно-красная нить проходит сквозь кожу.
+guide.appearance.dredge_grey_mullet_ab_2,Медово-золотая капля висит на оранжевом лепестке пузыря с почти белым бликом сверху.
+guide.appearance.dredge_gulper_eel_ab_1,Красно-коричневая пасть сложена в два ряда пил; зубцы направлены к глотке.
+guide.appearance.dredge_barracuda_ab_2,Морозно-зелёные шестигранные костные трубки входят одна в другую; при растяжении виден тёмно-серый стержень.
+guide.appearance.dredge_cod_ab_1,Огромная бирюзовая радужка почти заполняет линзу; по краю остался лишь тонкий красный ободок.
+guide.appearance.dredge_cod_ab_2,Четыре белых острых зуба выступают из тёмной губы; между ними зажат серебряный рыбьий хвост.
+guide.appearance.dredge_icefish_ab_1,Непрозрачный белый лёд пробил серую чешую; скошенная плоскость образует светло-голубой клин.
+guide.appearance.dredge_squat_lobster_ab_1,Ржаво-красная мышечная перепонка туго натянута между двумя длинными чёрными отростками.
+guide.appearance.dredge_crab_ab_1,Сине-зелёный мозговой мешок на солнце раздувается двумя долями с золотой оболочкой у корня.
+guide.appearance.dredge_firefly_squid_ab_1,Оранжево-белая мантия раскрыта абажуром; снизу розовая волнистая кромка.
+guide.appearance.dredge_longfin_eel_ab_1,Два расходящихся пучка чёрных сухожилий тянут одну серебристо-белую линию шва.
+guide.appearance.dredge_sea_stars_ab_1,"Под багряным звёздным диском висит пучок серых щупалец, похожих на пальцы."
+guide.appearance.dredge_nipponites_ab_1,Язык раздвоен на конце; у основания его прижимает маленький тупой зуб.
+guide.appearance.dredge_tiger_mackerel_ab_2,Тонкий серо-зелёный ус свернулся в нить с небольшой петлёй на конце.
+guide.appearance.dredge_flounder_ab_2,Коричневая свисающая кожа усеяна отверстиями разного размера; снизу висит серая капля.
+guide.appearance.dredge_kerygmachela_ab_1,Из размягчённого кокона высунулась розово-фиолетовая пробная нить с кисточкой на конце.
+guide.appearance.dredge_lancetfish_ab_1,Серебристые парусные шипы загнуты внутрь; на вогнутой стороне отражается изображение.
+guide.appearance.dredge_catfish_ab_1,На внутренней стороне чёрного крючка выросло короткое кроваво-красное крыло.
+guide.appearance.dredge_eel_ab_2,В пустой грудной клетке вдоль рёбер выстроились золотые светящиеся насекомые.
+guide.appearance.dredge_paddlefish_ab_1,Плоский череп распластался как каменная наковальня с илисто-жёлтым налётом на длинной стороне.
+guide.appearance.dredge_red_snapper_ab_2,Жёсткая корка образовалась из выделений жевательной мышцы над глазами; по бокам розово-белые трещины.
+guide.appearance.dredge_devil_ray_ab_1,Чёрно-фиолетовый край крыла распался на тонкие полосы разной длины.
+guide.appearance.dredge_tiger_mackerel_ab_1,Обнажённые рёбра выступают с двух концов; в центре обмотан рулончик красной плоти.
+guide.appearance.dredge_sleeper_shark_ab_1,Бледно-фиолетовое рыло в форме челнока тянет за собой тёмно-красную нить сновидений.
+guide.appearance.dredge_snake_mackerel_ab_1,Чёрный хвост свернулся в воздушный канал; два острых зуба сжимают отверстие свистка.
+guide.appearance.dredge_fangtooth_ab_1,Огромная сине-чёрная пасть растягивает тонкую белую барабанную перепонку.
+guide.appearance.dredge_sergeant_fish_ab_1,"Золотая нить обвивается вокруг искривлённого позвоночника, образуя червячное колесо."
+guide.appearance.dredge_moonfish_ab_2,Известково-серый клюв покрыт перекрёстными насечками; его кончик чёрный.
+guide.appearance.dredge_rattail_ab_1,Молочно-жёлтая жирная паста охватывает грязно-белый свёрнутый хвост.
+guide.appearance.dredge_spider_crab_ab_1,От чёрного шарового сустава вниз свисают две жёсткие длинные ноги.
+guide.appearance.dredge_squid_ab_2,Жёлтые коренные зубы зажимают свёрнутый красный язык.
+guide.appearance.dredge_blackmouth_salmon_ab_1,"Маслянисто-чёрные мышечные пучки усохли, но их оборванные концы всё ещё дёргаются."
+guide.appearance.dredge_snailfish_ab_2,На конце тонкой розовой кровяной нити висит белый зуб; при натяжении нить замыкается.
+guide.appearance.dredge_char_ab_1,В центре обугленной оболочки выгорело маленькое оранжево-белое отверстие.
+guide.appearance.dredge_sunfish_ab_1,Чёрные чешуйки сами отслаиваются; под пластиной сияют золото-красные трещины.
+guide.appearance.dredge_barreleye_ab_1,В фиолетово-чёрном зрачке два тонких красное и зелёное кольца вращаются в противоположных направлениях.
+guide.appearance.dredge_snailfish_ab_1,Светло-серый каменный сегмент запечатал бледно-жёлтый кончик плавника.
+guide.appearance.dredge_sea_slug_ab_1,Зелёная кожа вывернулась второй пастью; под складкой скрыт ряд фальшивых зубов.
+guide.appearance.dredge_volcano_snail_ab_1,Три золотисто-коричневых усохших пальца выступают из слизистой; суставы ещё вращаются.
+guide.appearance.dredge_icefish_ab_3,"Бледно-голубые звёздочки нанизаны на тонкую нить, зацепленную обоими концами за плавники."
+guide.appearance.dredge_toothfish_ab_1,В жёлто-зелёном шарообразном пузыре плавает чёрная тень; снизу тянется сосуд.
+guide.appearance.dredge_wolffish_ab_1,Стально-синие челюсти соединены костным шарниром; передние зубы образуют решётку.
+guide.appearance.dredge_black_sea_bass_ab_1,Под мутно-жёлтым полушарием проступают маленькие силуэты добычи.
+guide.appearance.dredge_stoplight_loosejaw_ab_1,К паутинообразной тонкой коже прилипли два белых панциря насекомых.
+guide.appearance.dredge_sturgeon_ab_1,"Длинный прозрачный позвоночник сложен направляющей, на конце которой осталось несколько бирюзовых рёбер."
+guide.appearance.dredge_crown_of_thorns_ab_1,Красная глотка с радиальным венцом белых зубов и одной чёрной точкой в центре.
+guide.appearance.dredge_tilapia_mut_1,Фиолетовая боковая линия проходит через серебристо-серую тонкую кожу; на изгибе три точки люминесценции.
+guide.appearance.dredge_tilapia_mut_2,Две нижние челюсти сцеплены на одной плечевой кости; нажатие одной открывает другую.
+guide.appearance.dredge_tilapia_mut_3,Мелкие золотисто-зелёные глаза размещены на разной высоте; средний ряд одновременно поворачивается.
+guide.appearance.dredge_eel_mut_1,Серые твёрдые наросты образуют грубый напильник; один конец обёрнут скользкой чёрной кожей.
+guide.appearance.dredge_eel_mut_2,Фиолетовая нижняя челюсть вытянулась в гибкую зубчатую цепь; густой ряд зубов доходит за жабры.
+guide.appearance.dredge_eel_mut_3,Длинные мертвенно-белые шипы проросли через чёрно-синий череп и образовали полую костяную корону.
+
+lb.board.sales,Продажа рыбы
+lb.board.bestSale,Рекорд продажи
+lb.fish,Рыба · Качество · Длина
+lb.rareFish,Улов · Качество · Длина
+lb.singleFish,Рыба · Качество · Длина · Вес
+lb.catchCount,Всего рыб
+lb.deal,Цена продажи
+info.meatRate,Выход мяса: 
+lb.board.sacrifice,Подношения
+lb.board.chests,Клады глубин
+lb.boxCount,Открыто сундуков

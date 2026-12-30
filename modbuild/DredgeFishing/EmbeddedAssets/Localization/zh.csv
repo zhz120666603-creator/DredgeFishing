@@ -1,0 +1,2287 @@
+# 深空暗涌 (DredgeFishing) 简体中文词条,
+# 格式：key,value  （# 开头为注释；值里的 \n 表示换行；需要保留首尾空格的值请用双引号包住）
+common.locked,？？？
+# ---- 模组列表简介（游戏原样显示 manifest.Description，运行时按当前语言替换）----,
+mod.name,深空暗涌
+manifest.desc,夜间前往银河钓场，收集鱼种、养殖畸变鱼、探索潮汐收藏室。用畸变素材制作造物或旧日封箱，完成收藏家的订单。
+# ---- 品级（0..7）----,
+grade.0,普通
+grade.1,良好
+grade.2,精良
+grade.3,珍稀
+grade.4,稀有
+grade.5,棱彩
+grade.6,传说
+grade.7,畸变
+# ---- 鱼描述（悬停面板）----,
+active.short.day,白昼
+active.short.night,黑夜
+active.short.both,昼夜
+active.short.unknown,未知
+info.grade,品质：
+info.size,体长：
+info.active,活动时段：
+info.yield.label,宰杀掉落：
+info.yield.value,可掉落 {0}
+info.yield.part,{0} 块{1}
+# ---- 鱼卵 / 孵化 ----,
+roe.name.roe,{0}鱼卵
+roe.name.fry,{0}幼体
+roe.desc,胎生鱼的幼体：不能直接使用。放进养殖水箱或科技鱼箱里喂养，约 2～3 晚后就会长成成鱼。
+hatch.fail,孵化失败：鱼没有出现……
+hatch.bagFull,背包空间不足，无法孵化（请先腾出格子）
+hatch.aberrant,★ 出金！孵化出畸变鱼：{0} ★
+hatch.ok,孵化出了：{0}
+# ---- 银河钓场 ----,
+location.title,银河钓场
+gf.castButton,抛竿钓鱼（消耗 {0} 信用点）
+gf.empty,这次什么也没钓到……
+gf.escaped,鱼跑掉了……
+gf.bagFull,背包已满，钓到的鱼没能带走……
+gf.caught,钓到了：{0}
+gf.remaining,今日剩余钓鱼次数：{0} / {1}
+gf.noFish,当前地点已经没鱼了
+gf.noCredit,信用点不足（抛竿需要 {0} 信用点）
+gf.credit,信用点：{0}
+gf.tools,鱼竿 Lv.{0}（大体型 +{1}%）    鱼箱 Lv.{2}（稀有/畸变 +{3}%）
+# ---- 工具 / 鱼货收购商 ----,
+tool.name.dredge_rod,钓鱼竿
+tool.name.dredge_basket,科技鱼箱
+tool.maxLevel,{0} 已达到最高等级
+tool.upgraded,{0} 升级到 Lv.{1}（{2}）
+tool.effect.big,大体型鱼概率 +{0}%
+tool.effect.rare,稀有/畸变鱼概率 +{0}%
+tool.effect.capacity,内部空间 {0}×{0}
+tool.global,全局生效，可不用带出店铺。
+tool.upgradeHint,将<color=#FFD27A>{0}</color>拖到工具上即可升级（每级消耗 1 个）。
+tool.tankPanel,水箱
+tool.tank.nestable,可从套装取出，放入其它背包或储藏箱收纳。
+tool.name.dredge_angler_kit,钓鱼佬套装
+kit.desc,退休的水产养殖户年轻时背过的旧行囊：褪色的帆布背包上绑着一根盘出包浆的木钓竿，侧袋里塞着泛着青蓝微光的科技鱼箱。它装过鱼获、干粮和一整宿的海风，如今夜里背起来就能出门，帮你收拢一路捡来的零碎。
+kit.slotPanel,专属槽位
+kit.slotRod,钓鱼竿位
+kit.slotBasket,科技鱼箱位
+kit.storage,储藏空间
+mat.scrap_metal,废金属
+mat.metal_ingot,金属锭
+mat.cotton,韧棉织物
+npc.buyer,鱼货与材料收购商
+npc.farmerOffer,退休水产养殖户带来了一件货物：{0}
+npc.buyerArrived,鱼货与材料收购商到了：他收购鱼货、材料和空的海底宝箱，把想卖的货放到柜台后的货架上即可。
+npc.buyerLine1,我是鱼货与材料收购商，每周二上门。鱼、虾、蟹、贝和各种材料我都收——我只收货，不卖货。
+npc.buyerLine2,想出手什么由你决定：把鱼货或材料放到柜台后的货架上就行。不过我先说好，身上带的钱不多，一次收不了太贵的货。
+npc.buyerLine3,对了，我还特别喜欢海底宝箱——把箱子打开清空后，空箱子本身我也收，按箱子品质给你算钱。
+npc.typeFish,鱼货
+npc.typeChest,宝箱
+# ---- 特色肉 ----,
+meat.compose,{0}{1}
+meat.size.small,小
+meat.size.tiny,极小
+meat.crab.name,蟹肉
+meat.crab.desc,从海蟹身上卸下的新鲜蟹肉，肉质紧实。
+meat.urchin.name,海胆肉
+meat.urchin.desc,海星/海胆类的可食用部分，鲜甜醇厚。
+meat.squid.name,鱿鱼肉
+meat.squid.desc,鱿鱼肉，口感弹嫩。
+meat.shrimp.name,虾肉
+meat.shrimp.desc,去壳的鲜虾肉。
+meat.snail.name,螺肉
+meat.snail.desc,螺类的可食用肉，带着海水的咸鲜。
+meat.fillet.large,大鱼片
+meat.fillet.normal,鱼肉片
+meat.fillet.small,小鱼片
+meat.fillet.tiny,极小鱼片
+meat.fillet.eel,鳗鱼片
+meat.fillet.eelSmall,小鳗鱼片
+meat.scrap,鱼边角料
+meat.fish,鱼肉
+# ---- 钓获展示界面 ----,
+showcase.badge.new,新发现
+showcase.badge.found,已发现
+showcase.price,标价
+showcase.chance,掉落概率
+showcase.confirm,确 定
+# ---- 暗涌图鉴 ----,
+codex.name,暗涌图鉴
+codex.desc,银河钓场的鱼类图鉴：记录已捕获的鱼、畸变变种与历史最大体长。点击翻阅。
+codex.catches,捕获次数
+codex.value,基础价值
+codex.credits,信用点
+codex.record,历史最大记录
+codex.noRecord,暂无记录
+codex.aberrationLabel,畸 变 品 种
+codex.noAberration,— 无畸变品种 —
+codex.active.day,白昼活跃
+codex.active.night,黑夜活跃
+codex.active.both,昼夜活跃
+# ---- 科技鱼箱界面 ----,
+chest.wood.name,木质海底宝箱
+chest.wood.desc,海水泡得发白的老木箱，铜锁扣依旧结实。需要「深海金钥」开启。
+chest.wood.flavor,不知是哪艘沉船遗落的旧物，箱缝里还卡着细沙。
+chest.stone.name,石质海底宝箱
+chest.stone.desc,整块礁石凿成的宝箱，表面爬满海藻。需要「深海金钥」开启。
+chest.stone.flavor,在暗礁深处不知沉睡了多少年。
+chest.silver.name,银质海底宝箱
+chest.silver.desc,银白钢骨铸成的宝箱，铆钉与锁扣泛着月华般的冷光。需要「深海金钥」开启。
+chest.silver.flavor,沉船货舱里的银库，岁月只留下斑驳锈迹与藤壶。
+chest.gold.name,鎏金海底宝箱
+chest.gold.desc,通体鎏金的华贵宝箱，沉入海底依然流光溢彩。需要「深海金钥」开启。
+chest.gold.flavor,传说旧日的深海贵族把最珍贵的收藏锁在了这里。
+chest.key.name,深海金钥
+chest.key.desc,沉甸甸的金色钥匙，柄上雕着海浪纹。可以开启任何一只海底宝箱。
+chest.key.flavor,钥匙齿上还挂着一点海盐结晶。
+chest.reveal.opening,开箱中
+chest.reveal.item,第 {0} / {1} 件
+chest.reveal.next,下一件
+chest.reveal.finish,查看收获
+chest.reveal.showall,全部展示
+chest.reveal.summary,开箱完成
+chest.reveal.total,总价值
+chest.reveal.credits,信用点
+chest.reveal.done,确定
+chest.reveal.got,获 得
+chest.reveal.watermark,深 海 秘 藏
+# ---- special treasures (v3.6) ----,
+treasure.bonus,展示在展示柜中：店铺吸引力 +{0}
+treasure.pearl.name,深渊明珠
+treasure.pearl.desc,放入潮汐收藏室的固定展位可激活：大体型鱼概率 +4%。也可以出售，或在展示柜中提升店铺吸引力。
+treasure.pearl.flavor,珠子内侧刻着一行细小的编号：ZHS-0714。中华船舶的深海打捞部把这些明珠当成压舱配重，整箱倒进了空间站外的裂隙。有人说，那一夜附近的水域无端变暖了。
+treasure.shell.name,人鱼贝
+treasure.shell.desc,放入潮汐收藏室的固定展位可激活：店铺展示吸引力合计 +10%。也可以出售，或在展示柜中提升店铺吸引力。
+treasure.shell.flavor,据说把它的珍珠层磨成粉，能让「芬太」多出一层化不开的光泽。上层区的贵妇悄悄这么做——而点火实验室公布的「芬太」配方里，从来没有这一味。
+treasure.compass.name,沉船罗盘
+treasure.compass.desc,放入潮汐收藏室的固定展位可激活：宝箱与金钥掉率 +20%；宝箱单件有 3% 概率从 250+ 价值档抽出。也可以出售，或在展示柜中提升店铺吸引力。
+treasure.compass.flavor,共和国海军征用部的回收清单上，第七行写着：「罗盘一枚，指针不指北。请勿靠近指针所指之物。」清单上的十三个编号，如今只剩它下落不明。
+treasure.bell.name,幽灵船钟
+treasure.bell.desc,放入潮汐收藏室的固定展位可激活：每日首竿免费，且当日首竿不会钓到杂物。也可以出售，或在展示柜中提升店铺吸引力。
+treasure.bell.flavor,那艘被从登记册上抹去的运输船，船钟却留了下来。打捞队说，把它挂在船舷边，凌晨三点整会自己响一声——不多，不少。
+treasure.lantern.name,幽灵提灯
+treasure.lantern.desc,放入潮汐收藏室的固定展位可激活：新钓获的鱼有 12% 概率品级 +1。也可以出售，或在展示柜中提升店铺吸引力。
+treasure.lantern.flavor,配给站的夜运工靠它搬运「幽灵水」。后来整艘运输船被人从登记册上抹去，官方说它从未存在。只有这盏灯，到现在还亮着。
+treasure.pipe.name,守夜人的烟斗
+treasure.pipe.desc,放入潮汐收藏室的固定展位可激活：大体型判定与稀有/畸变判定各 +3 百分点。也可以出售，或在展示柜中提升店铺吸引力。
+treasure.pipe.flavor,旧灯塔最后一任守夜人的烟斗。斗钵底刻着「留给下一个值夜的人」——可灯塔早在十七年前就熄了，烟斗里却还有半截没抽完的烟丝。
+treasure.helmet.name,深海潜水盔
+treasure.helmet.desc,放入潮汐收藏室的固定展位可激活：每次抛竿费用 -2 信用点。也可以出售，或在展示柜中提升店铺吸引力。
+treasure.helmet.flavor,中华船舶深海打捞部 13 号潜水盔。内衬用潜水刀刻着一行小字：「别再往下捞了」。第 13 号潜水员的名字，被人用焊枪抹掉了。
+treasure.conch.name,海妖螺号
+treasure.conch.desc,放入潮汐收藏室的固定展位可激活：鱼卵孵出畸变的概率 +2 百分点；畸变鱼售价 +5%。也可以出售，或在展示柜中提升店铺吸引力。
+treasure.conch.flavor,中华船舶照着它的腔体，一比一复刻了声呐罩。三个月后，哨兵级巡逻艇全部返厂。船员说声呐里有人在唱歌——官方档案里，这是首例「哨兵崩溃综合征」。
+treasure.emblem.name,王尔德车标
+treasure.emblem.desc,放入潮汐收藏室的固定展位可激活：新钓获的鱼售价 +5%。也可以出售，或在展示柜中提升店铺吸引力。
+treasure.emblem.flavor,王尔德载具早年浮空车的镀铬车标，背面刻着底盘编号 WR-0017。十七年前「深空暗涌」事故的证物清单里，这辆车被注明「从未出厂」。如今它就停在你店铺对面，三天没动过。
+treasure.cylinders.name,双联供气瓶
+treasure.cylinders.desc,放入潮汐收藏室的固定展位可激活：每次抛竿有 20% 概率免收信用点。也可以出售，或在展示柜中提升店铺吸引力。
+treasure.cylinders.flavor,中华船舶深海打捞部的双联供气瓶。左瓶刻着「13」，右瓶却没有任何编号。两只压力表一只早已归零，另一只至今仍是满的——没人敢拧开它。
+treasure.crown.name,深渊王冠
+treasure.crown.desc,放入潮汐收藏室的固定展位可激活：新钓获的鱼品级最低为「精良」。也可以出售，或在展示柜中提升店铺吸引力。
+treasure.crown.flavor,十七年前「深空暗涌」事故报告的证物清单上，它排在第 0 号。报告被改写之后，它就消失了。如今它摆在你的展示柜里，街对面那辆黑色的浮空车，已经三天没动过。
+treasure.recorder.name,深空暗涌黑匣
+treasure.recorder.desc,放入潮汐收藏室的固定展位可激活：钓到杂物时有 50% 概率改判为正常鱼获。也可以出售，或在展示柜中提升店铺吸引力。
+treasure.recorder.flavor,「深空暗涌」事故打捞出的航行记录仪。十七秒录音里只有海水声，最后一声是有人轻轻哼着「芬太」广告曲。点火实验室坚称，这款记录仪从未装在那艘船上。
+treasure.cross.name,沉没礼拜堂十字架
+treasure.cross.desc,放入潮汐收藏室的固定展位可激活：开箱额外 +1 件奖励，且每箱至少有一件精良（价值 ≥60）。也可以出售，或在展示柜中提升店铺吸引力。
+treasure.cross.flavor,旧港那座被填海淹掉的礼拜堂，如今只剩这尊珊瑚十字架。背面铭牌刻着「王尔德载具 敬献」——可那一年，王尔德还在造马车。
+# ---- 潮汐收藏室 (Tidal Collection Room) ----,
+room.title,潮汐收藏室
+room.back,返回当铺
+room.status,藏品 {0}/13 · 鱼缸 {1}/{2}
+room.entryTitle,潮汐收藏室
+room.entryHint,点击进入 · 长按拖动
+room.entryTipTitle,潮汐收藏室入口
+room.entryTip,墙上这条金枪鱼就是入口：点击进入，按住拖动可换位置（右键拖动也可以）
+room.tankName,中央生态鱼缸
+room.tankHint,已放入 {0}/{1} 条鱼 · 点击管理鱼缸
+room.tankTitle,中央生态鱼缸 · {0}/{1}
+room.tabAdd,放入鱼（{0}）
+room.tabTank,缸内鱼（{0}/{1}）
+room.noBagFish,背包里没有可以放入的活鱼
+room.noTankFish,鱼缸里还没有鱼
+room.btnAdd,放入
+room.btnTake,收回
+room.prevPage,上一页
+room.nextPage,下一页
+room.page,第 {0} / {1} 页
+room.placeHint,点击放入收藏室
+room.retrieveHint,点击收回背包
+room.valueShort,价值 {0}
+room.toast.placed,已放入：{0}（{1}）
+room.toast.retrieved,已收回：{0}
+room.toast.bagFull,背包已满，无法收回
+room.toast.fishAdded,已放入鱼缸：{0}
+room.toast.fishTaken,已收回：{0}
+room.toast.tankFull,鱼缸已满（最多 {0} 条）
+room.bellFree,幽灵船钟轻轻响了一声：今日首竿免费
+room.effect.pearl,大体型鱼概率 +4%
+room.effect.shell,店铺展示吸引力合计 +10%
+room.effect.compass,宝箱与金钥掉率 +20%；宝箱单件有 3% 概率从 250+ 价值档抽出
+room.effect.bell,每日首竿免费，且当日首竿不会钓到杂物
+room.effect.lantern,新钓获的鱼有 12% 概率品级 +1
+room.effect.pipe,大体型判定与稀有/畸变判定各 +3 百分点
+room.effect.helmet,每次抛竿费用 -2 信用点
+room.effect.conch,鱼卵孵出畸变的概率 +2 百分点；畸变鱼售价 +5%
+room.effect.emblem,新钓获的鱼售价 +5%
+room.effect.cylinders,每次抛竿有 20% 概率免收信用点
+room.effect.crown,新钓获的鱼品级最低为「精良」
+room.effect.recorder,钓到杂物时有 50% 概率改判为正常鱼获
+room.effect.cross,开箱额外 +1 件奖励，且每箱至少有一件精良（价值 ≥60）
+altar.name,石祭坛
+altar.desc,克苏鲁风格的石祭坛，只能通过钓鱼极低概率获得。放入鱼并献祭可累积献祭值换取深海赐福；被献祭的鱼会化为鱼骨头。
+altar.acc,累计献祭值：{0}/{1}
+altar.chance,钓鱼极低概率钓获
+altar.title,石祭坛 · 深海献祭
+altar.gridHint,点击空格子放入鱼 · 点击已放入的鱼可取回
+altar.barLabel,献祭进度
+altar.points,累计献祭值 {0}/{1}
+altar.total,历史总献祭值 {0}
+altar.blessTitle,当前赐福
+altar.blessingNone,尚无赐福
+altar.blessingReady,进度已满，点击「求取赐福」领取随机赐福
+altar.blessingNeed,进度满 {0} 点可求取一次随机赐福
+altar.blessingLeft,剩余次数：{0}
+altar.blessMore,另有 {0} 项赐福生效中
+altar.addFish,放入鱼
+altar.sacrifice,献祭
+altar.claim,求取赐福
+altar.close,返回
+altar.pickTitle,选择要献祭的鱼
+altar.pickHint,可一次选中多条鱼，点击「确定放入」后才会摆上祭坛
+altar.pickEmpty,没有可献祭的鱼
+altar.pickMeta,{0} · 价值 {1} · 献祭值 +{2}
+altar.tipValue,献祭值 +{0}
+altar.btnAdd,放入
+altar.page,第 {0} / {1} 页
+altar.prev,上一页
+altar.next,下一页
+altar.toast.added,已放入：{0}
+altar.toast.sacrificed,献祭 {0} 条鱼，获得 {1} 点献祭值
+altar.toast.note,并从灰烬中拾得 {0} 张纸条
+altar.toast.claimed,获得赐福：{0}
+altar.toast.notEnough,献祭值尚未攒满
+altar.toast.noStaged,请先放入要献祭的鱼
+altar.toast.full,祭坛格子已满
+altar.freeCast,祭坛赐福：本次抛竿免费
+altar.bless.1.name,潮汐恩赐 · 精良
+altar.bless.1.desc,下一次鱼汛期间钓到的第一条鱼品级至少为精良。
+altar.bless.2.name,潮汐恩赐 · 稀有
+altar.bless.2.desc,下一次鱼汛期间钓到的第一条鱼品级至少为稀有。
+altar.bless.3.name,深海豁免
+altar.bless.3.desc,接下来 3 次抛竿免收信用点。
+altar.bless.4.name,巨物之约
+altar.bless.4.desc,下一次钓获必为大体型鱼。
+altar.bless.5.name,深渊躁动
+altar.bless.5.desc,接下来 3 次钓获的稀有与畸变概率提高。
+altar.bless.6.name,静潮祷告
+altar.bless.6.desc,接下来 3 次钓获的稀有与畸变概率降低。
+altar.bless.7.name,升华之触
+altar.bless.7.desc,下一次钓获的品级 +1。
+fishbones.name,鱼骨头
+fishbones.desc,献祭后剩下的鱼骨。把它拖到另一根鱼骨上可以堆成小堆，继续拖鱼骨头上去可堆成中堆和大堆。
+note.name,残页·{0}
+note.desc,一张浸湿的残破纸条，上面的字迹似乎能拼进《暗涌图鉴》的最后一页。把它拖到图鉴上试试。
+note.drop,从鱼腹中掉出了一张残页！
+note.absorbed,残页已拼入图鉴（{0}/{1}）
+note.0.text,「第十七次夜班。潮汐表上没有今晚这一潮，海却已经漫到四楼窗台。楼下没有水，只有影子在往上走。」
+note.1.text,「观测所的钟慢了十一分钟。我把指针拨回整点的那一刻，整座楼的水管同时轻轻吸了一口气。」
+note.2.text,「所长说这只是『海雾应激』，第二天就搬去了顶层。搬家公司只抬走了他的椅子，没抬走他。」
+note.3.text,「通风管道里塞着半张旧值夜表：『第七次涨潮后，不要应答敲门声——尤其当敲门声来自柜子里。』」
+note.4.text,「后半夜两点四十，值班室的鱼缸自己亮了。缸里那条鱼背对着我，用尾巴指了指窗外。可窗外是底楼。」
+note.5.text,「我把观测记录交上去。三小时后报告原样退回，批注只有一行字：『观测所从未设过夜班。』」
+note.6.text,「所以我把这本夜班日志撕成七片，藏进不同人的书架。要是你把它拼了回来——半夜别开灯，去看看你当铺墙上那条鱼，它的尾巴是不是正指着海。」
+codex.trail.page,残页拼合
+codex.trail.title,《深空暗涌》残页拼合
+codex.trail.hint,残页 {0}/{1} · 把纸条拖到《暗涌图鉴》上即可拼合
+tide.kind.0,微潮
+tide.kind.1,大潮
+tide.kind.2,深渊潮
+tide.news.title,银河钓场 · 潮汐预报
+tide.news.now,鱼汛今夜降临：{0}与{1}将成群出现（{2}）。今晚它们的出现率、品级与稀有畸变概率都会提升。
+tide.news.second,鱼汛今夜继续：{0}与{1}仍在鱼汛中（{2}），今晚是最后的机会。
+tide.news.lull,今日风平浪静。
+spirit.appear,卷帘门落下后，收藏室的鱼缸里似乎泛起了微弱的灵光……
+spirit.clickHint,灵鱼 · 点击收集
+spirit.collected,灵鱼化作微光钻入鱼缸，2 天后将为一条鱼带来恩赐
+spirit.status,灵光剩余 {0} 天
+spirit.enchantDone,灵光消散：{0} 获得了「{1}」的附魔！
+spirit.boost.1,品质提升
+spirit.boost.2,体重增加
+spirit.boost.3,体长增加
+spirit.boost.4,价值提升
+spirit.enchantTag,灵光附魔
+codex.spirit.title,灵鱼
+codex.spirit.tag,夜 间 · 深 海 来 客
+codex.spirit.desc,卷帘门落下的夜里，收藏室的鱼缸中偶尔会亮起幽蓝灵光。它提着一盏小灯，从裂隙游来，只为把被潮水带走的那点光还回去。
+codex.spirit.condLabel,出现条件
+codex.spirit.cond,卷帘门落下 + 幽灵提灯入位
+codex.spirit.durLabel,灵光持续
+codex.spirit.dur,2 天
+codex.spirit.effect,收集后点亮鱼缸 2 天：到期随机为缸内一条稀有及以下的鱼附魔，提升品质、体重、体长或价值之一。
+codex.spirit.caught,捕获次数：{0}
+room.info.size,体长：{0} cm（图鉴 {1}–{2} cm）
+room.info.weight,体重：{0} 克
+room.info.value,价值：{0}
+room.info.enchant,灵光附魔：{0}
+# ---- v3.11.40 鱼缸喂食生态 ----,
+room.feed.btn,喂食
+room.feed.done,撒下了一把鱼食～
+room.feed.empty,鱼缸里还没有鱼
+room.feed.full,鱼儿们今天都吃饱了（每条鱼每天最多吃 2 次）
+room.info.feed,今日喂食：{0}/{1}
+# ---- v3.11.41 鱼骨头堆合成 ----,
+fishbones.small.name,小堆鱼骨
+fishbones.small.desc,两根鱼骨头打底，随手一摞就垒出了一座小山丘（已有 {0}/5 根）。再添 3 根能堆成中堆。老渔民说，骨堆垒得越高，说明那条鱼当年越大——至于鱼肉去了哪儿，最好别问。
+fishbones.medium.name,中堆鱼骨
+fishbones.medium.desc,攒够五根鱼骨头，就能叠成一座像样的小山（已有 {0}/9 根）。再压上 4 根就成大堆。隔壁掌柜教的：骨头要趁热垒，账要趁早算——反正鱼是回不来了。
+fishbones.big.name,大堆鱼骨
+fishbones.big.desc,九根鱼骨头垒成的骨山，连祭坛看了都要夸一句手稳，卖相已经比店里不少观叶植物体面。最上头那根按得最稳——它大概是认命了。
+room.info.grow,体型成长：+{0}%
+# ---- v3.11.44 受精鱼卵 / 未受精鱼卵 ----,
+roe.name.fert,{0}受精鱼卵
+roe.name.unfert,{0}未受精鱼卵
+roe.fert.desc,已受精的鱼卵：不能直接使用。放进养殖水箱或科技鱼箱里慢慢养，约 2 晚后孵出鱼苗，再过约 2 晚长成成鱼；长成时出畸变鱼的概率更高（×1.5）。
+roe.unfert.desc,未受精鱼卵：不能直接使用。放进养殖水箱或科技鱼箱里慢慢养，约 2 晚后孵出鱼苗，再过约 2 晚长成成鱼；和同种喂饱的雄鱼同缸过夜会受精。
+roe.name.fryling,{0}鱼苗
+roe.fry.desc,幼年鱼苗：不能直接使用。放进养殖水箱或科技鱼箱里喂养，约 2 晚后就会长成成鱼。
+# ---- v3.11.49 科技鱼箱养殖玩法 / 领地鱼群 ----,
+info.tankFeed,鱼箱喂养：
+info.tankFeed.value,今日 {0}/{1} · 累计 {2} 次
+info.tankGrade,品阶进度：
+info.tankGrade.value,{0}/{1}（满后可能进阶为 {2}）
+# ---- v3.11.51 钓鱼草料海草 / 科技鱼箱提示更新 ----,
+seaweed.name,海草
+seaweed.name.small,小海草
+seaweed.desc,从海底暗流里扯下的一丛宽叶海草，叶缘挂着盐粒，根须里还缠着细沙。潮水退去后仍带着清冽的腥咸；草食性的鱼会把它当成一顿难得的青饲料。
+seaweed.desc.small,一段柔韧的窄叶海草，常在抛竿时缠上鱼钩被带出水面。凑近能闻到潮湿的海藻气息，草食性的鱼喜欢一口口啃食这种带着咸味的水草。
+room.toast.saved,已自动存档
+# ---- fish names & descriptions (v3.11.57: fish.<Id>.name / fish.<Id>.desc, exposed for Localization/*.csv + ModHelper.GetLocalized) ----
+fish.dredge_sea_scorpion.name,海蝎
+fish.dredge_sea_scorpion.desc,这种巨蝎能够将毒素注入猎物体内，是一种可怕的海底掠食者。
+fish.dredge_coral_grouper.name,珊瑚石斑鱼
+fish.dredge_coral_grouper.desc,这种大鱼经常在离岸礁石上盘旋，伏击那些敢离开珊瑚保护的小鱼。
+fish.dredge_anchovy_ab_1.name,鳀鱼王
+fish.dredge_anchovy_ab_1.desc,...而它们的数量将会增长。
+fish.dredge_searobin_ab_1.name,骨化红娘鱼
+fish.dredge_searobin_ab_1.desc,这种深海鱼小小的身体包裹在厚实的骨头里，上颚像镰刀一样在空中挥舞。
+fish.dredge_colossal_squid.name,大王鱿
+fish.dredge_colossal_squid.desc,这些巨型鱿鱼凭借带倒钩的长腕和触手便可与深海中的庞然大物缠斗不休。
+fish.dredge_black_grouper.name,黑鲉
+fish.dredge_black_grouper.desc,一种短小粗壮的鱼，身上有黑色斑点。在夜间黑暗的水域中可以完美伪装。
+fish.dredge_colossal_squid_ab_1.name,冰霜触手怪
+fish.dredge_colossal_squid_ab_1.desc,冰冷的触手向上延伸，所及之处会在顷刻间结上一层刺骨的霜花。
+fish.dredge_firefly_squid.name,萤火鱿
+fish.dredge_firefly_squid.desc,这种小小的会发光的鱿鱼大部分时间都在深海生活，只有生命快要结束时才会上升到海面。
+fish.dredge_xiphactinus.name,剑射鱼
+fish.dredge_xiphactinus.desc,这种史前掠食者外形酷似长了獠牙的巨型大海鲢，据说能吃下与人类体型相当的猎物。
+fish.dredge_goliath_tigerfish_ab_1.name,蛮勇之綮
+fish.dredge_goliath_tigerfish_ab_1.desc,游荡于沼泽中的恶灵。犄角生长，弯曲，前突。坚硬的头颅能撞碎任何阻碍。
+fish.dredge_tarpon_ab_1.name,起泡大海鲢
+fish.dredge_tarpon_ab_1.desc,鳞片被一块块鼓起的鱼肉撑起来。在浅水区域独居，喜好阳光。
+fish.dredge_kerygmachela.name,宣扬爪虫
+fish.dredge_kerygmachela.desc,每只醒目的爪子根部都长着狭长的眼睛。它的口器较小，只能捕食小型猎物。
+fish.dredge_giant_amphipod.name,巨型端足目
+fish.dredge_giant_amphipod.desc,这种甲壳动物长年以海底的动物尸体为食，体型非常庞大。
+fish.dredge_osteostracan_ab_1.name,重装骨甲鱼
+fish.dredge_osteostracan_ab_1.desc,某种更为坚硬的物质凸起，刺破了骨质的外壳。长有角的头冠遮蔽着空洞的眼眶。
+fish.dredge_deep_form_ab_1.name,深渊之形
+fish.dredge_deep_form_ab_1.desc,深海把不该存在的东西拼在了一起。它的鳞片像沉默的墓碑，鳍膜间透出幽微的红光。
+fish.dredge_giant_mud_crab.name,巨泥蟹
+fish.dredge_giant_mud_crab.desc,这些螃蟹同类相残，会一口吞下脱壳期之后带有软壳的兄弟。
+fish.dredge_spiny_lobster_ab_1.name,蛮横龙虾
+fish.dredge_spiny_lobster_ab_1.desc,荧光紫色触须在干燥的空气中卷缩起来。甲壳内的紫色体液囊开始流失体液。
+fish.dredge_eel_ab_1.name,刺鳗
+fish.dredge_eel_ab_1.desc,脊柱以尖锐的角度和扭曲的弧度弯曲着。为了报仇，一排牙都弯了。
+fish.dredge_arapaima_ab_1.name,裂骨舌鱼
+fish.dredge_arapaima_ab_1.desc,革化皮肤上的鱼鳞被生生扯下。双眼因肌肉结节的剧痛而发白。骨骼要么错位，要么畸形。
+fish.dredge_sailfish_ab_1.name,土色旗鱼
+fish.dredge_sailfish_ab_1.desc,这种鱼通常光滑发亮，现在鳞片上满是病态的苍白，浑浊的眼睛掩饰着身体内部的疾病。
+fish.dredge_giant_dragonfish_ab_1.name,缥缈蛟鱼
+fish.dredge_giant_dragonfish_ab_1.desc,一种天方夜谭般的传说生物，栖息于暗无天日的深海。它在淤泥与海雪中爬行，吞食着天空的残渣。
+fish.dredge_squid_ab_1.name,抱卵鱿
+fish.dredge_squid_ab_1.desc,胶状囊的发光核中会冒出触角。附近的其他核处于休眠状态。
+fish.dredge_mahi_mahi_ab_1.name,异种鲯鳅鱼
+fish.dredge_mahi_mahi_ab_1.desc,骨质犄角摩挲着青筋毕露的球形身体。退化的鱼鳍与萎缩的尾巴是其前身留下的唯一痕迹。
+fish.dredge_king_crab.name,帝王蟹
+fish.dredge_king_crab.desc,它们被认为是寄居蟹的后代，不对称的螺旋状身体是为了填满早已不存在的寄居壳。
+fish.dredge_sawfish.name,锯鳐
+fish.dredge_sawfish.desc,这种鲨鱼长有锋利的吻锯，能够将猎物劈为两半，但锯齿掉落后不会重新生长。
+fish.dredge_anglerfish_ab_1.name,残暴鮟鱇鱼
+fish.dredge_anglerfish_ab_1.desc,深海面对自身造物带来的结局。在黑暗中，残忍成为终极筛选标准。
+fish.dredge_hammerhead_shark.name,锤头鲨
+fish.dredge_hammerhead_shark.desc,一种庞大的鲨鱼，拥有标志性的轮廓。这些动物的视力非常好，擅长捕猎。
+fish.dredge_mackerel_ab_1.name,怪诞鲭鱼
+fish.dredge_mackerel_ab_1.desc,鳞片腐烂，眼睛球状，你从未见过这样的生物。
+fish.dredge_flounder_ab_1.name,巨眼偏口鱼
+fish.dredge_flounder_ab_1.desc,胶状物质从单个眼窝中蔓延出来。看起来像黑色的瞳孔，其实是鱼卵的中心。
+fish.dredge_sturgeon.name,鲟鱼
+fish.dredge_sturgeon.desc,一种看起来很原始的鱼，背上排列着又尖又硬的鳞片。
+fish.dredge_fiddler_crab_ab_1.name,恶毒巨螯蟹
+fish.dredge_fiddler_crab_ab_1.desc,甲壳裂缝和关节处的青色脓包分泌出粘滑的物质。它努力想控制身体，只见巨大蟹螯不断地颤抖。
+fish.dredge_stargazer_ab_1.name,火口先知
+fish.dredge_stargazer_ab_1.desc,惟有一只明亮的眼睛在凹陷的眼窝里转动。答案来自星空。
+fish.dredge_cusk_eel_ab_1.name,地狱鳗
+fish.dredge_cusk_eel_ab_1.desc,这种鳗鱼通过吞食海水深处的无数尸体而变肥。是对迷失的灵魂表现出病态怜悯的先行者。
+fish.dredge_eagle_shark.name,鹰鲨
+fish.dredge_eagle_shark.desc,这种远古鲨鱼能凭借与身体等长的鳍翼在水中滑翔，与现代的蝠鲼等滤食性鱼类颇为相似。
+fish.dredge_sunfish.name,翻车鲀
+fish.dredge_sunfish.desc,尽管这个庞然大物是世界上已知的最重的硬骨鱼，但是它行动缓慢、没有硬壳武装，无法抵抗饥饿捕食者的尖利牙齿。
+fish.dredge_sawfish_ab_1.name,棘颚甲鳐
+fish.dredge_sawfish_ab_1.desc,身披五彩光泽的狩猎狂。倒钩一旦刺中，绝无拔出之法。
+fish.dredge_moonfish.name,月亮鱼
+fish.dredge_moonfish.desc,因明亮闪耀的鳞片而得名。与众不同的是，它是已知的唯一一种温血鱼。
+fish.dredge_king_crab_ab_1.name,帝王之冠
+fish.dredge_king_crab_ab_1.desc,如发条般的钩爪组成了王冠的形状。它们在深海中上演传承与更替的循环。
+fish.dredge_snailfish.name,狮子鱼
+fish.dredge_snailfish.desc,这种鱼已经适应了深海的高压环境，被拖到水面时会爆炸。
+fish.dredge_grey_mullet.name,乌鱼
+fish.dredge_grey_mullet.desc,一种普通鱼，常见于有泥沙的区域。是可以在半咸水存活的罕见物种之一。
+fish.dredge_trilobite_ab_1.name,囊肿三叶虫
+fish.dredge_trilobite_ab_1.desc,原初太古之疾疫，年岁流转万万千。沉眠日久躁心起，破岩而出祸人间。
+fish.dredge_mahi_mahi.name,鲯鳅鱼
+fish.dredge_mahi_mahi.desc,这种肌肉发达的掠食性鱼类刚被捕获时体表呈闪亮的金色，但死亡数小时后便会褪得只剩一片暗淡的灰白。
+fish.dredge_viperfish_ab_2.name,崩坏毒蛇鱼
+fish.dredge_viperfish_ab_2.desc,排斥亮光，或者是回归深水的生活方式。
+fish.dredge_glowing_octopus_ab_1.name,美杜莎章鱼
+fish.dredge_glowing_octopus_ab_1.desc,在沉默的主人的命令下，八张大嘴互相缠绕。
+fish.dredge_lizardfish_ab_1.name,蛮暴蜥蜴鱼
+fish.dredge_lizardfish_ab_1.desc,两足动物长出了原始的四肢，正准备攀上海岸。
+fish.dredge_stonefish_ab_1.name,胶状小口鮋
+fish.dredge_stonefish_ab_1.desc,尽管它努力想维持正常形态，但是它的肉和鳞片一直想要掉落。
+fish.dredge_tripod_spiderfish_ab_1.name,潜猎狗母鱼
+fish.dredge_tripod_spiderfish_ab_1.desc,皱巴巴的管状身体末端长着一张简单的嘴巴。手掌似的鱼鳍紧绷着，伺机发动突袭。
+fish.dredge_opabinia_ab_1.name,爬行龄虫
+fish.dredge_opabinia_ab_1.desc,皱褶的肉体有节奏地反复收缩，永无休止地朝目标前进。
+fish.dredge_red_snapper_ab_1.name,血红绸鱼
+fish.dredge_red_snapper_ab_1.desc,不管它在哪里，血都会不断地从它的鱼鳞中渗出来，汇聚到身下。
+fish.dredge_black_grouper_ab_2.name,电流石斑鱼
+fish.dredge_black_grouper_ab_2.desc,这种鱼的鳞片上有不知名的绿色电弧，能发出噼啪声。即使离开水几个小时后，它还能活蹦乱跳。
+fish.dredge_horseshoe_crab.name,马蹄蟹
+fish.dredge_horseshoe_crab.desc,它的样子有些怪异，但是这种古老物种很畅销。
+fish.dredge_pale_skate_ab_1.name,崩坏鳐鱼
+fish.dredge_pale_skate_ab_1.desc,骨头取代了软骨，并且刺穿了柔软的皮肤。开始出现可怕的新形态。
+fish.dredge_horseshoe_crab_ab_1.name,冥灯鲎
+fish.dredge_horseshoe_crab_ab_1.desc,这具枯槁的甲壳内闪烁着幽冥般的黄光，还长着怖人的骷髅头和裸露的脊柱尾部。
+fish.dredge_coelacanth.name,腔棘鱼
+fish.dredge_coelacanth.desc,一种远古大鱼，这些年来数量急剧减少。它的眼睛会慢慢转动，悲痛地看着你。
+fish.dredge_coral_grouper_ab_1.name,绝望石斑鱼
+fish.dredge_coral_grouper_ab_1.desc,曾经耀眼的皮肤现在褪色、被侵蚀。它几乎无法抵抗，最终得到解脱。
+fish.dredge_blue_crab_ab_1.name,触手缠缚蟹
+fish.dredge_blue_crab_ab_1.desc,富有光泽的紫色触手从坚固的岩石上伸出来，不断地纠缠又解开。这些触手会渐渐枯萎脱落，以便长出新的缠节。
+fish.dredge_black_grouper_ab_1.name,长牙石斑鱼
+fish.dredge_black_grouper_ab_1.desc,这种贪婪残暴的生物嘴部长有凸出的像猪一样的獠牙。值得一提的是，它没有眼睛，只能盲目攻击。
+fish.dredge_bronze_whaler_ab_1.name,血肤鲨
+fish.dredge_bronze_whaler_ab_1.desc,这种血淋淋的捕食者的鳍上满是肌腱。暴露的肌肉包裹着有力的下颚。
+fish.dredge_sunfish_ab_2.name,多眼太阳鱼
+fish.dredge_sunfish_ab_2.desc,眼球状的舌头从眼窝状的口中伸出，探看外面的世界。每一颗眼球都以其自己的方式流露出深深的怜悯。
+fish.dredge_opabinia.name,欧巴宾海蝎
+fish.dredge_opabinia.desc,长鼻一般的附肢长有爪子，能将食物送进向后的口器中。其身体分节，沿体节分布有叶片，可推动自身在水中游动。
+fish.dredge_nautilus_ab_1.name,断手鹦鹉螺
+fish.dredge_nautilus_ab_1.desc,某位不知名水手的手掌，躲过了一场年代久远的风暴，如今终于重返陆地。
+fish.dredge_fangtooth.name,尖牙鱼
+fish.dredge_fangtooth.desc,这种纤细的鱼身体小，却有不成比例的大牙，身上几乎没有肉。
+fish.dredge_sea_stars.name,海星
+fish.dredge_sea_stars.desc,这些深海之星的每个腕的末端都长着一只眼睛，它们在幽暗的光芒中爬行，聚成一团。
+fish.dredge_grey_mullet_ab_1.name,缠绕乌鱼
+fish.dredge_grey_mullet_ab_1.desc,这种小鱼的鳍上长有弯曲缠绕的卷须。它们会同时发力，自动拖动身体。
+fish.dredge_tarpon.name,大海鲢
+fish.dredge_tarpon.desc,一种能爆发巨大能量的强大鱼类。身形很适合隐藏在红树林根部。
+fish.dredge_dunkleosteus_ab_1.name,剥皮恶魔
+fish.dredge_dunkleosteus_ab_1.desc,登上顶峰的代价，就是皮肤与鳞片。
+fish.dredge_oceanic_perch.name,大洋鲈
+fish.dredge_oceanic_perch.desc,又名鲈鲉。这种颜色鲜艳的小鱼有着尖利的鱼鳍。
+fish.dredge_blackfin_tuna_ab_1.name,钢齿金枪鱼
+fish.dredge_blackfin_tuna_ab_1.desc,这种鱼的嘴一半是牙齿，一半是肌肉，活着的唯一目标就是捕食可怜的猎物。
+fish.dredge_trilobite.name,三叶虫
+fish.dredge_trilobite.desc,这种具有三叶形体节的节肢动物是早期动物演化史上的佼佼者，其甲壳经常能留下保存良好的化石。
+fish.dredge_eagle_shark_ab_1.name,猩红鹰鲨
+fish.dredge_eagle_shark_ab_1.desc,肌肉延伸形成带状的鳍翼，于漆黑的领域中翱翔。液囊生长而后脱落，前去寻找新的宿主。
+fish.dredge_goblin_shark_ab_1.name,裂齿鲨
+fish.dredge_goblin_shark_ab_1.desc,薄弱的皮肤上歧齿乱生。显然，一张嘴已经无法填满其食欲的沟壑。
+fish.dredge_sea_cucumber.name,海参
+fish.dredge_sea_cucumber.desc,坚韧的皮肤是挡在它柔软肉体与捕食者之间的唯一屏障。体内的钙质结构咬下去口感酥脆。
+fish.dredge_coelacanth_ab_1.name,塑形者之巅
+fish.dredge_coelacanth_ab_1.desc,上古的理想形态。以亘古不变的盔甲保护自己的形体。
+fish.dredge_blue_crab.name,蓝蟹
+fish.dredge_blue_crab.desc,又名称为游泳蟹。这些色彩鲜艳的螃蟹有两条扁平的腿，可以当作桨板，让它们可以快速游动。
+fish.dredge_longfin_eel.name,长鳍鳗
+fish.dredge_longfin_eel.desc,一种拥有纤长的鳍的长鳗鱼。白天缠在红树林的根部，夜间出来觅食。
+fish.dredge_swordfish_ab_1.name,长牙穿刺者
+fish.dredge_swordfish_ab_1.desc,尖刺由一种匪夷所思的金属构成，其上缠绕着一缕缕被剥去皮肤的血肉。在盘结的肌腱下，是一个无人铭记的名字。
+fish.dredge_decorator_crab.name,装饰蟹
+fish.dredge_decorator_crab.desc,这种生物在自己身上盖满垃圾，看起来一点也不像螃蟹。
+fish.dredge_conger_eel_ab_1.name,发芽鳗
+fish.dredge_conger_eel_ab_1.desc,它的皮肤上爆长出结晶。这些尖利的结晶互相碰撞，发出回响。
+fish.dredge_char.name,鲑鱼
+fish.dredge_char.desc,这些顽强的鱼类能在深湖和寒海中生存。它们的形态多样，但身体大多都呈现出亮丽的红色。
+fish.dredge_blacktip_reef_shark_ab_1.name,裂嘴鲨
+fish.dredge_blacktip_reef_shark_ab_1.desc,巨大的嘴巴仿佛在露齿笑，将庞大的身躯一分为二。牙齿一直长到它巨大的咽喉深处。
+fish.dredge_barracuda.name,梭子鱼
+fish.dredge_barracuda.desc,这种凶残的鱼爆发速度很快，捕食的时候把猎物咬成两半。
+fish.dredge_tripod_spiderfish.name,短头深海狗母鱼
+fish.dredge_tripod_spiderfish.desc,狗母鱼用高跷般的鳍刺支撑身体，在黑暗中守株待兔。它会保持逆流的姿态，利用较小的前鳍将猎物引入自己张开的口中。
+fish.dredge_boreaspis_ab_1.name,冰风骨鱼
+fish.dredge_boreaspis_ab_1.desc,寒风拂过骨架，凝结成幽冥般的极光。
+fish.dredge_sea_scorpion_ab_1.name,涌毒海蝎
+fish.dredge_sea_scorpion_ab_1.desc,蝎腿颤抖不止，仿佛仍于幻想的海底爬行。黑色物质喷涌而出，冲破了这具几丁质的牢笼。
+fish.dredge_ghost_shark_ab_1.name,狂喜鲨
+fish.dredge_ghost_shark_ab_1.desc,裂开的大嘴朝向天空。像翅膀一样的鳍蓄势待飞。
+fish.dredge_spiny_lobster.name,大螯虾
+fish.dredge_spiny_lobster.desc,受到威胁时，这些美味的生物会用它们长长的触须摩擦身体，产生响亮尖利的声音。
+fish.dredge_mackerel_ab_3.name,多眼鲭鱼
+fish.dredge_mackerel_ab_3.desc,鱼腮上长着很多眼球。这些多余的眼睛胡乱转动着。所有眼睛都直直地看向你。
+fish.dredge_paddlefish.name,匙吻鲟
+fish.dredge_paddlefish.desc,这些体型庞大、行动迟缓的鱼类巡游于平缓的河流和沿海水域之间，其数量正在日益减少。
+fish.dredge_swordfish.name,剑鱼
+fish.dredge_swordfish.desc,兼具力量与敏捷的鱼类，能通过一种特殊器官加热自己的眼睛和大脑，从而提升捕猎能力。
+fish.dredge_cod.name,鳕鱼
+fish.dredge_cod.desc,数量充足，是基本鱼类。
+fish.dredge_oceanic_perch_ab_1.name,巨齿鲈鱼
+fish.dredge_oceanic_perch_ab_1.desc,没有眼睛，行动莽撞。只受进食欲望的驱使。要进食多次才能暂时满足。
+fish.dredge_sea_slug.name,海蛞蝓
+fish.dredge_sea_slug.desc,这种小型蛞蝓一生中大部分时间都附着在植物上，以有毒的海绵为食。
+fish.dredge_giant_amphipod_ab_1.name,断裂的宿主
+fish.dredge_giant_amphipod_ab_1.desc,它是自愿成为宿主，还是被迫寄生的呢？
+fish.dredge_anchovy.name,鳀鱼
+fish.dredge_anchovy.desc,鳀鱼是一种小型鱼，被人类和其他生物大量捕猎 - 不过从数量上看，它们远远不会灭绝。
+fish.dredge_icefish_ab_2.name,解冻的冰鱼
+fish.dredge_icefish_ab_2.desc,肉酱从这条鱼身上滴落，它离开冰冷的海水，立即引起了不可逆的反应。
+fish.dredge_giant_mud_crab_ab_1.name,泥沼尖啸蟹
+fish.dredge_giant_mud_crab_ab_1.desc,鞭子般的黄色舌头从牙齿已被磨平的嘴里晃晃悠悠地伸出。两颗类似人眼的眼球从滴落着体液的蟹螯处突兀爆出。
+fish.dredge_blackfin_tuna.name,黑鳍金枪鱼
+fish.dredge_blackfin_tuna.desc,这种广受欢迎的游钓鱼捕捉起来可一点都不容易。它们身体强健，肌肉发达，肉质极佳。
+fish.dredge_barreleye.name,管眼鱼
+fish.dredge_barreleye.desc,一种古怪的生物，头部透明，管状双眼可以向上或向前转动。
+fish.dredge_vetulicolia_ab_1.name,显真古虫
+fish.dredge_vetulicolia_ab_1.desc,喙部开裂，唇瓣翻卷，显露出一排参差不齐的臼齿，在结实的牙龈下绷得紧紧的。
+fish.dredge_oarfish_ab_1.name,承冠之重
+fish.dredge_oarfish_ab_1.desc,巨蛇展威仪，骨冠高擎立。万世之天命，终归于一体。
+fish.dredge_abyssal_gar.name,深渊雀鳝
+fish.dredge_abyssal_gar.desc,其身体修长笔直，吻部长且尖锐，游泳姿势近乎直立，会扇动鱼鳍抗衡微弱的水流以保持姿态稳定。
+fish.dredge_moonfish_ab_1.name,骷髅月亮鱼
+fish.dredge_moonfish_ab_1.desc,骨头摇摇欲坠，却依旧运转着没有器官的幽灵般的身体，让人难以置信。
+fish.dredge_wreckfish.name,多锯鲷
+fish.dredge_wreckfish.desc,这些鱼主要生活在洞穴与沉船里，体形可以长得很庞大，甚至能捕食小型鲨鱼。
+fish.dredge_sailfish_ab_2.name,钩嘴旗鱼
+fish.dredge_sailfish_ab_2.desc,细长的鱼骨从褪色的肌理中突出来。这条鱼的上颌向内侧弯曲，可以用来当做鱼饵，钓上更大的鱼。
+fish.dredge_snake_mackerel_ab_2.name,褴褛鲭鱼
+fish.dredge_snake_mackerel_ab_2.desc,一团纠缠的带状组织在这只鱼身后飘动，汇聚到它那黑影般的头部。其中一段带子滑脱，落入深渊之中。
+fish.dredge_red_snapper.name,红绸鱼
+fish.dredge_red_snapper.desc,一种颇受欢迎的食用鱼，常见于沿海岩石水域和珊瑚礁周围。
+fish.dredge_gar_ab_1.name,爪鳍雀鳝
+fish.dredge_gar_ab_1.desc,鳍上挂着弯曲的爪子。偶尔它们会抖动着聚拢，像手一样握紧。
+fish.dredge_decorator_crab_ab_1.name,皮质修饰蟹
+fish.dredge_decorator_crab_ab_1.desc,一层又一层的橘色组织在它的头顶堆砌。镰刀般的肢干控制着身体结构。
+fish.dredge_tullimonstrum.name,塔利怪物
+fish.dredge_tullimonstrum.desc,这种生物外形怪诞，嘴巴长在长鼻状的口器末端。细长脆弱的眼柄上，两只眼睛滴溜溜转动着。
+fish.dredge_barracuda_ab_1.name,野蛮梭子鱼
+fish.dredge_barracuda_ab_1.desc,它粗暴地东闯西撞，撕咬着自己的身体。身体因极度仇恨而破碎不堪。
+fish.dredge_stonefish_ab_2.name,寄居小口鲉
+fish.dredge_stonefish_ab_2.desc,这具空洞的躯壳内住进了一个恶毒的寄居者，那双不安分的眼睛已经开始搜寻更安全的空壳。
+fish.dredge_stingray_ab_1.name,石鳐
+fish.dredge_stingray_ab_1.desc,这种鳐鱼的石青色皮肤绕着一块黑色的晶体碎片生长。石头碎片相互连接，相互挤压。
+fish.dredge_gar_ab_2.name,狞笑雀鳝
+fish.dredge_gar_ab_2.desc,发达的牙龈不断生长，将裂开的牙齿挤在一起。较软的血肉在这种拉力下被撕裂。
+fish.dredge_tullimonstrum_ab_1.name,轴向主母鱼
+fish.dredge_tullimonstrum_ab_1.desc,口中有口，腔内复腔。被主母鱼抓住就再难逃脱。
+fish.dredge_abyssal_gar_ab_1.name,分叉雀鳝
+fish.dredge_abyssal_gar_ab_1.desc,曾经强健的躯体一分为二，依靠虬结的管道输送血液与胆汁苟延残喘。
+fish.dredge_hammerhead_shark_ab_1.name,凝视鲨
+fish.dredge_hammerhead_shark_ab_1.desc,巨大的球状眼睛在丰满的眼窝内转动，从身体里吸收着能量。它的搜索还未完成。
+fish.dredge_conger_eel.name,康吉鳗
+fish.dredge_conger_eel.desc,白天经常藏身于沉船或巨大的洞穴里，只有晚上会出来觅食。
+fish.dredge_black_sea_bass.name,条纹锯鮨
+fish.dredge_black_sea_bass.desc,腹部的黑色条纹可以帮助它伪装，让它成为可怕的夜间捕食者，特别是对小虾来说。
+fish.dredge_sollasina.name,海触角
+fish.dredge_sollasina.desc,这种形似蜘蛛的生物是现代海参和海胆的远亲，会在海底爬行寻觅食物。
+fish.dredge_glowing_octopus.name,发光章鱼
+fish.dredge_glowing_octopus.desc,这是一种神奇的章鱼，它的吸盘可以打旋发光。
+fish.dredge_wreckfish_ab_2.name,骨质多锯鲷
+fish.dredge_wreckfish_ab_2.desc,它的全身包裹在骨质隆起物中，鱼鳍也不例外，导致行动很吃力。鱼鳃几乎全被隆起物封住。
+fish.dredge_sailfish.name,旗鱼
+fish.dredge_sailfish.desc,速度奇快，不过喙和脊鳍不值钱。
+fish.dredge_mackerel.name,蓝鲭
+fish.dredge_mackerel.desc,几乎不值钱，不过足以果腹。
+fish.dredge_sleeper_shark.name,睡鲨
+fish.dredge_sleeper_shark.desc,这种鲨鱼在冰冷幽暗的深海中游弋，是一名隐形的捕食高手。它的寿命惊人，可以存活超过 400 年。
+fish.dredge_xiphactinus_ab_1.name,原始暗影
+fish.dredge_xiphactinus_ab_1.desc,紫色的甲片轻声低语，围绕着一颗朦胧幽暗的核心缓缓转动。黑暗充斥其中的空隙。
+fish.dredge_wreckfish_ab_1.name,破碎多锯鲷
+fish.dredge_wreckfish_ab_1.desc,表皮裂开，鳞片在浑浊不清的鱼肉上抖动。
+fish.dredge_scarlet_prawn_ab_1.name,寄生虾
+fish.dredge_scarlet_prawn_ab_1.desc,这条小型寄生生物一旦吸附到任何物体上，不撕下一块血肉绝不会松口。蜷曲的节肢能保证它牢牢抓住目标。
+fish.dredge_aurora_jellyfish_ab_1.name,幻日水母
+fish.dredge_aurora_jellyfish_ab_1.desc,从它的伞罩里发出两束光。下面是带刺的触手。
+fish.dredge_rock_crab_ab_1.name,碎壳蟹
+fish.dredge_rock_crab_ab_1.desc,这种深海蟹的外壳因为受到压力而四分五裂，琥珀色的黏胶勉强将外壳连在一起
+fish.dredge_cod_ab_3.name,三头鳕鱼
+fish.dredge_cod_ab_3.desc,三个头同时翻滚挣扎。三张嘴同时大张大合。三条鱼共用一个身体。多条鱼拥有同一种命运。
+fish.dredge_frilled_shark_ab_1.name,扭动鲨
+fish.dredge_frilled_shark_ab_1.desc,三条尾巴可以扭动和转弯。三个身体共用一个头。三个身体都需要进食。
+fish.dredge_sea_cucumber_ab_1.name,翻转空壳
+fish.dredge_sea_cucumber_ab_1.desc,肉体蜕落，沉入海底。无主皮囊，另觅新躯。
+fish.dredge_goblin_shark.name,哥布林鲨
+fish.dredge_goblin_shark.desc,这种鲨鱼利用长长的吻部和突出的颚部，在黑暗中捕食猎物。
+fish.dredge_viperfish_ab_1.name,老头毒蛇鱼
+fish.dredge_viperfish_ab_1.desc,随时准备撕咬的尖利牙齿是这种鱼还活着的唯一证明。它一直保持着撕咬的欲望。
+fish.dredge_snake_mackerel.name,蛇鲭
+fish.dredge_snake_mackerel.desc,细长，眼睛漆黑，嘴巴很长。贪吃，口中布满长长的尖牙。
+fish.dredge_eel.name,灰海鳗
+fish.dredge_eel.desc,一种黏滑的生物，身上沾有海底的淤泥和泥浆。
+fish.dredge_sollasina_ab_1.name,游荡海触角
+fish.dredge_sollasina_ab_1.desc,五条矛状触角颤动着指引方向。俩根眼柄破壳而出，用肉眼观测不可见之物。
+fish.dredge_mackerel_ab_2.name,肿块鲭鱼
+fish.dredge_mackerel_ab_2.desc,一团团肿块相互交缠，在鳞片下不停蠕动。它这样生活了多久？
+fish.dredge_grey_mullet_ab_2.name,金光乌鱼
+fish.dredge_grey_mullet_ab_2.desc,身上的鳞片膨胀成丛生的大块脓包。身体抑制不住地冒出金色的液体。
+fish.dredge_gulper_eel_ab_1.name,饥馑之末
+fish.dredge_gulper_eel_ab_1.desc,居于深海的吞噬者。张开血盆大口，吞食迷失之人。
+fish.dredge_arapaima.name,巨骨舌鱼
+fish.dredge_arapaima.desc,这种巨型鱼类体表覆盖异常坚固的鳞片，其内含有多层矿物质和纤维。它们生活在平缓的水域中，因而需要不时浮出水面呼吸空气。
+fish.dredge_dunkleosteus.name,邓氏鱼
+fish.dredge_dunkleosteus.desc,这种身披骨甲的巨型鱼类是最古老的顶尖掠食者之一，能用迄今为止已知最强壮的上下颚将猎物粉身碎骨。
+fish.dredge_osteostracan.name,骨甲鱼
+fish.dredge_osteostracan.desc,这种身披甲胄的无颌鱼类常在急流中捕食，利用吸力将小鱼吸入口中。
+fish.dredge_catfish.name,鲶鱼
+fish.dredge_catfish.desc,这种大型食腐动物的触须具有感知能力，能够探测到藏在泥里的食物。
+fish.dredge_barracuda_ab_2.name,六角梭子鱼
+fish.dredge_barracuda_ab_2.desc,随着每一次嘶哑的呼吸，它的身躯不断伸展，然后收缩成一堆。生命的本质被解构成机械的运动。
+fish.dredge_vetulicolia.name,古虫
+fish.dredge_vetulicolia.desc,这种生物没有眼睛，长相古怪仿佛来自外星，化石纪录表明其出现可以追溯至寒武纪时期。除此之外，世人对其知之甚少。
+fish.dredge_cod_ab_1.name,全视鳕鱼
+fish.dredge_cod_ab_1.desc,不眨眼地向外看。眼睛很大，超出身体比例，但是大脑无法处理看到的信息。
+fish.dredge_volcano_snail.name,火山蜗牛
+fish.dredge_volcano_snail.desc,"这种笨重的生物生活在海底火山口附近。这种蜗牛的""脚""上有上百块铁板，因此可以用磁铁捕捉它。"
+fish.dredge_squat_lobster.name,东方扁虾
+fish.dredge_squat_lobster.desc,这种生物全身覆盖着纤细的刚毛和刺毛，被认为没有视觉。它们以海底火山口喷出的毒素为生。
+fish.dredge_cod_ab_2.name,尖牙鳕鱼
+fish.dredge_cod_ab_2.desc,牙齿特别尖利，牙缝中有很多小鱼的肉。眼神充满渴望。
+fish.dredge_icefish_ab_1.name,碎鳞冰鱼
+fish.dredge_icefish_ab_1.desc,冰晶穿透了它的身体，它的鳞片、牙齿和鳍都已扭曲变形。
+fish.dredge_searobin.name,装甲红娘鱼
+fish.dredge_searobin.desc,体形小，身上有带角的鳞甲。身体下部长有触须，可以用来探测海底的猎物。
+fish.dredge_squat_lobster_ab_1.name,长臂黒虾
+fish.dredge_squat_lobster_ab_1.desc,这只虾类生物墨黑色的节肢之间长着肌肉形成的蹼。其幽暗的核心会在深海逐渐生长。
+fish.dredge_crab_ab_1.name,裸脑蟹
+fish.dredge_crab_ab_1.desc,一团青绿色的物质从这只小螃蟹体内冒出，不断生长搏动，在阳光下还会搏动地越来越快。
+fish.dredge_firefly_squid_ab_1.name,发光鱿
+fish.dredge_firefly_squid_ab_1.desc,海底深处的灯塔。看一眼新的天空。
+fish.dredge_longfin_eel_ab_1.name,双生鳗
+fish.dredge_longfin_eel_ab_1.desc,两个头一直试图分开，但是分开的话，它们一定会死。在连接处分开的互相仇视的一对兄弟姐妹。
+fish.dredge_sea_stars_ab_1.name,堕落之星
+fish.dredge_sea_stars_ab_1.desc,众多海星在黑暗中聚拢成团。无数根手指般的触须穿过基质向下延伸。
+fish.dredge_nipponites_ab_1.name,卑啮菊石
+fish.dredge_nipponites_ab_1.desc,钝齿与分叉的舌头试探着过往游鱼的侧身，所求只有一片松动的鱼鳞。
+fish.dredge_tiger_mackerel_ab_2.name,长须鲭
+fish.dredge_tiger_mackerel_ab_2.desc,嘴巴和侧面都长着纤细的卷须，即使鱼静止不动，这些卷须也会一直蠕动。
+fish.dredge_spider_crab.name,蜘蛛蟹
+fish.dredge_spider_crab.desc,居住在海底深处的巨大螃蟹。
+fish.dredge_goliath_tigerfish.name,巨型水虎鱼
+fish.dredge_goliath_tigerfish.desc,这种巨大的鱼是可怕的捕食者，也是最凶猛的鱼之一。它的牙很大，可以在另一边下巴上穿出洞。
+fish.dredge_flounder_ab_2.name,千疮百孔的偏口鱼
+fish.dredge_flounder_ab_2.desc,松垂的皮肤上有无数个洞。身体下有一摊不规则的物质。
+fish.dredge_kerygmachela_ab_1.name,漂游虫蛹
+fish.dredge_kerygmachela_ab_1.desc,一根卷须试探性地轻拂着周围的水。品尝着，评估着。蛹壳开始逐渐软化。
+fish.dredge_lancetfish_ab_1.name,银辉帆蜥鱼
+fish.dredge_lancetfish_ab_1.desc,向外的映射，转而向内蜷曲。自省的主旨，被自恋所压倒。
+fish.dredge_catfish_ab_1.name,夜翼鲶鱼
+fish.dredge_catfish_ab_1.desc,用钩状触须在蜿蜒曲折的红树林里寻找猎物。这种鱼原本行动迟缓，鳍变红后就变得行动迅速。
+fish.dredge_eel_ab_2.name,宿主鳗
+fish.dredge_eel_ab_2.desc,这条鱼膨胀的胸腔里有无数光点在蠕动。其他部分已经萎缩干瘪。
+fish.dredge_gar.name,雀鳝
+fish.dredge_gar.desc,一种超长又纤细的鱼。全身布满坚硬的鳞片。
+fish.dredge_viperfish.name,毒蛇鱼
+fish.dredge_viperfish.desc,这些长长的鱼在海底一动不动地埋伏着，可以咬住并试图吞下它遇见的任何猎物。
+fish.dredge_nautilus.name,鹦鹉螺
+fish.dredge_nautilus.desc,鹦鹉螺的壳内有着多个腔室，通过推动海水喷射出腔室，便能够在海中游动自如。它们是极少数能承受从深海迅速上浮的急剧压力变化的物种之一。
+fish.dredge_paddlefish_ab_1.name,砧头鲟
+fish.dredge_paddlefish_ab_1.desc,头颅被锤得扁平，紧贴世界的尘泥。每个塑型者都需要一个台面。
+fish.dredge_red_snapper_ab_2.name,紧锁鲷鱼
+fish.dredge_red_snapper_ab_2.desc,肿胀的咬肌向后翻，盖住了它的双眼。皴裂嘴唇的扭曲结痂组织渗出血液。
+fish.dredge_devil_ray_ab_1.name,萎缩蝠鲼
+fish.dredge_devil_ray_ab_1.desc,这种大蝠鲼的两翼布满腐烂的鱼鳍。当它游动时，鱼鳍会拉伸断裂，显得徒劳无功。
+fish.dredge_anglerfish.name,鮟鱇鱼
+fish.dredge_anglerfish.desc,这只深海捕食者张开的嘴前面摇晃着明亮的诱饵诱捕捕食那些好奇的猎物。
+fish.dredge_stargazer.name,瞻星鱼
+fish.dredge_stargazer.desc,它潜伏在水中，仰视着天空，期待食物从天而降。
+fish.dredge_lancetfish.name,帆蜥鱼
+fish.dredge_lancetfish.desc,这种掠食性鱼类长有高大的背鳍，牙齿如剃刀般锋利。它擅长伏击战术，常在开放水域中悄悄尾随毫无察觉的猎物，伺机发起攻击。
+fish.dredge_wolffish.name,狼鱼
+fish.dredge_wolffish.desc,尽管它们不会捕食其他鱼类，但却会用锋利的牙齿将软体动物和甲壳类动物咬得粉碎。
+fish.dredge_tiger_mackerel_ab_1.name,剥皮鲭
+fish.dredge_tiger_mackerel_ab_1.desc,肉和骨头都外露，像身体被狠狠撕开过。在这种血淋淋的状态下，一般鱼不可能像它这样活得这么久。
+fish.dredge_sleeper_shark_ab_1.name,眠者之厄
+fish.dredge_sleeper_shark_ab_1.desc,噩梦的追寻者。在清醒的深渊中编织着死亡的梦境。
+fish.dredge_snake_mackerel_ab_1.name,阴险蛇鲭
+fish.dredge_snake_mackerel_ab_1.desc,牙齿和尾巴是它的武器。它的口中会发出嘶嘶声，然后你周围的水域都会充满这个声音。
+fish.dredge_toothfish.name,犬牙鱼
+fish.dredge_toothfish.desc,作为生活在零度以下水域的最大型的鱼类之一，这种贪婪的捕食者在生态系统中占据着和鲨鱼同等地位。
+fish.dredge_aurora_jellyfish.name,海月水母
+fish.dredge_aurora_jellyfish.desc,一点昏暗的光照亮这个地狱一般的世界。由于缺乏捕食者，这种生物的数量疯狂增长。
+fish.dredge_devil_ray.name,魔鬼鱼
+fish.dredge_devil_ray.desc,这些稀有蝠鲼移速慢，成长也慢，味道一般。
+fish.dredge_rattail.name,鼠尾鳕
+fish.dredge_rattail.desc,生活在很深的海底，是种类最丰富的深海鱼。大量群居在深海的结构周围。
+fish.dredge_stonefish.name,小口鮋
+fish.dredge_stonefish.desc,这种外表寒碜的生物的背鳍带有致命毒液。要小心处理。
+fish.dredge_flounder.name,白点牙鲆
+fish.dredge_flounder.desc,一种在海底生活的鱼，生性怯懦、惹人怜爱。
+fish.dredge_fangtooth_ab_1.name,被诅咒的尖牙鱼
+fish.dredge_fangtooth_ab_1.desc,脑子弱小无力，很容易被征服。尖叫着被从深处带上来之后，它无力地躺着。
+fish.dredge_sergeant_fish_ab_1.name,旋涡的不速之客
+fish.dredge_sergeant_fish_ab_1.desc,一个缓慢的涡轮扭曲着它的身体，把它扯向一个不可思议的角度。
+fish.dredge_stoplight_loosejaw.name,柔骨鱼
+fish.dredge_stoplight_loosejaw.desc,这种捕食者的眼睛下面有红色探照灯，利用针一样尖牙捕猎。它的胃可以膨胀到容纳比它还大的猎物。
+fish.dredge_moonfish_ab_2.name,尖喙月亮鱼
+fish.dredge_moonfish_ab_2.desc,这具岩石般的身躯上刻画着来自深渊下方的环境和生物留下的伤疤和划痕。它那凶残的尖喙本身也是散布深深恐惧的工具。
+fish.dredge_lizardfish.name,蜥蜴鱼
+fish.dredge_lizardfish.desc,作为深海中的顶级捕食者之一，这种鱼会吃掉自己遇到的一切生物，连同类也不放过。
+fish.dredge_rattail_ab_1.name,凝胶鼠尾鳕
+fish.dredge_rattail_ab_1.desc,这种深水鱼的肉已经变成了厚厚的泥状物，分泌出一种油性凝胶，包裹了它的全身。
+fish.dredge_spider_crab_ab_1.name,幽影傀儡
+fish.dredge_spider_crab_ab_1.desc,瘦长的节肢了无生气地悬挂在漆黑球体一般的身体之下。它正在等待着虚空的召唤。
+fish.dredge_blackmouth_salmon.name,黑嘴三文鱼
+fish.dredge_blackmouth_salmon.desc,你要遵守诺言，黑嘴。睡觉之前还要游很远。
+fish.dredge_squid_ab_2.name,恶霸乌贼
+fish.dredge_squid_ab_2.desc,觅食的舌头在几排发黄的弯牙周围疯狂扭动。最上面的一排牙齿像人类的臼齿一样平。
+fish.dredge_blackmouth_salmon_ab_1.name,腐烂的黑嘴
+fish.dredge_blackmouth_salmon_ab_1.desc,这种一刻不停的鱼全身黑得发亮。它的肌肉已经萎缩，并且正在腐烂，但是它依然游个不停。
+fish.dredge_snailfish_ab_2.name,撕咬狮子鱼
+fish.dredge_snailfish_ab_2.desc,一缕缕的血肉顶端连着裸露的牙齿，通过黑暗的深渊能感觉到一股越掐越紧的压迫感。
+fish.dredge_char_ab_1.name,鼓泡鲑鱼
+fish.dredge_char_ab_1.desc,烧焦的肉体包裹着白热化的核心。水在它的周围沸腾，化作蒸汽飘散。
+fish.dredge_ghost_shark.name,魔鬼鲨
+fish.dredge_ghost_shark.desc,这种深海魅影有时也被称为奇美拉。它没有其它鲨鱼的牙齿，取而代之的是与头骨融合在一起的三块类似骨头的磨板。
+fish.dredge_fiddler_crab.name,招潮蟹
+fish.dredge_fiddler_crab.desc,尺寸相对普通的螃蟹，拥有大到离谱的蟹钳。蟹钳握力惊人，但是蟹臂很脆弱，可以轻松折断。
+fish.dredge_pale_skate.name,白鳐
+fish.dredge_pale_skate.desc,栖息在海底最深处的鳐鱼之一，人们认为它利用海底火山口的温度来孵化卵囊。
+fish.dredge_sunfish_ab_1.name,焦黑太阳鱼
+fish.dredge_sunfish_ab_1.desc,鳞片不时脱落，身体龟裂，摸起来很烫。
+fish.dredge_barreleye_ab_1.name,虚空眼鱼
+fish.dredge_barreleye_ab_1.desc,它的眼中反复出现一种重复的图案。红色气旋和闪烁的绿色旋涡交错着。深渊燃烧着你的身体。
+fish.dredge_crown_of_thorns.name,棘冠海星
+fish.dredge_crown_of_thorns.desc,这种海星有很多脊骨，极其强壮。这是一种害虫，不值钱。
+fish.dredge_giant_dragonfish.name,巨型龙鱼
+fish.dredge_giant_dragonfish.desc,体侧苍白光芒一字排开，在深海中依旧清晰可见。
+fish.dredge_snailfish_ab_1.name,石化狮子鱼
+fish.dredge_snailfish_ab_1.desc,在休眠中等待复活。
+fish.dredge_sea_slug_ab_1.name,拟态蛞蝓
+fish.dredge_sea_slug_ab_1.desc,深海容不下行差踏错，稍有不慎就是万劫不复。
+fish.dredge_scarlet_prawn.name,红魔虾
+fish.dredge_scarlet_prawn.desc,分布于大部分海洋的深处。群居活动，可以捕食螃蟹和其他小鱼。
+fish.dredge_squid.name,箭鱿
+fish.dredge_squid.desc,夜间会从海底浮上来捕食，或被捕食。
+fish.dredge_boreaspis.name,北甲鱼
+fish.dredge_boreaspis.desc,长长的骨吻让海底淤泥中的猎物无处遁形，厚实的头盾让捕食者无从下口。
+fish.dredge_stingray.name,刺鳐
+fish.dredge_stingray.desc,味道鲜美，不过需要精心烹饪。
+fish.dredge_volcano_snail_ab_1.name,攫握海螺
+fish.dredge_volcano_snail_ab_1.desc,枯骨般的手指从一道黏液膈膜中伸出，摸索探寻着猎物。它那颗疯狂的眼睛死死盯着你的双眼。
+fish.dredge_blacktip_reef_shark.name,黑鳍礁鲨
+fish.dredge_blacktip_reef_shark.desc,这些捕食者白天一般很温和，在太阳落山后进入疯狂捕猎模式。
+fish.dredge_bronze_whaler.name,短尾真鲨
+fish.dredge_bronze_whaler.desc,一种颜色美丽却致命的捕食者。
+fish.dredge_icefish_ab_3.name,星界冰鱼
+fish.dredge_icefish_ab_3.desc,光芒组成的星座在它的体内起舞，把鳍缝到肉上、脊椎缝到骨头上。
+fish.dredge_gulper_eel.name,宽咽鱼
+fish.dredge_gulper_eel.desc,几乎没有人见过这种鳗鱼。它的大嘴张开时比身体还长。
+fish.dredge_cusk_eel.name,鼬鱼
+fish.dredge_cusk_eel.desc,这种鳗鱼长相糟糕，经常藏在岩石裂缝里。
+fish.dredge_toothfish_ab_1.name,球形犬牙鱼
+fish.dredge_toothfish_ab_1.desc,体表的球体由血管输送养分，因充盈的液体而膨大。一个影子在内部翻腾。
+fish.dredge_crab.name,普通螃蟹
+fish.dredge_crab.desc,外壳很硬，蟹钳卡嗒作响。在靠近海岸的一个笼子里捉到。
+fish.dredge_wolffish_ab_1.name,铰链狼鱼
+fish.dredge_wolffish_ab_1.desc,利齿刺穿血肉，打造出一道牢不可破的残忍囚笼。无数生灵将在深海中迎来末日。
+fish.dredge_frilled_shark.name,皱鳃鲨
+fish.dredge_frilled_shark.desc,被很多人视为活化石。虽然它学术上属于鲨鱼，但是它游起来就像鳗鱼，用 300 颗像针一样的锋利的牙齿来捕捉猎物。
+fish.dredge_black_sea_bass_ab_1.name,搜查鲈鱼
+fish.dredge_black_sea_bass_ab_1.desc,它凸起浑浊的眼睛里盘旋着各种轮廓。海面的光线会让它看不清，但是它非常擅长在海底深处狩猎。
+fish.dredge_stoplight_loosejaw_ab_1.name,濒亡柔骨鱼
+fish.dredge_stoplight_loosejaw_ab_1.desc,鳍上挂着一些蜘蛛网状的皮肤碎屑。肌肉暴露在外，上面满是小白虫。
+fish.dredge_sergeant_fish.name,锯盖鱼
+fish.dredge_sergeant_fish.desc,这种灰褐色的鱼也叫作锯盖鱼，以任何比自己体形小的生物为食，包括它自己的幼鱼。
+fish.dredge_sturgeon_ab_1.name,透明鲟鱼
+fish.dredge_sturgeon_ab_1.desc,这种鱼的构造纯粹透明，全身光秃秃的，看起来就是一根纤细的骨架。
+fish.dredge_rock_crab.name,石蟹
+fish.dredge_rock_crab.desc,颇受欢迎的食用螃蟹。
+fish.dredge_oarfish.name,桨鱼
+fish.dredge_oarfish.desc,一种绚丽的、头顶羽冠的海蛇。长条状的巨大身体可以吸收光，发出彩虹色光芒。
+fish.dredge_nipponites.name,日本菊石
+fish.dredge_nipponites.desc,这种小生物栖身于扭曲盘卷的壳中，眼睛和触手从壳口伸出胡乱摆动着。
+fish.dredge_tiger_mackerel.name,虎鲭
+fish.dredge_tiger_mackerel.desc,比其他鲭鱼更为壮实，也更难捕捉。
+fish.dredge_crown_of_thorns_ab_1.name,渊底之冠
+fish.dredge_crown_of_thorns_ab_1.desc,这名来自深渊之外的逃离者呈现出不可描述的形状。从它的咽喉深处以耳语说出来自下方的呼唤。
+fish.dredge_icefish.name,冰鱼
+fish.dredge_icefish.desc,极少数拥有透明血液的脊椎动物之一。它的肉体如玻璃般透明，可以完美融入周围的冰雪环境。
+# ---- end fish names & descriptions ----,
+# v3.14.0 relic free placement,
+room.putRelic,放入遗物
+room.putRelicTitle,放入遗物（{0}）
+room.chestEmpty,背包里没有可摆放的遗物
+room.relic.flip,翻转
+room.relicHint,左键选中 · 长按拖动 · 拖角缩放 · 右键收回
+room.confirm.title,收回遗物
+room.confirm.retrieve,确定将「{0}」收回到背包吗？
+room.confirm.yes,收回
+room.confirm.no,取消
+ach.toast.label,成就达成！
+ach.first.title,「{0}」初遇
+ach.first.desc,首次钓到「{0}」
+ach.ten.title,{0} · 十钓老友
+ach.ten.desc,累计钓到「{0}」达到 {1} 次
+ach.ab.title,畸变初遇：{0}
+ach.ab.desc,首次钓到畸变变种「{0}」
+ach.relic.title,沧海遗珍 · {0}
+ach.relic.desc,首次获得遗物「{0}」，卖掉或收回后成就仍会保留。
+ach.relic_all.title,遗物收藏家
+ach.relic_all.desc,集齐全部 {0} 件深空遗物。
+ach.window.title,深海成就
+ach.window.subtitle,深空暗涌 · 渔夫成就收藏
+ach.window.progress,已获得 {0} / {1}
+ach.window.points,成就点数  {0}
+ach.window.prev,上一页
+ach.window.next,下一页
+ach.window.page,第 {0} / {1} 页 · 共 {2} 项
+ach.window.got,已达成
+ach.window.lock,未达成
+ach.window.empty,这个分类下还没有符合条件的成就
+ach.window.hint,按 Esc 或点击窗口外侧关闭
+ach.tab.all,全部
+ach.tab.first,垂钓初遇
+ach.tab.ten,十钓老友
+ach.tab.ab,畸变图鉴
+ach.tab.relic,遗物收藏
+ach.tab.mile,远航里程
+ach.filter.all,全部
+ach.filter.got,已获得
+ach.filter.lock,未获得
+ach.tab.side.ach,成就
+ach.tab.side.ach.tip,成就
+ach.tab.side.lb,排行榜
+ach.tab.side.lb.tip,排行榜
+lb.window.title,排行榜
+lb.window.subtitle,全球深空钓手 · Steam 全球排行榜
+lb.window.refresh,刷新
+lb.window.prev,上一页
+lb.window.next,下一页
+lb.board.casts,累计垂钓
+lb.board.catches,累计渔获
+lb.board.rare,稀有渔获
+lb.board.maxsize,最大体长
+lb.board.codex,图鉴收集
+lb.board.achpts,成就点数
+lb.col.rank,排名
+lb.col.player,玩家
+lb.col.score,成绩
+lb.my.label,我的成绩
+lb.my.loading,读取中
+lb.my.rank,全球排名 #{0} / {1}
+lb.my.boardScore,Steam 榜单记录 {0}
+lb.my.unranked,尚未上榜 · 点击「刷新」提交成绩
+lb.my.noscore,尚未上榜 · 先出海钓鱼吧
+lb.page,第 {0} / {1} 页 · 共 {2} 位钓手
+lb.loading,正在读取 Steam 排行榜…
+lb.empty,暂无上榜记录，先出海钓鱼吧
+lb.status.synced,已同步 Steam 最新榜单
+lb.err.notReady,Steam 尚未就绪，请通过 Steam 启动游戏后重试。
+lb.err.offline,Steam 当前未登录或离线。
+lb.err.unknown,Steam 暂不可用：
+lb.err.timeout,读取 Steam 排行榜超时，请稍后刷新重试。
+lb.err.find,Steam 榜单请求失败，请稍后重试。
+lb.err.create,Steam 未创建榜单，或本应用暂不允许创建该榜单。
+lb.err.mismatch,榜单定义不匹配，未读取该榜单。
+lb.err.download,Steam 读取榜单失败，请稍后重试。
+lb.err.mobile,手机版暂不支持全球排行榜（Steam 功能仅电脑版可用），上方仍会显示你的本地成绩。
+lb.notice.uploadFailed,Steam 未确认成绩提交，先显示已有榜单。
+lb.notice.rateLimit,提交过于频繁（每 10 分钟最多 10 次），先显示已有榜单。
+lb.score.codex,{0} / {1} 种
+lb.score.points,{0} 分
+ach.m_cast_1.title,初次扬竿
+ach.m_cast_1.desc,抛出了第一竿。
+ach.m_cast_25.title,渐入佳境
+ach.m_cast_25.desc,累计抛竿 25 次。
+ach.m_cast_100.title,百竿不倦
+ach.m_cast_100.desc,累计抛竿 100 次。
+ach.m_cast_500.title,垂钓成瘾
+ach.m_cast_500.desc,累计抛竿 500 次。
+ach.m_cast_1500.title,深空老钓手
+ach.m_cast_1500.desc,累计抛竿 1500 次。
+ach.m_catch_1.title,开张渔获
+ach.m_catch_1.desc,累计钓到 1 条鱼。
+ach.m_catch_10.title,小有收获
+ach.m_catch_10.desc,累计钓到 10 条鱼。
+ach.m_catch_50.title,渔获颇丰
+ach.m_catch_50.desc,累计钓到 50 条鱼。
+ach.m_catch_200.title,满载而归
+ach.m_catch_200.desc,累计钓到 200 条鱼。
+ach.m_catch_500.title,深海渔王
+ach.m_catch_500.desc,累计钓到 500 条鱼。
+ach.m_species_10.title,初识鱼群
+ach.m_species_10.desc,图鉴收录 10 种普通鱼。
+ach.m_species_30.title,博物之眼
+ach.m_species_30.desc,图鉴收录 30 种普通鱼。
+ach.m_species_60.title,海洋学者
+ach.m_species_60.desc,图鉴收录 60 种普通鱼。
+ach.m_species_103.title,鱼类百科
+ach.m_species_103.desc,图鉴集齐全部 103 种普通鱼。
+ach.m_ab_1.title,初见畸变
+ach.m_ab_1.desc,图鉴收录 1 种畸变变种。
+ach.m_ab_10.title,畸变收藏家
+ach.m_ab_10.desc,图鉴收录 10 种畸变变种。
+ach.m_ab_50.title,异变追踪者
+ach.m_ab_50.desc,图鉴收录 50 种畸变变种。
+ach.m_ab_127.title,深渊异谱
+ach.m_ab_127.desc,图鉴集齐全部 127 种畸变变种。
+ach.m_grade_excellent.title,精良之始
+ach.m_grade_excellent.desc,首次钓到「精良」品质的鱼。
+ach.m_grade_rare.title,稀有之获
+ach.m_grade_rare.desc,首次钓到「稀有」品质的鱼。
+ach.m_grade_epic.title,史诗之韵
+ach.m_grade_epic.desc,首次钓到「史诗」品质的鱼。
+ach.m_grade_prism.title,棱彩流光
+ach.m_grade_prism.desc,首次钓到「棱彩」品质的鱼。
+ach.m_grade_legend.title,传说降临
+ach.m_grade_legend.desc,首次钓到「传说」品质的鱼。
+ach.m_grade_legend_10.title,传说收藏家
+ach.m_grade_legend_10.desc,累计钓到 10 条「传说」品质的鱼。
+ach.m_giant_100.title,米级巨鱼
+ach.m_giant_100.desc,钓到体长达到 100 cm 的鱼。
+ach.m_giant_300.title,三米巨物
+ach.m_giant_300.desc,钓到体长达到 300 cm 的鱼。
+ach.m_giant_700.title,深海泰坦
+ach.m_giant_700.desc,钓到体长达到 700 cm 的鱼。
+ach.m_day_10.title,白昼渔夫
+ach.m_day_10.desc,累计钓到 10 条白昼活动的鱼。
+ach.m_night_10.title,夜航钓手
+ach.m_night_10.desc,累计钓到 10 条夜间活动的鱼。
+ach.m_daily_15.title,一日满竿
+ach.m_daily_15.desc,单日抛竿达到 15 次。
+ach.m_feed_1.title,第一口零食
+ach.m_feed_1.desc,累计喂鱼 1 次。
+ach.m_feed_25.title,贴心饲主
+ach.m_feed_25.desc,累计喂鱼 25 次。
+ach.m_feed_100.title,鱼食大户
+ach.m_feed_100.desc,累计喂鱼 100 次。
+ach.m_feed_species_5.title,百鱼千味
+ach.m_feed_species_5.desc,给 5 种不同的鱼喂过零食。
+ach.m_gradeup_1.title,品阶跃升
+ach.m_gradeup_1.desc,首次见证鱼吃零食后品阶进阶。
+ach.m_gradeup_10.title,蜕变之路
+ach.m_gradeup_10.desc,累计见证 10 次品阶进阶。
+ach.m_seaweed_bite_1.title,第一口水草
+ach.m_seaweed_bite_1.desc,首次看见鱼啃食缸底水草。
+ach.m_seaweed_bite_30.title,水草刈手
+ach.m_seaweed_bite_30.desc,累计 30 次啃食水草。
+ach.m_seaweed_grow_1.title,生机萌发
+ach.m_seaweed_grow_1.desc,科技鱼箱缸底首次长出水草。
+ach.m_territory_1.title,领地守卫
+ach.m_territory_1.desc,首次击退闯入领地的不速之客。
+ach.m_death_1.title,深水送别
+ach.m_death_1.desc,首次有鱼在鱼箱中死去。
+ach.m_ach_25.title,初露锋芒
+ach.m_ach_25.desc,累计达成 25 个成就。
+ach.m_ach_100.title,成就猎人
+ach.m_ach_100.desc,累计达成 100 个成就。
+ach.m_ach_250.title,深海名人
+ach.m_ach_250.desc,累计达成 250 个成就。
+ach.m_first_103.title,全鱼初遇
+ach.m_first_103.desc,钓到全部 103 种普通鱼。
+altar.btnPick,选择
+altar.btnSelected,已选
+altar.btnPickConfirm,确定放入
+altar.btnPickClear,清空选择
+altar.pickStatus,已选 {0} 条 · 祭坛剩余 {1} 格
+altar.toast.capacity,祭坛最多只能摆 9 条鱼
+altar.toast.nonePicked,请先选择要放上祭坛的鱼
+altar.toast.stagedMany,已放上祭坛：{0} 条鱼
+gf.panelSubtitle,星海垂钓 · 现场回收
+gf.costLabel,每次抛竿消耗
+gf.costValue,{0} 信用点
+gf.remainLabel,今日剩余钓鱼次数
+gf.remainValue,{0} / {1}
+gf.rodTitle,鱼竿 Lv.{0}
+gf.rodSub,大体型 +{0}%
+gf.basketTitle,鱼箱 Lv.{0}
+gf.basketSub,稀有/畸变 +{0}%
+gf.returnButton,返回
+gf.recycleButton,现场回收
+gf.recycleButtonN,现场回收（{0} 条）
+gf.recycleSummary,本次渔获：{0} 条 · 现场回收可得 {1} 信用点
+gf.recycleSummaryEmpty,本次渔获：0 条 · 现场回收可得 0 信用点
+gf.recycleTitle,现场回收
+gf.recycleHint,把本次钓到的鱼按标价 8 折现场回收（少 20%），信用点立即到账；带回当铺出售才是正常标价
+gf.recycleStatus,已选 {0} 条 · {1} 信用点
+gf.recycleMeta,{0} 品质
+gf.recycleMetaCm,{0} 品质 · 体长 {1} cm
+gf.priceText,{0} 信用点
+gf.recycleEmpty,本次还没有可回收的渔获
+gf.recycleNone,本次还没有可回收的渔获
+gf.recycleNoneSelected,请先勾选要回收的鱼
+gf.recycleSelectAll,全选
+gf.recycleUnselectAll,取消全选
+gf.recycleSell,回收 {0} 条（{1} 信用点）
+gf.recycleSellNone,回收选中
+gf.recycleToast,已回收 {0} 条鱼，获得 {1} 信用点
+altar.bless.8.name,双尾之赐
+altar.bless.8.desc,下一次钓到鱼时，额外多获得一条同种同品阶的鱼。
+altar.bless.9.name,净海之约
+altar.bless.9.desc,接下来 3 次抛竿必为鱼获，不会钓到杂物、海草、鱼卵、宝箱或藏品。
+altar.bless.10.name,沉船之约
+altar.bless.10.desc,下一竿必得一个海底宝箱。
+altar.bless.11.name,深渊胎动
+altar.bless.11.desc,下一枚在养殖水箱里长成的鱼苗必为畸变体。
+altar.bless.12.name,星辉加身
+altar.bless.12.desc,下一次钓获的品级至少为棱彩。
+altar.bless.13.name,海神的赌局
+altar.bless.13.desc,下一次钓获的品级在普通与传说之间二选一（各 50%）。
+altar.bless.14.name,点金之鳞
+altar.bless.14.desc,接下来 3 条钓获的售价 +50%。
+altar.bless.15.name,蜕变之潮
+altar.bless.15.desc,接下来 3 次科技鱼箱手喂，达到进阶门槛时必定进阶。
+altar.bless.16.name,生命之潮
+altar.bless.16.desc,下一竿必得一枚受精鱼卵。
+altar.twinCaught,双尾之赐：额外获得一条同品阶鱼获
+altar.twinBagFull,双尾之赐：背包已满，额外鱼获未能带走
+bless.rarity.0,银辉
+bless.rarity.1,鎏金
+bless.rarity.2,棱彩
+bless.card.title,邪神赐福
+bless.card.subtitle,黑暗中的触须缓缓探出，递来三张命运之牌——选择其一。
+bless.card.hint,悬停查看 · 点击卡牌做出选择 · Esc 放弃
+bless.card.charges,生效次数 ×{0}
+bless.card.once,仅生效 1 次
+bless.card.instant,立即生效
+ach.tab.altar,祭坛赐福
+altar.dualHookCaught,双钩之赐：额外钓上一条鱼
+altar.dualHookBagFull,双钩之赐：背包已满，额外鱼获未能带走
+altar.mirrorCaught,畸变之镜：额外附赠一条同种畸变体
+altar.mirrorBagFull,畸变之镜：背包已满，畸变体未能带走
+altar.bless.17.name,双钩之赐
+altar.bless.17.desc,接下来 3 次鱼获，每次额外多钓上一条随机鱼（独立品级与体型）。
+altar.bless.18.name,先机
+altar.bless.18.desc,接下来 5 次鱼获，品级掷两次并取更高的一次。
+altar.bless.19.name,深渊馈赠
+altar.bless.19.desc,接下来 3 竿，海底宝箱、深海金钥与特殊藏品的掉率变为 3 倍。
+altar.bless.20.name,巨物之约
+altar.bless.20.desc,下一次钓获的体型直接拉到最大（分位 100%）。
+altar.bless.21.name,即时补给
+altar.bless.21.desc,立刻返还 60 祭坛值（不占用赐福栏位）。
+altar.bless.22.name,回响之祭
+altar.bless.22.desc,接下来 2 次献祭，获得的祭坛值翻倍。
+altar.bless.23.name,未知之邀
+altar.bless.23.desc,接下来 5 竿优先钓到图鉴中尚未收录的普通鱼种（全部收录后恢复正常抽取）。
+altar.bless.24.name,畸变之镜
+altar.bless.24.desc,下一次钓到普通鱼时，额外附赠一条同种畸变体（独立体型与售价）。
+altar.bless.25.name,黄金之手
+altar.bless.25.desc,接下来 5 条钓获的售价 +35%。
+altar.bless.26.name,丰饶之潮
+altar.bless.26.desc,接下来 3 次科技鱼箱手喂，每次成长量翻倍（体长与体重）。
+altar.bless.27.name,幸运一击
+altar.bless.27.desc,下一次钓获的售价翻倍。
+altar.bless.28.name,深海律动
+altar.bless.28.desc,接下来 3 竿必为鱼获，且品级至少为稀有。
+ach.altar.sac_first.title,初偿血祭
+ach.altar.sac_first.desc,首次在石祭坛献上一条鱼。
+ach.altar.sac_10.title,十尾为祭
+ach.altar.sac_10.desc,累计在石祭坛献祭 {0} 条鱼。
+ach.altar.sac_50.title,深渊飨宴
+ach.altar.sac_50.desc,累计在石祭坛献祭 {0} 条鱼。
+ach.altar.sac_150.title,无尽祭礼
+ach.altar.sac_150.desc,累计在石祭坛献祭 {0} 条鱼。
+ach.altar.sac_rare.title,珍品之祭
+ach.altar.sac_rare.desc,献祭一条稀有（品质≥4）及以上的鱼。
+ach.altar.sac_legend.title,传说祭品
+ach.altar.sac_legend.desc,献祭一条传说（品质≥6）的鱼。
+ach.altar.sac_ab.title,献上畸变
+ach.altar.sac_ab.desc,献祭一条畸变（品质 7）的鱼。
+ach.altar.points_100.title,初尝恩赐
+ach.altar.points_100.desc,累计获得 {0} 点献祭值。
+ach.altar.points_1000.title,虔诚者
+ach.altar.points_1000.desc,累计获得 {0} 点献祭值。
+ach.altar.points_5000.title,深渊信徒
+ach.altar.points_5000.desc,累计获得 {0} 点献祭值。
+ach.altar.bless_first.title,邪神垂青
+ach.altar.bless_first.desc,首次在卡牌三选一中选定一个赐福。
+ach.altar.bless_5.title,恩宠渐深
+ach.altar.bless_5.desc,累计求得 {0} 次赐福。
+ach.altar.bless_25.title,神眷常伴
+ach.altar.bless_25.desc,累计求得 {0} 次赐福。
+ach.altar.bless_100.title,受宠若惊
+ach.altar.bless_100.desc,累计求得 {0} 次赐福。
+ach.altar.bless_epic.title,棱彩恩赐
+ach.altar.bless_epic.desc,首次选中一张棱彩级赐福卡牌。
+ach.altar.bless_gamble.title,与神对赌
+ach.altar.bless_gamble.desc,选中一次「海神的赌局」赐福。
+ach.altar.bless_combo_3.title,三重恩宠
+ach.altar.bless_combo_3.desc,同时持有 {0} 种不同的赐福。
+ach.altar.bless_combo_5.title,五福临门
+ach.altar.bless_combo_5.desc,同时持有 {0} 种不同的赐福。
+ach.altar.distinct_5.title,博采众长
+ach.altar.distinct_5.desc,累计求得 {0} 种不同的赐福。
+ach.altar.distinct_10.title,百神图录
+ach.altar.distinct_10.desc,累计求得 {0} 种不同的赐福。
+ach.altar.distinct_20.title,万福归一
+ach.altar.distinct_20.desc,累计求得 {0} 种不同的赐福。
+ach.altar.distinct_all.title,神恩全典
+ach.altar.distinct_all.desc,集齐全部 {0} 种不同的赐福。
+# ---- v3.22.0：展示鱼缸 / 标本室 / 畸变药剂 / 畸变萃取机 / 渊骸行商 / 人工畸变鱼 ----,
+pick.prev,上一页
+pick.next,下一页
+pick.count,共 {0} 项
+pick.page,第 {0}/{1} 页 · 共 {2} 项
+ui.close,关闭
+mutagen.empty,这瓶畸变药剂已经用完了
+mutagen.fail.invalid,这个目标无法再被畸变
+mutagen.fail.nospace,背包里没有足够空间容纳畸变后的鱼
+mutagen.applied,{0} 已被畸变（Lv.{1}），药剂剩余 {2} 次
+mutagen.applied.usedUp,{0} 已被畸变（Lv.{1}），这瓶药剂用完了
+item.dredge_mutagen.name,畸变药剂
+item.dredge_mutagen.desc,对受精鱼卵或带畸变分支的成鱼使用：鱼卵孵化后 100% 畸变为对应形态；成鱼直接畸变为下一形态（多形态分支可继续用药进阶）。每瓶可用 3 次。\n剩余次数：{0} 次。右键选择「使用」后点击目标；「装备」后可连续点击目标，装备时点击自己则饮用（−25 理智）。
+item.dredge_mutagen.flavor,瓶身还残留着「牲畜类固醇血清」的旧标签，里面的东西却只对鱼感兴趣。
+item.dredge_mutagen_extractor.name,畸变萃取机
+item.dredge_mutagen_extractor.desc,放入畸变鱼，过夜后自动变成 1 瓶畸变药剂。
+item.dredge_mutagen_extractor.flavor,铜壳机器嗡嗡低鸣，管线里流转着淡紫色的微光——它相信畸变是可以被回收的。
+item.dredge_eel_roe.name,鳗鱼卵
+item.dredge_eel_roe.desc,未受精的鳗鱼卵。放进养殖水箱后，箱里要有成年雄鳗才会受精。
+item.dredge_eel_roe.fert.name,受精鳗鱼卵
+item.dredge_eel_roe.fert.desc,已受精的鳗鱼卵，在养殖水箱里约 2 个夜晚后孵化。若被畸变药剂处理过，孵出的是人工畸变的鳗鱼。
+extractor.title,畸变萃取机
+extractor.hint.empty,机器里空空如也。
+extractor.hint.empty2,放入一条畸变鱼，过一晚即可提取 1 瓶畸变药剂。
+extractor.btn.put,放入畸变鱼
+extractor.btn.collect,取出畸变药剂
+extractor.state.processing,正在萃取…
+extractor.state.processingTip,打烊过夜后机器会自动运转；请把它留在当铺里。
+extractor.state.done,萃取完成
+extractor.state.doneDesc,一瓶崭新的畸变药剂已经析出，等待取出。
+extractor.remaining,还要 {0} 晚
+extractor.pick.title,选择一条畸变鱼
+extractor.pick.sub,背包里共有 {0} 条畸变鱼
+extractor.pick.empty,背包里没有畸变鱼
+extractor.pick.subItem,体长 {0}cm
+extractor.pick.subItemNoCm,畸变鱼
+extractor.status.processing,{0} 正在萃取中（剩余 {1} 晚）
+extractor.status.done,{0} 已萃取完成，等待取出
+extractor.status.empty,空机
+extractor.fail.busy,机器里还有一条鱼在萃取
+extractor.fail.notAberrated,只能放入畸变鱼
+extractor.fail.bagFull,背包已满，放不下一瓶畸变药剂
+extractor.started,已把「{0}」放进萃取机
+extractor.collected,已取出 1 瓶畸变药剂
+extractor.panel.input,投入鱼
+extractor.panel.output,产出药剂
+extractor.panel.status,机器状态
+extractor.panel.idle,空闲
+extractor.panel.wait,等待过夜
+extractor.panel.ready,已产出
+extractor.panel.full,产出格已满
+extractor.panel.tipIdle,把畸变鱼拖进左格
+extractor.panel.tipReady,从右格取走药剂
+extractor.panel.counts,鱼 {0} · 药剂 {1}
+extractor.status.waitingCount,投入格里有 {0} 条畸变鱼，过夜后消耗 1 条。
+extractor.status.readyCount,产出格里有 {0} 瓶畸变药剂，记得取走。
+merchant.name,渊骸行商
+merchant.node.title,渊骸行商
+merchant.node.subtitle,王尔德网络 · 神秘商人
+merchant.node.desc,解锁后，「渊骸行商」的号码会出现在当铺电话簿里。他出售畸变药剂与畸变萃取机，也带来人工畸变的罗非鱼卵与鳗鱼卵；拨打电话预约，他次日上门。
+merchant.node.bought,已解锁 · 电话簿可见
+merchant.unlocked,已联系上「渊骸行商」——他的号码已存入电话簿。
+merchant.line1,唔……终于有人顺着王尔德的线路找过来了。随便看，都是些水里本不该存在的东西。
+merchant.offer,渊骸行商上架了「{0}」
+merchant.roeName,罗非鱼受精卵
+merchant.phone.line1,喂？……别挂。我是渊骸行商，专做那些“不该存在”的鱼。
+merchant.phone.line2,畸变药剂、萃取机……还有刚受精的鳗鱼卵和罗非鱼卵。
+merchant.phone.line3,想见我？我明天上门，只此一天。
+merchant.phone.orderYes,明天带齐货来（预约上门）
+merchant.phone.orderNo,今天先不用了
+merchant.phone.ordered,成交。明天备好信用点，我准到。
+merchant.phone.already,我们不是约好了吗？明天见。
+merchant.phone.goodbye,不想见？那就接着钓你的鱼吧。
+fish.dredge_tilapia_mut_1.name,幽纹罗非
+fish.dredge_tilapia_mut_1.desc,药剂点亮了侧线里的一缕幽紫细纹，鳞光随水流转——它安静、俊美，只是不再是一条普通的罗非鱼。
+fish.dredge_tilapia_mut_2.name,双首罗非
+fish.dredge_tilapia_mut_2.desc,肩背裂开第二颗头颅，两张嘴争抢同一副躯体——又一瓶药剂失衡的杰作。
+fish.dredge_tilapia_mut_3.name,千目罗非
+fish.dredge_tilapia_mut_3.desc,反复浸泡药剂之后，鱼身浮出密密麻麻的眼珠，每一颗都在盯着你。
+fish.dredge_eel_mut_1.name,疣刺鳗
+fish.dredge_eel_mut_1.desc,滑润的鳗皮上长满疣状硬刺，每一颗都是药剂留下的硬结。
+fish.dredge_eel_mut_2.name,裂颚鳗
+fish.dredge_eel_mut_2.desc,下颚一路裂到咽喉，本该是鳃裂的地方张着一圈密齿。
+fish.dredge_eel_mut_3.name,骸冠鳗
+fish.dredge_eel_mut_3.desc,颅顶破出一圈森白骨冠——这是鳗鱼能被药剂逼迫到的最深形态。
+altar.bless.29.name,棱彩预兆
+altar.bless.29.desc,下一次赐福时，三张赐福卡牌将全部为棱彩品质。
+altar.bless.30.name,质变
+altar.bless.30.desc,立刻将当前已获得的所有赐福随机质变为同数量的全新赐福（若当前没有任何赐福，则改为赠予 2 个随机赐福）。
+altar.bless.31.name,幸运潮汐
+altar.bless.31.desc,下一次赐福中，棱彩赐福的出现概率大幅提升（权重 ×6），稀有赐福的出现概率也会提升（权重 ×2）。
+altar.bless.32.name,刷新装置
+altar.bless.32.desc,永久生效：此后每次赐福，每张赐福卡牌可额外多刷新 1 次。
+altar.bless.33.name,镀金之约
+altar.bless.33.desc,下一次赐福时，三张赐福至少为稀有品质。
+altar.toast.transmuted,质变完成，你获得了新的赐福：{0}
+ach.altar.transmute_1.title,命运重铸
+ach.altar.transmute_1.desc,首次选中「质变」赐福，将已获得的赐福全部重塑。
+ach.altar.refresh_10.title,换牌老手
+ach.altar.refresh_10.desc,累计刷新赐福卡牌 {0} 次。
+ach.altar.refresh_epic.title,刷出棱彩
+ach.altar.refresh_epic.desc,通过刷新得到一张棱彩品质的赐福卡牌。
+bless.card.subtitle.ocean,潮声自深海涌来，三条缠绕海藻的卡牌浮出水面——选择其一。
+bless.card.subtitle.abyss,黑暗中的触须缓缓探出，递来三张命运之牌——选择其一。
+bless.card.hint.ocean,悬停查看 · 点击卡牌选择 · 点「刷新」换一张 · Esc 放弃
+bless.card.hint.abyss,悬停查看 · 点击卡牌做出选择 · 点「刷新」改换命运 · Esc 放弃
+bless.card.refresh,刷新 ×{0}
+bless.card.refreshed,已刷新
+bless.card.skin,切换风格 · {0}
+bless.skin.ocean,海洋之息
+bless.skin.abyss,深渊邪神
+item.blueblood.name,蓝血试管
+item.blueblood.desc,从鲎体内抽出的一管钴蓝色血液，微光浮动。奢侈品，黑市上很抢手。
+item.blueblood.flavor,它的血是蓝的，因为里面跑的好像不是血。
+blueblood.drawn,已从鲎体内抽取一管蓝血。
+blueblood.bagfull,背包放不下蓝血试管了。
+meat.tuna.name,金枪鱼肉
+meat.tuna.desc,油脂丰厚的深红鱼肉，顶级料理的食材。
+meat.salmon.name,三文鱼肉片
+meat.salmon.desc,橙红带脂纹的鱼片，入口即化。
+mutagen.drink,自己喝下去（−25 理智）
+sanity.enterDeep,四周的光暗了下去……有什么东西在黑暗里盯着你。
+sanity.enterMad,你的理智崩坏了——治安部不会坐视不管。
+sanity.castOver,今日已抛竿 {0} 次：理智 −1
+sanity.drinkMutagen,你喝下了畸变药剂：理智 −25，畸变鱼的气息更浓了。
+sanity.drug.dream,梦尘让你飘了起来：理智 −12
+sanity.drug.nightmare,梦魇尘在血管里爬：理智 −20
+sanity.drug.blackInjector,黑色注射器：理智 −15
+sanity.drug.whiteInjector,实验性白色注射器：理智 −12
+sanity.drug.pinkInjector,粉色注射器：理智 −6
+sanity.drug.fanta,芬太尼药片：理智 −8
+sanity.drug.zyanide,药片让你舌头发麻：理智 −12
+sanity.drug.alcohol,医用酒精：理智 −5
+sanity.immunivax,免疫宁起效了，世界重新安静下来。（当前理智 {0}）
+sanity.rehabLog,治安部稽查：你因精神失常被带去强制戒毒，一天的经营被跳过。
+sanity.rehabToast,治安部稽查：强制戒毒，跳过一天经营。
+sanity.hud,理智 {0}
+npc.cultist,戴兜帽的怪人
+npc.cultistLine1,……你身上有「它们」的味道。我只收那种鱼。畸形的、不该活着的。
+npc.cultistLine2,别问我要它们做什么。海面下的东西醒着的时候，我们从不多嘴。
+npc.cultistLine3,如果你哪天在黑暗里看到眼睛——别眨眼，别回头，把它带来给我。
+npc.cultistArrived,戴兜帽的怪人正朝柜台走来——他只收畸变鱼。
+npc.cultistTag,畸变鱼货
+npc.cultistRewardReport,治安部接走了邪教徒，你领到举报赏金 +{0} 信用点。
+npc.cultistRewardShoot,你开枪击倒了邪教徒，治安部认领现场并给了你 +{0} 信用点。血的腥味让你有点恍惚……
+npc.cultistUiTitle,戴兜帽的怪人正在店里，只收畸变鱼
+npc.cultistBtnReport,报警（赏金 350）
+npc.cultistBtnShoot,开枪击杀（赏金 600）
+npc.cultistBtnHide,收起
+npc.cultistMut,蠕行者
+npc.cultistMutLine1,嘻嘻……那些鱼……它们在我肚子里扎了根，替我生出了新的眼睛……
+npc.cultistMutLine2,现在我能看见海面下的东西了。它们说，再多带一些来——越多越好。
+npc.cultistMutLine3,你为什么后退？……把畸变鱼给我。我的牙已经不再是牙了。
+npc.cultistMutArrived,一个已经不像人的家伙正朝柜台走来——它在收购畸变鱼。
+npc.cultistMutating,戴兜帽的怪人吞下那条鱼时，你听见他喉咙里传来某种撕裂的声音……他下次再来，恐怕就不再是人了。
+npc.cultistMutUiTitle,蠕行者正在店里，只收畸变鱼
+npc.cultistRewardReportMut,治安部接走了那个「东西」，你领到举报赏金 +{0} 信用点。
+npc.cultistRewardShootMut,你开枪打倒那个「东西」，治安部认领现场并给了你 +{0} 信用点。它临死前发出的声音……你忘不掉。
+npc.noble,收藏家贵族
+npc.nobleArrived,收藏家贵族上门了——他只收畸变鱼，而且出的价比谁都高。
+npc.nobleArrivedOrder,收藏家贵族带着订单来了：他要一条体长不低于 {1} 厘米的「{0}」，额外赏金另算。
+npc.nobleLine1,又带好东西来了？我最近只看两样：畸变素材，还有用它们做出来的造物。
+npc.nobleLine2,鱼就别拿来了，普通鱼和畸变鱼我都不收。素材按八折收，造物另加五成。
+npc.nobleLine3,要是能做出我点名的那件造物，赏金另算。
+npc.nobleOrderLine,这次我想要一件「{0}」。带来给我，我另付 {1} 金。
+npc.nobleOrderLine2,记住，我不收鱼；素材和造物才算数。
+npc.nobleOrderDone,那件「{0}」正合我意。额外的 {1} 金已经给你了。
+npc.poor,贫困者
+npc.poorArrived,一个衣衫褴褛的人提着鱼篓上门了——他肯打折把鱼卖给你，你可以转手卖给识货的人。
+npc.poorLine1,老板……行行好。今天刚钓上来的，便宜卖你，给几个钱就行。
+npc.poorLine2,我缺钱，你缺货。这些鱼你拿去卖给贵客，准保不吃亏。
+npc.farmwife,农妇
+npc.farmwifeArrived,农妇提着一篓自家塘里的鱼上门了——她便宜卖鱼，也收畸变鱼「解馋」。
+npc.farmwifeLine1,老板，自家塘里刚捞的鱼，便宜卖你。顺便……你还有那种「怪模怪样」的鱼吗？
+npc.farmwifeLine2,吃了你们这种畸变鱼，总觉得浑身发暖、做梦都香……让人记住了就忘不掉。
+npc.farmwifeLine3,要是有的话，我按秤给钱。……就当我替我男人嘴馋。
+npc.farmwifeLight,精神萎靡的农妇
+npc.farmwifeLightArrived,农妇脸色灰白、精神萎靡——她只想要畸变鱼，别的看都不看一眼。
+npc.farmwifeLightLine1,老板……有那种怪模怪样的鱼吗？我最近总觉得累，吃了那个，兴许能提提神。
+npc.farmwifeLightLine2,池塘里的鱼……最近吃起来总没有味道。我也说不清为什么。
+npc.farmwifeLightLine3,有多少都行，我按秤给钱。……你别盯着我的脸看，我知道我脸色不太好。
+npc.farmwifeBecomeLight,农妇吃下那条畸变鱼后，脸色变得灰白，精神也萎靡下去……她的脸颊上似乎多了什么东西。
+npc.farmwifeMut,变异的农妇
+npc.farmwifeMutArrived,农妇已经彻底变异……治安部或你的枪都能处理她。
+npc.farmwifeMutLine1,（她已经不再说人话了。她的喉咙里只发出像鱼鳃一张一合的声音。）
+npc.farmwifeMutLine2,（围裙下的皮肤裂开一道道鳃缝，指节抽长成蹼爪。她正朝柜台的方向歪着头。）
+npc.farmwifeMutLine3,（她的嘴里淌下带鳞的涎水。她不是来买鱼的——她饿了。）
+npc.farmwifeBecomeMut,农妇的身体开始扭曲变形……她下次再来，就不再是人了。
+npc.farmwifeUiTitle,变异的农妇正在店里，你打算怎么办？
+npc.farmwifeReportReward,治安部把变异的农妇拖走了，你领到举报赏金 +{0} 信用点。
+npc.farmwifeShootReward,你开枪击倒了变异的农妇，治安部认领现场并给了你 +{0} 信用点。那副模样在你脑子里挥之不去……
+npc.cultistArrestClient1,你们干什么？！我只是个来收货的客人——放开我！
+npc.cultistArrestSec1,治安部。有人举报你在店里收购违禁畸变鱼，跟我们走一趟。
+npc.cultistArrestSec2,举报属实。奖金会打到店主账上，人我们带走。
+npc.cultistMutArrestClient1,嘶……别碰我！你们看不见吗……墙上全都是眼睛……
+npc.cultistMutArrestSec1,治安部！目标已发生严重畸变，请求收容支援——所有人别直视它的眼睛！
+npc.cultistMutArrestSec2,收容完成。店主，举报奖金已登记，剩下的交给我们。
+npc.cultistShotSec1,治安部确认现场。目标已被击倒，没有扩散迹象。
+npc.cultistShotSec2,通缉赏金会记到你账上。把枪收好，这里交给我们清理。
+npc.cultistMutShotSec1,治安部确认现场。严重畸变目标已击毙，威胁解除。
+npc.cultistMutShotSec2,收容小组正在处理残骸。赏金已登记，干得不错，店主。
+npc.farmwifeMutArrestClient1,我……只是饿了……那些鱼在我肚子里说话……让我回去……
+npc.farmwifeMutArrestSec1,治安部。报告称这里有一名严重畸变人员，已无正常意识。
+npc.farmwifeMutArrestSec2,收容车到了。举报奖金会记在店主账上，剩下的交给我们。
+npc.farmwifeMutShotSec1,治安部确认：变异目标已击毙，现场威胁解除。
+npc.farmwifeMutShotSec2,赏金已登记。剩下的收尾工作交给我们。
+# ---- 科技鱼箱界面词条（v3.42.0 清理展示鱼缸时误删，现恢复）----,
+tank.roster,缸内鱼类
+tank.view,观赏
+tank.manage,管理
+tank.status.view,观赏模式\n取放请切换管理
+tank.status.manage,管理模式\n可拖放鱼、鱼卵、鱼苗与鱼食
+tank.putDown,请先放下手中物品
+tank.empty,暂无鱼
+tank.total,数量合计 {0}
+tank.hint.aqua,点「喂食」投零食（每条鱼每天最多 2 次，过夜仍需喂食器/饲料/肉）\n同种 3~5 条会嬉戏 · 草食领地会围攻单只入侵者\n缸底有时长出水草，会被鱼一点点啃食
+tank.gradeUp,品阶进阶！{0}
+tank.float.grow,体长 +{0}cm
+tank.float.dead,被围攻倒下了…
+tank.cat.meat,肉食 / 杂食
+tank.cat.herb,草食
+tank.cat.roe,鱼卵 / 鱼苗
+tank.cat.food,海草 / 鱼食
+sanity.tab.title,理智
+sanity.tab.lucid,清醒
+sanity.tab.unease,不安
+sanity.tab.distort,认知扭曲
+sanity.tab.deep,深渊凝视
+sanity.tab.mad,疯狂边缘
+sanity.tab.hint,理智越低，越容易钓到畸变鱼；低于 10 会触发治安部稽查。
+npc.hooded,奥德里克·韦恩
+npc.hoodedArrived,戴兜帽的信徒奥德里克·韦恩带着几条畸变鱼找上门来——买不买由你决定。
+npc.hoodedLine1,……别声张。别人叫我奥德里克，也有人只叫我「戴兜帽的」。我替「下面」跑腿。
+npc.hoodedLine2,这些鱼不该留在外头。我把它们摆在你柜台上了，价钱照市价算。
+npc.hoodedLine3,买不买随你。你若不要，它们会在夜里自己找路回去。
+npc.farmwifeMedium,畸变初显的农妇
+npc.farmwifeMediumArrived,农妇的脖子和脸上长出了不该有的东西——她只收畸变鱼，眼神越来越不像人。
+npc.farmwifeMediumLine1,鱼……那种鱼……我脸颊下面有什么东西在动。快，给我一条。
+npc.farmwifeMediumLine2,塘里的鱼已经不够吃了。我脖子上的鳃……它一开一合，想要的是那种鱼。
+npc.farmwifeMediumLine3,你有多少我买多少。钱不够，我把陪嫁的镯子也押给你。
+npc.farmwifeBecomeMedium,农妇吃下那条畸变鱼后，颈侧裂开了几道鳃缝……她开始不停舔嘴唇。
+npc.cultistLight,面色灰败的怪人
+npc.cultistMedium,半蠕行者
+npc.cultistBecomeLight,戴兜帽的怪人吞下那条鱼时咳了几声；兜帽阴影里，似乎多了一点微弱的黄光。
+npc.cultistBecomeMedium,戴兜帽的怪人掀开兜帽一角——阴影里亮起了三只黄眼，他正在变成别的东西。
+npc.buyerLight,面带病容的收购商
+npc.buyerMedium,畸变初显的收购商
+npc.buyerHeavy,海怪收购商
+npc.buyerBecomeLight,收购商收下那条畸变鱼时脸色发灰，颈侧隐约裂开一道鳃缝……他下次还会来。
+npc.buyerBecomeMedium,收购商的兜帽下亮起一只浑浊的黄眼，皮肤浮起青灰鳞片——他还在收鱼。
+npc.buyerBecomeHeavy,收购商的头已经不像人了……他拖着触须，下次还会来当铺收鱼。
+npc.cultistLightLine1,咳……最近嗓子里总像卡着鱼刺。你还有那种畸形的鱼吗？我只收那个。
+npc.cultistLightLine2,别盯着我看。只是没睡好——夜里总觉得有东西在楼下叫我。
+npc.cultistLightLine3,普通的鱼我看都不看。把那种不该活着的带来，钱我照付。
+npc.cultistMediumLine1,嘻嘻……你看我的兜帽是不是又紧了？里面的东西在长，我得喂饱它们。
+npc.cultistMediumLine2,我现在能听得更清楚了——海面下、墙里面，还有你的柜台底下。它们都饿。
+npc.cultistMediumLine3,把畸变鱼给我。别怕，我只是……嘴有点合不拢了。
+npc.buyerLightLine1,咳……老规矩，鱼货、材料、空宝箱我都收。今天嗓子不太舒服，价钱照旧。
+npc.buyerLightLine2,最近总觉得身上发冷，脖子这边还怪痒的……算了，放货吧，我来看看。
+npc.buyerLightLine3,对了，空宝箱还是照收。……别盯着我耳朵后面看，大概是潮气重，起了点癣。
+npc.buyerMediumLine1,呼……你来了。鱼货、材料、空宝箱，照收。只是我今天得坐近些，灯底下看不清。
+npc.buyerMediumLine2,大夫说没事，就是湿疹。可你看——这些鳞片越长越硬，我自己都刮不干净了。
+npc.buyerMediumLine3,别怕，我还认得秤。把空箱子拿来，我照旧给你算钱。
+npc.buyerHeavyLine1,……鱼……箱……嘿嘿，我闻见钱袋里的腥味了。都摆上来吧。
+npc.buyerHeavyLine2,以前我只收死鱼，现在它们在我嗓子眼里说话——多带一点，再多带一点。
+npc.buyerHeavyLine3,空箱子也留下……嗝。正好给我当枕头，我脑袋里那些小家伙需要个窝。
+npc.poorLine3,……不过老板，你要是今天手头也紧，就当我没来过。鱼篓我先放下，你看着给。
+item.dredge_mat_scale_1.name,粗砺鳞片
+item.dredge_mat_scale_1.desc,畸变鱼身上剥下的粗砾鳞片，边缘发脆，仍带着淡淡海腥。
+item.dredge_mat_scale_2.name,油光鳞片
+item.dredge_mat_scale_2.desc,打磨后泛着油光的厚鳞，可用于修补或换取薄利。
+item.dredge_mat_scale_3.name,铜绿蚀鳞
+item.dredge_mat_scale_3.desc,被铜绿锈色侵蚀的旧鳞，斑驳处透着深海矿物的冷光。
+item.dredge_mat_scale_4.name,王侯重鳞
+item.dredge_mat_scale_4.desc,王侯级畸变鱼的重鳞，沉得像一小块铁甲。
+item.dredge_mat_shell_1.name,碎甲壳
+item.dredge_mat_shell_1.desc,摔碎的畸变甲壳片，断面粗糙，仍可当素材使用。
+item.dredge_mat_shell_2.name,青螯壳
+item.dredge_mat_shell_2.desc,带着青绿色锈光的螯壳，边缘有细密锯齿。
+item.dredge_mat_shell_3.name,骨化甲壳
+item.dredge_mat_shell_3.desc,骨化后的厚甲壳，灰白中泛着海盐结晶。
+item.dredge_mat_shell_4.name,王冠甲壳
+item.dredge_mat_shell_4.desc,形似王冠的畸变甲壳，尖角完整，价值不菲。
+item.dredge_mat_spine_1.name,碎棘
+item.dredge_mat_spine_1.desc,一截折断的畸变棘刺，尖端仍有微弱刺痛感。
+item.dredge_mat_spine_2.name,毒棘刺
+item.dredge_mat_spine_2.desc,带着毒液残渍的棘刺，触碰时需格外小心。
+item.dredge_mat_spine_3.name,棘簇
+item.dredge_mat_spine_3.desc,从畸变鱼背脊上取下的一簇棘刺，排列如梳。
+item.dredge_mat_spine_4.name,千针棘球
+item.dredge_mat_spine_4.desc,密密麻麻的千针棘球，仍保持收紧的姿态。
+item.dredge_mat_tendril_1.name,黏液触丝
+item.dredge_mat_tendril_1.desc,细而黏滑的触须末梢，离开鱼体后仍微微卷曲。
+item.dredge_mat_tendril_2.name,韧筋软骨
+item.dredge_mat_tendril_2.desc,韧性十足的触须软骨，可拉长而不易断裂。
+item.dredge_mat_tendril_3.name,灰紫触腕
+item.dredge_mat_tendril_3.desc,粗壮的灰紫触腕，表面覆着一层细密吸盘痕。
+item.dredge_mat_tendril_4.name,巨触筋索
+item.dredge_mat_tendril_4.desc,巨兽身上的筋索，拧成一股，沉甸甸的很有弹性。
+item.dredge_mat_jaw_1.name,锯齿碎牙
+item.dredge_mat_jaw_1.desc,崩落的锯齿碎牙，牙根处还沾着暗色血迹。
+item.dredge_mat_jaw_2.name,弯钩颚齿
+item.dredge_mat_jaw_2.desc,弯曲如钩的颚齿，尖端磨得发亮。
+item.dredge_mat_jaw_3.name,古骨颚片
+item.dredge_mat_jaw_3.desc,一整片古骨颚板，上面刻着层层生长纹。
+item.dredge_mat_jaw_4.name,巨兽颚骨
+item.dredge_mat_jaw_4.desc,巨兽的颚骨，粗粝沉重，带着压迫感。
+item.dredge_mat_fin_1.name,破损鳍膜
+item.dredge_mat_fin_1.desc,破损的鳍膜残片，边缘参差，勉强还能用。
+item.dredge_mat_fin_2.name,半透鳍膜
+item.dredge_mat_fin_2.desc,半透明的鳍膜，迎着光能看见细密纹路。
+item.dredge_mat_fin_3.name,棘鳍扇膜
+item.dredge_mat_fin_3.desc,带硬棘的扇形鳍膜，展开如一面小旗。
+item.dredge_mat_fin_4.name,皇带鳍冠
+item.dredge_mat_fin_4.desc,皇带鱼般的长鳍冠，暗红中泛着金属光泽。
+item.dredge_mat_gland_1.name,幽光腺粒
+item.dredge_mat_gland_1.desc,细小如砂的发光腺粒，在暗处幽幽发亮。
+item.dredge_mat_gland_2.name,鼓胀光囊
+item.dredge_mat_gland_2.desc,鼓胀的光囊，轻轻一捏便有淡蓝光晕散开。
+item.dredge_mat_gland_3.name,活性光腺
+item.dredge_mat_gland_3.desc,仍具活性的光腺，放在罐中会缓慢明灭。
+item.dredge_mat_gland_4.name,星辉腺髓
+item.dredge_mat_gland_4.desc,星辉色的腺髓，像凝住的星云。
+item.dredge_mat_eye_1.name,浑眼晶粒
+item.dredge_mat_eye_1.desc,浑浊的晶状眼珠，内部像沉着细沙。
+item.dredge_mat_eye_2.name,竖瞳晶核
+item.dredge_mat_eye_2.desc,竖瞳晶核，直视时会有被凝视的错觉。
+item.dredge_mat_eye_3.name,多瞳晶簇
+item.dredge_mat_eye_3.desc,簇生在一起的多枚小眼，始终朝向同一个方向。
+item.dredge_mat_eye_4.name,旧日瞳髓
+item.dredge_mat_eye_4.desc,旧日瞳髓，浑圆如珠，深处有缓慢转动的暗影。
+item.dredge_mat_fossil_1.name,古生碎甲
+item.dredge_mat_fossil_1.desc,古生代畸变鱼的碎甲，表面覆着矿化层。
+item.dredge_mat_fossil_2.name,化石骨片
+item.dredge_mat_fossil_2.desc,化石骨片，断面可见细密的远古纹路。
+item.dredge_mat_fossil_3.name,远古脊板
+item.dredge_mat_fossil_3.desc,巨大的远古脊板，边缘残留着藤壶与铜绿。
+item.dredge_mat_fossil_4.name,始源甲核
+item.dredge_mat_fossil_4.desc,始源甲核坚硬如铁，仿佛来自比海洋更古老的时代。
+item.dredge_mat_ex_frost_tendril.name,霜缚巨触
+item.dredge_mat_ex_frost_tendril.desc,巨触筋索与冰霜纠缠成的巨型触须，表面结着暗青色盐霜。
+item.dredge_mat_ex_amorphous_embryo.name,无定形胚块
+item.dredge_mat_ex_amorphous_embryo.desc,一团仍在缓慢蠕动的无定形胚块，看不出属于哪种生物。
+item.dredge_mat_ex_flayed_plate.name,剥皮甲片
+item.dredge_mat_ex_flayed_plate.desc,从古鱼身上剥下的整块甲片，内面留着密密麻麻的血管痕。
+item.dredge_mat_ex_shaper_notochord.name,塑形者脊索
+item.dredge_mat_ex_shaper_notochord.desc,一根柔韧而发亮的脊索，据说能重塑血肉的形状。
+item.dredge_mat_ex_crown_finray.name,承冠鳍条
+item.dredge_mat_ex_crown_finray.desc,修长坚硬的鳍条，顶端天然分叉成一顶小冠。
+item.dredge_mat_ex_gaze_hammerbone.name,凝视锤骨
+item.dredge_mat_ex_gaze_hammerbone.desc,锤头般粗大的骨块，中央嵌着一只永不闭合的眼。
+item.dredge_mat_ex_primal_jawbone.name,原始颚骨
+item.dredge_mat_ex_primal_jawbone.desc,远古畸变鱼的完整颚骨，齿列锋利如新。
+item.dredge_mat_ex_sleeper_shieldscale.name,眠者盾鳞
+item.dredge_mat_ex_sleeper_shieldscale.desc,眠者鲨身上最大的盾鳞，厚实得像一面小圆盾。
+item.dredge_mat_ex_abyss_crownspine.name,渊底王冠棘
+item.dredge_mat_ex_abyss_crownspine.desc,天然长成王冠形状的棘刺，尖端正渗出暗色骨髓。
+item.dredge_mat_ex_myriad_eyecluster.name,千目瞳簇
+item.dredge_mat_ex_myriad_eyecluster.desc,由无数小眼聚成的肉球，每一只眼都在缓慢转动。
+item.dredge_mat_ex_splitjaw_ring.name,裂颚齿环
+item.dredge_mat_ex_splitjaw_ring.desc,上下颚脱落后扣合成的齿环，仍保持咬合的形状。
+item.dredge_mat_ex_marrow_crown.name,骸冠髓
+item.dredge_mat_ex_marrow_crown.desc,从骸冠鱼头骨中取出的骨髓，温热得像活物。
+item.dredge_craft_jaw_pistol.name,颚骨短铳
+item.dredge_craft_jaw_pistol.desc,以原始颚骨和凝视锤骨拼成的短铳，是军械台产出的畸变造物，收藏家高价收购。
+item.dredge_craft_gaze_lamp.name,凝瞳射灯
+item.dredge_craft_gaze_lamp.desc,嵌着多瞳晶簇的畸变射灯，灯芯仿佛总在盯着某个方向。
+item.dredge_craft_acid_sprayer.name,酸囊喷吐器
+item.dredge_craft_acid_sprayer.desc,由无定形胚块与腺体拼成的喷洒装置，囊中还残留着腐蚀性酸液。
+item.dredge_craft_fin_chakram.name,鳍骨回旋刃
+item.dredge_craft_fin_chakram.desc,以承冠鳍条与塑形者脊索编成的回旋刃，边缘薄而锋利。
+item.dredge_craft_bone_saw.name,骸冠骨锯
+item.dredge_craft_bone_saw.desc,用骸冠髓与裂颚齿环打造的骨锯，锯刃泛着阴冷的光。
+item.dredge_craft_tendril_lockpick.name,活体触须开锁器
+item.dredge_craft_tendril_lockpick.desc,选中后点击上锁容器或海底宝箱即可开锁，共可使用5次。
+item.dredge_craft_rainbow_inlay.name,虹鳞嵌饰
+item.dredge_craft_rainbow_inlay.desc,用各色畸变鳞片与甲壳打磨成的嵌饰，在不同光线下流转虹彩。
+item.dredge_craft_gland_bottle.name,腺光琉璃瓶
+item.dredge_craft_gland_bottle.desc,封着活性光腺的琉璃瓶，夜里会透出忽明忽暗的幽蓝光。
+item.dredge_craft_tentacle_specimen.name,触腕标本摆件
+item.dredge_craft_tentacle_specimen.desc,泡在防腐液中的灰紫触腕，摆在哪里都像随时会动。
+item.dredge_craft_bone_windchime.name,骨质风铃
+item.dredge_craft_bone_windchime.desc,用畸变颚片与鳍膜串成的风铃，风过时发出低哑的骨响。
+item.dredge_craft_multieye_orb.name,多瞳晶球
+item.dredge_craft_multieye_orb.desc,由多瞳晶簇与棘刺拼成的晶球，转动时眼珠也跟着转。
+item.dredge_craft_sleeper_shield.name,眠者鳞盾
+item.dredge_craft_sleeper_shield.desc,以眠者盾鳞和始源甲核打造的圆盾，沉得几乎无法撼动。
+item.dredge_craft_abyss_crown.name,渊底王冠
+item.dredge_craft_abyss_crown.desc,用渊底王冠棘与顶级素材拼成的王冠，是收藏家梦寐以求的典藏。
+item.dredge_craft_tendril_lockpick.spentName,耗尽触须的开锁器
+item.dredge_craft_tendril_lockpick.spentDesc,触须中的活性已经耗尽，如今只是一件普通畸变收藏品。
+lockpick.uses,剩余使用次数：{0}
+lockpick.unlocked,开锁成功，剩余使用次数：{0}
+item.dredge_mach_armory.name,旧日军械台
+item.dredge_mach_armory.desc,按选定配方投入三件指定材料，每夜可造出一件交易收藏品或实用道具；仍支持旧配方。
+item.dredge_mach_armory.flavor,有些古怪的东西，还是留在柜台后面为好。
+item.dredge_mach_curio.name,腥潮工艺机
+item.dredge_mach_curio.desc,按所选配方每夜加工一件商品或典藏品；支持新旧配方。
+item.dredge_mach_curio.flavor,工坊静下来时，它的工具仍在缓缓转动。
+item.dredge_mach_boxpress.name,旧日沉箱机
+item.dredge_mach_boxpress.desc,新版配方投入八件基础价≤50、至少两种工艺用途的专属素材，过夜压成封箱；旧配方仍可用。
+item.dredge_mach_boxpress.flavor,合上旧日的箱盖，也许就能听见海底回声。
+item.dredge_old_sealed_box.name,旧日封箱
+item.dredge_old_sealed_box.desc,双击或右键打开。新版封箱基础价等于八件原料合计；旧箱保留原价。开箱失败时保留预抽结果。
+item.dredge_old_sealed_box.flavor,一只被铜绿与藤壶封死的旧日木箱，锁孔早已锈成黑洞，里面却时不时传来轻响。
+chest.oldseal.name,旧日封箱
+chest.oldseal.desc,箱盖掀开的瞬间，尘封的畸变物料散落在眼前。
+chest.oldseal.flavor,有些东西不该在海底沉睡这么久。
+sealedbox.bagfull,背包与当铺仓库都放不下封箱里的东西，先腾出空位再开。
+type.dredge_material,畸变素材
+type.dredge_crafted,畸变造物
+type.dredge_aberrant,畸变
+info.materialDropLabel,素材掉落：
+info.materialDrop,{0} ×1（另有随机掉落）
+info.materialDropExLabel,素材掉落：
+info.materialDropEx,{0} ×1 + 同档主素材 {1} ×1（另有随机掉落）
+info.farmDropLabel,养殖产出：
+info.farmDrop,成年后每 {1} 晚产出 {0}
+info.farmPendingLabel,待领取：
+info.farmPending,{0}（待领取，宰杀时一并掉落）
+machine.title.armory,旧日军械台
+machine.title.curio,腥潮工艺机
+machine.title.boxpress,旧日沉箱机
+machine.panel.input,投入素材
+machine.panel.output,产出格
+machine.panel.status,机器状态
+machine.status.idle,等待投入素材
+machine.status.tipIdle,每晚结算一次，最多产出 1 件
+machine.status.ready,今夜产出：{0}
+machine.status.readySub,将消耗 {0} 件素材
+machine.status.need,素材不足或配方不符
+machine.status.have,投入格当前有 {0} 件素材
+machine.status.full,产出格空间不足
+machine.status.clear,请为「{0}」腾出空间
+
+guide.open,造物手册
+spirit.received,已收集灵鱼
+altar.tableSpace,请在购物台上方留出 2×1 空位，未献祭的鱼已保留。
+forgebook.name,渊骸行商造物手册
+forgebook.desc,双击打开，查看机器、专属素材和造物配方。
+forgebook.story,这本的每一页都是干的。连夹在里面的海草也是。
+forgebook.received,渊骸行商送了你一本《造物手册》。双击背包里的书即可阅读。
+forgebook.noSpace,请在背包留出 2×3 空位，再点《暗涌图鉴》侧边的书本补领。
+forgebook.how,在王尔德网络解锁渊骸行商并电话预约。首次摆货时赠送手册。
+kit.nightCarry,鱼箱可取出。夜间可单独背套装，携带科技鱼箱须将它放入套装。
+
+# v3.47.5 fishing risk
+gf.riskSubtitle,谨防鱼类袭击 · 现场回收
+gf.castCountLabel,今日已抛竿
+gf.castCountValue,{0} 竿
+gf.castCountOver,{0} 竿 · 下竿理智 -1
+gf.woundBlock,伤势尚新，治疗后才能继续钓鱼。
+gf.sanityBlock,理智耗尽，无法继续钓鱼。
+gf.woundBtn,受伤 · 无法抛竿
+gf.sanityBtn,理智耗尽 · 无法抛竿
+gf.attackLucky,幸运让你避开了鱼的袭击，但鱼逃走了。
+gf.attackMinor,鱼袭击了你！你受了轻伤，鱼逃走了。
+gf.attackMajor,鱼猛烈袭击了你！你受了重伤，鱼逃走了。
+
+# v3.47.7 dedicated material registry (translated labels provisional)
+item.dredge_mat_spec_anchovy_ab_1.name,合群耳石
+item.dredge_mat_spec_anchovy_ab_1.desc,观测部件，可制作窥客门铃。
+item.dredge_mat_spec_anchovy_ab_1.flavor,把三颗分开收好。早上它们又挤在了一起。
+item.dredge_mat_spec_searobin_ab_1.name,朱骨镰
+item.dredge_mat_spec_searobin_ab_1.desc,切割部件，可制作水手解网扣。
+item.dredge_mat_spec_searobin_ab_1.flavor,剖鱼师傅少了把镰刀，多了条规矩。
+item.dredge_mat_spec_colossal_squid_ab_1.name,抱霜腕花
+item.dredge_mat_spec_colossal_squid_ab_1.desc,供能部件，可制作霜花喷枪。
+item.dredge_mat_spec_colossal_squid_ab_1.flavor,融到最后，水里还攥着一小朵冬天。
+item.dredge_mat_spec_goliath_tigerfish_ab_1.name,破障额槌
+item.dredge_mat_spec_goliath_tigerfish_ab_1.desc,支撑部件，可制作沉船影戏屏。
+item.dredge_mat_spec_goliath_tigerfish_ab_1.flavor,下层船闸上那个凹坑，正好容得下它。
+item.dredge_mat_spec_tarpon_ab_1.name,日晒浮泡
+item.dredge_mat_spec_tarpon_ab_1.desc,覆膜部件，可制作雨声标本袋。
+item.dredge_mat_spec_tarpon_ab_1.flavor,晒足一天，夜里能听到沙滩上的人声。
+item.dredge_mat_spec_osteostracan_ab_1.name,空眶面盔
+item.dredge_mat_spec_osteostracan_ab_1.desc,支撑部件，可制作沉船影戏屏。
+item.dredge_mat_spec_osteostracan_ab_1.flavor,戴过它的人，都说眼睛长错了位置。
+item.dredge_mat_spec_deep_form_ab_1.name,碑林鳍屏
+item.dredge_mat_spec_deep_form_ab_1.desc,覆膜部件，可制作雨声标本袋。
+item.dredge_mat_spec_deep_form_ab_1.flavor,最矮的那块碑上，刻着明年的日期。
+item.dredge_mat_spec_spiny_lobster_ab_1.name,蜷光虾须
+item.dredge_mat_spec_spiny_lobster_ab_1.desc,牵引部件，可制作水手解网扣。
+item.dredge_mat_spec_spiny_lobster_ab_1.flavor,行商拿它捆零钱。找零时得先哄它松手。
+item.dredge_mat_spec_eel_ab_1.name,怨折背棘
+item.dredge_mat_spec_eel_ab_1.desc,切割部件，可制作水手解网扣。
+item.dredge_mat_spec_eel_ab_1.flavor,最后一截弯向了替它拔牙的人。
+item.dredge_mat_spec_arapaima_ab_1.name,扭结生革
+item.dredge_mat_spec_arapaima_ab_1.desc,覆膜部件，可制作雨声标本袋。
+item.dredge_mat_spec_arapaima_ab_1.flavor,皮匠把结解开，自己的肩膀却疼了三天。
+item.dredge_mat_spec_sailfish_ab_1.name,白垩旗骨
+item.dredge_mat_spec_sailfish_ab_1.desc,支撑部件，可制作沉船影戏屏。
+item.dredge_mat_spec_sailfish_ab_1.flavor,有人拿它在雾里画过一条回港的线。
+item.dredge_mat_spec_giant_dragonfish_ab_1.name,海雪颌筛
+item.dredge_mat_spec_giant_dragonfish_ab_1.desc,覆膜部件，可制作雨声标本袋。
+item.dredge_mat_spec_giant_dragonfish_ab_1.flavor,细网里偶尔能筛出半片陌生的星图。
+item.dredge_mat_spec_squid_ab_1.name,初醒卵灯
+item.dredge_mat_spec_squid_ab_1.desc,供能部件，可制作掌心潮灯。
+item.dredge_mat_spec_squid_ab_1.flavor,第一盏亮起时，值夜人听见了敲玻璃的声音。
+item.dredge_mat_spec_mahi_mahi_ab_1.name,球脉箍
+item.dredge_mat_spec_mahi_mahi_ab_1.desc,支撑部件，可制作沉船影戏屏。
+item.dredge_mat_spec_mahi_mahi_ab_1.flavor,每缩紧一圈，里面就传来一声抱怨。
+item.dredge_mat_spec_anglerfish_ab_1.name,陷阱颚簧
+item.dredge_mat_spec_anglerfish_ab_1.desc,传动部件，可制作窥客门铃。
+item.dredge_mat_spec_anglerfish_ab_1.flavor,合上只需一瞬。撬开它，船员们轮了三班。
+item.dredge_mat_spec_mackerel_ab_1.name,滚珠鱼眼
+item.dredge_mat_spec_mackerel_ab_1.desc,观测部件，可制作窥客门铃。
+item.dredge_mat_spec_mackerel_ab_1.flavor,当铺打烊后，它还在柜台上巡视。
+item.dredge_mat_spec_flounder_ab_1.name,伪瞳卵冻
+item.dredge_mat_spec_flounder_ab_1.desc,黏合部件，可制作雨声标本袋。
+item.dredge_mat_spec_flounder_ab_1.flavor,那位鉴定师改了三次口。最后写的是「一窝」。
+item.dredge_mat_spec_fiddler_crab_ab_1.name,螯缝青脂
+item.dredge_mat_spec_fiddler_crab_ab_1.desc,黏合部件，可制作雨声标本袋。
+item.dredge_mat_spec_fiddler_crab_ab_1.flavor,修蟹笼的人用它润滑关节。也包括自己的。
+item.dredge_mat_spec_stargazer_ab_1.name,问星目盘
+item.dredge_mat_spec_stargazer_ab_1.desc,观测部件，可制作渊底王冠。
+item.dredge_mat_spec_stargazer_ab_1.flavor,对准夜空，盘里的眼睛会先眨一下。
+item.dredge_mat_spec_cusk_eel_ab_1.name,沉尸油烛
+item.dredge_mat_spec_cusk_eel_ab_1.desc,供能部件，可制作掌心潮灯。
+item.dredge_mat_spec_cusk_eel_ab_1.flavor,点过这支蜡的船，从来不缺乘客。
+item.dredge_mat_spec_sawfish_ab_1.name,虹棘倒钩
+item.dredge_mat_spec_sawfish_ab_1.desc,切割部件，可制作八口缚潮弩。
+item.dredge_mat_spec_sawfish_ab_1.flavor,鱼线断了三次，钩上还挂着第一条线。
+item.dredge_mat_spec_king_crab_ab_1.name,继位发条
+item.dredge_mat_spec_king_crab_ab_1.desc,传动部件，可制作颤音裂齿锯。
+item.dredge_mat_spec_king_crab_ab_1.flavor,上一任的爪子，至今还在给下一任上弦。
+item.dredge_mat_spec_trilobite_ab_1.name,石封病种
+item.dredge_mat_spec_trilobite_ab_1.desc,黏合部件，可制作雨声标本袋。
+item.dredge_mat_spec_trilobite_ab_1.flavor,地质队坚持要把它放回原来的年代。
+item.dredge_mat_spec_viperfish_ab_2.name,畏光血绺
+item.dredge_mat_spec_viperfish_ab_2.desc,牵引部件，可制作水手解网扣。
+item.dredge_mat_spec_viperfish_ab_2.flavor,关灯量了一次。比账簿上长出两尺。
+item.dredge_mat_spec_glowing_octopus_ab_1.name,八口绞盘
+item.dredge_mat_spec_glowing_octopus_ab_1.desc,传动部件，可制作八口缚潮弩。
+item.dredge_mat_spec_glowing_octopus_ab_1.flavor,八张嘴，七张在讨价，剩下一张咬住了秤。
+item.dredge_mat_spec_lizardfish_ab_1.name,滩行跗爪
+item.dredge_mat_spec_lizardfish_ab_1.desc,支撑部件，可制作沉船影戏屏。
+item.dredge_mat_spec_lizardfish_ab_1.flavor,鞋匠看了一眼，就问另一只在哪儿。
+item.dredge_mat_spec_stonefish_ab_1.name,滑鳞糨
+item.dredge_mat_spec_stonefish_ab_1.desc,黏合部件，可制作雨声标本袋。
+item.dredge_mat_spec_stonefish_ab_1.flavor,昨天补好的渔网，今天多了一小片鳃。
+item.dredge_mat_spec_tripod_spiderfish_ab_1.name,伏击掌帆
+item.dredge_mat_spec_tripod_spiderfish_ab_1.desc,覆膜部件，可制作雨声标本袋。
+item.dredge_mat_spec_tripod_spiderfish_ab_1.flavor,无风的日子，它会自己招手。
+item.dredge_mat_spec_opabinia_ab_1.name,蠕动风箱
+item.dredge_mat_spec_opabinia_ab_1.desc,传动部件，可制作窥客门铃。
+item.dredge_mat_spec_opabinia_ab_1.flavor,有它在，整间库房总有谁醒着。
+item.dredge_mat_spec_red_snapper_ab_1.name,绯盐泪
+item.dredge_mat_spec_red_snapper_ab_1.desc,供能部件，可制作掌心潮灯。
+item.dredge_mat_spec_red_snapper_ab_1.flavor,海水蒸干了。那一滴还在往外渗。
+item.dredge_mat_spec_black_grouper_ab_2.name,翠弧电桥
+item.dredge_mat_spec_black_grouper_ab_2.desc,供能部件，可制作双首电矛。
+item.dredge_mat_spec_black_grouper_ab_2.flavor,老电工认得这声响。那是全城断电前的一秒。
+item.dredge_mat_spec_pale_skate_ab_1.name,穿皮骨锥
+item.dredge_mat_spec_pale_skate_ab_1.desc,切割部件，可制作水手解网扣。
+item.dredge_mat_spec_pale_skate_ab_1.flavor,鱼骨穿过皮肉，像伞骨撑破一把旧伞。
+item.dredge_mat_spec_horseshoe_crab_ab_1.name,冥灯尾芯
+item.dredge_mat_spec_horseshoe_crab_ab_1.desc,供能部件，可制作掌心潮灯。
+item.dredge_mat_spec_horseshoe_crab_ab_1.flavor,送葬船靠它照路。回来时总会多一盏。
+item.dredge_mat_spec_coral_grouper_ab_1.name,蚀花漏网
+item.dredge_mat_spec_coral_grouper_ab_1.desc,覆膜部件，可制作雨声标本袋。
+item.dredge_mat_spec_coral_grouper_ab_1.flavor,漏掉了所有鱼，却捞起一把褪色的影子。
+item.dredge_mat_spec_blue_crab_ab_1.name,自解缠节
+item.dredge_mat_spec_blue_crab_ab_1.desc,牵引部件，可制作活体触须开锁器。
+item.dredge_mat_spec_blue_crab_ab_1.flavor,只要别盯着看，它就肯自己松开。
+item.dredge_mat_spec_black_grouper_ab_1.name,盲冲獠
+item.dredge_mat_spec_black_grouper_ab_1.desc,切割部件，可制作水手解网扣。
+item.dredge_mat_spec_black_grouper_ab_1.flavor,给码头那根柱子补漆时，人们在背面找到了它。
+item.dredge_mat_spec_bronze_whaler_ab_1.name,血帆弓弦
+item.dredge_mat_spec_bronze_whaler_ab_1.desc,牵引部件，可制作水手解网扣。
+item.dredge_mat_spec_bronze_whaler_ab_1.flavor,拉满时，指腹能感觉到另一只手的脉搏。
+item.dredge_mat_spec_sunfish_ab_2.name,怜悯舌镜
+item.dredge_mat_spec_sunfish_ab_2.desc,观测部件，可制作窥客门铃。
+item.dredge_mat_spec_sunfish_ab_2.flavor,三只眼睛里，只有一只不忍心看你。
+item.dredge_mat_spec_nautilus_ab_1.name,归航掌骨
+item.dredge_mat_spec_nautilus_ab_1.desc,支撑部件，可制作沉船影戏屏。
+item.dredge_mat_spec_nautilus_ab_1.flavor,掌心那道旧疤，让寡妇认出了她丈夫。
+item.dredge_mat_spec_grey_mullet_ab_1.name,拖行须辫
+item.dredge_mat_spec_grey_mullet_ab_1.desc,牵引部件，可制作水手解网扣。
+item.dredge_mat_spec_grey_mullet_ab_1.flavor,它把自己拖回海里用了整晚。差最后一寸。
+item.dredge_mat_spec_dunkleosteus_ab_1.name,赤裸肩胛
+item.dredge_mat_spec_dunkleosteus_ab_1.desc,支撑部件，可制作沉船影戏屏。
+item.dredge_mat_spec_dunkleosteus_ab_1.flavor,连皮一起剥掉的，还有一枚旧船队的烙印。
+item.dredge_mat_spec_blackfin_tuna_ab_1.name,钢丝齿排
+item.dredge_mat_spec_blackfin_tuna_ab_1.desc,切割部件，可制作双首电矛。
+item.dredge_mat_spec_blackfin_tuna_ab_1.flavor,第一批钢丝钓线，就是从它嘴里拆的。
+item.dredge_mat_spec_eagle_shark_ab_1.name,寻主血囊
+item.dredge_mat_spec_eagle_shark_ab_1.desc,黏合部件，可制作雨声标本袋。
+item.dredge_mat_spec_eagle_shark_ab_1.flavor,瓶塞拧松一点，它就开始挑选新主人。
+item.dredge_mat_spec_goblin_shark_ab_1.name,歧齿蒺藜
+item.dredge_mat_spec_goblin_shark_ab_1.desc,切割部件，可制作水手解网扣。
+item.dredge_mat_spec_goblin_shark_ab_1.flavor,最难防的是从握柄里长出来的那颗。
+item.dredge_mat_spec_coelacanth_ab_1.name,太古脊瓦
+item.dredge_mat_spec_coelacanth_ab_1.desc,支撑部件，可制作眠者鳞盾。
+item.dredge_mat_spec_coelacanth_ab_1.flavor,海图换了七版，这片甲上的沙纹没变过。
+item.dredge_mat_spec_swordfish_ab_1.name,无铭穿钉
+item.dredge_mat_spec_swordfish_ab_1.desc,切割部件，可制作水手解网扣。
+item.dredge_mat_spec_swordfish_ab_1.flavor,刻字的地方被磨平了。指尖还能摸到一个姓。
+item.dredge_mat_spec_conger_eel_ab_1.name,回声晶叉
+item.dredge_mat_spec_conger_eel_ab_1.desc,供能部件，可制作颤音裂齿锯。
+item.dredge_mat_spec_conger_eel_ab_1.flavor,敲一下，远处会答两声。第三声来自抽屉。
+item.dredge_mat_spec_blacktip_reef_shark_ab_1.name,咽深拉锯
+item.dredge_mat_spec_blacktip_reef_shark_ab_1.desc,切割部件，可制作水手解网扣。
+item.dredge_mat_spec_blacktip_reef_shark_ab_1.flavor,锯到尽头，才发现那里还有一排。
+item.dredge_mat_spec_boreaspis_ab_1.name,极光肋弧
+item.dredge_mat_spec_boreaspis_ab_1.desc,供能部件，可制作掌心潮灯。
+item.dredge_mat_spec_boreaspis_ab_1.flavor,渔村的孩子拿它对着风，等天上亮起绿光。
+item.dredge_mat_spec_sea_scorpion_ab_1.name,夜涌毒沥
+item.dredge_mat_spec_sea_scorpion_ab_1.desc,黏合部件，可制作雨声标本袋。
+item.dredge_mat_spec_sea_scorpion_ab_1.flavor,墨水铺不再收它了。上次的账自己爬走了。
+item.dredge_mat_spec_ghost_shark_ab_1.name,升天翅帆
+item.dredge_mat_spec_ghost_shark_ab_1.desc,覆膜部件，可制作雨声标本袋。
+item.dredge_mat_spec_ghost_shark_ab_1.flavor,把它挂在桅顶，落水的人会往天上看。
+item.dredge_mat_spec_mackerel_ab_3.name,游移鳃珠
+item.dredge_mat_spec_mackerel_ab_3.desc,观测部件，可制作窥客门铃。
+item.dredge_mat_spec_mackerel_ab_3.flavor,给它们拍合照，比给整条街的人拍还难。
+item.dredge_mat_spec_oceanic_perch_ab_1.name,饥饿门闩
+item.dredge_mat_spec_oceanic_perch_ab_1.desc,传动部件，可制作窥客门铃。
+item.dredge_mat_spec_oceanic_perch_ab_1.flavor,门关上后，夜宵从门缝里消失了。
+item.dredge_mat_spec_giant_amphipod_ab_1.name,寄体封蜡
+item.dredge_mat_spec_giant_amphipod_ab_1.desc,黏合部件，可制作雨声标本袋。
+item.dredge_mat_spec_giant_amphipod_ab_1.flavor,两半壳上，分别留着一道向外推的掌印。
+item.dredge_mat_spec_icefish_ab_2.name,融冰肉酪
+item.dredge_mat_spec_icefish_ab_2.desc,黏合部件，可制作雨声标本袋。
+item.dredge_mat_spec_icefish_ab_2.flavor,冰还没化完，鱼已经先化了。
+item.dredge_mat_spec_giant_mud_crab_ab_1.name,尖啸鞭舌
+item.dredge_mat_spec_giant_mud_crab_ab_1.desc,牵引部件，可制作水手解网扣。
+item.dredge_mat_spec_giant_mud_crab_ab_1.flavor,码头的雾笛停用了。有人把这东西挂在风口。
+item.dredge_mat_spec_vetulicolia_ab_1.name,露龈磨轮
+item.dredge_mat_spec_vetulicolia_ab_1.desc,传动部件，可制作窥客门铃。
+item.dredge_mat_spec_vetulicolia_ab_1.flavor,磨碎了三枚硬币，吐出来一枚乳牙。
+item.dredge_mat_spec_oarfish_ab_1.name,负天冠梁
+item.dredge_mat_spec_oarfish_ab_1.desc,支撑部件，可制作沉船影戏屏。
+item.dredge_mat_spec_oarfish_ab_1.flavor,戴冠人渐渐矮了下去。史书只记载王冠长高了。
+item.dredge_mat_spec_moonfish_ab_1.name,空转月轮
+item.dredge_mat_spec_moonfish_ab_1.desc,传动部件，可制作窥客门铃。
+item.dredge_mat_spec_moonfish_ab_1.flavor,肋骨之间什么也没有。它照样每月圆一次。
+item.dredge_mat_spec_sailfish_ab_2.name,反口饵钩
+item.dredge_mat_spec_sailfish_ab_2.desc,切割部件，可制作水手解网扣。
+item.dredge_mat_spec_sailfish_ab_2.flavor,留在钩上的那口饵，也曾是个钓手。
+item.dredge_mat_spec_snake_mackerel_ab_2.name,失影飘带
+item.dredge_mat_spec_snake_mackerel_ab_2.desc,覆膜部件，可制作雨声标本袋。
+item.dredge_mat_spec_snake_mackerel_ab_2.flavor,有条鱼从灯下游过，少了一截影子。
+item.dredge_mat_spec_gar_ab_1.name,握潮爪束
+item.dredge_mat_spec_gar_ab_1.desc,传动部件，可制作窥客门铃。
+item.dredge_mat_spec_gar_ab_1.flavor,握手前，先把戒指摘下来。
+item.dredge_mat_spec_decorator_crab_ab_1.name,橙褶皮垫
+item.dredge_mat_spec_decorator_crab_ab_1.desc,覆膜部件，可制作雨声标本袋。
+item.dredge_mat_spec_decorator_crab_ab_1.flavor,一层一层揭开，最里面藏着一条旧折痕。
+item.dredge_mat_spec_barracuda_ab_1.name,自噬刨片
+item.dredge_mat_spec_barracuda_ab_1.desc,切割部件，可制作水手解网扣。
+item.dredge_mat_spec_barracuda_ab_1.flavor,缺口跟它自己的牙，一颗不差。
+item.dredge_mat_spec_stonefish_ab_2.name,迁壳探头
+item.dredge_mat_spec_stonefish_ab_2.desc,观测部件，可制作窥客门铃。
+item.dredge_mat_spec_stonefish_ab_2.flavor,它看中你口袋里的空瓶已经很久了。
+item.dredge_mat_spec_stingray_ab_1.name,墨晶压砧
+item.dredge_mat_spec_stingray_ab_1.desc,支撑部件，可制作沉船影戏屏。
+item.dredge_mat_spec_stingray_ab_1.flavor,石匠劈开它，两半石头都往中间挤。
+item.dredge_mat_spec_gar_ab_2.name,笑裂楔齿
+item.dredge_mat_spec_gar_ab_2.desc,切割部件，可制作水手解网扣。
+item.dredge_mat_spec_gar_ab_2.flavor,把它塞进门缝，整扇门都像在笑。
+item.dredge_mat_spec_tullimonstrum_ab_1.name,匣中套喉
+item.dredge_mat_spec_tullimonstrum_ab_1.desc,传动部件，可制作窥客门铃。
+item.dredge_mat_spec_tullimonstrum_ab_1.flavor,取出里面那张嘴，外面那张才开始叫饿。
+item.dredge_mat_spec_abyssal_gar_ab_1.name,双流胆管
+item.dredge_mat_spec_abyssal_gar_ab_1.desc,牵引部件，可制作水手解网扣。
+item.dredge_mat_spec_abyssal_gar_ab_1.flavor,红的那头流血，绿的那头尝得出苦味。
+item.dredge_mat_spec_hammerhead_shark_ab_1.name,巡猎双筒
+item.dredge_mat_spec_hammerhead_shark_ab_1.desc,观测部件，可制作窥客门铃。
+item.dredge_mat_spec_hammerhead_shark_ab_1.flavor,一头寻找猎物，另一头始终盯着身后。
+item.dredge_mat_spec_wreckfish_ab_2.name,窒鳃石闸
+item.dredge_mat_spec_wreckfish_ab_2.desc,支撑部件，可制作沉船影戏屏。
+item.dredge_mat_spec_wreckfish_ab_2.flavor,只剩一线缝隙，仍有细小的气泡排队出去。
+item.dredge_mat_spec_xiphactinus_ab_1.name,低语浮核
+item.dredge_mat_spec_xiphactinus_ab_1.desc,供能部件，可制作掌心潮灯。
+item.dredge_mat_spec_xiphactinus_ab_1.flavor,凑近听。它在小声念被当掉的东西。
+item.dredge_mat_spec_wreckfish_ab_1.name,裂面颤片
+item.dredge_mat_spec_wreckfish_ab_1.desc,覆膜部件，可制作雨声标本袋。
+item.dredge_mat_spec_wreckfish_ab_1.flavor,捏紧它，松动的窗玻璃就会安静下来。
+item.dredge_mat_spec_scarlet_prawn_ab_1.name,噬肉卡扣
+item.dredge_mat_spec_scarlet_prawn_ab_1.desc,传动部件，可制作活体触须开锁器。
+item.dredge_mat_spec_scarlet_prawn_ab_1.flavor,拔下来的时候，记得数一数手指。
+item.dredge_mat_spec_aurora_jellyfish_ab_1.name,幻日分光伞
+item.dredge_mat_spec_aurora_jellyfish_ab_1.desc,观测部件，可制作窥客门铃。
+item.dredge_mat_spec_aurora_jellyfish_ab_1.flavor,两束光落在墙上，中间站着第三个人的影子。
+item.dredge_mat_spec_rock_crab_ab_1.name,琥珀补胶
+item.dredge_mat_spec_rock_crab_ab_1.desc,黏合部件，可制作雨声标本袋。
+item.dredge_mat_spec_rock_crab_ab_1.flavor,蟹壳碎了六回，胶里封着六层潮汐。
+item.dredge_mat_spec_cod_ab_3.name,齐鸣喉哨
+item.dredge_mat_spec_cod_ab_3.desc,传动部件，可制作窥客门铃。
+item.dredge_mat_spec_cod_ab_3.flavor,船长下令齐鸣。三个声音喊了三个方向。
+item.dredge_mat_spec_frilled_shark_ab_1.name,三尾拧索
+item.dredge_mat_spec_frilled_shark_ab_1.desc,牵引部件，可制作水手解网扣。
+item.dredge_mat_spec_frilled_shark_ab_1.flavor,三根尾筋都觉得自己才是掌舵的那根。
+item.dredge_mat_spec_sea_cucumber_ab_1.name,反穿皮囊
+item.dredge_mat_spec_sea_cucumber_ab_1.desc,覆膜部件，可制作雨声标本袋。
+item.dredge_mat_spec_sea_cucumber_ab_1.flavor,翻到里面，洗标上写着一个人的尺码。
+item.dredge_mat_spec_viperfish_ab_1.name,不休咬针
+item.dredge_mat_spec_viperfish_ab_1.desc,切割部件，可制作水手解网扣。
+item.dredge_mat_spec_viperfish_ab_1.flavor,老渔夫走后，假牙还得每天喂一次。
+item.dredge_mat_spec_sollasina_ab_1.name,五矛罗针
+item.dredge_mat_spec_sollasina_ab_1.desc,观测部件，可制作窥客门铃。
+item.dredge_mat_spec_sollasina_ab_1.flavor,五根针各指一方。只有一根总指着家。
+item.dredge_mat_spec_mackerel_ab_2.name,潜行肉团
+item.dredge_mat_spec_mackerel_ab_2.desc,黏合部件，可制作雨声标本袋。
+item.dredge_mat_spec_mackerel_ab_2.flavor,放在秤上别动，等它自己爬到正中间。
+item.dredge_mat_spec_grey_mullet_ab_2.name,溢金滴
+item.dredge_mat_spec_grey_mullet_ab_2.desc,供能部件，可制作掌心潮灯。
+item.dredge_mat_spec_grey_mullet_ab_2.flavor,行商尝过一滴，从此再也没咬过金币。
+item.dredge_mat_spec_gulper_eel_ab_1.name,末餐吞口
+item.dredge_mat_spec_gulper_eel_ab_1.desc,切割部件，可制作水手解网扣。
+item.dredge_mat_spec_gulper_eel_ab_1.flavor,盘底那一圈牙，是给吃完最后一口的人留的。
+item.dredge_mat_spec_barracuda_ab_2.name,六棱伸缩节
+item.dredge_mat_spec_barracuda_ab_2.desc,传动部件，可制作霜花喷枪。
+item.dredge_mat_spec_barracuda_ab_2.flavor,潮声一响，它就往外伸一格。
+item.dredge_mat_spec_cod_ab_1.name,无眠广角镜
+item.dredge_mat_spec_cod_ab_1.desc,观测部件，可制作窥客门铃。
+item.dredge_mat_spec_cod_ab_1.flavor,看完了一整场审判，却记不住犯人的脸。
+item.dredge_mat_spec_cod_ab_2.name,夹饵针梳
+item.dredge_mat_spec_cod_ab_2.desc,切割部件，可制作水手解网扣。
+item.dredge_mat_spec_cod_ab_2.flavor,齿间夹着一条鱼。那条鱼嘴里也有一条。
+item.dredge_mat_spec_icefish_ab_1.name,冰裂楔片
+item.dredge_mat_spec_icefish_ab_1.desc,支撑部件，可制作沉船影戏屏。
+item.dredge_mat_spec_icefish_ab_1.flavor,放在壁炉边过了一夜，炉门上结了冰。
+item.dredge_mat_spec_squat_lobster_ab_1.name,暗蹼弹弓
+item.dredge_mat_spec_squat_lobster_ab_1.desc,覆膜部件，可制作雨声标本袋。
+item.dredge_mat_spec_squat_lobster_ab_1.flavor,两臂间绷得很紧，像是刚送走一颗石子。
+item.dredge_mat_spec_crab_ab_1.name,向阳搏囊
+item.dredge_mat_spec_crab_ab_1.desc,供能部件，可制作掌心潮灯。
+item.dredge_mat_spec_crab_ab_1.flavor,把它移到窗边，店里的钟就走快了。
+item.dredge_mat_spec_firefly_squid_ab_1.name,引航灯衣
+item.dredge_mat_spec_firefly_squid_ab_1.desc,覆膜部件，可制作雨声标本袋。
+item.dredge_mat_spec_firefly_squid_ab_1.flavor,失事报告里有两座灯塔。海图上只有一座。
+item.dredge_mat_spec_longfin_eel_ab_1.name,相斥连筋
+item.dredge_mat_spec_longfin_eel_ab_1.desc,牵引部件，可制作水手解网扣。
+item.dredge_mat_spec_longfin_eel_ab_1.flavor,两端各打一个结，它们就不再吵架。
+item.dredge_mat_spec_sea_stars_ab_1.name,坠星指簇
+item.dredge_mat_spec_sea_stars_ab_1.desc,牵引部件，可制作水手解网扣。
+item.dredge_mat_spec_sea_stars_ab_1.flavor,从沙里捡起它时，小指轻轻勾了我一下。
+item.dredge_mat_spec_nipponites_ab_1.name,试鳞叉舌
+item.dredge_mat_spec_nipponites_ab_1.desc,牵引部件，可制作水手解网扣。
+item.dredge_mat_spec_nipponites_ab_1.flavor,撬走铺子里的一片漆，它用了整整一夜。
+item.dredge_mat_spec_tiger_mackerel_ab_2.name,探水须线
+item.dredge_mat_spec_tiger_mackerel_ab_2.desc,牵引部件，可制作水手解网扣。
+item.dredge_mat_spec_tiger_mackerel_ab_2.flavor,水静了，线头还在试探水有多深。
+item.dredge_mat_spec_flounder_ab_2.name,百孔滤皮
+item.dredge_mat_spec_flounder_ab_2.desc,覆膜部件，可制作雨声标本袋。
+item.dredge_mat_spec_flounder_ab_2.flavor,每个孔都补过。它只是把孔换了个位置。
+item.dredge_mat_spec_kerygmachela_ab_1.name,试水蛹丝
+item.dredge_mat_spec_kerygmachela_ab_1.desc,牵引部件，可制作水手解网扣。
+item.dredge_mat_spec_kerygmachela_ab_1.flavor,碰一下水，丝尖便写出一个小小的问号。
+item.dredge_mat_spec_lancetfish_ab_1.name,内照银帆
+item.dredge_mat_spec_lancetfish_ab_1.desc,观测部件，可制作窥客门铃。
+item.dredge_mat_spec_lancetfish_ab_1.flavor,在这面银帆里，你只能看见自己的后背。
+item.dredge_mat_spec_catfish_ab_1.name,夜翼猎钩
+item.dredge_mat_spec_catfish_ab_1.desc,切割部件，可制作水手解网扣。
+item.dredge_mat_spec_catfish_ab_1.flavor,那点红藏在黑翅底下，亮起时已经迟了。
+item.dredge_mat_spec_eel_ab_2.name,流萤虫巢
+item.dredge_mat_spec_eel_ab_2.desc,供能部件，可制作掌心潮灯。
+item.dredge_mat_spec_eel_ab_2.flavor,灯一熄，胸腔里就开始搬家。
+item.dredge_mat_spec_paddlefish_ab_1.name,泥底砧板
+item.dredge_mat_spec_paddlefish_ab_1.desc,支撑部件，可制作沉船影戏屏。
+item.dredge_mat_spec_paddlefish_ab_1.flavor,每逢退潮，砧面上就多一道新锤印。
+item.dredge_mat_spec_red_snapper_ab_2.name,缄口血痂
+item.dredge_mat_spec_red_snapper_ab_2.desc,黏合部件，可制作雨声标本袋。
+item.dredge_mat_spec_red_snapper_ab_2.flavor,药铺用它封口。连欠账的事都没再传出去。
+item.dredge_mat_spec_devil_ray_ab_1.name,败翼流苏
+item.dredge_mat_spec_devil_ray_ab_1.desc,覆膜部件，可制作雨声标本袋。
+item.dredge_mat_spec_devil_ray_ab_1.flavor,扯断一根，余下几根便朝缺口靠拢。
+item.dredge_mat_spec_tiger_mackerel_ab_1.name,露肋线轴
+item.dredge_mat_spec_tiger_mackerel_ab_1.desc,支撑部件，可制作沉船影戏屏。
+item.dredge_mat_spec_tiger_mackerel_ab_1.flavor,裁缝拆到最后一圈，摸到了鱼的心跳。
+item.dredge_mat_spec_sleeper_shark_ab_1.name,噩梦梭
+item.dredge_mat_spec_sleeper_shark_ab_1.desc,牵引部件，可制作眠者鳞盾。
+item.dredge_mat_spec_sleeper_shark_ab_1.flavor,醒来时，枕边留着一截没织完的噩梦。
+item.dredge_mat_spec_snake_mackerel_ab_1.name,嘶声尾哨
+item.dredge_mat_spec_snake_mackerel_ab_1.desc,供能部件，可制作掌心潮灯。
+item.dredge_mat_spec_snake_mackerel_ab_1.flavor,吹气前先听听。那边可能也有人正要吹。
+item.dredge_mat_spec_fangtooth_ab_1.name,失声喉膜
+item.dredge_mat_spec_fangtooth_ab_1.desc,覆膜部件，可制作雨声标本袋。
+item.dredge_mat_spec_fangtooth_ab_1.flavor,隔着膜，能听见鱼在水面上喊的最后一声。
+item.dredge_mat_spec_sergeant_fish_ab_1.name,慢潮涡轮
+item.dredge_mat_spec_sergeant_fish_ab_1.desc,传动部件，可制作窥客门铃。
+item.dredge_mat_spec_sergeant_fish_ab_1.flavor,转得很慢。船却已经绕了三回。
+item.dredge_mat_spec_moonfish_ab_2.name,刻岩尖喙
+item.dredge_mat_spec_moonfish_ab_2.desc,切割部件，可制作水手解网扣。
+item.dredge_mat_spec_moonfish_ab_2.flavor,喙上最深的那道伤，来自另一张一模一样的嘴。
+item.dredge_mat_spec_rattail_ab_1.name,浮油凝膏
+item.dredge_mat_spec_rattail_ab_1.desc,黏合部件，可制作霜花喷枪。
+item.dredge_mat_spec_rattail_ab_1.flavor,倒进海里，油面映出了一艘沉船的船底。
+item.dredge_mat_spec_spider_crab_ab_1.name,傀儡提线
+item.dredge_mat_spec_spider_crab_ab_1.desc,牵引部件，可制作水手解网扣。
+item.dredge_mat_spec_spider_crab_ab_1.flavor,线垂在下面。操偶的人大概住得更深。
+item.dredge_mat_spec_squid_ab_2.name,环牙舌辊
+item.dredge_mat_spec_squid_ab_2.desc,传动部件，可制作窥客门铃。
+item.dredge_mat_spec_squid_ab_2.flavor,老牙医说最上面一排是他亲手补的。
+item.dredge_mat_spec_blackmouth_salmon_ab_1.name,不息黑肌
+item.dredge_mat_spec_blackmouth_salmon_ab_1.desc,供能部件，可制作掌心潮灯。
+item.dredge_mat_spec_blackmouth_salmon_ab_1.flavor,船工用它给钟上弦。钟坏了，它没停。
+item.dredge_mat_spec_snailfish_ab_2.name,缚牙血线
+item.dredge_mat_spec_snailfish_ab_2.desc,牵引部件，可制作水手解网扣。
+item.dredge_mat_spec_snailfish_ab_2.flavor,每当有人说谎，线就短上一截。
+item.dredge_mat_spec_char_ab_1.name,沸海火种
+item.dredge_mat_spec_char_ab_1.desc,供能部件，可制作掌心潮灯。
+item.dredge_mat_spec_char_ab_1.flavor,一粒就够烧开一壶水。第二粒烧穿了壶。
+item.dredge_mat_spec_sunfish_ab_1.name,余烬炭瓦
+item.dredge_mat_spec_sunfish_ab_1.desc,支撑部件，可制作眠者鳞盾。
+item.dredge_mat_spec_sunfish_ab_1.flavor,熄灯以后，瓦缝里还有一线落日。
+item.dredge_mat_spec_barreleye_ab_1.name,逆旋瞳环
+item.dredge_mat_spec_barreleye_ab_1.desc,观测部件，可制作窥客门铃。
+item.dredge_mat_spec_barreleye_ab_1.flavor,左眼看它往里转。闭上双眼，它还在转。
+item.dredge_mat_spec_snailfish_ab_1.name,休眠石茧
+item.dredge_mat_spec_snailfish_ab_1.desc,支撑部件，可制作沉船影戏屏。
+item.dredge_mat_spec_snailfish_ab_1.flavor,博物馆把展签上的「化石」改成了「请勿惊醒」。
+item.dredge_mat_spec_sea_slug_ab_1.name,假笑面皮
+item.dredge_mat_spec_sea_slug_ab_1.desc,覆膜部件，可制作雨声标本袋。
+item.dredge_mat_spec_sea_slug_ab_1.flavor,摘下面皮，笑容却留在了手套上。
+item.dredge_mat_spec_volcano_snail_ab_1.name,隔膜指套
+item.dredge_mat_spec_volcano_snail_ab_1.desc,传动部件，可制作活体触须开锁器。
+item.dredge_mat_spec_volcano_snail_ab_1.flavor,这手势，像是要讨回一件赎期已过的东西。
+item.dredge_mat_spec_icefish_ab_3.name,星缝银线
+item.dredge_mat_spec_icefish_ab_3.desc,牵引部件，可制作百眼探针。
+item.dredge_mat_spec_icefish_ab_3.flavor,星图上少的那一笔，被人拿来缝了鱼鳍。
+item.dredge_mat_spec_toothfish_ab_1.name,囚影浮胆
+item.dredge_mat_spec_toothfish_ab_1.desc,黏合部件，可制作雨声标本袋。
+item.dredge_mat_spec_toothfish_ab_1.flavor,摇一摇，里面的影子就伸手扶住瓶壁。
+item.dredge_mat_spec_wolffish_ab_1.name,狼口门铰
+item.dredge_mat_spec_wolffish_ab_1.desc,传动部件，可制作窥客门铃。
+item.dredge_mat_spec_wolffish_ab_1.flavor,锁匠只做了外面的把手。
+item.dredge_mat_spec_black_sea_bass_ab_1.name,深潜寻迹镜
+item.dredge_mat_spec_black_sea_bass_ab_1.desc,观测部件，可制作百眼探针。
+item.dredge_mat_spec_black_sea_bass_ab_1.flavor,关掉柜台的灯，上面浮出一张海底街景。
+item.dredge_mat_spec_stoplight_loosejaw_ab_1.name,白虫蛛纱
+item.dredge_mat_spec_stoplight_loosejaw_ab_1.desc,覆膜部件，可制作雨声标本袋。
+item.dredge_mat_spec_stoplight_loosejaw_ab_1.flavor,虫子们正试着把那条鱼重新缝好。
+item.dredge_mat_spec_sturgeon_ab_1.name,透骨导轨
+item.dredge_mat_spec_sturgeon_ab_1.desc,支撑部件，可制作沉船影戏屏。
+item.dredge_mat_spec_sturgeon_ab_1.flavor,第一批货丢了半箱。擦干柜台才找到。
+item.dredge_mat_spec_crown_of_thorns_ab_1.name,耳语喉冠
+item.dredge_mat_spec_crown_of_thorns_ab_1.desc,供能部件，可制作渊底王冠。
+item.dredge_mat_spec_crown_of_thorns_ab_1.flavor,压低声音。它会把听见的话传到很远的地方。
+item.dredge_mat_spec_tilapia_mut_1.name,幽纹灯带
+item.dredge_mat_spec_tilapia_mut_1.desc,覆膜部件，可制作雨声标本袋。
+item.dredge_mat_spec_tilapia_mut_1.flavor,第一瓶药下去，缸里多了一条紫色的航线。
+item.dredge_mat_spec_tilapia_mut_2.name,争食双扳机
+item.dredge_mat_spec_tilapia_mut_2.desc,传动部件，可制作双首电矛。
+item.dredge_mat_spec_tilapia_mut_2.flavor,两张嘴为最后一粒饲料争了三天。扳机也是一对。
+item.dredge_mat_spec_tilapia_mut_3.name,百视阵列
+item.dredge_mat_spec_tilapia_mut_3.desc,观测部件，可制作百眼探针。
+item.dredge_mat_spec_tilapia_mut_3.flavor,配药记录写着「观察七日」。第八天，记录员拉上了帘子。
+item.dredge_mat_spec_eel_mut_1.name,疣刺锉
+item.dredge_mat_spec_eel_mut_1.desc,切割部件，可制作水手解网扣。
+item.dredge_mat_spec_eel_mut_1.flavor,瓶底的药渣，在它背上排得整整齐齐。
+item.dredge_mat_spec_eel_mut_2.name,裂喉齿链
+item.dredge_mat_spec_eel_mut_2.desc,切割部件，可制作颤音裂齿锯。
+item.dredge_mat_spec_eel_mut_2.flavor,沿着鳃缝数下去，齿痕直抵药剂瓶口。
+item.dredge_mat_spec_eel_mut_3.name,白王骨座
+item.dredge_mat_spec_eel_mut_3.desc,支撑部件，可制作渊底王冠。
+item.dredge_mat_spec_eel_mut_3.flavor,行商把空瓶摆在冠下，郑重地行了个礼。
+
+# v3.47.7 reworked craft designs
+item.dredge_craft_v2_kaleidoscope.name,潮窗万花筒
+item.dredge_craft_v2_kaleidoscope.desc,透过薄膜看海底幻景。工艺商品，仅供交易。
+item.dredge_craft_v2_kaleidoscope.flavor,祖父的船，只有转到第三格才能见到。
+item.dredge_craft_v2_paper_cutter.name,咬合裁纸刀
+item.dredge_craft_v2_paper_cutter.desc,合盖时刀刃自动收回。工艺商品，仅供交易。
+item.dredge_craft_v2_paper_cutter.flavor,账房拿它裁过一张欠条。第二天，欠债人送来了一根手指。
+item.dredge_craft_v2_line_reel.name,自行收线匣
+item.dredge_craft_v2_line_reel.desc,轻碰匣盖，自动收线。工艺商品，仅供交易。
+item.dredge_craft_v2_line_reel.flavor,线已经收完，它还在往岸上拽。
+item.dredge_craft_v2_palm_lamp.name,掌心潮灯
+item.dredge_craft_v2_palm_lamp.desc,凝胶里悬着一粒灯芯。工艺商品，仅供交易。
+item.dredge_craft_v2_palm_lamp.flavor,旧港停电那晚，整条巷子都是攥紧的拳头。
+item.dredge_craft_v2_doorbell.name,窥客门铃
+item.dredge_craft_v2_doorbell.desc,门外来人，镜眼便敲铃。工艺商品，仅供交易。
+item.dredge_craft_v2_doorbell.flavor,关店后一小时，门铃总会替最后一位客人响一次。
+item.dredge_craft_v2_shadow_screen.name,沉船影戏屏
+item.dredge_craft_v2_shadow_screen.desc,迎光可见海怪剪影。工艺商品，仅供交易。
+item.dredge_craft_v2_shadow_screen.flavor,孩子们最喜欢沉船那一幕。船长从来不看。
+item.dredge_craft_v2_net_clasp.name,水手解网扣
+item.dredge_craft_v2_net_clasp.desc,拉动细索，割开缠网。工艺商品，仅供交易。
+item.dredge_craft_v2_net_clasp.flavor,救上来的水手只记得，有谁在网的另一头拉了一把。
+item.dredge_craft_v2_rain_bag.name,雨声标本袋
+item.dredge_craft_v2_rain_bag.desc,轻摇时能听到雨声。工艺商品，仅供交易。
+item.dredge_craft_v2_rain_bag.flavor,旱了两个月。楼下的邻居又来投诉漏水了。
+item.dredge_craft_v2_sleeper_shield.name,眠者鳞盾
+item.dredge_craft_v2_sleeper_shield.desc,典藏品，可出售。
+item.dredge_craft_v2_sleeper_shield.flavor,盾面那只眼合上时，守夜人的噩梦才刚开始。
+item.dredge_craft_v2_abyss_crown.name,渊底王冠
+item.dredge_craft_v2_abyss_crown.desc,典藏品，可出售。
+item.dredge_craft_v2_abyss_crown.flavor,上一位买主来赎王冠时，头围小了一圈。
+item.dredge_craft_v2_octomouth_bow.name,八口缚潮弩
+item.dredge_craft_v2_octomouth_bow.desc,纯交易收藏品，无主动效果，不参与钓鱼。
+item.dredge_craft_v2_octomouth_bow.flavor,第八张嘴只听第一任主人的哨声。
+item.dredge_craft_v2_frost_sprayer.name,霜花喷枪
+item.dredge_craft_v2_frost_sprayer.flavor,码头曾用它留住过一尾来不及告别的鱼。
+item.dredge_craft_v2_resonant_saw.name,颤音裂齿锯
+item.dredge_craft_v2_resonant_saw.flavor,锯开一条鱼，隔壁的鱼缸也响了一声。
+item.dredge_craft_v2_twin_spear.name,双首电矛
+item.dredge_craft_v2_twin_spear.desc,纯交易收藏品，无主动效果，不参与钓鱼。
+item.dredge_craft_v2_twin_spear.flavor,两根扳机先后扣下，水底却亮起了第三道光。
+item.dredge_craft_v2_living_lockpick.name,活体触须开锁器
+item.dredge_craft_v2_living_lockpick.desc,打开上锁的容器或海底宝箱。共 5 次。
+item.dredge_craft_v2_living_lockpick.flavor,它只挑锁。那只保险柜是自己张嘴的。
+item.dredge_craft_v2_living_lockpick.spentName,活体触须开锁器 (0)
+item.dredge_craft_v2_living_lockpick.spentDesc,次数已耗尽，只可出售。
+item.dredge_craft_v2_eye_probe.name,百眼探针
+item.dredge_craft_v2_eye_probe.flavor,最后一次探测，所有眼睛都朝向了岸上。
+machine.rework.legacy,旧配方 · 自动
+machine.rework.selectHint,选择成品（点击切换）
+machine.rework.stock,八格暂存
+machine.use.observe,观测
+machine.use.cut,切割
+machine.use.membrane,覆膜
+machine.use.support,支撑
+machine.use.traction,牵引
+machine.use.drive,传动
+machine.use.energy,供能
+machine.use.adhesive,黏合
+machine.rework.mixHint,8 件原料，单件≤50，至少2种用途
+machine.rework.readyValue,消耗 {0} 件 · 基础价 {1}
+item.dredge_craft_v2_frost_sprayer.desc,给一条活鱼保鲜两夜，防止离箱夜间死亡，不能叠加。共 3 发。
+item.dredge_craft_v2_resonant_saw.desc,对已死亡的畸变鱼手动宰杀；专属主材基础价不超过 45 时额外取一件。共 3 次。
+item.dredge_craft_v2_eye_probe.desc,纯交易收藏品，无主动效果，不参与钓鱼。
+rework.tool.uses,剩余次数：{0}
+rework.tool.frosted,活鱼已保鲜两夜。
+rework.tool.sawed,已额外取出一件专属素材。
+rework.tool.bagfull,背包空间不足，未使用道具。
+rework.tool.probed,探测到可能出现：{0}（并非保证钓获）。
+machine.rework.withdraw,退回材料
+machine.rework.withdrawHint,将投入口与暂存位的可取材料退回背包。背包满时保留未取回物品。
+machine.rework.withdrawResult,已退回 {0} 件材料。
+
+# V3.47.8 guide and dismantling localization
+guide.title,渊骸行商造物手册
+guide.catalog,畸变取材图鉴
+guide.catalog.short,取材图鉴
+guide.close,关闭
+guide.footer,左右键翻页 / 悬停或点按查看物品详情
+guide.tab.intro,入门
+guide.tab.curio,工艺机
+guide.tab.armory,军械台
+guide.tab.box,沉箱机
+guide.tab.farm,养殖
+guide.intro.name,预约与入门
+guide.farm.name,养殖取材
+guide.merchant,渊骸行商
+guide.instructions,使用说明
+guide.recipes,成品与配方
+guide.prev,上一页
+guide.next,下一页
+guide.back,返回
+guide.jump,跳到配方
+guide.intro.title,预约渊骸行商
+guide.intro.step1,1. 在王尔德网络花费 {0} 解锁渊骸行商。
+guide.intro.step2,2. 打开当铺电话簿，拨号预约。
+guide.intro.step3,3. 次日上门，首次摆货时赠送本手册。
+guide.intro.prices,机器价目
+guide.intro.view,看配方
+guide.intro.size,每台占 3×3 格，无需供电。
+guide.intro.first,第一件商品 · {0}
+guide.intro.harvest,宰杀取材，或养到下列夜数后收取。
+guide.intro.lamp1,1. 在 {0} 选「{1}」。
+guide.intro.lamp2,2. 放入 {0} 和 {1}，各一件。
+guide.intro.lamp3,3. 留出 2×2 空位，次日取货。
+guide.intro.recipe,翻到这张配方
+guide.intro.note,成品可交给收藏家维维安。全新成品按基础价的 150% 回收。
+guide.kill,宰杀
+guide.killOrFarm,宰杀或养殖 {0} 夜
+guide.all,查看全部
+guide.farm.collect,收取与暂存
+guide.farm.rule1,成年或老年，健康至少 60%，饱食大于 0。未达标暂停计时，每次收一件。
+guide.farm.rule2,每条鱼只存一件。领走后重新计时，宰杀时一并取出。其余鱼种只可宰杀取材。
+guide.nights,{0} 夜
+guide.machine.rule,占地 3×3 · 无需供电 · 每晚一件
+guide.machine.step1,选择成品，按右页配方投料。
+guide.machine.step2,每类任选一件，可替换同用途材料。
+guide.machine.stepSpecific,指定材料各一件，不能替换。
+guide.machine.step3,留出取货空间，次日收取。空间不足不扣料。
+guide.box.step1,选 8 件基础价不超过 50 的材料。
+guide.box.step2,至少涵盖两种工艺用途，可分批投放。
+guide.box.step3,留出 2×2 空位，次日取走封箱。
+guide.box.example,示例：{0} × 4 ＋ {1} × 4
+guide.farm.view,查看养殖来源
+guide.box.loot,箱内物品
+guide.box.common,普通 60% · 材料 4–6 件
+guide.box.fine,精良 28% · 材料 3–5 件
+guide.box.rare,稀有 10% · 工艺品 1 件，材料 2–3 件
+guide.box.legend,传说 2% · 典藏品 1 件，材料 3–5 件
+guide.box.note,成功开箱10次稀有保底、60次传说保底。开箱失败保留预抽结果，不重复保底；拆机前先取回材料。
+guide.recipe.material,{0}材料 × 1 · 任选一种
+guide.recipe.curio,商品占 2×2 格。基础价为两件原料的基础价之和加 48。
+guide.recipe.collectible,典藏品占 3×3 格。可交给收藏家维维安。
+guide.recipe.trade,纯交易收藏品，不参与钓鱼，不消耗次数。
+guide.recipe.tool,仅非钓场使用；回收价随剩余次数降低。
+guide.catalog.hint,鱼图为材料来源，金色格为占用位置。悬停或点按材料名查看物品详情。
+guide.catalog.search,查鱼名、材料或成品
+guide.catalog.all,全部用途
+guide.catalog.farm,仅养殖产材
+guide.catalog.reset,重置
+guide.catalog.back,返回当前配方
+guide.catalog.type,工艺用途
+guide.catalog.empty,没有匹配项，试试重置筛选。
+guide.catalog.count,{0} 项
+guide.catalog.stats,{0} · 基础价 {1} · {2} / {3} 格 · {4}
+guide.catalog.killOnly,仅宰杀
+guide.catalog.every,每 {0} 夜一件
+guide.catalog.component,工艺部件，可用于 {0}。
+guide.box.desc,双击或右键打开。新版封箱基础价等于八件原料合计（96–400）；旧箱保留原价。也可整箱卖给周二上门的巴洛。
+machine.rework.dismantleConfirm,拆解后机器将变为原版拆解产物。机器内所有物品将先退回背包；背包放不下或有锁定物品则取消。确认拆解？
+machine.rework.dismantleBlocked,拆解取消：背包空间不足或机器内存在无法取回的物品，原物品已保留。
+machine.rework.dismantleReady,机器内物品已全部退回背包。
+machine.rework.dismantleHint,先退回所有内容；空间不足时取消拆解。
+
+# Guide material appearance descriptions
+guide.appearance.dredge_anchovy_ab_1,三尾小鱼围成的暗环里嵌着三点米黄，切面像三颗共用焦点的眼睛
+guide.appearance.dredge_searobin_ab_1,暗红上颚弯成镰刀，刃背露出两颗白色骨钉
+guide.appearance.dredge_colossal_squid_ab_1,触腕上的霜枝向四面分叉，断口透出一点玫红
+guide.appearance.dredge_goliath_tigerfish_ab_1,前突的褐角与楔形头骨连成冲锤，撞面磨成亮灰
+guide.appearance.dredge_tarpon_ab_1,鳞下鼓起一对铜褐气泡，底边翘出一角黑鳞
+guide.appearance.dredge_osteostracan_ab_1,青白双角罩住镂空眼眶，正中一道黑裂直达鼻梁
+guide.appearance.dredge_deep_form_ab_1,墓碑似的背鳞排成折屏，缝间拉着一层暗红鳍膜
+guide.appearance.dredge_spiny_lobster_ab_1,紫须干后卷起，末端两节还带着粉色冷光
+guide.appearance.dredge_eel_ab_1,乌黑脊柱折成闪电，弯角有一排逆向小刺
+guide.appearance.dredge_arapaima_ab_1,橘褐皮革被筋结扭成一团，一角拖着白色短筋
+guide.appearance.dredge_sailfish_ab_1,苍白旗鳍下拖出细长吻骨，中央一截呈土黄
+guide.appearance.dredge_giant_dragonfish_ab_1,薄荷色长颌夹住一层灰蓝筛网，网角积着白屑
+guide.appearance.dredge_squid_ab_1,胶囊里的金核伸出一小截卷须，另两颗还暗着
+guide.appearance.dredge_mahi_mahi_ab_1,两条象牙色犄角相扣，内圈留着一截突起的绿脉
+guide.appearance.dredge_anglerfish_ab_1,上下两排长针齿朝内交错，后方连着红褐转轴
+guide.appearance.dredge_mackerel_ab_1,靛蓝球眼突出半圈烂鳞，琥珀瞳偏向一侧
+guide.appearance.dredge_flounder_ab_1,茶黑卵心陷在淡粉色胶冻里，侧面拖下一滴透明浆
+guide.appearance.dredge_fiddler_crab_ab_1,青绿色黏脂沿关节渗出，黏着两片锈褐碎屑
+guide.appearance.dredge_stargazer_ab_1,单眼嵌进赤铜凹盘，环上四道刻痕朝向瞳心
+guide.appearance.dredge_cusk_eel_ab_1,偏紫的厚脂凝成歪斜烛柱，中间露出深色筋芯
+guide.appearance.dredge_sawfish_ab_1,冰蓝长刺下折出一道紫钩，刃尖留一点青白
+guide.appearance.dredge_king_crab_ab_1,三只铁灰钩爪盘成冠状，最内圈咬住上一圈的尾钩
+guide.appearance.dredge_trilobite_ab_1,锈色囊泡从三叶石缝探出，尾端留有两根金须
+guide.appearance.dredge_viperfish_ab_2,赤红软组织从破开的蛇口后拖出，见光缩成短绺
+guide.appearance.dredge_glowing_octopus_ab_1,八枚齿口绞成棕红轮盘，轮心留一个能穿绳的孔
+guide.appearance.dredge_lizardfish_ab_1,橄榄色前肢向前折成脚掌，趾尖有一道泥线
+guide.appearance.dredge_stonefish_ab_1,松脱的暗绿鳞陷进稠浆，边缘像将要滴落的蜡
+guide.appearance.dredge_tripod_spiderfish_ab_1,金棕管口连着一面掌形薄鳍，五根掌骨绷直
+guide.appearance.dredge_opabinia_ab_1,粉色皱褶一伸一缩，两端各有一粒黑点
+guide.appearance.dredge_red_snapper_ab_1,渗血在鳞下结成暗红盐滴，中心留一道白色亮线
+guide.appearance.dredge_black_grouper_ab_2,两块焦黑的鳞缘悬着折角绿弧，像一座断桥
+guide.appearance.dredge_pale_skate_ab_1,奶白脊骨穿过残皮，末节削成三角尖
+guide.appearance.dredge_horseshoe_crab_ab_1,骷髅甲下拖出短节骨尾，尾根透出硫黄色灯火
+guide.appearance.dredge_coral_grouper_ab_1,苍绿皮被蚀出三处相通的缺口，边缘近乎白色
+guide.appearance.dredge_blue_crab_ab_1,双股紫腕系成活结，一头干瘪，一头冒出嫩芽
+guide.appearance.dredge_black_grouper_ab_1,单根栗色獠牙朝上挑起，牙根包着厚厚的暗红肉
+guide.appearance.dredge_bronze_whaler_ab_1,鲨鳍的两股红腱拉出弓形，根部连一枚三角软骨
+guide.appearance.dredge_sunfish_ab_2,三枚白色眼舌探向不同方向，底端连着同一块蓝绿肌肉
+guide.appearance.dredge_nautilus_ab_1,螺壳卡着一截水手掌骨，拇指向外伸出
+guide.appearance.dredge_grey_mullet_ab_1,乌青鳍须拧成短辫，尾端分成三根朝后的小钩
+guide.appearance.dredge_dunkleosteus_ab_1,赤色肌肉下露出的宽肩骨，一侧带弧形咬痕
+guide.appearance.dredge_blackfin_tuna_ab_1,青蓝上颌垂下长短不一的钢针，齿尖泛黄
+guide.appearance.dredge_eagle_shark_ab_1,红色液囊长出两根抓钩似的血管，离体后仍会扭动
+guide.appearance.dredge_goblin_shark_ab_1,灰蓝皮上朝三个方向长出成簇的分叉尖牙
+guide.appearance.dredge_coelacanth_ab_1,象牙色重甲紧扣黑脊，背部拱起两片翼形长瓦
+guide.appearance.dredge_swordfish_ab_1,金属长刺穿过一圈粉色肌腱，根端留着被磨平的铭痕
+guide.appearance.dredge_conger_eel_ab_1,两支紫晶共用一座暗色晶底，尖端相碰时留下银点
+guide.appearance.dredge_blacktip_reef_shark_ab_1,灰色长颚从唇缘一直铺到咽底，齿距由疏变密
+guide.appearance.dredge_boreaspis_ab_1,极细的白色肋骨合成弯月，弧内悬着一道青色微光
+guide.appearance.dredge_sea_scorpion_ab_1,黑色稠液顶破黄甲，凝成一大一小两坨亮面沥青
+guide.appearance.dredge_ghost_shark_ab_1,粉白鳍翼举成向上的双帆，中央夹着一截弯曲的红背
+guide.appearance.dredge_mackerel_ab_3,三粒黑眼嵌在铜红鳃盖里，瞳孔各自朝向不同方向
+guide.appearance.dredge_oceanic_perch_ab_1,上下两颗方牙像滑闩一样咬合，留着一道红缝
+guide.appearance.dredge_giant_amphipod_ab_1,蜡黄寄生体从两半白壳中溢出，断面有细细的橙丝
+guide.appearance.dredge_icefish_ab_2,乳蓝肉浆塌成软块，最上层还留着冰白硬边
+guide.appearance.dredge_giant_mud_crab_ab_1,姜黄长舌从一圈磨平的牙间甩出，舌尖卷成响鞭
+guide.appearance.dredge_vetulicolia_ab_1,两排宽臼齿倒扣在翻开的厚唇上，像两片咬合的磨盘
+guide.appearance.dredge_oarfish_ab_1,高耸的蛇冠撑着一根血色椎梁，金白骨刺分列两侧
+guide.appearance.dredge_moonfish_ab_1,白肋围出一轮残月，缺口处有两节悬空的小骨
+guide.appearance.dredge_sailfish_ab_2,苍金上颌折回细骨柄，内侧一根红丝形似小虫
+guide.appearance.dredge_snake_mackerel_ab_2,焦黑飘带展开像一面缺角小旗，末梢碎成灰点
+guide.appearance.dredge_gar_ab_1,三根乌灰的鳍爪反扣在一起，松开时会露出中间的掌节
+guide.appearance.dredge_decorator_crab_ab_1,橙红脑纹一层压一层，背面保留一弯深褐甲托
+guide.appearance.dredge_barracuda_ab_1,紫色侧骨两面都有自己的齿印，裂口形成小刨刀
+guide.appearance.dredge_stonefish_ab_2,两颗小眼躲在空鱼颅里，寄居者的紫色触角从下颌伸出
+guide.appearance.dredge_stingray_ab_1,黑晶嵌在扁平石青三角板中央，左右两端挤出一道白棱
+guide.appearance.dredge_gar_ab_2,两颗开裂的宽齿被粉色增生牙龈挤成楔形
+guide.appearance.dredge_tullimonstrum_ab_1,内外两重绿喉套住一段短管，内喉还长着小齿圈
+guide.appearance.dredge_abyssal_gar_ab_1,两根黑紫细管从分叉腰部伸出，一根泛绿，一根透红
+guide.appearance.dredge_hammerhead_shark_ab_1,两只巨大的玫红球眼由横骨连在一起，底下垂着短筋
+guide.appearance.dredge_wreckfish_ab_2,岩灰色骨块沿鳃缝叠成闸门，只剩窄窄一条透气缝
+guide.appearance.dredge_xiphactinus_ab_1,紫甲分成两弧包着近黑球核，甲与核之间留一道暗紫空隙
+guide.appearance.dredge_wreckfish_ab_1,破裂表皮上缀着几块抖动的蓝灰鳞，裂隙呈深青色
+guide.appearance.dredge_scarlet_prawn_ab_1,虾足蜷成紧紧的绿扣，扣心露一圈粉白吸盘
+guide.appearance.dredge_aurora_jellyfish_ab_1,玫红伞罩下分出两束白光，收尾各有一枚小刺
+guide.appearance.dredge_rock_crab_ab_1,两块碎壳之间拉出一滴亮橙胶，里面封着一颗气泡
+guide.appearance.dredge_cod_ab_3,三条鳕喉并排接进同一个银色吹口，外沿三点朱红
+guide.appearance.dredge_frilled_shark_ab_1,三根不同弯度的灰蓝尾筋收在一个粗壮根结里
+guide.appearance.dredge_sea_cucumber_ab_1,内外翻转的桃红皮袋，袋口外翻，露出两根空软管
+guide.appearance.dredge_viperfish_ab_1,弯针似的长牙从深青唇上伸出，针脚带一圈陈旧的黑肉
+guide.appearance.dredge_sollasina_ab_1,五根黄绿矛须指向五方，正中黑甲伸出一对观测眼柄
+guide.appearance.dredge_mackerel_ab_2,三个棕色肿块挤成一团，暗红细线穿过表皮
+guide.appearance.dredge_grey_mullet_ab_2,蜜金液滴挂在一瓣橘色泡皮上，顶部点一格近白高光
+guide.appearance.dredge_gulper_eel_ab_1,赤褐巨口折成两层锯床，齿尖一律向喉心倾斜
+guide.appearance.dredge_barracuda_ab_2,霜绿色六棱骨管一节套一节，拉开时能看见暗灰内芯
+guide.appearance.dredge_cod_ab_1,巨大的青绿虹膜几乎挤满镜面，边上只剩细小的红色眼圈
+guide.appearance.dredge_cod_ab_2,四根亮白尖牙从一条暗唇探出，牙缝卡着银色小鱼尾
+guide.appearance.dredge_icefish_ab_1,不透明白冰顶穿灰鳞，斜面折出一块浅青色硬角
+guide.appearance.dredge_squat_lobster_ab_1,两根黑色长臂之间绷着锈红肌蹼
+guide.appearance.dredge_crab_ab_1,青绿脑囊在日光下鼓出两瓣，根部一圈金壳
+guide.appearance.dredge_firefly_squid_ab_1,橙白外套膜张成灯罩，下摆一圈粉色卷边
+guide.appearance.dredge_longfin_eel_ab_1,两组背向的黑筋拉扯同一道银白缝线
+guide.appearance.dredge_sea_stars_ab_1,绛色星盘下垂着一束手指形的灰须
+guide.appearance.dredge_nipponites_ab_1,舌尖分叉，一枚小钝牙压着舌根
+guide.appearance.dredge_tiger_mackerel_ab_2,青灰细须卷成线，末端自行打了个小圈
+guide.appearance.dredge_flounder_ab_2,褐色垂皮布满大小不同的孔，最下端挂着一滴灰浆
+guide.appearance.dredge_kerygmachela_ab_1,一根粉紫探须从软化的蛹壳探出，尖端如小刷子
+guide.appearance.dredge_lancetfish_ab_1,银色帆棘向内卷合，凹面映出倒影
+guide.appearance.dredge_catfish_ab_1,黑钩须内侧长出一片血红短翼
+guide.appearance.dredge_eel_ab_2,空胸腔内金色光虫沿肋骨排列
+guide.appearance.dredge_paddlefish_ab_1,扁平颅骨展开成石砧，长边带一层泥黄
+guide.appearance.dredge_red_snapper_ab_2,覆眼咬肌渗出的硬痂，两侧有粉白裂纹
+guide.appearance.dredge_devil_ray_ab_1,紫黑翼缘断成几根长短不一的细条
+guide.appearance.dredge_tiger_mackerel_ab_1,裸肋两头伸出，中央绕着一小卷红肉
+guide.appearance.dredge_sleeper_shark_ab_1,苍紫梭形长吻拖出一缕暗红梦丝
+guide.appearance.dredge_snake_mackerel_ab_1,乌尾弯成气道，两枚尖牙夹住哨口
+guide.appearance.dredge_fangtooth_ab_1,蓝黑巨口撑着一片薄白鼓皮
+guide.appearance.dredge_sergeant_fish_ab_1,金线沿扭曲的脊柱盘成蜗轮
+guide.appearance.dredge_moonfish_ab_2,石灰色喙面带交叉刻痕，喙尖乌黑
+guide.appearance.dredge_rattail_ab_1,乳黄油膏包住一条泥白色卷尾
+guide.appearance.dredge_spider_crab_ab_1,黑色球关节下吊着两根硬直的长足
+guide.appearance.dredge_squid_ab_2,黄臼齿夹着一根卷曲红舌
+guide.appearance.dredge_blackmouth_salmon_ab_1,油黑肌束已萎缩，断端仍在跳动
+guide.appearance.dredge_snailfish_ab_2,细粉血丝末端悬一颗白牙，拉紧便闭合
+guide.appearance.dredge_char_ab_1,焦壳中央烧出一个橙白小孔
+guide.appearance.dredge_sunfish_ab_1,黑鳞自然剥落，金红裂缝在瓦下透光
+guide.appearance.dredge_barreleye_ab_1,紫黑瞳内红绿两道细环逆向旋转
+guide.appearance.dredge_snailfish_ab_1,浅灰石节封住一缕淡黄鳍尖
+guide.appearance.dredge_sea_slug_ab_1,绿皮翻成第二张嘴，褶边藏一排假齿
+guide.appearance.dredge_volcano_snail_ab_1,三根金棕枯指从黏膜里伸出，指节可转动
+guide.appearance.dredge_icefish_ab_3,淡蓝星点由细线串起，两端还钩着鳍缘
+guide.appearance.dredge_toothfish_ab_1,黄绿球胆中浮着黑影，底端拖着一条血管
+guide.appearance.dredge_wolffish_ab_1,铁蓝双颚以骨铰相连，门齿合成栅栏
+guide.appearance.dredge_black_sea_bass_ab_1,浊黄半球下浮现细小的猎物剪影
+guide.appearance.dredge_stoplight_loosejaw_ab_1,蛛网状薄皮上粘着两粒白虫壳
+guide.appearance.dredge_sturgeon_ab_1,透明长脊排成导轨，末端只有几根青色肋条
+guide.appearance.dredge_crown_of_thorns_ab_1,放射状红喉环生白牙，中央一粒黑点
+guide.appearance.dredge_tilapia_mut_1,紫色侧线穿过银灰薄皮，弯处亮起三点荧光
+guide.appearance.dredge_tilapia_mut_2,两副下颌反扣在同一根肩骨上，扣动一边另一边便张开
+guide.appearance.dredge_tilapia_mut_3,金绿小眼高低错列，中央一排同时转向
+guide.appearance.dredge_eel_mut_1,灰色硬结连成一条粗锉，一端裹着湿滑的黑皮
+guide.appearance.dredge_eel_mut_2,紫色下颚拉成一条活动齿链，密齿一直排到鳃后
+guide.appearance.dredge_eel_mut_3,森白长刺破出青黑颅顶，拱起一座中空骨冠
+
+lb.board.sales,累计出售
+lb.board.bestSale,天价单鱼
+lb.fish,鱼种 · 品质 · 体长
+lb.rareFish,代表鱼 · 品质 · 体长
+lb.singleFish,成交鱼 · 品质 · 体长 · 体重
+lb.catchCount,累计条数
+lb.deal,成交价
+info.meatRate,净热量出肉率：
+lb.board.sacrifice,深海献祭
+lb.board.chests,海底寻宝
+lb.boxCount,开箱数

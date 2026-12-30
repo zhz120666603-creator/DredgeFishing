@@ -1,0 +1,2289 @@
+# DredgeFishing (深空暗涌) Japanese strings,
+# Format: key,value  (# starts a comment; \n inside a value means a line break; wrap in double quotes to keep leading/trailing spaces)
+common.locked,？？？
+# ---- mod name & mod list blurb (the game shows manifest.Name / manifest.Description as-is; swapped at runtime by current language) ----,
+mod.name,深淵の釣果
+manifest.desc,夜の銀河釣り場で魚を集め、異形の魚を育て、潮汐の収集室を探索しよう。異形の素材から工芸品や封印箱を作り、収集家の注文に応えよう。
+# ---- quality tiers (0..7) ----,
+grade.0,普通
+grade.1,良好
+grade.2,上質
+grade.3,レア
+grade.4,エピック
+grade.5,プリズム
+grade.6,伝説
+grade.7,奇形
+# ---- fish tooltip ----,
+active.short.day,昼
+active.short.night,夜
+active.short.both,昼夜
+active.short.unknown,不明
+info.grade,品質：
+info.size,体長：
+info.active,活動時間：
+info.yield.label,解体ドロップ：
+info.yield.value,{0} をドロップ
+info.yield.part,{1}×{0}
+# ---- roe / hatching ----,
+roe.name.roe,{0}の魚卵
+roe.name.fry,{0}の幼生
+roe.desc,胎生魚の幼生。直接は使用できません。養殖タンクまたはテック魚箱に入れて餌を与えると、約2～3晩で成魚に育ちます。
+hatch.fail,孵化失敗：魚は姿を現さなかった……
+hatch.bagFull,かばんに空きが足りず孵化できません（先に枠を空けてください）
+hatch.aberrant,★ 大当たり！奇形魚が孵化：{0} ★
+hatch.ok,孵化しました：{0}
+# ---- galaxy fishing ground ----,
+location.title,銀河釣り場
+gf.castButton,竿を投げる（{0} クレジット）
+gf.empty,今回は何も釣れなかった……
+gf.escaped,魚に逃げられた……
+gf.bagFull,かばんがいっぱいで、釣った魚を持ち帰れなかった……
+gf.caught,釣れた：{0}
+gf.remaining,本日の残り釣り回数：{0} / {1}
+gf.noFish,この場所にはもう魚がいない。
+gf.noCredit,クレジット不足（投げるには {0} クレジット必要）
+gf.credit,クレジット：{0}
+gf.tools,竿 Lv.{0}（大型 +{1}%）    魚槽 Lv.{2}（レア/奇形 +{3}%）
+# ---- tools / fish buyer ----,
+tool.name.dredge_rod,釣り竿
+tool.name.dredge_basket,テック魚槽
+tool.maxLevel,{0} はすでに最大レベルです
+tool.upgraded,{0} を Lv.{1} に強化（{2}）
+tool.effect.big,大型魚の確率 +{0}%
+tool.effect.rare,レア/奇形魚の確率 +{0}%
+tool.effect.capacity,内部容量 {0}×{0}
+tool.global,グローバルに有効。店の外へ持ち出す必要はありません。
+tool.upgradeHint,<color=#FFD27A>{0}</color> をツールにドラッグすると強化できます（1レベルにつき1個）。
+tool.tankPanel,魚槽
+tool.tank.nestable,セットから取り出して、ほかのリュックや収納箱にしまえる。
+tool.name.dredge_angler_kit,釣り師セット
+kit.desc,引退した養殖漁師が若い頃に背負っていた古い装備袋。色あせた帆布のリュックに使い込まれた木の竿を括り付け、脇のポケットには青く淡く光るテック魚箱を差している。獲れた魚も食料も、海風の吹く長い夜もずっと一緒に運んできた。夜間に背負えばそのまま外出でき、道中で拾った雑多な品々をひとまとめにできる。
+kit.slotPanel,専用スロット
+kit.slotRod,ロッドスロット
+kit.slotBasket,魚箱スロット
+kit.storage,収納スペース
+mat.scrap_metal,スクラップ
+mat.metal_ingot,金属インゴット
+mat.cotton,丈夫な綿織物
+npc.buyer,魚と素材の買い取り商
+npc.farmerOffer,引退した水産養殖業者が商品を持ってきた：{0}
+npc.buyerArrived,魚と素材の買い取り商が来ました。魚と素材、それに空の海底宝箱を買い取ります。売りたい品はカウンター裏の棚に置いてください。
+npc.buyerLine1,魚と素材の買い取り商だ、毎週火曜に来る。魚にエビ、カニ、貝に各種素材——なんでも買い取る。ただし買うだけで、売り物はないよ。
+npc.buyerLine2,何を手放すかはあんた次第だ。売りたい魚や素材をカウンター裏の棚に置きな。ただし持ち合わせは多くないから、高すぎる品は一度に引き取れないよ。
+npc.buyerLine3,そうだ、俺は海底宝箱が大好きなんだ。開けて中身を空にした空箱そのものも、箱の品質に応じて買い取るぜ。
+npc.typeFish,魚介類
+npc.typeChest,宝箱
+# ---- specialty meats ----,
+meat.compose,{1}（{0}）
+meat.size.small,小
+meat.size.tiny,極小
+meat.crab.name,カニ肉
+meat.crab.desc,海ガニから外した新鮮なカニ肉。身が締まっている。
+meat.urchin.name,ウニ肉
+meat.urchin.desc,ヒトデ／ウニの食用部分。甘みがあり濃厚。
+meat.squid.name,イカ肉
+meat.squid.desc,プリッとした歯ごたえのイカ肉。
+meat.shrimp.name,エビ肉
+meat.shrimp.desc,殻をむいた新鮮なエビ肉。
+meat.snail.name,巻貝肉
+meat.snail.desc,巻貝の食用部分。海水の塩気と旨みがある。
+meat.fillet.large,大ぶりの切り身
+meat.fillet.normal,魚の切り身
+meat.fillet.small,小さな切り身
+meat.fillet.tiny,極小の切り身
+meat.fillet.eel,ウナギの切り身
+meat.fillet.eelSmall,小さなウナギの切り身
+meat.scrap,魚の端材
+meat.fish,魚肉
+# ---- catch showcase ----,
+showcase.badge.new,新発見
+showcase.badge.found,発見済み
+showcase.price,価格
+showcase.chance,確率
+showcase.confirm,確定
+# ---- Dredge Codex ----,
+codex.name,深淵図鑑
+codex.desc,銀河釣り場の魚類図鑑：捕獲した魚、奇形種、最大記録体長を収録。クリックで閲覧。
+codex.catches,捕獲回数
+codex.value,基本価値
+codex.credits,クレジット
+codex.record,最大記録
+codex.noRecord,記録なし
+codex.aberrationLabel,奇 形 種
+codex.noAberration,— 奇形種なし —
+codex.active.day,昼行性
+codex.active.night,夜行性
+codex.active.both,昼夜活動
+# ---- tech fish tank UI ----,
+# ---- seabed chests ----,
+chest.wood.name,木製の海底宝箱
+chest.wood.desc,海水に晒されて白くなった古木の箱。真鍮の留め具はまだ丈夫。開けるには「深海の金鍵」が必要。
+chest.wood.flavor,どの沈没船の忘れ物か、箱の隙間にまだ細かい砂が挟まっている。
+chest.stone.name,石製の海底宝箱
+chest.stone.desc,一枚岩の礁を削り出して作られた宝箱。表面は海藻に覆われている。開けるには「深海の金鍵」が必要。
+chest.stone.flavor,暗い礁の奥で、どれだけの歳月眠っていたのか。
+chest.silver.name,銀製の海底宝箱
+chest.silver.desc,銀白の鋼で鍛えられた宝箱。鋲と鍵穴が月光のように冷たく光る。開けるには「深海の金鍵」が必要。
+chest.silver.flavor,沈没船の貨物室にあった銀の金庫。歳月が錆とフジツボの跡を残した。
+chest.gold.name,金メッキの海底宝箱
+chest.gold.desc,全体が金メッキされた豪華な宝箱。海底に沈んでもなお輝きを放つ。開けるには「深海の金鍵」が必要。
+chest.gold.flavor,昔の深海の貴族が最も大切なコレクションをここに閉じ込めたという。
+chest.key.name,深海の金鍵
+chest.key.desc,ずっしり重い金の鍵。持ち手に波の紋様が彫られている。どの海底宝箱も開けられる。
+chest.key.flavor,鍵の歯に海塩の結晶が少し付いている。
+# ---- chest opening show ----,
+chest.reveal.opening,開封中
+chest.reveal.item,{0} / {1} 個目
+chest.reveal.next,次へ
+chest.reveal.finish,収穫を見る
+chest.reveal.showall,すべて表示
+chest.reveal.summary,開封完了
+chest.reveal.total,合計価値
+chest.reveal.credits,クレジット
+chest.reveal.done,確定
+chest.reveal.got,獲 得
+chest.reveal.watermark,深海の秘宝
+# ---- special treasures (v3.6) ----,
+treasure.bonus,ショーケース内：店の魅力度 +{0}
+treasure.pearl.name,深淵の真珠
+treasure.pearl.desc,潮汐コレクションルームの固定位置に飾ると効果を発動：大物の確率 +4%。売却したり、展示ケースに飾って店の魅力を高めることもできます。
+treasure.pearl.flavor,珠の内側には、小さな刻印がひとつ。「ZHS-0714」。Zhonghua造船の深海サルベージ部はこの真珠をバラスト代わりに使い、箱ごとステーション外の裂け目へ捨てた。その夜、近くの海域が理由もなく温かくなったという。
+treasure.shell.name,人魚の貝殻
+treasure.shell.desc,潮汐コレクションルームの固定位置に飾ると効果を発動：店の展示魅力合計 +10%。売却したり、展示ケースに飾って店の魅力を高めることもできます。
+treasure.shell.flavor,その真珠層をすり潰して粉にすると、「ファンタ」に消えない輝きが宿るという。上層世界の貴婦人たちはこっそりそうしている——イグニッション・ラボが公表したファンタの配合表に、そんな材料は一度も載ったことがない。
+treasure.compass.name,難破船の羅針盤
+treasure.compass.desc,潮汐コレクションルームの固定位置に飾ると効果を発動：宝箱・鍵のドロップ率 +20%、宝箱の各アイテムが価値250以上の帯から抽選される確率 +3%。売却したり、展示ケースに飾って店の魅力を高めることもできます。
+treasure.compass.flavor,共和国海軍徴発の回収リスト、七行目にはこうある。「羅針盤 一。針は北を指さず。針の指す先に近づくなかれ。」十三の番号のうち、行方不明のままなのはこれだけだ。
+treasure.bell.name,幽霊船の鐘
+treasure.bell.desc,潮汐コレクションルームの固定位置に飾ると効果を発動：毎日の初投げが無料、かつゴミが出ない。売却したり、展示ケースに飾って店の魅力を高めることもできます。
+treasure.bell.flavor,登録簿から消された輸送船——だが、その鐘だけが残った。引き揚げ隊の話では、船べりに吊るしておくと、午前3時ちょうどにひとりでに一度だけ鳴るという。多くもなく、少なくもなく。
+treasure.lantern.name,幽霊ランプ
+treasure.lantern.desc,潮汐コレクションルームの固定位置に飾ると効果を発動：新たに釣った魚に 12% で品質 +1。売却したり、展示ケースに飾って店の魅力を高めることもできます。
+treasure.lantern.flavor,売店の夜間運搬人はこの灯りで「ゴーストウォーター」を運んでいた。やがて輸送船ごと台帳から消され、公式には存在しなかったことになった。それでもこのランプだけは、今も灯っている。
+treasure.pipe.name,灯台守のパイプ
+treasure.pipe.desc,潮汐コレクションルームの固定位置に飾ると効果を発動：大物判定とレア/変異判定がそれぞれ +3 ポイント。売却したり、展示ケースに飾って店の魅力を高めることもできます。
+treasure.pipe.flavor,旧灯台の最後の灯台守のパイプ。火皿の底には「次の夜番の者へ」と刻まれている。灯台は十七年前に消えたというのに、パイプの中にはまだ半分の煙草が残っていた。
+treasure.helmet.name,深海の潜水ヘルメット
+treasure.helmet.desc,潮汐コレクションルームの固定位置に飾ると効果を発動：投げる費用 -2 クレジット。売却したり、展示ケースに飾って店の魅力を高めることもできます。
+treasure.helmet.flavor,Zhonghua造船・深海サルベージ部の13号潜水ヘルメット。内張りにはダイビングナイフで小さく刻まれている——「もうこれ以上、潜るな」。13号潜水士の名前は、溶接トーチで焼き消されていた。
+treasure.conch.name,セイレーンの法螺
+treasure.conch.desc,潮汐コレクションルームの固定位置に飾ると効果を発動：卵から変異魚が孵る確率 +2 ポイント、変異魚の売値 +5%。売却したり、展示ケースに飾って店の魅力を高めることもできます。
+treasure.conch.flavor,Zhonghua造船はこの殻の空洞をそのまま1:1で複製し、ソナードームにした。三か月後、センチネル級哨戒艇は全艇が工場送りに。乗員たちは「ソナーの中で誰かが歌っている」と言った。公式記録では、これがセンチネル崩壊症候群の最初の症例である。
+treasure.emblem.name,ワイルド・ライドのエンブレム
+treasure.emblem.desc,潮汐コレクションルームの固定位置に飾ると効果を発動：新たに釣った魚の売値 +5%。売却したり、展示ケースに飾って店の魅力を高めることもできます。
+treasure.emblem.flavor,ワイルド・ライドの初期ホバーカーのクロームエンブレム。裏には車台番号 WR-0017 が刻まれている。17年前の「深淵のうねり」事故の証拠品リストでは、この車は「工場から一度も出ていない」と記されていた。いま、それはあなたの店の向かいに停まったまま、三日間動いていない。
+treasure.cylinders.name,ツイン空気ボンベ
+treasure.cylinders.desc,潮汐コレクションルームの固定位置に飾ると効果を発動：20% の確率で投げる費用が無料。売却したり、展示ケースに飾って店の魅力を高めることもできます。
+treasure.cylinders.flavor,Zhonghua造船・深海サルベージ部のツイン空気ボンベ。左のボンベには「13」、右には番号が一切ない。圧力計は片方がとっくにゼロ、もう片方はいまだ満タンのままだ——誰もバルブを開けようとしない。
+treasure.crown.name,深淵の王冠
+treasure.crown.desc,潮汐コレクションルームの固定位置に飾ると効果を発動：新たに釣った魚の品質が最低でも「上質」。売却したり、展示ケースに飾って店の魅力を高めることもできます。
+treasure.crown.flavor,十七年前、「深淵のうねり」事故の報告書の証拠品リストで、それは第0号だった。報告書が書き換えられた後、姿を消した。いまはあなたのショーケースの中にある――通り向かいの黒いホバーカーは、三日間まったく動いていない。
+treasure.recorder.name,深淵のうねりの記録装置
+treasure.recorder.desc,潮汐コレクションルームの固定位置に飾ると効果を発動：ゴミを釣った時、50% で通常の魚に変更。売却したり、展示ケースに飾って店の魅力を高めることもできます。
+treasure.recorder.flavor,「深淵のうねり」事故の現場から引き揚げられたフライトトレコーダー。17秒の録音は海の音ばかりで、最後に誰かが「ファンタ」のCMソングを静かに口ずさむ。イグニッション・ラボは、この型の記録装置がその船に搭載されたことは一度もないと主張している。
+treasure.cross.name,水没した礼拝堂の十字架
+treasure.cross.desc,潮汐コレクションルームの固定位置に飾ると効果を発動：開封報酬 +1 個、各箱に最低 1 個「上質」（価値 ≥60）を保証。売却したり、展示ケースに飾って店の魅力を高めることもできます。
+treasure.cross.flavor,埋め立てで海に沈んだ旧港の礼拝堂。いま残っているのは、珊瑚に覆われたこの十字架だけだ。裏の銘板には「ワイルド・ライド 寄贈」とある——だがその年、ワイルド・ライドはまだ馬車を作っていた。
+# ---- 潮汐收藏室 (Tidal Collection Room) ----,
+room.title,潮汐コレクションルーム
+room.back,質屋に戻る
+room.status,コレクション {0}/13 · 水槽 {1}/{2}
+room.entryTitle,潮汐コレクションルーム
+room.entryHint,クリックで入室・長押しで移動
+room.entryTipTitle,潮汐コレクションルーム入口
+room.entryTip,壁のこのマグロが入口です：クリックで入室、長押しドラッグで移動（右ドラッグでも可）
+room.tankName,中央アクアリウム
+room.tankHint,魚 {0}/{1} 匹 · クリックで管理
+room.tankTitle,中央アクアリウム · {0}/{1}
+room.tabAdd,魚を入れる（{0}）
+room.tabTank,水槽の魚（{0}/{1}）
+room.noBagFish,カバンに入れられる生きた魚がいません
+room.noTankFish,水槽にはまだ魚がいません
+room.btnAdd,入れる
+room.btnTake,取り出す
+room.prevPage,前へ
+room.nextPage,次へ
+room.page,{0} / {1} ページ
+room.placeHint,クリックでコレクションルームに飾る
+room.retrieveHint,クリックでカバンに戻す
+room.valueShort,価値 {0}
+room.toast.placed,飾りました：{0}（{1}）
+room.toast.retrieved,戻しました：{0}
+room.toast.bagFull,カバンがいっぱいで戻せません
+room.toast.fishAdded,水槽に入れました：{0}
+room.toast.fishTaken,取り出しました：{0}
+room.toast.tankFull,水槽がいっぱいです（最大 {0} 匹）
+room.bellFree,幽霊の鐘が小さく鳴った：今日の初投げは無料
+room.effect.pearl,大物の確率 +4%
+room.effect.shell,店の展示魅力合計 +10%
+room.effect.compass,宝箱・鍵のドロップ率 +20%、宝箱の各アイテムが価値250以上の帯から抽選される確率 +3%
+room.effect.bell,毎日の初投げが無料、かつゴミが出ない
+room.effect.lantern,新たに釣った魚に 12% で品質 +1
+room.effect.pipe,大物判定とレア/変異判定がそれぞれ +3 ポイント
+room.effect.helmet,投げる費用 -2 クレジット
+room.effect.conch,卵から変異魚が孵る確率 +2 ポイント、変異魚の売値 +5%
+room.effect.emblem,新たに釣った魚の売値 +5%
+room.effect.cylinders,20% の確率で投げる費用が無料
+room.effect.crown,新たに釣った魚の品質が最低でも「上質」
+room.effect.recorder,ゴミを釣った時、50% で通常の魚に変更
+room.effect.cross,開封報酬 +1 個、各箱に最低 1 個「上質」（価値 ≥60）を保証
+altar.name,Stone Altar
+altar.desc,A Cthulhu-style stone altar that can only be hooked while fishing at a very low chance. Place fish and sacrifice them to build up offering points for deep-sea blessings; sacrificed fish turn into fish bones.
+altar.acc,Offering points: {0}/{1}
+altar.chance,Extremely rare fishing catch
+altar.title,Stone Altar · Deep Offering
+altar.gridHint,Click an empty slot to add a fish · Click a placed fish to take it back
+altar.barLabel,Offering
+altar.points,Offering points {0}/{1}
+altar.total,Lifetime offerings {0}
+altar.blessTitle,Current Blessing
+altar.blessingNone,No blessing yet
+altar.blessingReady,The bar is full - click Seek Blessing for a random blessing
+altar.blessingNeed,{0} more points until the next random blessing
+altar.blessingLeft,Uses left: {0}
+altar.blessMore,{0} more blessings active
+altar.addFish,Add Fish
+altar.sacrifice,Sacrifice
+altar.claim,Seek Blessing
+altar.close,Back
+altar.pickTitle,Choose fish to sacrifice
+altar.pickHint,複数の魚をまとめて選べます。右下の「確定」を押すと祭壇に置かれます
+altar.pickEmpty,No fish available to sacrifice
+altar.pickMeta,{0} · Value {1} · Offering +{2}
+altar.tipValue,生贄値 +{0}
+altar.btnAdd,Add
+altar.page,Page {0} / {1}
+altar.prev,Prev
+altar.next,Next
+altar.toast.added,Added: {0}
+altar.toast.sacrificed,Sacrificed {0} fish for {1} offering points
+altar.toast.note,and found {0} torn page(s) in the ashes
+altar.toast.claimed,Blessing received: {0}
+altar.toast.notEnough,Not enough offering points yet
+altar.toast.noStaged,Place some fish on the altar first
+altar.toast.full,The altar grid is full
+altar.freeCast,Altar blessing: this cast is free
+altar.bless.1.name,Tide Boon · Fine
+altar.bless.1.desc,The first fish caught during the next fish tide is at least Fine grade.
+altar.bless.2.name,Tide Boon · Rare
+altar.bless.2.desc,The first fish caught during the next fish tide is at least Rare grade.
+altar.bless.3.name,Deep Exemption
+altar.bless.3.desc,Your next 3 casts are free.
+altar.bless.4.name,Pact of the Giant
+altar.bless.4.desc,Your next catch is guaranteed to be a large fish.
+altar.bless.5.name,Abyssal Restlessness
+altar.bless.5.desc,Rare and aberration chances are increased for your next 3 catches.
+altar.bless.6.name,Calm Tide Prayer
+altar.bless.6.desc,Rare and aberration chances are reduced for your next 3 catches.
+altar.bless.7.name,Touch of Ascension
+altar.bless.7.desc,Your next catch gains +1 grade.
+fishbones.name,Fish Bones
+fishbones.desc,生贄のあとに残った魚の骨。他の魚の骨にドラッグすると小さな山になり、さらに重ねると中くらいの山、大きな山にできる。
+note.name,Torn Page #{0}
+note.desc,A soaked torn note whose writing seems to fit the last page of the Dredge Codex. Try dragging it onto the codex.
+note.drop,A torn page fell out of the fish!
+note.absorbed,Torn page pieced into the codex ({0}/{1})
+note.0.text,「第十七回夜勤。潮汐表に今夜の潮はないのに、海はもう四階の窓辺まで来ている。階下に水はなく、影だけが昇ってくる。」
+note.1.text,「観測所の時計は十一分遅れていた。針を直した瞬間、建物じゅうの配管が一斉に息を吸い込んだ。」
+note.2.text,「所長は『海霧ストレス』と言い、翌日には最上階へ移った。引っ越し屋が運び出したのは椅子だけ。所長は運ばれなかった。」
+note.3.text,「換気ダクトの中に古い夜勤表が半分。『七度目の潮のあと、ノックに応じるな――戸棚の中からのノックには特に。』」
+note.4.text,「深夜二時四十分、詰所の水槽がひとりでに光った。魚は背を向け、尾で窓を指した。ここは一階だというのに。」
+note.5.text,「観測記録を提出した。三時間後、報告書は一行の朱書きで戻ってきた。『当観測所に夜勤は存在しない。』」
+note.6.text,「だから僕はこの夜勤日誌を七つに破り、他人の本棚に隠した。もし繋ぎ合わせたなら――今夜は明かりをつけるな。質屋の壁のあの魚を見てくれ。尾は海を指しているか？」
+codex.trail.page,Torn Pages
+codex.trail.title,The Torn Pages of the Dredge
+codex.trail.hint,Torn pages {0}/{1} · Drag paper notes onto the Dredge Codex to piece them together
+tide.kind.0,小潮
+tide.kind.1,大潮
+tide.kind.2,深淵潮
+tide.news.title,銀河釣り場 · 潮汐予報
+tide.news.now,今夜、魚の大群が押し寄せます：{0}と{1}が群れで出現します（{2}）。今夜は出現率、品質、レア・変異個体の確率が上昇します。
+tide.news.second,魚の大群は今夜も続きます：{0}と{1}がまだ群れています（{2}）。今夜が最後のチャンスです。
+tide.news.lull,本日は波風穏やか。
+spirit.appear,After the shutter falls， a faint spirit glow seems to stir in the collection room's tank...
+spirit.clickHint,Spirit Fish · Click to collect
+spirit.collected,The spirit fish melts into the tank. In 2 days it will bless one fish
+spirit.status,Spirit glow: {0} day(s) left
+spirit.enchantDone,The glow fades: {0} is enchanted with {1}!
+spirit.boost.1,Grade Up
+spirit.boost.2,Weight Up
+spirit.boost.3,Length Up
+spirit.boost.4,Value Up
+spirit.enchantTag,Spirit Enchant
+codex.spirit.title,霊魚
+codex.spirit.tag,夜 間 · 深 海 の 来 訪 者
+codex.spirit.desc,シャッターを下ろした夜、潮汐収蔵室の水槽に淡い青い光が揺らめくことがある。小さな灯りを提げて亀裂から泳ぎ来り、潮に持ち去られた光を返しに来るのだという。
+codex.spirit.condLabel,出現条件
+codex.spirit.cond,シャッターを下ろす + 幽霊灯籠を配置
+codex.spirit.durLabel,霊光の持続
+codex.spirit.dur,2 日
+codex.spirit.effect,回収すると水槽が 2 日間灯る：終了時、水槽内のレア以下の魚 1 匹に、品質・体重・体長・価値のいずれかの付呪が施される。
+codex.spirit.caught,捕獲回数：{0}
+room.info.size,体長：{0} cm（図鑑 {1}–{2} cm）
+room.info.weight,体重：{0} g
+room.info.value,価値：{0}
+room.info.enchant,霊光エンチャント：{0}
+# ---- v3.11.40 鱼缸喂食生态 ----,
+room.feed.btn,餌やり
+room.feed.done,魚の餌をひとつかみ落とした～
+room.feed.empty,水槽にはまだ魚がいない
+room.feed.full,魚たちは今日はもう満腹だ（1匹あたり1日2回まで）
+room.info.feed,今日の餌やり：{0}/{1}
+# ---- v3.11.41 鱼骨头堆合成 ----,
+fishbones.small.name,小さな骨の山
+fishbones.small.desc,まずは魚の骨を2本。積み上げれば小さな山（{0}/5本）。あと3本重ねると中くらいの山になる。古い漁師の話では、骨の山が高いほど元の魚も大きかったらしい——身がどこへ消えたかは聞かないほうがいい。
+fishbones.medium.name,中くらいの骨の山
+fishbones.medium.desc,魚の骨が5本集まれば、見栄えのする小山（{0}/9本）。さらに4本押し込むと大きな山になる。隣の主人の教えは「骨は新鮮なうちに積め、勘定は早めに済ませろ」——どうせ魚は戻ってこない。
+fishbones.big.name,大きな骨の山
+fishbones.big.desc,魚の骨9本で築いた骨山。祭壇も思わず手並みを褒めるほどで、見た目は店の観葉植物よりずっと立派。てっぺんの1本が一番落ち着いている——たぶん、もう諦めている。
+room.info.grow,成長度：+{0}%
+# ---- v3.11.44 受精鱼卵 / 未受精鱼卵 ----,
+roe.name.fert,{0}の受精卵
+roe.name.unfert,{0}の未受精卵
+roe.fert.desc,受精した魚卵。直接は使用できません。養殖タンクまたはテック魚箱で育ててください。約2晩で孵化して稚魚になり、さらに約2晩で成魚に育ちます。成魚が奇形魚になる確率が1.5倍になります。
+roe.unfert.desc,未受精卵。直接は使用できません。養殖タンクまたはテック魚箱で育ててください。約2晩で孵化して稚魚になり、さらに約2晩で成魚に育ちます。同種の餌を食べた雄と一晩同室にすると受精します。
+roe.name.fryling,{0}の稚魚
+roe.fry.desc,幼い稚魚。直接は使用できません。養殖タンクまたはテック魚箱に入れて餌を与えると、約2晩で成魚に育ちます。
+# ---- v3.11.49 科技鱼箱养殖玩法 / 领地鱼群 ----,
+info.tankFeed,水槽の餌やり：
+info.tankFeed.value,今日 {0}/{1} · 累計 {2} 回
+info.tankGrade,品質進捗：
+info.tankGrade.value,{0}/{1}（満杯で {2} に進化の可能性）
+# ---- v3.11.51 钓鱼草料海草 / 科技鱼箱提示更新 ----,
+seaweed.name,海草
+seaweed.name.small,小さな海草
+seaweed.desc,海底の暗流にもぎ取られた幅広の海草の束。葉の縁には塩の粒が付き、根には細かな砂が絡みついている。潮が引いても清涼な潮の香りが残り、草食性の魚にとっては貴重な青餌になる。
+seaweed.desc.small,しなやかな細長い海草。よく釣り糸に絡んで水面へ引き上げられる。近づくと湿った海藻の匂いがし、草食性の魚は塩気のあるこの水草を喜んで少しずつ食べる。
+room.toast.saved,自動セーブ済み
+# ---- fish names & descriptions (v3.11.57: fish.<Id>.name / fish.<Id>.desc, exposed for Localization/*.csv + ModHelper.GetLocalized) ----
+fish.dredge_sea_scorpion.name,シースコーピオン
+fish.dredge_sea_scorpion.desc,獲物に猛毒を注入するこの巨大なサソリは、海底の恐ろしい捕食者である。
+fish.dredge_coral_grouper.name,サンゴハタ
+fish.dredge_coral_grouper.desc,沖合のサンゴ礁の上を泳いでいることが多い大型の魚。サンゴの保護を離れてしまった小魚を待ち伏せする。
+fish.dredge_anchovy_ab_1.name,アンチョビの王
+fish.dredge_anchovy_ab_1.desc,...そして、その数ゆえに彼らは台頭する。
+fish.dredge_searobin_ab_1.name,骨化したキホウボウ
+fish.dredge_searobin_ab_1.desc,この深海生物の小さな体は分厚い骨の層で包まれている。その震える下顎は目の前のものを刈り取る鎌のように変形している。
+fish.dredge_colossal_squid.name,ダイオウホウズキイカ
+fish.dredge_colossal_squid.desc,鉤状の腕と触手を持つ巨大なイカ。深海の巨人と格闘する。
+fish.dredge_black_grouper.name,ブラックグルーパー
+fish.dredge_black_grouper.desc,体長が短く、ずんぐりとした魚。夜間の暗い水中では、体の黒い斑点が完璧なカモフラージュとなる。
+fish.dredge_colossal_squid_ab_1.name,ペールクラーケン
+fish.dredge_colossal_squid_ab_1.desc,氷の手が上方に向かい、触れたものに冷厳たる霜の花を咲かせる。
+fish.dredge_firefly_squid.name,ホタルイカ
+fish.dredge_firefly_squid.desc,この小さな輝くイカは、一生のほとんどを深海で過ごし、寿命が近づくと海面に上がってくる。
+fish.dredge_xiphactinus.name,シファクティヌス
+fish.dredge_xiphactinus.desc,巨大な牙を持つイセゴイに似たこの先史時代の肉食魚は、人間の全身ほどの大きさもある獲物を喰らうことで知られている。
+fish.dredge_goliath_tigerfish_ab_1.name,冷酷の神髄
+fish.dredge_goliath_tigerfish_ab_1.desc,汚泥に潜む悪魔の精霊。角は伸び、何かを締め上げるようにねじれている。あらゆる障壁を打ち砕く頭蓋骨。
+fish.dredge_tarpon_ab_1.name,寄生されたイセゴイ
+fish.dredge_tarpon_ab_1.desc,鱗は泡立つ肉に取って代わられた。水面下に住む魚が太陽によって選別され、浄化される。
+fish.dredge_kerygmachela.name,ケリグマチェラ
+fish.dredge_kerygmachela.desc,大きなその爪一本一本の根元には細長い目がある。口が小さいため、食べられる獲物は小さなものに限られる。
+fish.dredge_giant_amphipod.name,巨大アンフィポッド
+fish.dredge_giant_amphipod.desc,海底の死骸を何年も喰らい続けた結果、この甲殻類は巨大な生物へと成長した。
+fish.dredge_osteostracan_ab_1.name,プレートオステオストラカン
+fish.dredge_osteostracan_ab_1.desc,より強大な何者かの棘によって貫かれた骨の殻。目のない眼窩を保護する角のあるミトラ。
+fish.dredge_deep_form_ab_1.name,深淵の姿
+fish.dredge_deep_form_ab_1.desc,深海は、存在してはならないものを寄せ集めて生み出した。その鱗は沈黙する墓標のようで、ひれの膜の間からかすかな赤い光が漏れている。
+fish.dredge_giant_mud_crab.name,巨大ノコギリガザミ
+fish.dredge_giant_mud_crab.desc,頻繁に共食いを行うカニ。脱皮後の甲羅が柔らかくなった同胞を喰らうことで知られている。
+fish.dredge_spiny_lobster_ab_1.name,ゴウマンイセエビ
+fish.dredge_spiny_lobster_ab_1.desc,水上では、光の当たり方で変色する紫の触手がバネのように縮み、すみれ色の液体が袋から漏れ始める。
+fish.dredge_eel_ab_1.name,棘ウナギ
+fish.dredge_eel_ab_1.desc,鋭角に折れて湾曲した背骨と、復讐に燃えるかのような歯並びを持つ。
+fish.dredge_arapaima_ab_1.name,壊れたアラパイマ
+fish.dredge_arapaima_ab_1.desc,鱗を剥がれた皮は革となった。硬直した筋肉が苦痛を増し、目は青ざめた。骨は外れ、歪み捻じれたまま固定された。
+fish.dredge_sailfish_ab_1.name,黄ばんだカジキ
+fish.dredge_sailfish_ab_1.desc,通常なら光沢のある鱗は、生気のない淡い色に包まれている。曇った目がその下に広がる病気を隠している。
+fish.dredge_giant_dragonfish_ab_1.name,触れられざる竜魚
+fish.dredge_giant_dragonfish_ab_1.desc,暗黒の深淵に潜む、想像を絶する未確認生物。それは泥炭層とマリンスノーの上を這い回り、空からの残骸をすべて呑み込む。
+fish.dredge_squid_ab_1.name,卵を抱くイカ
+fish.dredge_squid_ab_1.desc,ゼラチン質の袋の中にある光る核から触手が生えている。その横では、ほかの核が休眠している。
+fish.dredge_mahi_mahi_ab_1.name,ゼノゼノ
+fish.dredge_mahi_mahi_ab_1.desc,緑の縞模様の球体を愛撫するかのように突出した骨の角。痕跡として残っているひれと、しわしわになった尾だけが、祖先から受け継いだ物。
+fish.dredge_king_crab.name,キングクラブ
+fish.dredge_king_crab.desc,ヤドカリの子孫だと考えられている彼らの非対称な体は、長く失われていた貝殻を埋めるように螺旋を描いている。
+fish.dredge_sawfish.name,ノコギリエイ
+fish.dredge_sawfish.desc,この種のエイは鋸状の口吻部を使って獲物を刈り取る。失った歯は決して生え変わることはない。
+fish.dredge_anglerfish_ab_1.name,破裂するアンコウ
+fish.dredge_anglerfish_ab_1.desc,深海はその創造の結果と直面している。暗闇の中では、残虐性こそが究極の選別材料となるのだ。
+fish.dredge_hammerhead_shark.name,シュモクザメ
+fish.dredge_hammerhead_shark.desc,特徴的なシルエットを持つ大型のサメ。狩りに適した驚異的な視力を持つ。
+fish.dredge_mackerel_ab_1.name,奇怪なサバ
+fish.dredge_mackerel_ab_1.desc,その腐食した鱗とふくらんだ目は、あなたが今まで見たことがないようなものに違いない。
+fish.dredge_flounder_ab_1.name,単眼カレイ
+fish.dredge_flounder_ab_1.desc,1つの眼窩からゼリー状の塊がこぼれ落ちている。黒い瞳孔のように見えるのは、実際には卵の中心である。
+fish.dredge_sturgeon.name,チョウザメ
+fish.dredge_sturgeon.desc,原始的な見た目の魚。背中に硬質のトゲのある板状の組織が連なっている。
+fish.dredge_fiddler_crab_ab_1.name,性悪な爪
+fish.dredge_fiddler_crab_ab_1.desc,青緑色の腫瘍から分泌されるスライム状の物質が割れ目や関節を覆っている。支配権を巡って争う際には、その巨大な爪が振動する。
+fish.dredge_stargazer_ab_1.name,陥没の凝視者
+fish.dredge_stargazer_ab_1.desc,衝撃を受けた眼窩の中で、輝く瞳が回転する。それは天からの答えだった。
+fish.dredge_cusk_eel_ab_1.name,地獄アシロ
+fish.dredge_cusk_eel_ab_1.desc,深みに眠る無数の屍を喰らった結果、肥え太っている。迷える魂に向けられた病んだ慈悲の前触れ。
+fish.dredge_eagle_shark.name,ワシザメ
+fish.dredge_eagle_shark.desc,サメの体長と同等の幅を持つ翼で滑空するこの古代の遺物は、現代のマンタやその他の濾過摂食動物に似ている。
+fish.dredge_sunfish.name,マンボウ
+fish.dredge_sunfish.desc,世界で最も重い硬骨魚として知られている巨大な魚。鈍重で無防備な体ゆえ、飢えたアゴや鋭い牙には弱い。
+fish.dredge_sawfish_ab_1.name,プレートバーブジョー
+fish.dredge_sawfish_ab_1.desc,虹色に輝く、凶悪なハンター。一度その棘が刺さったら、もう逃げることはできない。
+fish.dredge_moonfish.name,ムーンフィッシュ
+fish.dredge_moonfish.desc,輝く鱗が名前の由来となった。唯一の温血魚として知られている特異な魚でもある。
+fish.dredge_king_crab_ab_1.name,王の花冠
+fish.dredge_king_crab_ab_1.desc,時計仕掛けの爪の王冠。深海における継承のサイクル。
+fish.dredge_snailfish.name,クサウオ
+fish.dredge_snailfish.desc,深海の高圧環境に適応したこの魚は、海面に引き揚げられる際に膨張してしまう。
+fish.dredge_grey_mullet.name,ボラ
+fish.dredge_grey_mullet.desc,砂や泥の多いエリアで見つかることが多い淡白な魚。汽水域で生息できる数少ない種の1つである。
+fish.dredge_trilobite_ab_1.name,嚢胞三葉虫
+fish.dredge_trilobite_ab_1.desc,時代を超えて受け継がれてきた古代の感染症。休眠状態を我慢できず、岩の中から立ち上がる。
+fish.dredge_mahi_mahi.name,マヒマヒ
+fish.dredge_mahi_mahi.desc,この非常に力の強い肉食魚は、捕獲された時は金色に輝いているが、その色は死後数時間で落ち着いた灰色に変わる。
+fish.dredge_viperfish_ab_2.name,崩壊したホウライエソ
+fish.dredge_viperfish_ab_2.desc,光の拒絶？ 深みの道への回帰？
+fish.dredge_glowing_octopus_ab_1.name,メデューサダコ
+fish.dredge_glowing_octopus_ab_1.desc,物言わぬ主人の命に従い、8つの獰猛そうな口が互いに這い回る。
+fish.dredge_lizardfish_ab_1.name,進化する竜魚
+fish.dredge_lizardfish_ab_1.desc,上昇の時に備え、原始的な四肢が発生した二足歩行の身体。
+fish.dredge_stonefish_ab_1.name,ゼラチナスオコゼ
+fish.dredge_stonefish_ab_1.desc,肉と鱗は、定命の姿を維持しようともがくこの生物から離れようとしている。
+fish.dredge_tripod_spiderfish_ab_1.name,ソコバイクモウオ
+fish.dredge_tripod_spiderfish_ab_1.desc,くしゃくしゃになった管状の本体の端に、シンプルな口が付いている。手のような形状のひれは常に、一瞬の一撃を加えるべく、獲物を待ち構えている。
+fish.dredge_opabinia_ab_1.name,這い回る幼齢態
+fish.dredge_opabinia_ab_1.desc,肉の襞がリズミカルな波のように収縮し、目標に向かって絶え間なく動き続ける。
+fish.dredge_red_snapper_ab_1.name,ブラッドスナッパー
+fish.dredge_red_snapper_ab_1.desc,どこに置いても下に血だまりができてしまう。鱗の下から際限なく血が漏れ出しているからだ。
+fish.dredge_black_grouper_ab_2.name,発電グルーパー
+fish.dredge_black_grouper_ab_2.desc,緑色の未知のエネルギーが音を立て、この魚の鱗の上を巡っている。海から引き揚げられて数時間が経過しても、それは絶え間なくのた打ち回っている。
+fish.dredge_horseshoe_crab.name,カブトガニ
+fish.dredge_horseshoe_crab.desc,不気味で異様な外見だが、この古代の遺物はよく売れている。
+fish.dredge_pale_skate_ab_1.name,穢されたガンギエイ
+fish.dredge_pale_skate_ab_1.desc,骨は軟骨へと代わり、柔らかい肌を突き破る。恐ろしい新たな形態の顕現が始まった。
+fish.dredge_horseshoe_crab_ab_1.name,ニンギョウガミ
+fish.dredge_horseshoe_crab_ab_1.desc,不気味な甲羅の中から黄色い光が明滅している。金切り声を上げる頭部と脊髄のような尾を持つ。
+fish.dredge_coelacanth.name,シーラカンス
+fish.dredge_coelacanth.desc,過ぎ去った年月に打ちのめされた古代の巨魚。その瞳はゆっくりと旋回し、悲しげにあなたを見つめる。
+fish.dredge_coral_grouper_ab_1.name,侵食されたサンゴハタ
+fish.dredge_coral_grouper_ab_1.desc,まばゆい肌は今や侵食され、白化している。耐えることはままならず、それは滅びを迎えて安堵した。
+fish.dredge_blue_crab_ab_1.name,モツレガザミ
+fish.dredge_blue_crab_ab_1.desc,岩のように硬い体から伸びるキラキラ光る紫の脚が自律的に絡まったりほどけたりする。新しい脚が生える際に、古い脚は外れ落ち、しばらく動き続ける。
+fish.dredge_black_grouper_ab_1.name,牙をむくグルーパー
+fish.dredge_black_grouper_ab_1.desc,飢えた凶暴な魚。口からは猪のような牙がはみ出している。目と呼べるものは存在せず、無差別に襲いかかる。
+fish.dredge_bronze_whaler_ab_1.name,血肌メジロ
+fish.dredge_bronze_whaler_ab_1.desc,血まみれの捕食者。ヒレには筋や腱が張りめぐらされており、力強いアゴはむき出しの筋肉に覆われている。
+fish.dredge_sunfish_ab_2.name,睨みつけるマンボウ
+fish.dredge_sunfish_ab_2.desc,複数の口に収まっている目のような舌が、それぞれに深い哀れみを醸し出している。
+fish.dredge_opabinia.name,オバビニア
+fish.dredge_opabinia.desc,爪状の突起のある口吻が、後ろ向きに付いている口に食物を送り込む。体節を羽ばたかせるようにして水中を進む。
+fish.dredge_nautilus_ab_1.name,クラッチング・ノーチラス
+fish.dredge_nautilus_ab_1.desc,古代の嵐を生き延びてきた、忘れ去られた船乗りの手。今、ついに上陸を果たす。
+fish.dredge_fangtooth.name,オニキンメ
+fish.dredge_fangtooth.desc,体に不釣り合いなほど大きな歯を持つ痩せた魚。肉はほとんどついていない。
+fish.dredge_sea_stars.name,ヒトデ
+fish.dredge_sea_stars.desc,腕の先に目を持ち、薄暗い光の中深海を這い回る。星たちは互いに結合する。
+fish.dredge_grey_mullet_ab_1.name,侵食されたボラ
+fish.dredge_grey_mullet_ab_1.desc,この小さな魚の鰓板からは、ねじれた蔓が伸びている。それは一斉にうねり、魚をその意思に反して動かしている。
+fish.dredge_tarpon.name,イセゴイ
+fish.dredge_tarpon.desc,活力にあふれる立派な魚。勢いよく泳いでマングローブの根に身を隠すことができる。
+fish.dredge_dunkleosteus_ab_1.name,痛烈なる悪鬼
+fish.dredge_dunkleosteus_ab_1.desc,食物連鎖の頂点に昇り詰めるには、皮膚や鱗などの代償が伴うことがある。
+fish.dredge_oceanic_perch.name,モトアカウオ
+fish.dredge_oceanic_perch.desc,別名ローズフィッシュ。とげとげしい鋭いヒレを持つ、色鮮やかな小型の魚。
+fish.dredge_blackfin_tuna_ab_1.name,剃刀マグロ
+fish.dredge_blackfin_tuna_ab_1.desc,半分は歯、半分は筋肉で構成された魚。不幸な獲物を追うためだけに生きている。
+fish.dredge_trilobite.name,三葉虫
+fish.dredge_trilobite.desc,この三層の葉状構造を持つ節足動物は、原初の生物の中で最も繁栄したものの一つである。彼らの殻はしばしば無傷の化石を残します。
+fish.dredge_eagle_shark_ab_1.name,サンギュイン・シャーク
+fish.dredge_eagle_shark_ab_1.desc,筋肉がリボン状の翼を形成しており、暗黒の領域の上へと舞い上がる。液体を湛える嚢胞は成長し、そして新しい宿主を求めて落下していく。
+fish.dredge_goblin_shark_ab_1.name,凄惨ザメ
+fish.dredge_goblin_shark_ab_1.desc,道を踏み外した牙が衰えた皮膚を破る。口は1つでは足りないのだ。
+fish.dredge_sea_cucumber.name,ナマコ
+fish.dredge_sea_cucumber.desc,革のように分厚い皮膚だけが、その柔らかい体を捕食者から守っている。カルシウムから成る内部構造が満足のいく歯ごたえを生み出している。
+fish.dredge_coelacanth_ab_1.name,形あるものの始祖
+fish.dredge_coelacanth_ab_1.desc,大洪水に呑まれた理想。永劫の鎧によって守られたる者。
+fish.dredge_blue_crab.name,ガザミ
+fish.dredge_blue_crab.desc,ワタリガニの異名を持つ色鮮やかなカニ。平たい2本の脚はオールの役目を果たし、非常に効率的な水上移動が可能となる。
+fish.dredge_longfin_eel.name,ヒレナガウナギ
+fish.dredge_longfin_eel.desc,繊細なヒレを持つ長いウナギ。日中はマングローブの根に隠れてとぐろを巻いているが、夜になると狩りに出る。
+fish.dredge_swordfish_ab_1.name,象牙の貫通者
+fish.dredge_swordfish_ab_1.desc,想像を絶する金属質の鋭い先端の周りに引き裂かれた獲物の肉がこびりついている。ロープ状の腱の下には、もはや誰も記憶していない名前が刻まれている。
+fish.dredge_decorator_crab.name,モクズセオイ
+fish.dredge_decorator_crab.desc,岩屑で自らの身体を覆ったこの生物は、カニとは似ても似つかない。
+fish.dredge_conger_eel_ab_1.name,結晶ウナギ
+fish.dredge_conger_eel_ab_1.desc,その皮膚からは結晶のようなものが飛び出している。その鋭い形状の物質が音を立てて響き合う。
+fish.dredge_char.name,イワナ
+fish.dredge_char.desc,深い湖や冷たい海で成長する強靭な魚。その見た目は様々だが、一般的に鮮やかな赤色をしている。
+fish.dredge_blacktip_reef_shark_ab_1.name,口裂けザメ
+fish.dredge_blacktip_reef_shark_ab_1.desc,大型の体を二分しているのは、にやついた巨大な口だ。大きな胃袋の暗黒に向かって、その歯はどこまでも伸びている。
+fish.dredge_barracuda.name,バラクーダ
+fish.dredge_barracuda.desc,この獰猛な魚は勢いよく加速して、獲物を真っ二つに噛み砕くことができる。
+fish.dredge_tripod_spiderfish.name,ミツアシクモウオ
+fish.dredge_tripod_spiderfish.desc,この種のクモウオは暗闇の中で、脚のようなひれで体を高く支え、じっと待機している。流れに向かって口を開け、小さな前ひれを使って獲物を口の中に誘導するのだ。
+fish.dredge_boreaspis_ab_1.name,ボレアルシェル
+fish.dredge_boreaspis_ab_1.desc,骨格を吹き抜ける冷たい風は凝縮され、幽霊のごときオーロラの光となる。
+fish.dredge_sea_scorpion_ab_1.name,エラプティングスコーピオン
+fish.dredge_sea_scorpion_ab_1.desc,どこかの想像上の海底を這い回っているかのように常に足が震えている。黒い粘液がキチン質の牢獄を乗り越えて滲み出している。
+fish.dredge_ghost_shark_ab_1.name,熱狂するサメ
+fish.dredge_ghost_shark_ab_1.desc,にっこり笑った口は上空を向いている。翼のように広がるヒレで、今にも飛び立ちそうだ。
+fish.dredge_spiny_lobster.name,イセエビ
+fish.dredge_spiny_lobster.desc,脅威に遭遇すると、長い触角を身体にこすりつけて甲高い大きな音を発生させることができる。食用として非常に人気が高い。
+fish.dredge_mackerel_ab_3.name,目玉だらけのサバ
+fish.dredge_mackerel_ab_3.desc,鰓板には目玉が点在し、必死で過剰な精査を行っている。すべての眼があなたを見通している。
+fish.dredge_paddlefish.name,パドルフィッシュ
+fish.dredge_paddlefish.desc,大型で動きの遅いこの魚は、流れの緩やかな川とその沿岸水域に生息する。しかしその生息数は急速に減少している。
+fish.dredge_swordfish.name,メカジキ
+fish.dredge_swordfish.desc,力強く機敏なこの魚は、目と脳の温度を上げて獲物を捕捉する能力を高める、特別な器官を備えている。
+fish.dredge_cod.name,タラ
+fish.dredge_cod.desc,よく捕れる普通の魚。
+fish.dredge_oceanic_perch_ab_1.name,暴食アカウオ
+fish.dredge_oceanic_perch_ab_1.desc,目と心は失われた。食欲だけがその体を突き動かす。その欲望は繰り返し満たされてきた。
+fish.dredge_sea_slug.name,ウミウシ
+fish.dredge_sea_slug.desc,この小さな軟体生物は、その一生のほとんどを海藻類にしがみつき、有毒の海綿を食べながら過ごす。
+fish.dredge_giant_amphipod_ab_1.name,破裂した器
+fish.dredge_giant_amphipod_ab_1.desc,望んで宿主となったのか、捧げられた器か。
+fish.dredge_anchovy.name,アンチョビ
+fish.dredge_anchovy.desc,とても小さなアンチョビは、人間などの生物によって大量に捕獲される。だが数が多いため、滅びることはない。
+fish.dredge_icefish_ab_2.name,融解コオリウオ
+fish.dredge_icefish_ab_2.desc,氷水を離れたことで即座に不可逆反応が起こり、肉の塊が垂れ下がってしまった。
+fish.dredge_giant_mud_crab_ab_1.name,泥の叫び屋
+fish.dredge_giant_mud_crab_ab_1.desc,黄色い舌が鞭のように臼状の歯が生えた口のまわりでしなっている。爪の間から、人間の目のような2つの眼球が飛び出している。
+fish.dredge_blackfin_tuna.name,クロマグロ
+fish.dredge_blackfin_tuna.desc,釣るのが難しく、スポーツフィッシングの対象としてポピュラーな魚。筋肉質の強靭な身体は食材としても優秀だ。
+fish.dredge_barreleye.name,デメニギス
+fish.dredge_barreleye.desc,透明な頭部に2つのチューブ状の目を持ち、上方や前方に回転させることができる奇妙な生物。
+fish.dredge_vetulicolia_ab_1.name,アンヴェールド・ヴェトゥリコリア
+fish.dredge_vetulicolia_ab_1.desc,くちばしが割れ、唇が剥がれ、筋肉質の歯茎の下に、奇形の臼歯がみっしりと並んでいるのが露わになっている。
+fish.dredge_oarfish_ab_1.name,アルコンの重荷
+fish.dredge_oarfish_ab_1.desc,骨で作られた王冠をかぶった、威厳を持つ蛇。ついに定められた、永遠の相続者。
+fish.dredge_abyssal_gar.name,アビサル・ガー
+fish.dredge_abyssal_gar.desc,細身の体は硬質で、顎は長く鋭く尖っている。ほぼ直立した状態で泳ぐが、普段はゆるやかな流れに向かってひれを広げ、静止している。
+fish.dredge_moonfish_ab_1.name,骸骨ムーンフィッシュ
+fish.dredge_moonfish_ab_1.desc,幽霊のような異様な魚。震える骨が、器官を欠いた体をいまだに動かしている。
+fish.dredge_wreckfish.name,ニシオオスズキ
+fish.dredge_wreckfish.desc,岩穴や難破船に生息することが多い魚。小型のサメを捕食するほど大きくなることもある。
+fish.dredge_sailfish_ab_2.name,鉤顎バショウカジキ
+fish.dredge_sailfish_ab_2.desc,変色した体から細長い骨が突き出している。鉤状のくちばしが内側に曲がっており、より大きな魚にとってのルアーにも見える。
+fish.dredge_snake_mackerel_ab_2.name,もつれたサバ
+fish.dredge_snake_mackerel_ab_2.desc,黒っぽい頭の部分で束ねられたようなリボンがこの魚の後ろでもつれて揺れている。
+fish.dredge_red_snapper.name,レッドスナッパー
+fish.dredge_red_snapper.desc,食用魚としてとても人気が高い。沿岸の岩場や岩礁を泳ぎ回っていることが多い。
+fish.dredge_gar_ab_1.name,鉤爪ガー
+fish.dredge_gar_ab_1.desc,ヒレからは曲がった爪がぶら下がっている。それは定期的に震えては、つかみかかる手のように集結する。
+fish.dredge_decorator_crab_ab_1.name,大脳の装飾者
+fish.dredge_decorator_crab_ab_1.desc,オレンジ色のひだ状の組織が頭部から突き出している。鎌のような脚が独特の構造を形成している。
+fish.dredge_tullimonstrum.name,タリモンストゥルム
+fish.dredge_tullimonstrum.desc,この奇妙な生き物は、長い口吻部の先端にある開口部から餌を食べる。繊細で細長く突き出した二つの目は回転して視界を確保できる。
+fish.dredge_barracuda_ab_1.name,狂暴化バラクーダ
+fish.dredge_barracuda_ab_1.desc,自分の体を噛みちぎりながら激しくのたうち回る。果てなき憎悪によって破壊された身体。
+fish.dredge_stonefish_ab_2.name,蠱惑のオコゼ
+fish.dredge_stonefish_ab_2.desc,空洞の外殻内に攻撃的な魚が潜んでいる。中の目はより安全な器を探し始める。
+fish.dredge_stingray_ab_1.name,黒晶エイ
+fish.dredge_stingray_ab_1.desc,このエイの硬質の肌は、主に黒水晶の破片によって形成されており、破片がこすれ合って音を発する。
+fish.dredge_gar_ab_2.name,グリニングガー
+fish.dredge_gar_ab_2.desc,筋肉のような歯茎の力により、噛み合わさった歯はひび割れ、柔らかい肉は裂けている。
+fish.dredge_tullimonstrum_ab_1.name,アクシスマトロン
+fish.dredge_tullimonstrum_ab_1.desc,口の中にある口。部屋の中にある部屋のように。婦人（マトロン）の抱擁は死を招く。
+fish.dredge_abyssal_gar_ab_1.name,二叉ガー
+fish.dredge_abyssal_gar_ab_1.desc,かつて強靭だった体は今や分裂し、血液と胆汁が流れる曲がりくねった管を通じて生命を維持している。
+fish.dredge_hammerhead_shark_ab_1.name,凝視するサメ
+fish.dredge_hammerhead_shark_ab_1.desc,巨大な球根状の眼は大きな肉茎となりつつあり、身体から活力を吸い上げている。その探求はまだ終わらない。
+fish.dredge_conger_eel.name,アナゴ
+fish.dredge_conger_eel.desc,日中は難破船や岩の隙間の中に潜んでいることが多い。姿を現して狩りに出るのは夜だけだ。
+fish.dredge_black_sea_bass.name,ブラックシーバス
+fish.dredge_black_sea_bass.desc,この魚の脇腹には擬態に役立つ暗色の帯がある。小さなエビからすれば、恐ろしい夜の捕食者となるだろう。
+fish.dredge_sollasina.name,ソラシナ
+fish.dredge_sollasina.desc,現代のナマコやウニの遠い親戚であるこのクモのような生物は、餌を探して海底を這い回っている。
+fish.dredge_glowing_octopus.name,ヒカリダコ
+fish.dredge_glowing_octopus.desc,この目を引くタコの吸盤には、渦巻き状にキラキラと光る模様がある。
+fish.dredge_wreckfish_ab_2.name,骨のニシオオスズキ
+fish.dredge_wreckfish_ab_2.desc,骨状の突起に包まれているために、ヒレの動作が妨害されている。突起の成長により、エラは塞がれる寸前である。
+fish.dredge_sailfish.name,バショウカジキ
+fish.dredge_sailfish.desc,あり得ないほど素早いが、くちばしと背びれに高い値はつかない。
+fish.dredge_mackerel.name,ゴマサバ
+fish.dredge_mackerel.desc,ほとんど無価値だが、飢えをしのぐには十分だろう。
+fish.dredge_sleeper_shark.name,オンデンザメ
+fish.dredge_sleeper_shark.desc,冷たく暗い深海を遊泳するこのサメは、隠密性に優れた捕食者である。400年を超えて生きることもある。
+fish.dredge_xiphactinus_ab_1.name,原初の影
+fish.dredge_xiphactinus_ab_1.desc,紫色のプレートがささやくように軌道を描き、影のように見えるその核を固定する。暗闇の形がその間の空間を満たしてゆく。
+fish.dredge_wreckfish_ab_1.name,砕かれたニシオオスズキ
+fish.dredge_wreckfish_ab_1.desc,異常な色の肉が脈動し、その上をひび割れた鱗状の外殻が滑り動く。
+fish.dredge_scarlet_prawn_ab_1.name,キュウケツエビ
+fish.dredge_scarlet_prawn_ab_1.desc,付着した宿主の肉を擦り取る小型の寄生動物。鉤状の脚で対象をつかんで離さない。
+fish.dredge_aurora_jellyfish_ab_1.name,幻日クラゲ
+fish.dredge_aurora_jellyfish_ab_1.desc,傘の内側から放たれた2条の光が渦を巻く。その下に続いているのは、鋭い棘のついた触手だ。
+fish.dredge_rock_crab_ab_1.name,ヒビワレガニ
+fish.dredge_rock_crab_ab_1.desc,深海の水圧でひび割れた体を琥珀色の粘着物が繋ぎとめている。
+fish.dredge_cod_ab_3.name,三頭タラ
+fish.dredge_cod_ab_3.desc,3つの頭が一体となってもがき苦しむ。3つの口は共に開かれ、共に閉じられる。3つの命が1つになって生きている。1つの運命は多くの者を縛りつける。
+fish.dredge_frilled_shark_ab_1.name,ねじ曲がったラブカ
+fish.dredge_frilled_shark_ab_1.desc,3本の尾がねじれ、頭の後ろで結束する。その体は3匹分の食料を必要とする。
+fish.dredge_sea_cucumber_ab_1.name,反転した殻
+fish.dredge_sea_cucumber_ab_1.desc,脱出して海底に落ちた肉塊。抜け落ちる羽毛が、また別の羽毛を包み込んでゆく。
+fish.dredge_goblin_shark.name,ミツクリザメ
+fish.dredge_goblin_shark.desc,長い鼻と突き出た顎を使って、暗闇の中で獲物を仕留めるサメ。
+fish.dredge_viperfish_ab_1.name,衰弱したホウライエソ
+fish.dredge_viperfish_ab_1.desc,歯ぎしりだけが、その枯れた身体にまだ命が宿っているのだと教えている。噛みつきたい衝動は永遠に続く。
+fish.dredge_snake_mackerel.name,クロタチカマス
+fish.dredge_snake_mackerel.desc,細身の体、光のない黒い瞳、突き出た口元、そして長く鋭い歯でいっぱいの貪欲なアゴを持つ。
+fish.dredge_eel.name,グレイイール
+fish.dredge_eel.desc,海底の泥にまみれた、ぬるりとした生き物。
+fish.dredge_sollasina_ab_1.name,ヴァグラント・ソラシナ
+fish.dredge_sollasina_ab_1.desc,五本の震える感知突起に導かれて徘徊する。殻から生えた2本の管には、目に見えないものを見るための目が付いている。
+fish.dredge_mackerel_ab_2.name,腫瘍まみれのサバ
+fish.dredge_mackerel_ab_2.desc,鱗の下では、腫瘍の塊がねじれるように蠢いている。どれほどの間、このような状態で生きてきたのだろうか？
+fish.dredge_grey_mullet_ab_2.name,ヒカリボラ
+fish.dredge_grey_mullet_ab_2.desc,鱗が膨れ上がって房状の膿疱のようになっており、内側から金色の液体がにじみ出ている。
+fish.dredge_gulper_eel_ab_1.name,飢饉の終焉
+fish.dredge_gulper_eel_ab_1.desc,深淵の貪食者。口を広げる者。失われし者を呑み込む者。
+fish.dredge_arapaima.name,アラパイマ
+fish.dredge_arapaima.desc,この巨大な魚は、鉱物と繊維の層で構成された非常に強固な鱗を持っている。流れの鈍い海では、水面近くで空気を呼吸しなければ生きていけない。
+fish.dredge_dunkleosteus.name,ダンケロステウス
+fish.dredge_dunkleosteus.desc,外甲殻で覆われたこの巨大生物は原初の頂点捕食者の一つであり、これまで知られている中で最も強力な顎で獲物を粉砕する。
+fish.dredge_osteostracan.name,オステオストラカン
+fish.dredge_osteostracan.desc,顎のない甲殻魚は、強い流れに逆らって獲物を狩り、強い吸引力で小魚を口の中に引き寄せる。
+fish.dredge_catfish.name,ナマズ
+fish.dredge_catfish.desc,ひげを感覚器として活用し、泥に隠れた食べ物を探すことができる大型の掃除魚。
+fish.dredge_barracuda_ab_2.name,コンサーティーナバラクーダ
+fish.dredge_barracuda_ab_2.desc,自然にできた切れ目によって、大きな息をするごとに体が機械のように伸びたり縮んだりする。
+fish.dredge_vetulicolia.name,ヴェトゥリコリア
+fish.dredge_vetulicolia.desc,この目のない、エイリアンのような見た目の生き物については、ほぼ何も分かっていない。化石の記録によれば、その起源は少なくともカンブリア紀まで遡ると推定される。
+fish.dredge_cod_ab_1.name,万視のタラ
+fish.dredge_cod_ab_1.desc,大いなるものから借り受けた瞳はまばたきすることなく外方を見つめるが、見たものを処理できる心は持ち合わせていない。
+fish.dredge_volcano_snail.name,火山ツムリ
+fish.dredge_volcano_snail.desc,"熱水噴出孔の周辺に生息する超重量の生物。その""足""は何百もの鉄板で覆われている。つまり、この貝は磁石で捕獲することができる。"
+fish.dredge_squat_lobster.name,コシオリエビ
+fish.dredge_squat_lobster.desc,微細な毛とトゲに包まれたこの生き物は、目が見えないと考えられている。彼らは熱水孔から噴出される毒素を処理している。
+fish.dredge_cod_ab_2.name,牙をむくタラ
+fish.dredge_cod_ab_2.desc,小魚の欠片が間に挟まった、悪魔のように鋭い歯を持つ。その目には飢えが見て取れる。
+fish.dredge_icefish_ab_1.name,次元氷魚
+fish.dredge_icefish_ab_1.desc,氷晶が身体を貫通する。歪んだ鱗。歪んだ歯。歪んだヒレ。
+fish.dredge_searobin.name,キホウボウ
+fish.dredge_searobin.desc,身体が角ばった板で保護されている小型の魚。体内に感覚器があり、海底の獲物を見つけ出す際に役立っている。
+fish.dredge_squat_lobster_ab_1.name,漆黒のつかみ手
+fish.dredge_squat_lobster_ab_1.desc,インクのような黒い脚の間に薄い筋肉が翼のように広がっている。中央の黒い部分が深海で陰鬱に輝く。
+fish.dredge_crab_ab_1.name,ズノウガニ
+fish.dredge_crab_ab_1.desc,この小さなカニの体からは、青緑色の塊が膨れ上がっている。それは脈を打ち、日光に当たると脈動が活発化する。
+fish.dredge_firefly_squid_ab_1.name,怪光イカ
+fish.dredge_firefly_squid_ab_1.desc,新たなる空を垣間見せる、深淵からの導き。
+fish.dredge_longfin_eel_ab_1.name,双子ウナギ
+fish.dredge_longfin_eel_ab_1.desc,常に離れようともがいているが、身が裂けた時には苦痛が待っている。憎しみに満ちた兄弟は今にもはち切れそうだ。
+fish.dredge_sea_stars_ab_1.name,墜星のヒトデ
+fish.dredge_sea_stars_ab_1.desc,闇の中結合した小惑星の集合体。指のような根が底を貫いて伸びている。
+fish.dredge_nipponites_ab_1.name,ねじれニッパー
+fish.dredge_nipponites_ab_1.desc,鈍い歯と二股の舌が、通り過ぎる生き物の脇腹を狙っている。緩んだ鱗の一枚もあればそれで十分。
+fish.dredge_tiger_mackerel_ab_2.name,巻きひげのサバ
+fish.dredge_tiger_mackerel_ab_2.desc,暴れるのをやめた後も長い間、口や脇腹から生えている細い巻きひげが蠢き続ける。
+fish.dredge_spider_crab.name,クモガニ
+fish.dredge_spider_crab.desc,海底に住む異常なほどに巨大なカニ。
+fish.dredge_goliath_tigerfish.name,ムベンガ
+fish.dredge_goliath_tigerfish.desc,恐ろしい肉食の巨大魚。最も攻撃的な種の1つでもある。反対側の顎に穴が開くほど大きい歯を持つ。
+fish.dredge_flounder_ab_2.name,蝕まれたカレイ
+fish.dredge_flounder_ab_2.desc,袋状の皮には無数の穴が穿たれて、その下には異様な不定形の塊が広がっている。
+fish.dredge_kerygmachela_ab_1.name,漂流する蛹
+fish.dredge_kerygmachela_ab_1.desc,あちこち触れ回る触手が周囲の水面をぴちゃぴちゃと弾く。味わっているかのように。分析しているかのように。蛹の殻は徐々に薄くなっているようだ。
+fish.dredge_lancetfish_ab_1.name,シルバー・ランセットフィッシュ
+fish.dredge_lancetfish_ab_1.desc,外側への反射、回転、内側への渦巻き。自己中心主義の中に方向を見失った内省の推進力。
+fish.dredge_catfish_ab_1.name,吸血ナマズ
+fish.dredge_catfish_ab_1.desc,曲がりくねったマングローブの根の中で、かぎ状のひげが獲物を探している。のろまだった魚を急かすのは深紅のヒレだ。
+fish.dredge_eel_ab_2.name,宿主ウナギ
+fish.dredge_eel_ab_2.desc,膨張した胸郭の奥で、無数の光り輝く影がちらちらと蠢いている。それ以外は、まるで枯れたように生気を失っている。
+fish.dredge_gar.name,ガー
+fish.dredge_gar.desc,非常に細長い魚。丈夫な鱗が体全体に張りめぐらされている。
+fish.dredge_viperfish.name,ホウライエソ
+fish.dredge_viperfish.desc,体長の長いこの魚は、海底で待ち伏せして獲物に出くわすと相手を選ばず噛みつき、そのまま飲み込もうとする。
+fish.dredge_nautilus.name,ノーチラス
+fish.dredge_nautilus.desc,多くの気室構造を持った殻から水を噴き出して推進する。深海からの突然の環境変動も生き残ることができる数少ない種の内の一つ。
+fish.dredge_paddlefish_ab_1.name,アンビルフィッシュ
+fish.dredge_paddlefish_ab_1.desc,この世界の沖積土に打ち付けられた頭。表面があってこその形。
+fish.dredge_red_snapper_ab_2.name,ラッチングスナッパー
+fish.dredge_red_snapper_ab_2.desc,膨れ上がった肉が目の上にかぶさっている。唇のひび割れが瘢痕組織上に伸びている。
+fish.dredge_devil_ray_ab_1.name,干からびたエイ
+fish.dredge_devil_ray_ab_1.desc,この大型のエイの胸びれには、腐敗した網が張り付いている。無意味に暴れ回って、その腱が伸びたり切れたりすることがある。
+fish.dredge_anglerfish.name,アンコウ
+fish.dredge_anglerfish.desc,開いた口の前に明るい光をぶら下げ、餌だと思って寄ってきた獲物を捕食する深海魚。
+fish.dredge_stargazer.name,スターゲイザー
+fish.dredge_stargazer.desc,目を上方に向け、空から落ちてくる食べ物を待っているようだ。
+fish.dredge_lancetfish.name,ランセットフィッシュ
+fish.dredge_lancetfish.desc,驚くほど高い背びれと鋭い牙を持つこの待ち伏せ型の捕食者は、広い水域に生息し、油断している獲物を襲う。
+fish.dredge_wolffish.name,オオカミウオ
+fish.dredge_wolffish.desc,他の魚を捕食することはないが、恐ろしい歯を使って軟体動物や甲殻類を噛み砕く。
+fish.dredge_tiger_mackerel_ab_1.name,ズタボロのサバ
+fish.dredge_tiger_mackerel_ab_1.desc,筋肉と骨がむき出しになった肉塊。この血みどろの魚は、ずっとこのようにして生きてきたわけではないはずだ。
+fish.dredge_sleeper_shark_ab_1.name,苦悶を眠る鮫
+fish.dredge_sleeper_shark_ab_1.desc,悪夢を探求する者。目覚めゆく深淵の中で死を夢見る者。
+fish.dredge_snake_mackerel_ab_1.name,蛇体カマス
+fish.dredge_snake_mackerel_ab_1.desc,歯と尻尾で襲いかかってくる。甲高い音が口から発された後、その音はあなたの周りの水面から聞こえてくる。
+fish.dredge_toothfish.name,牙魚
+fish.dredge_toothfish.desc,氷点下の海域で最大級の魚。貪欲な捕食者であり、サメと同様の生態的地位を満たしている。
+fish.dredge_aurora_jellyfish.name,オーロラクラゲ
+fish.dredge_aurora_jellyfish.desc,冥府を照らす淡い光。この種は天敵の数が少ないため、急速にその数を増やしている。
+fish.dredge_devil_ray.name,イトマキエイ
+fish.dredge_devil_ray.desc,動きが遅く、成長も遅いこの珍しいエイは、食用にはあまり向いていない。
+fish.dredge_rattail.name,ソコダラ
+fish.dredge_rattail.desc,深い水底に生息する魚。あらゆる深海魚の中で最も数が多い。深海の岩や地形の変化の周囲にたくさん集まっている。
+fish.dredge_stonefish.name,オニダルマオコゼ
+fish.dredge_stonefish.desc,哀れな見た目の生物。背びれに危険な量の毒を持つ。取り扱いに注意が必要。
+fish.dredge_flounder.name,ガルフフラウンダー
+fish.dredge_flounder.desc,哀れで臆病な底生魚。
+fish.dredge_fangtooth_ab_1.name,呪われたオニキンメ
+fish.dredge_fangtooth_ab_1.desc,卑小なる精神は容易く征服される。深みからの叫びを耳にしたそれは、今や力なく横たわっている。
+fish.dredge_sergeant_fish_ab_1.name,渦を巻く侵入者
+fish.dredge_sergeant_fish_ab_1.desc,緩やかな渦がその身体をねじ曲げ、見えざる次元に向かって引き伸ばしている。
+fish.dredge_stoplight_loosejaw.name,オオクチホシエソ
+fish.dredge_stoplight_loosejaw.desc,目の下から赤い光を発して獲物を探し、針のような歯で狩りをする捕食者。胃を拡張して自分より大きな獲物を呑み込むこともできる。
+fish.dredge_moonfish_ab_2.name,クチバシムーンフィッシュ
+fish.dredge_moonfish_ab_2.desc,岩のような体には海底でできた傷がついており、強力なクチバシは深海での脅威となっている。
+fish.dredge_lizardfish.name,リザードフィッシュ
+fish.dredge_lizardfish.desc,深海の頂点捕食者の1種たるこの魚は、出会ったものは何でも食べようとする。自らの同族も例外ではない。
+fish.dredge_rattail_ab_1.name,凝固したソコダラ
+fish.dredge_rattail_ab_1.desc,この深海生物の肉は高粘度の液体と化し、油性のゲルを分泌して全身を覆っている。
+fish.dredge_spider_crab_ab_1.name,本影のマリオネット
+fish.dredge_spider_crab_ab_1.desc,黒い球体が付いている体から長い脚がぶら下がっている。深淵の呼び声を待っている。
+fish.dredge_blackmouth_salmon.name,ブラックマウス・サーモン
+fish.dredge_blackmouth_salmon.desc,ブラックマウスには果たすべき約束がある。眠るまでに、まだ幾マイルか泳がねばならぬ。
+fish.dredge_squid_ab_2.name,乱杭歯イカ
+fish.dredge_squid_ab_2.desc,湾曲した黄色い歯が並び、その周りで舌が味覚を求めて激しく悶えている。最上段は人間の臼歯のように平らになっている。
+fish.dredge_blackmouth_salmon_ab_1.name,腐りゆくブラックマウス
+fish.dredge_blackmouth_salmon_ab_1.desc,ひたむきな魚の体に、揺らぐ暗黒が広がっていく。筋肉は衰えて腐っていくが、それでも魚は泳ぎ続ける。
+fish.dredge_snailfish_ab_2.name,ニギリクサウオ
+fish.dredge_snailfish_ab_2.desc,指のような肉の先端に歯が付いており、深場の闇でも触覚で感知して何かをつかむことができる。
+fish.dredge_char_ab_1.name,沸騰イワナ
+fish.dredge_char_ab_1.desc,焼け焦げた肉が白熱した核を包む。周囲の水は沸騰し気体となる。
+fish.dredge_ghost_shark.name,ゴーストシャーク
+fish.dredge_ghost_shark.desc,"""キメラ""の異名を持つ深海の亡霊。ほかのサメのような歯は持たないが、頭蓋と融合した3枚の板状の骨ですり潰すことができる。"
+fish.dredge_fiddler_crab.name,シオマネキ
+fish.dredge_fiddler_crab.desc,比較的通常に近い大きさのカニだが、異様に大きなツメを持っている。ツメの握力はすさまじいが、腕自体はもろく簡単に折れてしまう。
+fish.dredge_pale_skate.name,シロガンギエイ
+fish.dredge_pale_skate.desc,ガンギエイの中でも最も深い場所に生息する種の1つ。卵をかえすために熱水噴出孔を活用していると考えられている。
+fish.dredge_sunfish_ab_1.name,焦げたマンボウ
+fish.dredge_sunfish_ab_1.desc,鱗が砕けては剥がれ、触れると熱い身体がパチパチと音を立てる。
+fish.dredge_barreleye_ab_1.name,虚無目ニギス
+fish.dredge_barreleye_ab_1.desc,その眼の中で永久に繰り返されるパターン...揺れる緑の渦に溶け込む赤いサイクロン。深淵があなたを焼き尽くす。
+fish.dredge_crown_of_thorns.name,オニヒトデ
+fish.dredge_crown_of_thorns.desc,トゲだらけの腕を持つ、非常に頑丈なヒトデ。売るに値しない害虫である。
+fish.dredge_giant_dragonfish.name,ジャイアントドラゴンフィッシュ
+fish.dredge_giant_dragonfish.desc,その体に沿って連なる淡い光は、深淵をほのかに照らし出す。
+fish.dredge_snailfish_ab_1.name,石灰化クサウオ
+fish.dredge_snailfish_ab_1.desc,その時が来るのを休眠して待っている。
+fish.dredge_sea_slug_ab_1.name,ミミックスラッグ
+fish.dredge_sea_slug_ab_1.desc,愚かな深淵の民は、ただ過ちを犯し、それを後悔することすらなく生きていく。
+fish.dredge_scarlet_prawn.name,スカーレットシュリンプ
+fish.dredge_scarlet_prawn.desc,ほとんどの大洋の深海に生息している。群れを形成してカニや小魚を捕食する。
+fish.dredge_squid.name,ヤリイカ
+fish.dredge_squid.desc,夜に深海から上がってきては捕食し、あるいは捕食される。
+fish.dredge_boreaspis.name,ボレアスピス
+fish.dredge_boreaspis.desc,骨ばっていて長く伸びた鼻は獲物を地面から追い出すのに役立ち、厚い装甲のような頭部構造は攻撃を受けたときに強力な防御となる。
+fish.dredge_stingray.name,アカエイ
+fish.dredge_stingray.desc,美味しく食べられるが、入念な下処理が必要。
+fish.dredge_volcano_snail_ab_1.name,ツカミツムリ
+fish.dredge_volcano_snail_ab_1.desc,獲物を探す骨ばった指が、粘液性の皮膜から突き出でいる。狂的な目がこちらを凝視する。
+fish.dredge_blacktip_reef_shark.name,ツマグロ
+fish.dredge_blacktip_reef_shark.desc,日中はおとなしいことが多いが、日が沈むと猛烈な狩りを始める肉食魚。
+fish.dredge_bronze_whaler.name,クロヘリメジロ
+fish.dredge_bronze_whaler.desc,美しい色をした、危険な肉食魚。
+fish.dredge_icefish_ab_3.name,星幽コオリウオ
+fish.dredge_icefish_ab_3.desc,光が集まりその身体中で舞い踊って、ヒレ、肉、骨を縫いとめていく。
+fish.dredge_gulper_eel.name,フクロウナギ
+fish.dredge_gulper_eel.desc,このウナギを目にしたことのある人間は少ない。獲物を呑み込む巨大な口は、体の長さよりも大きく開くことができる。
+fish.dredge_cusk_eel.name,アシロ
+fish.dredge_cusk_eel.desc,隙間に潜んでいることが多い、哀れな姿のウナギ。
+fish.dredge_toothfish_ab_1.name,球根牙魚
+fish.dredge_toothfish_ab_1.desc,膨張し、液で満たされた体に管が栄養を送る。内部で影がうごめく。
+fish.dredge_crab.name,カニ
+fish.dredge_crab.desc,硬い甲羅と音を立てる爪。海岸付近でかごに捕獲された。
+fish.dredge_wolffish_ab_1.name,蝶番狼魚
+fish.dredge_wolffish_ab_1.desc,歯が肉と連動し、残忍な罠を作り出す。数え切れないほどの者たちが深海で破滅を迎える。
+fish.dredge_frilled_shark.name,ラブカ
+fish.dredge_frilled_shark.desc,生きた化石と考えられている魚。正確にはサメだが、ウナギのように泳ぎ、300本の針のような歯で獲物を狩る。
+fish.dredge_black_sea_bass_ab_1.name,探求するバス
+fish.dredge_black_sea_bass_ab_1.desc,膨張し、曇った眼球の中で何かが渦を巻く。表層の光は目を眩ませるが、この目は深層の探査には最適なのだ。
+fish.dredge_stoplight_loosejaw_ab_1.name,腐ったオオクチホシエソ
+fish.dredge_stoplight_loosejaw_ab_1.desc,ヒレからボロボロになった皮が蜘蛛の巣の如く垂れ下がり、露出した筋肉は小さな白い虫に蝕まれている。
+fish.dredge_sergeant_fish.name,スヌーク
+fish.dredge_sergeant_fish.desc,このくすんだ色の魚は、自分より小さいものなら何でも捕食する。自分の同族の幼魚でさえも。
+fish.dredge_sturgeon_ab_1.name,半透明のチョウザメ
+fish.dredge_sturgeon_ab_1.desc,生命の単純な時計仕掛けのメカニズムにより、その脆弱な骨格的存在が露呈している。
+fish.dredge_rock_crab.name,岩ガニ
+fish.dredge_rock_crab.desc,食用のカニとして一般的。
+fish.dredge_oarfish.name,リュウグウノツカイ
+fish.dredge_oarfish.desc,とさかを持つ、光輝に満ちた大海蛇。その巨体は光を受けると玉虫色に輝く。
+fish.dredge_nipponites.name,ニッポニテス
+fish.dredge_nipponites.desc,ねじれた殻の中に棲む、おの小さな生き物は、その開口部からは目と触手を突き出している。
+fish.dredge_tiger_mackerel.name,トラサバ
+fish.dredge_tiger_mackerel.desc,ほかのサバ類よりわずかに栄養が豊富だが、捕まえるのは難しい。
+fish.dredge_crown_of_thorns_ab_1.name,ナディアの冠
+fish.dredge_crown_of_thorns_ab_1.desc,深淵につながるフラクタル構造のゲートウェイ。その口からは、下界からの囁き声が聞こえる。
+fish.dredge_icefish.name,コオリウオ
+fish.dredge_icefish.desc,透明な血液を持つ数少ない脊椎動物の1つ。透き通った体は周囲の氷に溶け込んでいる。
+# ---- end fish names & descriptions ----,
+# v3.14.0 relic free placement,
+room.putRelic,遺物を置く
+room.putRelicTitle,遺物を置く（{0}）
+room.chestEmpty,所持品に配置できる遺物はありません
+room.relic.flip,反転
+room.relicHint,左クリックで選択・長押しで移動・角をドラッグでサイズ変更・右クリックで回収
+room.confirm.title,遺物を回収
+room.confirm.retrieve,「{0}」を所持品に戻しますか？
+room.confirm.yes,回収
+room.confirm.no,キャンセル
+ach.toast.label,実績達成！
+ach.first.title,「{0}」初遭遇
+ach.first.desc,「{0}」を初めて釣る。
+ach.ten.title,{0}・十釣りの友
+ach.ten.desc,「{0}」を累計{1}回釣る。
+ach.ab.title,畸変との初遭遇：{0}
+ach.ab.desc,畸変種「{0}」を初めて釣る。
+ach.relic.title,蒼海の遺珍・{0}
+ach.relic.desc,遺物「{0}」を初めて入手する。売却・回収しても実績は保持される。
+ach.relic_all.title,遺物コレクター
+ach.relic_all.desc,深海の遺物を全 {0} 点集める。
+ach.window.title,深海実績
+ach.window.subtitle,DredgeFishing・釣り人の実績コレクション
+ach.window.progress,達成 {0} / {1}
+ach.window.points,実績ポイント  {0}
+ach.window.prev,前へ
+ach.window.next,次へ
+ach.window.page,{0} / {1} ページ・全 {2} 件
+ach.window.got,達成済み
+ach.window.lock,未達成
+ach.window.empty,この条件に合う実績はありません。
+ach.window.hint,Esc または外側クリックで閉じる
+ach.tab.all,すべて
+ach.tab.first,初遭遇
+ach.tab.ten,十釣りの友
+ach.tab.ab,畸変図鑑
+ach.tab.relic,遺物コレクション
+ach.tab.mile,航海の節目
+ach.filter.all,すべて
+ach.filter.got,達成済み
+ach.filter.lock,未達成
+ach.tab.side.ach,実績
+ach.tab.side.ach.tip,実績
+ach.tab.side.lb,ランキング
+ach.tab.side.lb.tip,ランキング
+lb.window.title,ランキング
+lb.window.subtitle,深海の釣り人・Steam グローバルランキング
+lb.window.refresh,更新
+lb.window.prev,前へ
+lb.window.next,次へ
+lb.board.casts,累計釣り回数
+lb.board.catches,累計漁獲数
+lb.board.rare,レア漁獲数
+lb.board.maxsize,最大体長
+lb.board.codex,図鑑収集
+lb.board.achpts,実績ポイント
+lb.col.rank,順位
+lb.col.player,プレイヤー
+lb.col.score,記録
+lb.my.label,自分の記録
+lb.my.loading,読み込み中
+lb.my.rank,世界順位 #{0} / {1}
+lb.my.boardScore,Steam 記録 {0}
+lb.my.unranked,未ランクイン・「更新」で記録を送信
+lb.my.noscore,未ランクイン・まずは釣りへ
+lb.page,{0} / {1} ページ・全 {2} 人
+lb.loading,Steam ランキングを読み込み中…
+lb.empty,まだ記録がありません。釣りに出かけましょう
+lb.status.synced,Steam の最新ランキングと同期済み
+lb.err.notReady,Steam の準備ができていません。Steam からゲームを起動してください。
+lb.err.offline,Steam にログインしていないかオフラインです。
+lb.err.unknown,Steam を利用できません：
+lb.err.timeout,Steam ランキングの読み込みがタイムアウトしました。後で更新してください。
+lb.err.find,Steam ランキングの取得に失敗しました。後で再試行してください。
+lb.err.create,Steam がランキングを作成しなかったか、このアプリでは作成できません。
+lb.err.mismatch,ランキング定義が一致しないため読み込みませんでした。
+lb.err.download,Steam ランキングの読み込みに失敗しました。後で再試行してください。
+lb.err.mobile,モバイル版ではグローバルランキングは利用できません（Steam 機能は PC 版のみ）。上には引き続きローカルスコアが表示されます。
+lb.notice.uploadFailed,Steam が記録の送信を確認できませんでした。既存のランキングを表示します。
+lb.notice.rateLimit,送信が多すぎます（10 分間に最大 10 回）。既存のランキングを表示します。
+lb.score.codex,{0} / {1} 種
+lb.score.points,{0} 点
+ach.m_cast_1.title,初めての一振り
+ach.m_cast_1.desc,初めて竿を振った。
+ach.m_cast_25.title,コツをつかむ
+ach.m_cast_25.desc,累計 25 回竿を振る。
+ach.m_cast_100.title,百振りの不屈
+ach.m_cast_100.desc,累計 100 回竿を振る。
+ach.m_cast_500.title,釣り中毒
+ach.m_cast_500.desc,累計 500 回竿を振る。
+ach.m_cast_1500.title,深海の古参
+ach.m_cast_1500.desc,累計 1500 回竿を振る。
+ach.m_catch_1.title,初めての漁獲
+ach.m_catch_1.desc,初めて魚を釣る。
+ach.m_catch_10.title,ささやかな収穫
+ach.m_catch_10.desc,累計 10 匹の魚を釣る。
+ach.m_catch_50.title,豊漁
+ach.m_catch_50.desc,累計 50 匹の魚を釣る。
+ach.m_catch_200.title,大漁
+ach.m_catch_200.desc,累計 200 匹の魚を釣る。
+ach.m_catch_500.title,深海の漁王
+ach.m_catch_500.desc,累計 500 匹の魚を釣る。
+ach.m_species_10.title,顔なじみ
+ach.m_species_10.desc,図鑑に通常魚 10 種を登録。
+ach.m_species_30.title,博物の目
+ach.m_species_30.desc,図鑑に通常魚 30 種を登録。
+ach.m_species_60.title,海洋学者
+ach.m_species_60.desc,図鑑に通常魚 60 種を登録。
+ach.m_species_103.title,魚類百科
+ach.m_species_103.desc,通常魚 103 種をすべて図鑑登録。
+ach.m_ab_1.title,初めての畸変
+ach.m_ab_1.desc,図鑑に畸変種 1 種を登録。
+ach.m_ab_10.title,畸変コレクター
+ach.m_ab_10.desc,図鑑に畸変種 10 種を登録。
+ach.m_ab_50.title,異変の追跡者
+ach.m_ab_50.desc,図鑑に畸変種 50 種を登録。
+ach.m_ab_127.title,深淵の異譜
+ach.m_ab_127.desc,畸変種 127 種をすべて図鑑登録。
+ach.m_grade_excellent.title,上出来の始まり
+ach.m_grade_excellent.desc,初めて「精良」品質の魚を釣る。
+ach.m_grade_rare.title,レアな獲物
+ach.m_grade_rare.desc,初めて「レア」品質の魚を釣る。
+ach.m_grade_epic.title,壮大なる一尾
+ach.m_grade_epic.desc,初めて「スーパーレア」品質の魚を釣る。
+ach.m_grade_prism.title,プリズムの輝き
+ach.m_grade_prism.desc,初めて「プリズム」品質の魚を釣る。
+ach.m_grade_legend.title,伝説の到来
+ach.m_grade_legend.desc,初めて「伝説」品質の魚を釣る。
+ach.m_grade_legend_10.title,伝説の収集家
+ach.m_grade_legend_10.desc,累計 10 匹の「伝説」品質の魚を釣る。
+ach.m_giant_100.title,メーター級の巨魚
+ach.m_giant_100.desc,体長 100 cm 以上の魚を釣る。
+ach.m_giant_300.title,三メートルの巨物
+ach.m_giant_300.desc,体長 300 cm 以上の魚を釣る。
+ach.m_giant_700.title,深海の巨神
+ach.m_giant_700.desc,体長 700 cm 以上の魚を釣る。
+ach.m_day_10.title,昼の釣り人
+ach.m_day_10.desc,昼行性の魚を累計 10 匹釣る。
+ach.m_night_10.title,夜釣りの航海者
+ach.m_night_10.desc,夜行性の魚を累計 10 匹釣る。
+ach.m_daily_15.title,一日の釣り納め
+ach.m_daily_15.desc,1 日に 15 回竿を振る。
+ach.m_feed_1.title,初めてのごはん
+ach.m_feed_1.desc,魚にエサを 1 回あげる。
+ach.m_feed_25.title,優しい飼い主
+ach.m_feed_25.desc,魚に累計 25 回エサをあげる。
+ach.m_feed_100.title,エサの達人
+ach.m_feed_100.desc,魚に累計 100 回エサをあげる。
+ach.m_feed_species_5.title,五種のごちそう
+ach.m_feed_species_5.desc,5 種類の魚にエサをあげる。
+ach.m_gradeup_1.title,品質の飛躍
+ach.m_gradeup_1.desc,エサで初めて魚の品質が上がるのを見る。
+ach.m_gradeup_10.title,変貌への道
+ach.m_gradeup_10.desc,累計 10 回の品質上昇を見る。
+ach.m_seaweed_bite_1.title,水草の初一口
+ach.m_seaweed_bite_1.desc,初めて魚が水草を食べるのを見る。
+ach.m_seaweed_bite_30.title,水草刈り
+ach.m_seaweed_bite_30.desc,累計 30 回水草を食べる。
+ach.m_seaweed_grow_1.title,新たな芽生え
+ach.m_seaweed_grow_1.desc,テック水槽の底に初めて水草が生える。
+ach.m_territory_1.title,縄張りの守護者
+ach.m_territory_1.desc,初めて縄張りへの侵入者を撃退する。
+ach.m_death_1.title,深き水への送別
+ach.m_death_1.desc,初めて水槽で魚が死ぬ。
+ach.m_ach_25.title,頭角を現す
+ach.m_ach_25.desc,累計 25 個の実績を達成。
+ach.m_ach_100.title,実績ハンター
+ach.m_ach_100.desc,累計 100 個の実績を達成。
+ach.m_ach_250.title,深海の有名人
+ach.m_ach_250.desc,累計 250 個の実績を達成。
+ach.m_first_103.title,全魚との初遭遇
+ach.m_first_103.desc,通常魚 103 種すべてを釣る。
+altar.btnPick,選択
+altar.btnSelected,選択済み
+altar.btnPickConfirm,確定
+altar.btnPickClear,選択解除
+altar.pickStatus,選択中 {0} 匹 · 祭壇の空き {1}
+altar.toast.capacity,祭壇には最大9匹まで置けます
+altar.toast.nonePicked,先に祭壇へ置く魚を選んでください
+altar.toast.stagedMany,祭壇に {0} 匹の魚を置きました
+gf.panelSubtitle,星海の釣り場 · その場で買い取り
+gf.costLabel,1回の釣りコスト
+gf.costValue,{0} クレジット
+gf.remainLabel,本日の残り回数
+gf.remainValue,{0} / {1}
+gf.rodTitle,竿 Lv.{0}
+gf.rodSub,大物 +{0}%
+gf.basketTitle,魚箱 Lv.{0}
+gf.basketSub,レア/変異 +{0}%
+gf.returnButton,戻る
+gf.recycleButton,その場で買い取り
+gf.recycleButtonN,その場で買い取り（{0}匹）
+gf.recycleSummary,今回の漁獲：{0}匹 · 買い取り額 {1} クレジット
+gf.recycleSummaryEmpty,今回の漁獲：0匹 · 買い取り額 0 クレジット
+gf.recycleTitle,その場で買い取り
+gf.recycleHint,今回釣った魚を表示価格の80%でその場買い取り（20%減）。クレジットは即時入金。質屋に持ち帰れば満額で売却できます
+gf.recycleStatus,選択中 {0}匹 · {1} クレジット
+gf.recycleMeta,品質：{0}
+gf.recycleMetaCm,品質：{0} · 全長 {1} cm
+gf.priceText,{0} クレジット
+gf.recycleEmpty,まだ買い取れる漁獲がありません
+gf.recycleNone,まだ買い取れる漁獲がありません
+gf.recycleNoneSelected,先に買い取る魚を選んでください
+gf.recycleSelectAll,すべて選択
+gf.recycleUnselectAll,選択解除
+gf.recycleSell,{0}匹買い取り（{1} クレジット）
+gf.recycleSellNone,選択を買い取り
+gf.recycleToast,{0}匹を買い取り、{1} クレジット獲得
+altar.bless.8.name,双尾の賜物
+altar.bless.8.desc,次の魚の釣果で、同じ種類・同じ品質の魚をもう1匹追加で獲得します。
+altar.bless.9.name,澄海の盟約
+altar.bless.9.desc,次の3回の釣りは必ず魚が釣れます（ゴミ・海藻・魚卵・宝箱・遺物は出ません）。
+altar.bless.10.name,沈船の盟約
+altar.bless.10.desc,次の釣りは必ず海底の宝箱を獲得します。
+altar.bless.11.name,深淵の胎動
+altar.bless.11.desc,養殖水槽で次に育つ稚魚は必ず変異体になります。
+altar.bless.12.name,星輝の衣
+altar.bless.12.desc,次の釣果の品質は少なくともプリズム品質になります。
+altar.bless.13.name,海神の賭け
+altar.bless.13.desc,次の釣果の品質は「普通」か「伝説」のどちらか（各50%）。
+altar.bless.14.name,黄金の鱗
+altar.bless.14.desc,次の3匹の釣果の売値が+50%になります。
+altar.bless.15.name,変貌の潮
+altar.bless.15.desc,次の3回のテック魚箱での手給餌は、進化の閾値に達すると必ず進化します。
+altar.bless.16.name,生命の潮
+altar.bless.16.desc,次の釣りは必ず受精卵を獲得します。
+altar.twinCaught,双尾の賜物：同じ品質の魚を追加で獲得
+altar.twinBagFull,双尾の賜物：バッグがいっぱいで追加の魚を持ち帰れませんでした
+bless.rarity.0,シルバー
+bless.rarity.1,ゴールド
+bless.rarity.2,プリズム
+bless.card.title,深淵の祝福
+bless.card.subtitle,闇から触手が這い出し、運命のカードを3枚差し出す——1枚を選べ。
+bless.card.hint,ホバーで確認 · カードをクリックして選択 · Esc で辞退
+bless.card.charges,発動回数 ×{0}
+bless.card.once,1 回のみ
+bless.card.instant,即時発動
+ach.tab.altar,祭壇と祝福
+altar.dualHookCaught,ダブルフック：追加で魚を1匹釣った
+altar.dualHookBagFull,ダブルフック：バッグが満杯で追加の魚を持ち帰れない
+altar.mirrorCaught,変異の鏡：同種の変異体をおまけで獲得
+altar.mirrorBagFull,変異の鏡：バッグが満杯で変異体を持ち帰れない
+altar.bless.17.name,ダブルフック
+altar.bless.17.desc,次の 3 回の釣果で、ランダムな魚が 1 匹ずつ追加で釣れる（品級と体型は個別）。
+altar.bless.18.name,先手有利
+altar.bless.18.desc,次の 5 回の釣果は品級を 2 回振り、高い方を採用する。
+altar.bless.19.name,深淵の贈り物
+altar.bless.19.desc,次の 3 投で、宝箱・深海の鍵・遺物の出現率が 3 倍になる。
+altar.bless.20.name,巨物の契約
+altar.bless.20.desc,次の釣果の体型が最大（100%）になる。
+altar.bless.21.name,即時補給
+altar.bless.21.desc,すぐに祭壇値 60 点が戻る（祝福枠は消費しない）。
+altar.bless.22.name,供物の残響
+altar.bless.22.desc,次の 2 回の献祭で得られる祭壇値が 2 倍になる。
+altar.bless.23.name,未知への誘い
+altar.bless.23.desc,次の 5 投で図鑑に未登録の魚種を優先的に狙う（全登録後は通常の抽選）。
+altar.bless.24.name,変異の鏡
+altar.bless.24.desc,次の通常魚の釣果に、同種の変異体がおまけで 1 匹付く（体型と価格は個別）。
+altar.bless.25.name,黄金の手
+altar.bless.25.desc,次の 5 匹の釣果の売値が +35% になる。
+altar.bless.26.name,豊穣の潮
+altar.bless.26.desc,次の 3 回のテクノ水槽の手渡し餌で成長量が 2 倍（体長と体重）。
+altar.bless.27.name,ラッキーストライク
+altar.bless.27.desc,次の釣果の売値が 2 倍になる。
+altar.bless.28.name,深海の律動
+altar.bless.28.desc,次の 3 投は必ず魚が釣れ、品級はレア以上になる。
+ach.altar.sac_first.title,最初の供物
+ach.altar.sac_first.desc,石の祭壇に初めて魚を捧げる。
+ach.altar.sac_10.title,十尾の供物
+ach.altar.sac_10.desc,石の祭壇に累計 {0} 匹の魚を捧げる。
+ach.altar.sac_50.title,深淵の饗宴
+ach.altar.sac_50.desc,石の祭壇に累計 {0} 匹の魚を捧げる。
+ach.altar.sac_150.title,果てなき祭礼
+ach.altar.sac_150.desc,石の祭壇に累計 {0} 匹の魚を捧げる。
+ach.altar.sac_rare.title,珍品の供物
+ach.altar.sac_rare.desc,レア（品質 4 以上）の魚を捧げる。
+ach.altar.sac_legend.title,伝説の供物
+ach.altar.sac_legend.desc,伝説（品質 6 以上）の魚を捧げる。
+ach.altar.sac_ab.title,変異の供物
+ach.altar.sac_ab.desc,変異した魚（品質 7）を捧げる。
+ach.altar.points_100.title,最初の恩恵
+ach.altar.points_100.desc,累計で {0} 点の供物値を得る。
+ach.altar.points_1000.title,敬虔なる者
+ach.altar.points_1000.desc,累計で {0} 点の供物値を得る。
+ach.altar.points_5000.title,深淵の信徒
+ach.altar.points_5000.desc,累計で {0} 点の供物値を得る。
+ach.altar.bless_first.title,深淵の眼差し
+ach.altar.bless_first.desc,三択カードから初めて祝福を選ぶ。
+ach.altar.bless_5.title,深まる恩寵
+ach.altar.bless_5.desc,累計 {0} 回祝福を得る。
+ach.altar.bless_25.title,寄り添う神祐
+ach.altar.bless_25.desc,累計 {0} 回祝福を得る。
+ach.altar.bless_100.title,恐縮するほどの寵愛
+ach.altar.bless_100.desc,累計 {0} 回祝福を得る。
+ach.altar.bless_epic.title,プリズムの恩賜
+ach.altar.bless_epic.desc,プリズム級の祝福カードを初めて選ぶ。
+ach.altar.bless_gamble.title,神との賭け
+ach.altar.bless_gamble.desc,祝福「海神の賭け」を選ぶ。
+ach.altar.bless_combo_3.title,三重の恩寵
+ach.altar.bless_combo_3.desc,同時に {0} 種類の異なる祝福を持つ。
+ach.altar.bless_combo_5.title,五福到来
+ach.altar.bless_combo_5.desc,同時に {0} 種類の異なる祝福を持つ。
+ach.altar.distinct_5.title,多芸多才
+ach.altar.distinct_5.desc,累計で {0} 種類の異なる祝福を得る。
+ach.altar.distinct_10.title,百神の図録
+ach.altar.distinct_10.desc,累計で {0} 種類の異なる祝福を得る。
+ach.altar.distinct_20.title,万福帰一
+ach.altar.distinct_20.desc,累計で {0} 種類の異なる祝福を得る。
+ach.altar.distinct_all.title,神恩の全典
+ach.altar.distinct_all.desc,全 {0} 種類の祝福を集める。
+# ---- v3.22.0: display tanks / specimen room / mutagen / extractor / abyssal specimen dealer / artificial aberrations ----,
+pick.prev,前へ
+pick.next,次へ
+pick.count,全 {0} 件
+pick.page,{0}/{1} ページ · 全 {2} 件
+ui.close,閉じる
+mutagen.empty,この変異薬はもう空だ
+mutagen.fail.invalid,この対象はもう変異できない
+mutagen.fail.nospace,変異後の魚を入れるバッグの空きが足りない
+mutagen.applied,{0} は変異した（Lv.{1}）、薬の残り {2} 回
+mutagen.applied.usedUp,{0} は変異した（Lv.{1}）、この薬は使い切った
+item.dredge_mutagen.name,変異薬
+item.dredge_mutagen.desc,受精卵、または変異分岐を持つ成魚に使用：受精卵は孵化後 100% 対応する変異体になり、成魚は直接次の形態へ進む（多段階分岐は続けて投与可能）。1 本 3 回分。\n残り回数：{0} 回。右クリック「使用」で対象をクリック；「装備」なら連続使用可、装備中に自分をクリックで飲用（−25 正気度）。
+item.dredge_mutagen.flavor,瓶には「家畜用ステロイド血清」の古いラベルが残っているが、中身は魚にしか興味がない。
+item.dredge_mutagen_extractor.name,変異抽出機
+item.dredge_mutagen_extractor.desc,畸変魚を入れ、一晩置くと変異薬 1 本に変わる。
+item.dredge_mutagen_extractor.flavor,真鍮の筐体が低く唸り、管の中を淡紫の光が流れる――変異は回収できると信じているらしい。
+item.dredge_eel_roe.name,ウナギの卵
+item.dredge_eel_roe.desc,未受精のウナギの卵。養殖水槽に入れると、成体の雄ウナギがいれば受精する。
+item.dredge_eel_roe.fert.name,受精したウナギの卵
+item.dredge_eel_roe.fert.desc,受精済みのウナギの卵。養殖水槽で約 2 晩後に孵化する。変異薬で処置していれば、人工変異のウナギが孵る。
+extractor.title,変異抽出機
+extractor.hint.empty,機械の中は空っぽだ。
+extractor.hint.empty2,変異魚を 1 匹入れ、一晩置くと変異薬 1 本が抽出できる。
+extractor.btn.put,変異魚を入れる
+extractor.btn.collect,変異薬を取り出す
+extractor.state.processing,抽出中…
+extractor.state.processingTip,閉店して夜を越えると自動で稼働する。店に置いておくこと。
+extractor.state.done,抽出完了
+extractor.state.doneDesc,新しい変異薬が析出し、取り出しを待っている。
+extractor.remaining,あと {0} 晩
+extractor.pick.title,変異魚を選ぶ
+extractor.pick.sub,バッグに変異魚が {0} 匹
+extractor.pick.empty,バッグに変異魚がいない
+extractor.pick.subItem,全長 {0}cm
+extractor.pick.subItemNoCm,変異魚
+extractor.status.processing,{0} を抽出中（残り {1} 晩）
+extractor.status.done,{0} の抽出完了、取り出し待ち
+extractor.status.empty,空
+extractor.fail.busy,まだ魚を抽出中だ
+extractor.fail.notAberrated,変異魚しか入れられない
+extractor.fail.bagFull,バッグがいっぱいで変異薬を置けない
+extractor.started,「{0}」を抽出機に入れた
+extractor.collected,変異薬を 1 本取り出した
+extractor.panel.input,投入
+extractor.panel.output,産出
+extractor.panel.status,状態
+extractor.panel.idle,待機中
+extractor.panel.wait,夜越し待ち
+extractor.panel.ready,産出済み
+extractor.panel.full,産出枠が満杯
+extractor.panel.tipIdle,左枠へ魚をドラッグ
+extractor.panel.tipReady,右枠から薬を取る
+extractor.panel.counts,魚 {0}・薬 {1}
+extractor.status.waitingCount,投入枠に畸変魚 {0} 匹。一晩で 1 匹消費。
+extractor.status.readyCount,産出枠に変異薬 {0} 本、取り出しを。
+merchant.name,淵骸の行商人
+merchant.node.title,淵骸の行商人
+merchant.node.subtitle,ワイルド・ネットワーク · 謎の商人
+merchant.node.desc,解放すると、店の電話帳に「淵骸の行商人」の番号が現れる。変異薬、変異抽出機、そして人工変異のティラピア卵とウナギの卵を扱う。電話で予約すると翌日に訪れる。
+merchant.node.bought,解放済み · 電話帳に表示
+merchant.unlocked,「淵骸の行商人」と連絡がついた――番号が電話帳に登録された。
+merchant.line1,ふむ……やっとワイルドの回線を辿って誰かが来たか。見ていけ、どれも水の中にあってはならぬものばかりだ。
+merchant.offer,淵骸の行商人が「{0}」を出品した
+merchant.roeName,ティラピアの受精卵
+merchant.phone.line1,もしもし？……切るな。俺は淵骸の行商人、「あってはならぬ魚」を専門にしている。
+merchant.phone.line2,変異薬、抽出機……それに受精したてのウナギの卵とティラピアの卵。
+merchant.phone.line3,会いたいのか？明日伺う。その一日だけだ。
+merchant.phone.orderYes,明日まとめて持ってきて（訪問予約）
+merchant.phone.orderNo,今日はいらない
+merchant.phone.ordered,決まりだ。明日クレジットを用意しておけ、必ず行く。
+merchant.phone.already,もう約束しただろう？また明日な。
+merchant.phone.goodbye,会いたくない？なら釣りを続けるがいい。
+fish.dredge_tilapia_mut_1.name,幽紋ティラピア
+fish.dredge_tilapia_mut_1.desc,薬は側線に一筋の紫の光を灯した。穏やかで美しく、もはや普通のティラピアではない。
+fish.dredge_tilapia_mut_2.name,双首ティラピア
+fish.dredge_tilapia_mut_2.desc,肩から二つ目の頭が割り出し、二つの口が一つの体を取り合う――薬の均衡が崩れたもう一つの傑作。
+fish.dredge_tilapia_mut_3.name,千眼ティラピア
+fish.dredge_tilapia_mut_3.desc,薬に幾度も漬けられた末、魚体に無数の目玉が浮かび、そのどれもがこちらを見ている。
+fish.dredge_eel_mut_1.name,疣棘ウナギ
+fish.dredge_eel_mut_1.desc,滑らかだった皮膚に疣状の硬い棘がびっしりと生え、どれも薬が残した結節だ。
+fish.dredge_eel_mut_2.name,裂顎ウナギ
+fish.dredge_eel_mut_2.desc,顎が喉まで裂け、本来は鰓裂のある場所に密な歯が並ぶ。
+fish.dredge_eel_mut_3.name,骸冠ウナギ
+fish.dredge_eel_mut_3.desc,頭頂に白い骨の冠が突き出す――薬がウナギを追い込める最深の姿。
+altar.bless.29.name,プリズムの予兆
+altar.bless.29.desc,次の祝福では、3枚のカードがすべてプリズム品質になる。
+altar.bless.30.name,質変
+altar.bless.30.desc,現在持っているすべての祝福を、同数のランダムな新しい祝福へと即座に質変させる（持っていない場合はランダムな祝福を2つ付与）。
+altar.bless.31.name,幸運の潮
+altar.bless.31.desc,次の祝福では、プリズム品質のカードの出現率が大幅に上昇し（重み ×6）、レア品質の出現率も上昇する（重み ×2）。
+altar.bless.32.name,リフレッシュ装置
+altar.bless.32.desc,永続：以降の祝福で、各カードを追加でもう1回リフレッシュできる。
+altar.bless.33.name,黄金の誓約
+altar.bless.33.desc,次の祝福では、3枚のカードが最低でもレア品質になる。
+altar.toast.transmuted,質変完了。新たな祝福を得た：{0}
+ach.altar.transmute_1.title,運命の再鋳
+ach.altar.transmute_1.desc,初めて「質変」を選び、手持ちの祝福をすべて作り変える。
+ach.altar.refresh_10.title,カード巧者
+ach.altar.refresh_10.desc,祝福カードを累計 {0} 回リフレッシュする。
+ach.altar.refresh_epic.title,プリズムを掴む
+ach.altar.refresh_epic.desc,リフレッシュでプリズム品質の祝福カードを引き当てる。
+bless.card.subtitle.ocean,深海から潮騒が響き、海藻に絡まれた3枚のカードが浮かび上がる——1枚を選べ。
+bless.card.subtitle.abyss,闇から触手が這い出し、運命のカードを3枚差し出す——1枚を選べ。
+bless.card.hint.ocean,ホバーで確認 · クリックで選択 · 「リフレッシュ」で引き直し · Esc で放棄
+bless.card.hint.abyss,ホバーで確認 · クリックで選択 · 「リフレッシュ」で運命を変える · Esc で放棄
+bless.card.refresh,リフレッシュ ×{0}
+bless.card.refreshed,リフレッシュ済み
+bless.card.skin,スタイル切替 · {0}
+bless.skin.ocean,海の息吹
+bless.skin.abyss,深淵の邪神
+item.blueblood.name,青い血の試験管
+item.blueblood.desc,カブトガニから抜いたコバルトブルーの血が入った試験管。闇市で引く手あまたの高級品。
+item.blueblood.flavor,血が青いのは、中を流れているのが本当の血ではないからだ。
+blueblood.drawn,カブトガニから青い血を試験管一本分抜いた。
+blueblood.bagfull,カバンに青い血の試験管を入れる隙間がない。
+meat.tuna.name,マグロ肉
+meat.tuna.desc,脂の乗った深紅の身。最高級の料理の食材。
+meat.salmon.name,サーモン切身
+meat.salmon.desc,脂の筋が入った橙色の切身。口の中でとろける。
+mutagen.drink,Drink it yourself (−25 Sanity)
+sanity.enterDeep,The light dims around you... something is watching from the dark.
+sanity.enterMad,Your mind is breaking — Security will not ignore this.
+sanity.castOver,Cast {0} times today: −1 Sanity
+sanity.drinkMutagen,You drank the mutagen: −25 Sanity, aberrant fish draw closer.
+sanity.drug.dream,Dream Dust lifts you up: −12 Sanity
+sanity.drug.nightmare,Nightmare Dust crawls through your veins: −20 Sanity
+sanity.drug.blackInjector,Black injector: −15 Sanity
+sanity.drug.whiteInjector,Experimental white injector: −12 Sanity
+sanity.drug.pinkInjector,Pink injector: −6 Sanity
+sanity.drug.fanta,Fentanyl pill: −8 Sanity
+sanity.drug.zyanide,The pill numbs your tongue: −12 Sanity
+sanity.drug.alcohol,Rubbing alcohol: −5 Sanity
+sanity.immunivax,Immunivax does its work; the world falls quiet again. (Sanity {0})
+sanity.rehabLog,Security inspection: sent to forced rehab for insanity — one business day skipped.
+sanity.rehabToast,Security inspection: forced rehab, one day skipped.
+sanity.hud,Sanity {0}
+npc.cultist,Hooded Stranger
+npc.cultistLine1,...You smell of Them. I only buy that kind of fish. The deformed ones. The ones that should not live.
+npc.cultistLine2,Do not ask what I do with them. We do not talk when the things under the sea are awake.
+npc.cultistLine3,If you ever see eyes in the dark — do not blink, do not look back — and bring it to me.
+npc.cultistArrived,フードの怪人がカウンターへ歩いてくる――畸変魚しか買わない。
+npc.cultistTag,Aberrant fish
+npc.cultistRewardReport,Security took the cultist away. Report bounty +{0} credits.
+npc.cultistRewardShoot,You shot the cultist down. Security claimed the scene and paid you +{0} credits. The smell of blood leaves you dazed...
+npc.cultistUiTitle,A hooded stranger is here, buying only aberrant fish
+npc.cultistBtnReport,Report (bounty 350)
+npc.cultistBtnShoot,Shoot to kill (bounty 600)
+npc.cultistBtnHide,Hide
+npc.cultistMut,Crawling One
+npc.cultistMutLine1,Hee... hee... those fish... they took root in my belly and grew me new eyes...
+npc.cultistMutLine2,Now I can see what sleeps beneath the sea. They say bring more of them - more.
+npc.cultistMutLine3,Why do you step back? ...Give me the aberrant fish. My teeth are no longer teeth.
+npc.cultistMutArrived,もはや人の姿をしていない何かがカウンターへ来る――畸変魚を買っている。
+npc.cultistMutating,As the hooded one swallows the fish, something tears in his throat... next time he comes, he will not be a man.
+npc.cultistMutUiTitle,The Crawling One is here, buying only aberrant fish
+npc.cultistRewardReportMut,Security takes that "thing" away. Report bounty +{0} credits.
+npc.cultistRewardShootMut,You shoot the "thing" down. Security claims the scene and pays you +{0} credits. You cannot forget the sound it made.
+npc.noble,Noble Collector
+npc.nobleArrived,The Noble Collector has arrived - he buys only aberrant fish, and pays more than anyone.
+npc.nobleArrivedOrder,The Noble Collector arrives with an order: one {0} at least {1} cm long. A separate bonus awaits.
+npc.nobleLine1,Brought something good? I only deal in two things now: aberrant materials and the crafts made from them.
+npc.nobleLine2,No fish, not even mutated ones. I buy materials at 20% off and crafts at a 50% premium.
+npc.nobleLine3,Bring me the craft I name and the bonus is yours.
+npc.nobleOrderLine,This time I want a "{0}". Bring it to me for an extra {1} gold.
+npc.nobleOrderLine2,Remember: no fish. Only materials and crafts.
+npc.nobleOrderDone,That "{0}" is exactly right. Your extra {1} gold is paid.
+npc.poor,Destitute Fisher
+npc.poorArrived,A ragged fellow has come with a creel of fish - he sells cheap, so you can resell at a profit.
+npc.poorLine1,Boss... spare me a thought. Caught just this morning. Cheap - whatever you can spare.
+npc.poorLine2,I need the money, you need the goods. Sell these to your rich customers - you will not lose out.
+npc.farmwife,Farmwife
+npc.farmwifeArrived,The farmwife brings a creel from her pond - she sells cheap and buys aberrant fish to feed her craving.
+npc.farmwifeLine1,Fresh from my pond, boss, cheap for you. And... do you still have those "strange-looking" fish?
+npc.farmwifeLine2,Ever since I ate one of those aberrant fish, I feel warm all over - even my dreams smell sweet.
+npc.farmwifeLine3,If you have any, I pay by the scale. ...Call it a craving I borrowed from my husband.
+npc.farmwifeLight,Gaunt Farmwife
+npc.farmwifeLightArrived,"The farmwife looks pale and worn out - she wants only aberrant fish, and nothing else catches her eye."
+npc.farmwifeLightLine1,Shopkeeper... do you have any of those strange-looking fish? I've been so tired lately. Maybe one would perk me up.
+npc.farmwifeLightLine2,The fish from my pond... they don't taste like anything lately. I can't explain why.
+npc.farmwifeLightLine3,"As many as you have, I'll pay by weight. ...Don't stare at my face. I know I look awful."
+npc.farmwifeBecomeLight,"After swallowing the aberrant fish, the farmwife turns pale and worn out... something seems to have appeared on her cheek."
+npc.farmwifeMut,Mutated Farmwife
+npc.farmwifeMutArrived,農婦は完全に畸変した……治安部か銃で対処できる。
+npc.farmwifeMutLine1,(She no longer speaks. Only a sound like gills opening and closing comes from her throat.)
+npc.farmwifeMutLine2,(Splits like gill slits open across her skin; her fingers lengthen into webbed claws. She tilts her head toward the counter.)
+npc.farmwifeMutLine3,(Scaled drool drips from her mouth. She has not come to buy fish - she is hungry.)
+npc.farmwifeBecomeMut,The farmwife's body begins to twist... next time she comes, she will not be human.
+npc.farmwifeUiTitle,The mutated farmwife is in the shop. What will you do?
+npc.farmwifeReportReward,Security drags the mutated farmwife away. Report bounty +{0} credits.
+npc.farmwifeShootReward,You gun down the mutated farmwife. Security claims the scene and pays you +{0} credits. Her shape will not leave your mind...
+npc.cultistArrestClient1,何をする？！俺はただの客だ――放せ！
+npc.cultistArrestSec1,治安部だ。禁止された畸変魚の購入を通報された。一緒に来てもらおう。
+npc.cultistArrestSec2,通報は事実だ。賞金は店主に支払われる。こちらで連行する。
+npc.cultistMutArrestClient1,ヒッ……触るな！見えないのか……壁じゅうが目だらけだ……
+npc.cultistMutArrestSec1,治安部！対象は重度に畸変している。収容支援を要請――目を合わせるな！
+npc.cultistMutArrestSec2,収容完了。店主、通報賞金は記録した。あとはこちらで処理する。
+npc.cultistShotSec1,治安部、現場を確認。対象は倒れ、拡散の兆候はない。
+npc.cultistShotSec2,賞金はお前の口座に振り込まれる。銃をしまえ、後始末はこちらでやる。
+npc.cultistMutShotSec1,治安部、現場を確認。重度畸変の対象は射殺され、脅威は排除された。
+npc.cultistMutShotSec2,収容班が残骸を処理している。賞金は記録済みだ。よくやった、店主。
+npc.farmwifeMutArrestClient1,私……ただ腹が減っただけ……魚が腹の中でしゃべってる……帰して……
+npc.farmwifeMutArrestSec1,治安部だ。正常な意識を失った重度畸変者がいるとの通報があった。
+npc.farmwifeMutArrestSec2,収容車が着いた。通報賞金は店主に記録される。あとはこちらで処理する。
+npc.farmwifeMutShotSec1,治安部確認。畸変対象は射殺され、現場の脅威は排除された。
+npc.farmwifeMutShotSec2,賞金は記録済みだ。残りの後始末はこちらで引き受ける。
+# ---- 科技鱼箱界面词条（v3.42.0 清理展示鱼缸时误删，现恢复）----,
+tank.roster,水槽の魚
+tank.view,観賞
+tank.manage,管理
+tank.status.view,観賞モード\n出し入れは管理へ切替
+tank.status.manage,管理モード\n魚・卵・稚魚・餌をドラッグで出し入れ
+tank.putDown,手に持った物を先に置いてください
+tank.empty,魚はいません
+tank.total,合計 {0}
+tank.hint.aqua,「餌やり」でおやつ（1魚1日最大2回、夜は依然として給餌器/飼料/肉が必要）\n同種3～5匹で遊ぶ · 草食の縄張りは単独の侵入者を囲む\n底に時々生える海藻は少しずつ食べられる
+tank.gradeUp,品質アップ！{0}
+tank.float.grow,全長 +{0}cm
+tank.float.dead,群れにやられた…
+tank.cat.meat,肉食 / 雑食
+tank.cat.herb,草食
+tank.cat.roe,魚卵 / 稚魚
+tank.cat.food,海草 / 餌
+sanity.tab.title,正気
+sanity.tab.lucid,平静
+sanity.tab.unease,不安
+sanity.tab.distort,認知歪曲
+sanity.tab.deep,深淵の凝視
+sanity.tab.mad,発狂寸前
+sanity.tab.hint,正気が低いほど変異魚が釣れやすくなる。10未満で治安部の抜き打ち検査が入る。
+npc.hooded,オドリック・ヴェイン
+npc.hoodedArrived,兜をかぶった信徒オドリック・ヴェインが数匹の変異魚を持って店にやって来た——買うかどうかはあなた次第だ。
+npc.hoodedLine1,……声をひそめてくれ。オドリックと呼ばれている。「兜の男」と呼ぶ者もいる。俺は「下」の連中の使い走りだ。
+npc.hoodedLine2,こんな魚は外に置くべきじゃない。カウンターに置いた。値段は相場どおりだ。
+npc.hoodedLine3,買うか買わないかは自由だ。いらなければ、夜のうちに自分で帰り道を見つけるさ。
+npc.farmwifeMedium,Marked Farmwife
+npc.farmwifeMediumArrived,"Something is growing on the farmwife's face and neck - she wants only aberrant fish, and her eyes look less human every day."
+npc.farmwifeMediumLine1,"The fish... that fish... something is moving under my cheek. Quick, give me one."
+npc.farmwifeMediumLine2,The pond fish are not enough any more. The gills on my neck... they keep opening and closing for that kind of fish.
+npc.farmwifeMediumLine3,"Bring me as many as you have. If the money runs short, take my wedding bangle."
+npc.farmwifeBecomeMedium,"After swallowing the aberrant fish, several gill slits split open along the farmwife's neck... she starts licking her lips."
+npc.cultistLight,Pale Hooded Stranger
+npc.cultistMedium,Half-Worm Walker
+npc.cultistBecomeLight,"The hooded stranger coughs as he swallows the fish; deep in his hood, a faint yellow glimmer seems to appear."
+npc.cultistBecomeMedium,The hooded stranger lifts a corner of his hood - three yellow eyes shine in the dark. He is turning into something else.
+npc.buyerLight,Sickly Buyer
+npc.buyerMedium,Marked Buyer
+npc.buyerHeavy,Monster Buyer
+npc.buyerBecomeLight,"The buyer's face pales as he takes the aberrant fish, and a faint gill slit seems to open on his neck... he will still come back."
+npc.buyerBecomeMedium,A cloudy yellow eye gleams under the buyer's hood and grey scales rise on his skin - he is still buying fish.
+npc.buyerBecomeHeavy,"The buyer's head is no longer human... trailing tentacles, he will still come to the shop for fish."
+npc.cultistLightLine1,Cough... there is always something stuck in my throat lately. Got any of those deformed fish? I only take those.
+npc.cultistLightLine2,Don't stare. I just haven't slept. Something keeps calling me from downstairs at night.
+npc.cultistLightLine3,"I won't even look at normal fish. Bring me the kind that should not be alive, and I'll pay."
+npc.cultistMediumLine1,"Heh... Does my hood look tighter to you? Something is growing inside, and I have to feed it."
+npc.cultistMediumLine2,"I can hear it clearer now - beneath the sea, inside the walls, under your counter. They are all hungry."
+npc.cultistMediumLine3,Give me the aberrant fish. Don't be afraid. My jaw just... doesn't close properly anymore.
+npc.buyerLightLine1,"Ahem... same as usual. Fish, materials, empty chests - I take them all. My throat is a little sore today, but the price is the same."
+npc.buyerLightLine2,"I keep feeling cold lately, and my neck itches strangely... Never mind. Lay out your goods and let me have a look."
+npc.buyerLightLine3,"Empty sea chests still count, of course. ...Don't stare behind my ear. Probably just the damp - a touch of rash."
+npc.buyerMediumLine1,"Huff... you're here. Fish, materials, empty chests - I'll take them. Only I need to sit closer today; I can't see well in the lamplight."
+npc.buyerMediumLine2,"The doctor says it's nothing, just eczema. But look - these scales are getting harder, and I can't scrape them clean."
+npc.buyerMediumLine3,"Don't worry, I still know how to work the scales. Bring the empty chests; I'll count your money the same as always."
+npc.buyerHeavyLine1,...Fish... chests... heh. I can smell the coin in your pouch. Lay it all out.
+npc.buyerHeavyLine2,"I used to buy only dead fish. Now they whisper in my throat - bring more, bring more."
+npc.buyerHeavyLine3,Leave the empty chests too... urp. They'll make a fine nest for the little things in my head.
+npc.poorLine3,"...Still, if money is tight today, boss, just pretend I never came. I'll leave the basket here; give what you can."
+item.dredge_mat_scale_1.name,Coarse Scale
+item.dredge_mat_scale_1.desc,Aberrant material harvested from mutated fish. Base value 25 gold.
+item.dredge_mat_scale_2.name,Glossy Scale
+item.dredge_mat_scale_2.desc,Aberrant material harvested from mutated fish. Base value 65 gold.
+item.dredge_mat_scale_3.name,Verdigris-Eaten Scale
+item.dredge_mat_scale_3.desc,Aberrant material harvested from mutated fish. Base value 140 gold.
+item.dredge_mat_scale_4.name,Regal Heavy Scale
+item.dredge_mat_scale_4.desc,Aberrant material harvested from mutated fish. Base value 260 gold.
+item.dredge_mat_shell_1.name,Shattered Shell
+item.dredge_mat_shell_1.desc,Aberrant material harvested from mutated fish. Base value 30 gold.
+item.dredge_mat_shell_2.name,Green-Pincer Shell
+item.dredge_mat_shell_2.desc,Aberrant material harvested from mutated fish. Base value 75 gold.
+item.dredge_mat_shell_3.name,Ossified Carapace
+item.dredge_mat_shell_3.desc,Aberrant material harvested from mutated fish. Base value 150 gold.
+item.dredge_mat_shell_4.name,Crown Carapace
+item.dredge_mat_shell_4.desc,Aberrant material harvested from mutated fish. Base value 240 gold.
+item.dredge_mat_spine_1.name,Broken Spine
+item.dredge_mat_spine_1.desc,Aberrant material harvested from mutated fish. Base value 25 gold.
+item.dredge_mat_spine_2.name,Venom Spine
+item.dredge_mat_spine_2.desc,Aberrant material harvested from mutated fish. Base value 75 gold.
+item.dredge_mat_spine_3.name,Spine Cluster
+item.dredge_mat_spine_3.desc,Aberrant material harvested from mutated fish. Base value 140 gold.
+item.dredge_mat_spine_4.name,Thousand-Needle Ball
+item.dredge_mat_spine_4.desc,Aberrant material harvested from mutated fish. Base value 260 gold.
+item.dredge_mat_tendril_1.name,Slimy Tendril Thread
+item.dredge_mat_tendril_1.desc,Aberrant material harvested from mutated fish. Base value 25 gold.
+item.dredge_mat_tendril_2.name,Tough Tendril Cartilage
+item.dredge_mat_tendril_2.desc,Aberrant material harvested from mutated fish. Base value 70 gold.
+item.dredge_mat_tendril_3.name,Ashen-Purple Tentacle
+item.dredge_mat_tendril_3.desc,Aberrant material harvested from mutated fish. Base value 135 gold.
+item.dredge_mat_tendril_4.name,Giant Tendon Rope
+item.dredge_mat_tendril_4.desc,Aberrant material harvested from mutated fish. Base value 250 gold.
+item.dredge_mat_jaw_1.name,Serrated Tooth Shard
+item.dredge_mat_jaw_1.desc,Aberrant material harvested from mutated fish. Base value 30 gold.
+item.dredge_mat_jaw_2.name,Hooked Jaw Tooth
+item.dredge_mat_jaw_2.desc,Aberrant material harvested from mutated fish. Base value 80 gold.
+item.dredge_mat_jaw_3.name,Ancient Jaw Plate
+item.dredge_mat_jaw_3.desc,Aberrant material harvested from mutated fish. Base value 155 gold.
+item.dredge_mat_jaw_4.name,Behemoth Jawbone
+item.dredge_mat_jaw_4.desc,Aberrant material harvested from mutated fish. Base value 280 gold.
+item.dredge_mat_fin_1.name,Torn Fin Membrane
+item.dredge_mat_fin_1.desc,Aberrant material harvested from mutated fish. Base value 20 gold.
+item.dredge_mat_fin_2.name,Translucent Fin Membrane
+item.dredge_mat_fin_2.desc,Aberrant material harvested from mutated fish. Base value 60 gold.
+item.dredge_mat_fin_3.name,Spiny Fan Fin
+item.dredge_mat_fin_3.desc,Aberrant material harvested from mutated fish. Base value 120 gold.
+item.dredge_mat_fin_4.name,Oarfish Fin Crest
+item.dredge_mat_fin_4.desc,Aberrant material harvested from mutated fish. Base value 240 gold.
+item.dredge_mat_gland_1.name,Luminous Gland Granule
+item.dredge_mat_gland_1.desc,Aberrant material harvested from mutated fish. Base value 30 gold.
+item.dredge_mat_gland_2.name,Swollen Light Sac
+item.dredge_mat_gland_2.desc,Aberrant material harvested from mutated fish. Base value 70 gold.
+item.dredge_mat_gland_3.name,Active Light Gland
+item.dredge_mat_gland_3.desc,Aberrant material harvested from mutated fish. Base value 140 gold.
+item.dredge_mat_gland_4.name,Starlight Gland Marrow
+item.dredge_mat_gland_4.desc,Aberrant material harvested from mutated fish. Base value 260 gold.
+item.dredge_mat_eye_1.name,Cloudy Eye Crystal
+item.dredge_mat_eye_1.desc,Aberrant material harvested from mutated fish. Base value 35 gold.
+item.dredge_mat_eye_2.name,Slit-Pupil Core
+item.dredge_mat_eye_2.desc,Aberrant material harvested from mutated fish. Base value 85 gold.
+item.dredge_mat_eye_3.name,Many-Eye Cluster
+item.dredge_mat_eye_3.desc,Aberrant material harvested from mutated fish. Base value 160 gold.
+item.dredge_mat_eye_4.name,Old-One Eye Marrow
+item.dredge_mat_eye_4.desc,Aberrant material harvested from mutated fish. Base value 300 gold.
+item.dredge_mat_fossil_1.name,Ancient Bone Shard
+item.dredge_mat_fossil_1.desc,Aberrant material harvested from mutated fish. Base value 35 gold.
+item.dredge_mat_fossil_2.name,Fossil Bone Plate
+item.dredge_mat_fossil_2.desc,Aberrant material harvested from mutated fish. Base value 85 gold.
+item.dredge_mat_fossil_3.name,Primeval Spine Plate
+item.dredge_mat_fossil_3.desc,Aberrant material harvested from mutated fish. Base value 165 gold.
+item.dredge_mat_fossil_4.name,Origin Armor Core
+item.dredge_mat_fossil_4.desc,Aberrant material harvested from mutated fish. Base value 300 gold.
+item.dredge_mat_ex_frost_tendril.name,Frostbound Giant Tentacle
+item.dredge_mat_ex_frost_tendril.desc,A colossal frost-crusted tentacle cut from a mutated squid.
+item.dredge_mat_ex_amorphous_embryo.name,Amorphous Embryo Mass
+item.dredge_mat_ex_amorphous_embryo.desc,A shapeless embryo mass that still twitches faintly.
+item.dredge_mat_ex_flayed_plate.name,Flayed Armor Plate
+item.dredge_mat_ex_flayed_plate.desc,A stripped armored plate veined with old vessel scars.
+item.dredge_mat_ex_shaper_notochord.name,Shaper's Notochord
+item.dredge_mat_ex_shaper_notochord.desc,A flexible luminous notochord said to reshape living flesh.
+item.dredge_mat_ex_crown_finray.name,Crown-Bearing Fin Ray
+item.dredge_mat_ex_crown_finray.desc,A long hard fin ray whose tip forks into a tiny crown.
+item.dredge_mat_ex_gaze_hammerbone.name,Gaze Hammerbone
+item.dredge_mat_ex_gaze_hammerbone.desc,A hammer-shaped bone set with an eye that never blinks.
+item.dredge_mat_ex_primal_jawbone.name,Primal Jawbone
+item.dredge_mat_ex_primal_jawbone.desc,A complete jawbone of a primeval mutant, its teeth still sharp.
+item.dredge_mat_ex_sleeper_shieldscale.name,Sleeper's Shield Scale
+item.dredge_mat_ex_sleeper_shieldscale.desc,The largest shield scale of the sleeper shark, thick as a buckler.
+item.dredge_mat_ex_abyss_crownspine.name,Abyssal Crown Spine
+item.dredge_mat_ex_abyss_crownspine.desc,A natural crown of spines weeping dark marrow.
+item.dredge_mat_ex_myriad_eyecluster.name,Myriad-Eye Cluster
+item.dredge_mat_ex_myriad_eyecluster.desc,A fleshy cluster of countless tiny eyes, each slowly turning.
+item.dredge_mat_ex_splitjaw_ring.name,Split-Jaw Tooth Ring
+item.dredge_mat_ex_splitjaw_ring.desc,A ring formed from locked upper and lower jaws.
+item.dredge_mat_ex_marrow_crown.name,Bone-Crown Marrow
+item.dredge_mat_ex_marrow_crown.desc,Marrow drawn from the bone-crowned fish, warm as if still alive.
+item.dredge_craft_jaw_pistol.name,Jawbone Blunderbuss
+item.dredge_craft_jaw_pistol.desc,A short blunderbuss built from a primal jawbone and hammerbone.
+item.dredge_craft_gaze_lamp.name,Gaze Searchlight
+item.dredge_craft_gaze_lamp.desc,A searchlight set with a many-eyed cluster that never stops staring.
+item.dredge_craft_acid_sprayer.name,Acid Sac Sprayer
+item.dredge_craft_acid_sprayer.desc,A sprayer built from an amorphous embryo and glowing glands.
+item.dredge_craft_fin_chakram.name,Finbone Chakram
+item.dredge_craft_fin_chakram.desc,A chakram woven from crown fin rays and a shaper's notochord.
+item.dredge_craft_bone_saw.name,Bone-Crown Saw
+item.dredge_craft_bone_saw.desc,A bone saw set with split-jaw teeth and marrow.
+item.dredge_craft_tendril_lockpick.name,Living Tendril Lockpick
+item.dredge_craft_tendril_lockpick.desc,Select and click a locked container or sea chest to unlock it. 5 uses.
+item.dredge_craft_rainbow_inlay.name,Iridescent Scale Inlay
+item.dredge_craft_rainbow_inlay.desc,An inlay of polished aberrant scales and shell.
+item.dredge_craft_gland_bottle.name,Glandlight Glass Bottle
+item.dredge_craft_gland_bottle.desc,A glass bottle holding a dimly glowing living gland.
+item.dredge_craft_tentacle_specimen.name,Tentacle Specimen Ornament
+item.dredge_craft_tentacle_specimen.desc,A preserved tentacle floating in a jar as unsettling decor.
+item.dredge_craft_bone_windchime.name,Bone Wind Chime
+item.dredge_craft_bone_windchime.desc,A wind chime strung from aberrant jaw plates and fins.
+item.dredge_craft_multieye_orb.name,Many-Eyed Orb
+item.dredge_craft_multieye_orb.desc,A crystal orb embedded with many tiny eyes.
+item.dredge_craft_sleeper_shield.name,Sleeper Scale Shield
+item.dredge_craft_sleeper_shield.desc,A round shield made from sleeper shield scales and origin bone.
+item.dredge_craft_abyss_crown.name,Abyssal Crown
+item.dredge_craft_abyss_crown.desc,A crown of abyssal spines and rare materials, coveted by collectors.
+item.dredge_craft_tendril_lockpick.spentName,Spent Tendril Lockpick
+item.dredge_craft_tendril_lockpick.spentDesc,Its living tendrils have gone dormant; now only a collectible.
+lockpick.uses,Uses remaining: {0}
+lockpick.unlocked,Unlocked. Uses remaining: {0}
+item.dredge_mach_armory.name,旧日の武具台
+item.dredge_mach_armory.desc,指定の変異素材を投入し、一晩で収集品や実用道具を製作する。旧レシピと新レシピに対応。
+item.dredge_mach_armory.flavor,古びた作業台が、深海から引き上げた異形の素材をひと晩で組み上げる。
+item.dredge_mach_curio.name,潮の工芸機
+item.dredge_mach_curio.desc,変異素材を一晩加工し、工芸品や収集品を製作する。旧レシピと新レシピに対応。
+item.dredge_mach_curio.flavor,海の異形を組み合わせ、潮の気配を残した奇妙な品を作り出す。
+item.dredge_mach_boxpress.name,旧日の箱詰機
+item.dredge_mach_boxpress.desc,新レシピ：基本価格が1個50以下、用途2種以上の素材8個を一晩で封印箱にする。旧レシピにも対応。
+item.dredge_mach_boxpress.flavor,箱詰機は低価格の素材を封印箱に圧縮する。箱を開けると、中身が姿を現す。
+item.dredge_old_sealed_box.name,旧日の封印箱
+item.dredge_old_sealed_box.desc,新しい未開封箱の基本価格は投入素材8個の合計（96～400）。ダブルクリックまたは右クリックで開封。失敗時は抽選結果を保持。開封成功10回で希少、60回で伝説が確定。
+item.dredge_old_sealed_box.flavor,緑青とフジツボで封じられた古箱。鍵穴は黒く朽ちているが、中から時おり小さな音がする。
+chest.oldseal.name,Old-Day Sealed Box
+chest.oldseal.desc,The lid opens in a cloud of old dust.
+chest.oldseal.flavor,Some things should not sleep so long beneath the sea.
+sealedbox.bagfull,Not enough space to open the sealed box.
+type.dredge_material,Aberrant Material
+type.dredge_crafted,Aberrant Craft
+type.dredge_aberrant,Aberrant
+info.materialDropLabel,Material drop: 
+info.materialDrop,{0} x1 (plus random drops)
+info.materialDropExLabel,Material drop: 
+info.materialDropEx,{0} x1 + same-tier main {1} x1 (plus random drops)
+info.farmDropLabel,Farming yield: 
+info.farmDrop,Adult fish yields {0} every {1} nights
+info.farmPendingLabel,Pending: 
+info.farmPending,{0} (pending; dropped when harvested)
+machine.title.armory,旧日の武具台
+machine.title.curio,潮の工芸機
+machine.title.boxpress,旧日の箱詰機
+machine.panel.input,投入素材
+machine.panel.output,出力枠
+machine.panel.status,状態
+machine.status.idle,素材の投入待ち
+machine.status.tipIdle,1晩に1回処理、最大1個出力
+machine.status.ready,今夜の製品：{0}
+machine.status.readySub,素材を {0} 個消費します
+machine.status.need,素材不足かレシピ不一致
+machine.status.have,投入部に素材 {0} 個
+machine.status.full,出力欄に空きがありません
+machine.status.clear,「{0}」のスペースを空けてください
+
+guide.open,製作手帳
+spirit.received,霊魚を獲得
+altar.tableSpace,カウンター上段に2×1の空きを確保してください。残りの魚は保持されます。
+forgebook.name,深淵商人の製作手帳
+forgebook.desc,ダブルクリックで機械の操作、素材の入手先、レシピを確認できます。
+forgebook.story,どのページも乾いている。挟まれた海藻まで。
+forgebook.received,商人から製作手帳をもらった。持ち物の本をダブルクリックで読めます。
+forgebook.noSpace,持ち物に2×3の空きを作り、図鑑の本のタブから受け取ってください。
+forgebook.how,ネットワークで商人を解放して電話で予約すると、初めて商品を並べた時に手帳をもらえます。
+kit.nightCarry,水槽は取り外せます。夜間は釣りセットに入れて携行します。セット単体でも外出できます。
+
+# v3.47.5 fishing risk
+gf.riskSubtitle,魚の襲撃に注意 · その場で売却
+gf.castCountLabel,本日の投擲回数
+gf.castCountValue,{0} 回
+gf.castCountOver,{0} 回 · 次回正気度 -1
+gf.woundBlock,新しい傷を治療してから釣りを続けてください。
+gf.sanityBlock,正気度が尽きたため釣りを続けられません。
+gf.woundBtn,負傷中 · 投擲不可
+gf.sanityBtn,正気度不足 · 投擲不可
+gf.attackLucky,運よく魚の攻撃を避けましたが、魚は逃げました。
+gf.attackMinor,魚に襲われました！軽傷を負い、魚は逃げました。
+gf.attackMajor,魚に激しく襲われました！重傷を負い、魚は逃げました。
+
+# v3.47.7 dedicated material registry (translated labels provisional)
+item.dredge_mat_spec_anchovy_ab_1.name,群集耳石
+item.dredge_mat_spec_anchovy_ab_1.desc,観測用素材。潮窓万華鏡、覗き客の呼び鈴 の製作に使用できる。
+item.dredge_mat_spec_anchovy_ab_1.flavor,三つを離してしまっておいた。朝になると、また寄り集まっていた。
+item.dredge_mat_spec_searobin_ab_1.name,朱骨鎌
+item.dredge_mat_spec_searobin_ab_1.desc,切断用素材。噛み合わせ裁紙刀、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_searobin_ab_1.flavor,魚を捌く職人は鎌を一本失い、新しい掟を一つ得た。
+item.dredge_mat_spec_colossal_squid_ab_1.name,抱霜腕花
+item.dredge_mat_spec_colossal_squid_ab_1.desc,供給用素材。掌潮灯、霜花噴射器 の製作に使用できる。
+item.dredge_mat_spec_colossal_squid_ab_1.flavor,すべて溶けたあとも、水の中には小さな冬の花が握られていた。
+item.dredge_mat_spec_goliath_tigerfish_ab_1.name,破障額槌
+item.dredge_mat_spec_goliath_tigerfish_ab_1.desc,支持用素材。噛み合わせ裁紙刀、沈船影絵幕 の製作に使用できる。
+item.dredge_mat_spec_goliath_tigerfish_ab_1.flavor,下層の船閘にあるあのへこみに、ぴたりとはまる。
+item.dredge_mat_spec_tarpon_ab_1.name,日晒浮泡
+item.dredge_mat_spec_tarpon_ab_1.desc,被膜用素材。潮窓万華鏡、沈船影絵幕、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_tarpon_ab_1.flavor,一日じゅう日干しにすると、夜には浜辺の人声が聞こえる。
+item.dredge_mat_spec_osteostracan_ab_1.name,空眼面兜
+item.dredge_mat_spec_osteostracan_ab_1.desc,支持用素材。噛み合わせ裁紙刀、沈船影絵幕 の製作に使用できる。
+item.dredge_mat_spec_osteostracan_ab_1.flavor,かぶった者は皆、目の位置が間違っていると言う。
+item.dredge_mat_spec_deep_form_ab_1.name,碑林鰭幕
+item.dredge_mat_spec_deep_form_ab_1.desc,被膜用素材。潮窓万華鏡、沈船影絵幕、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_deep_form_ab_1.flavor,一番低い碑には、来年の日付が刻まれていた。
+item.dredge_mat_spec_spiny_lobster_ab_1.name,巻光髭
+item.dredge_mat_spec_spiny_lobster_ab_1.desc,牽引用素材。自動巻取匣、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_spiny_lobster_ab_1.flavor,行商人はこれで小銭を束ねる。釣り銭を渡すには、まず手を離すよう宥めなければならない。
+item.dredge_mat_spec_eel_ab_1.name,怨曲背棘
+item.dredge_mat_spec_eel_ab_1.desc,切断用素材。噛み合わせ裁紙刀、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_eel_ab_1.flavor,最後の節は、歯を抜いた者の方へ折れ曲がっていた。
+item.dredge_mat_spec_arapaima_ab_1.name,捻れ生革
+item.dredge_mat_spec_arapaima_ab_1.desc,被膜用素材。潮窓万華鏡、沈船影絵幕、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_arapaima_ab_1.flavor,皮職人が結び目をほどくと、自分の肩が三日間痛んだ。
+item.dredge_mat_spec_sailfish_ab_1.name,白亜旗骨
+item.dredge_mat_spec_sailfish_ab_1.desc,支持用素材。噛み合わせ裁紙刀、沈船影絵幕 の製作に使用できる。
+item.dredge_mat_spec_sailfish_ab_1.flavor,これで霧の中に帰港の道筋を描いた者がいる。
+item.dredge_mat_spec_giant_dragonfish_ab_1.name,海雪顎篩
+item.dredge_mat_spec_giant_dragonfish_ab_1.desc,被膜用素材。潮窓万華鏡、沈船影絵幕、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_giant_dragonfish_ab_1.flavor,目の細かい網から、ときおり見知らぬ星図が半分だけ出てくる。
+item.dredge_mat_spec_squid_ab_1.name,目覚め卵灯
+item.dredge_mat_spec_squid_ab_1.desc,供給用素材。掌潮灯 の製作に使用できる。
+item.dredge_mat_spec_squid_ab_1.flavor,最初の灯がともると、夜警はガラスを叩く音を聞いた。
+item.dredge_mat_spec_mahi_mahi_ab_1.name,球脈輪
+item.dredge_mat_spec_mahi_mahi_ab_1.desc,支持用素材。噛み合わせ裁紙刀、沈船影絵幕 の製作に使用できる。
+item.dredge_mat_spec_mahi_mahi_ab_1.flavor,一巻き締めるごとに、中から不満げな声がする。
+item.dredge_mat_spec_anglerfish_ab_1.name,罠顎ばね
+item.dredge_mat_spec_anglerfish_ab_1.desc,伝動用素材。自動巻取匣、覗き客の呼び鈴 の製作に使用できる。
+item.dredge_mat_spec_anglerfish_ab_1.flavor,閉じるのは一瞬。こじ開けるのに船員は三交代を要した。
+item.dredge_mat_spec_mackerel_ab_1.name,転がる魚眼
+item.dredge_mat_spec_mackerel_ab_1.desc,観測用素材。潮窓万華鏡、覗き客の呼び鈴 の製作に使用できる。
+item.dredge_mat_spec_mackerel_ab_1.flavor,質屋が閉まったあとも、カウンターの上を見回っていた。
+item.dredge_mat_spec_flounder_ab_1.name,偽瞳卵ゼリー
+item.dredge_mat_spec_flounder_ab_1.desc,接着用素材。掌潮灯、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_flounder_ab_1.flavor,鑑定士は三度言い直し、最後には「一腹」と書いた。
+item.dredge_mat_spec_fiddler_crab_ab_1.name,鋏間青脂
+item.dredge_mat_spec_fiddler_crab_ab_1.desc,接着用素材。掌潮灯、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_fiddler_crab_ab_1.flavor,蟹籠の修理屋は関節にこれを塗る。自分の関節にも。
+item.dredge_mat_spec_stargazer_ab_1.name,問星眼盤
+item.dredge_mat_spec_stargazer_ab_1.desc,観測用素材。潮窓万華鏡、覗き客の呼び鈴、淵底王冠 の製作に使用できる。
+item.dredge_mat_spec_stargazer_ab_1.flavor,夜空に向けると、盤の中の目が先に瞬く。
+item.dredge_mat_spec_cusk_eel_ab_1.name,沈屍油蝋
+item.dredge_mat_spec_cusk_eel_ab_1.desc,供給用素材。掌潮灯 の製作に使用できる。
+item.dredge_mat_spec_cusk_eel_ab_1.flavor,この蝋燭をともした船は、乗客に困ったことがない。
+item.dredge_mat_spec_sawfish_ab_1.name,虹棘返し鉤
+item.dredge_mat_spec_sawfish_ab_1.desc,切断用素材。噛み合わせ裁紙刀、水夫の網解き扣、八口潮縛弩 の製作に使用できる。
+item.dredge_mat_spec_sawfish_ab_1.flavor,釣り糸は三度切れたが、鉤には最初の糸が残っていた。
+item.dredge_mat_spec_king_crab_ab_1.name,継承ぜんまい
+item.dredge_mat_spec_king_crab_ab_1.desc,伝動用素材。自動巻取匣、覗き客の呼び鈴、共鳴裂歯鋸 の製作に使用できる。
+item.dredge_mat_spec_king_crab_ab_1.flavor,先代の爪は今も、次の代のぜんまいを巻いている。
+item.dredge_mat_spec_trilobite_ab_1.name,石封病種
+item.dredge_mat_spec_trilobite_ab_1.desc,接着用素材。掌潮灯、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_trilobite_ab_1.flavor,地質調査隊は、これを元の時代に戻すべきだと譲らない。
+item.dredge_mat_spec_viperfish_ab_2.name,忌光血房
+item.dredge_mat_spec_viperfish_ab_2.desc,牽引用素材。自動巻取匣、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_viperfish_ab_2.flavor,灯りを消して測ると、帳簿より二尺も長かった。
+item.dredge_mat_spec_glowing_octopus_ab_1.name,八口巻揚機
+item.dredge_mat_spec_glowing_octopus_ab_1.desc,伝動用素材。自動巻取匣、覗き客の呼び鈴、八口潮縛弩 の製作に使用できる。
+item.dredge_mat_spec_glowing_octopus_ab_1.flavor,八つの口のうち七つは値切り、残る一つは秤に食らいついた。
+item.dredge_mat_spec_lizardfish_ab_1.name,浜歩き鉤爪
+item.dredge_mat_spec_lizardfish_ab_1.desc,支持用素材。噛み合わせ裁紙刀、沈船影絵幕 の製作に使用できる。
+item.dredge_mat_spec_lizardfish_ab_1.flavor,靴職人は一目見て、もう片方はどこかと尋ねた。
+item.dredge_mat_spec_stonefish_ab_1.name,滑鱗糊
+item.dredge_mat_spec_stonefish_ab_1.desc,接着用素材。掌潮灯、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_stonefish_ab_1.flavor,昨日繕った網には、今日、小さな鰓が一枚増えていた。
+item.dredge_mat_spec_tripod_spiderfish_ab_1.name,伏撃掌帆
+item.dredge_mat_spec_tripod_spiderfish_ab_1.desc,被膜用素材。潮窓万華鏡、沈船影絵幕、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_tripod_spiderfish_ab_1.flavor,風のない日には、自分から手を振ってくる。
+item.dredge_mat_spec_opabinia_ab_1.name,蠕動ふいご
+item.dredge_mat_spec_opabinia_ab_1.desc,伝動用素材。自動巻取匣、覗き客の呼び鈴 の製作に使用できる。
+item.dredge_mat_spec_opabinia_ab_1.flavor,これがあると、倉庫のどこかでいつも誰かが起きている。
+item.dredge_mat_spec_red_snapper_ab_1.name,緋塩涙
+item.dredge_mat_spec_red_snapper_ab_1.desc,供給用素材。掌潮灯 の製作に使用できる。
+item.dredge_mat_spec_red_snapper_ab_1.flavor,海水が蒸発しても、その一滴だけはまだにじみ出ていた。
+item.dredge_mat_spec_black_grouper_ab_2.name,翠弧電橋
+item.dredge_mat_spec_black_grouper_ab_2.desc,供給用素材。掌潮灯、双頭電矛 の製作に使用できる。
+item.dredge_mat_spec_black_grouper_ab_2.flavor,老電工はその音を知っている。街じゅうの灯が消える一秒前の音だ。
+item.dredge_mat_spec_pale_skate_ab_1.name,皮抜き骨錐
+item.dredge_mat_spec_pale_skate_ab_1.desc,切断用素材。噛み合わせ裁紙刀、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_pale_skate_ab_1.flavor,魚の骨が皮を突き破った様は、古い傘を破る傘骨のようだ。
+item.dredge_mat_spec_horseshoe_crab_ab_1.name,冥灯尾芯
+item.dredge_mat_spec_horseshoe_crab_ab_1.desc,供給用素材。掌潮灯 の製作に使用できる。
+item.dredge_mat_spec_horseshoe_crab_ab_1.flavor,葬送船はこれを道灯にする。帰ってくると、いつも灯りが一つ増えている。
+item.dredge_mat_spec_coral_grouper_ab_1.name,蝕花網
+item.dredge_mat_spec_coral_grouper_ab_1.desc,被膜用素材。潮窓万華鏡、沈船影絵幕、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_coral_grouper_ab_1.flavor,魚はすべて逃したのに、色褪せた影を一掬い捕まえた。
+item.dredge_mat_spec_blue_crab_ab_1.name,自解き結節
+item.dredge_mat_spec_blue_crab_ab_1.desc,牽引用素材。自動巻取匣、水夫の網解き扣、八口潮縛弩、活触手の開錠器 の製作に使用できる。
+item.dredge_mat_spec_blue_crab_ab_1.flavor,じっと見つめさえしなければ、自分からほどけてくれる。
+item.dredge_mat_spec_black_grouper_ab_1.name,盲突牙
+item.dredge_mat_spec_black_grouper_ab_1.desc,切断用素材。噛み合わせ裁紙刀、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_black_grouper_ab_1.flavor,波止場の杭を塗り直したとき、その裏から見つかった。
+item.dredge_mat_spec_bronze_whaler_ab_1.name,血帆弓弦
+item.dredge_mat_spec_bronze_whaler_ab_1.desc,牽引用素材。自動巻取匣、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_bronze_whaler_ab_1.flavor,引き絞ると、指の腹に別の手の脈が伝わる。
+item.dredge_mat_spec_sunfish_ab_2.name,憐憫舌鏡
+item.dredge_mat_spec_sunfish_ab_2.desc,観測用素材。潮窓万華鏡、覗き客の呼び鈴 の製作に使用できる。
+item.dredge_mat_spec_sunfish_ab_2.flavor,三つある目のうち一つだけは、あなたを見るに忍びない。
+item.dredge_mat_spec_nautilus_ab_1.name,帰港掌骨
+item.dredge_mat_spec_nautilus_ab_1.desc,支持用素材。噛み合わせ裁紙刀、沈船影絵幕 の製作に使用できる。
+item.dredge_mat_spec_nautilus_ab_1.flavor,掌の古傷を見て、未亡人は夫だと分かった。
+item.dredge_mat_spec_grey_mullet_ab_1.name,引きずり髭編み
+item.dredge_mat_spec_grey_mullet_ab_1.desc,牽引用素材。自動巻取匣、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_grey_mullet_ab_1.flavor,一晩かけて自分を海に引きずった。あと一寸だけ届かなかった。
+item.dredge_mat_spec_dunkleosteus_ab_1.name,裸肩甲
+item.dredge_mat_spec_dunkleosteus_ab_1.desc,支持用素材。噛み合わせ裁紙刀、沈船影絵幕 の製作に使用できる。
+item.dredge_mat_spec_dunkleosteus_ab_1.flavor,皮と一緒に剥がれ落ちたのは、古い船団の焼印だった。
+item.dredge_mat_spec_blackfin_tuna_ab_1.name,鋼線歯列
+item.dredge_mat_spec_blackfin_tuna_ab_1.desc,切断用素材。噛み合わせ裁紙刀、水夫の網解き扣、双頭電矛 の製作に使用できる。
+item.dredge_mat_spec_blackfin_tuna_ab_1.flavor,最初の鋼線の釣り糸は、これの口から取り出された。
+item.dredge_mat_spec_eagle_shark_ab_1.name,主を求める血嚢
+item.dredge_mat_spec_eagle_shark_ab_1.desc,接着用素材。掌潮灯、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_eagle_shark_ab_1.flavor,瓶の栓を少し緩めると、新しい主を選び始める。
+item.dredge_mat_spec_goblin_shark_ab_1.name,分岐歯棘
+item.dredge_mat_spec_goblin_shark_ab_1.desc,切断用素材。噛み合わせ裁紙刀、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_goblin_shark_ab_1.flavor,一番厄介なのは、柄から生えてくる歯だ。
+item.dredge_mat_spec_coelacanth_ab_1.name,太古脊瓦
+item.dredge_mat_spec_coelacanth_ab_1.desc,支持用素材。噛み合わせ裁紙刀、沈船影絵幕、眠者鱗盾 の製作に使用できる。
+item.dredge_mat_spec_coelacanth_ab_1.flavor,海図は七度も改訂されたが、この甲の砂紋は変わらなかった。
+item.dredge_mat_spec_swordfish_ab_1.name,無銘貫釘
+item.dredge_mat_spec_swordfish_ab_1.desc,切断用素材。噛み合わせ裁紙刀、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_swordfish_ab_1.flavor,刻印は削られている。指先にはまだ一つの姓が感じられる。
+item.dredge_mat_spec_conger_eel_ab_1.name,反響晶叉
+item.dredge_mat_spec_conger_eel_ab_1.desc,供給用素材。掌潮灯、共鳴裂歯鋸 の製作に使用できる。
+item.dredge_mat_spec_conger_eel_ab_1.flavor,一度叩くと、遠くから二度返る。三度目は引き出しからだ。
+item.dredge_mat_spec_blacktip_reef_shark_ab_1.name,喉奥引鋸
+item.dredge_mat_spec_blacktip_reef_shark_ab_1.desc,切断用素材。噛み合わせ裁紙刀、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_blacktip_reef_shark_ab_1.flavor,鋸で奥まで切ってみると、そこにはまだ一列あった。
+item.dredge_mat_spec_boreaspis_ab_1.name,極光肋弧
+item.dredge_mat_spec_boreaspis_ab_1.desc,供給用素材。掌潮灯 の製作に使用できる。
+item.dredge_mat_spec_boreaspis_ab_1.flavor,漁村の子供たちはこれを風に向けて、空が緑に光るのを待つ。
+item.dredge_mat_spec_sea_scorpion_ab_1.name,夜湧毒瀝
+item.dredge_mat_spec_sea_scorpion_ab_1.desc,接着用素材。掌潮灯、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_sea_scorpion_ab_1.flavor,インク屋はもうこれを買わない。前回の帳簿が自分で這い去ったからだ。
+item.dredge_mat_spec_ghost_shark_ab_1.name,昇天翼帆
+item.dredge_mat_spec_ghost_shark_ab_1.desc,被膜用素材。潮窓万華鏡、沈船影絵幕、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_ghost_shark_ab_1.flavor,帆柱のてっぺんに吊るすと、海に落ちた人々が空を見上げる。
+item.dredge_mat_spec_mackerel_ab_3.name,漂う鰓珠
+item.dredge_mat_spec_mackerel_ab_3.desc,観測用素材。潮窓万華鏡、覗き客の呼び鈴 の製作に使用できる。
+item.dredge_mat_spec_mackerel_ab_3.flavor,これらの集合写真を撮るのは、通りじゅうの人を撮るより難しい。
+item.dredge_mat_spec_oceanic_perch_ab_1.name,飢えた閂
+item.dredge_mat_spec_oceanic_perch_ab_1.desc,伝動用素材。自動巻取匣、覗き客の呼び鈴 の製作に使用できる。
+item.dredge_mat_spec_oceanic_perch_ab_1.flavor,扉が閉まると、夜食は隙間から消えた。
+item.dredge_mat_spec_giant_amphipod_ab_1.name,寄生封蝋
+item.dredge_mat_spec_giant_amphipod_ab_1.desc,接着用素材。掌潮灯、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_giant_amphipod_ab_1.flavor,二つの殻に、それぞれ外へ押した掌の跡が残る。
+item.dredge_mat_spec_icefish_ab_2.name,解氷肉酪
+item.dredge_mat_spec_icefish_ab_2.desc,接着用素材。掌潮灯、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_icefish_ab_2.flavor,氷がすべて溶ける前に、魚の方が先に溶けた。
+item.dredge_mat_spec_giant_mud_crab_ab_1.name,絶叫鞭舌
+item.dredge_mat_spec_giant_mud_crab_ab_1.desc,牽引用素材。自動巻取匣、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_giant_mud_crab_ab_1.flavor,波止場の霧笛は止まった。誰かがこれを風の通り道に吊るした。
+item.dredge_mat_spec_vetulicolia_ab_1.name,露歯研磨輪
+item.dredge_mat_spec_vetulicolia_ab_1.desc,伝動用素材。自動巻取匣、覗き客の呼び鈴 の製作に使用できる。
+item.dredge_mat_spec_vetulicolia_ab_1.flavor,硬貨を三枚砕き、乳歯を一本吐き出した。
+item.dredge_mat_spec_oarfish_ab_1.name,天担ぎ冠梁
+item.dredge_mat_spec_oarfish_ab_1.desc,支持用素材。噛み合わせ裁紙刀、沈船影絵幕 の製作に使用できる。
+item.dredge_mat_spec_oarfish_ab_1.flavor,王冠を戴く者は次第に縮んだ。史書には王冠が高くなったとだけ記された。
+item.dredge_mat_spec_moonfish_ab_1.name,空転月輪
+item.dredge_mat_spec_moonfish_ab_1.desc,伝動用素材。自動巻取匣、覗き客の呼び鈴 の製作に使用できる。
+item.dredge_mat_spec_moonfish_ab_1.flavor,肋骨の間には何もない。それでも毎月一度、満ちる。
+item.dredge_mat_spec_sailfish_ab_2.name,逆口餌鉤
+item.dredge_mat_spec_sailfish_ab_2.desc,切断用素材。噛み合わせ裁紙刀、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_sailfish_ab_2.flavor,針に残った餌も、かつては釣り人だった。
+item.dredge_mat_spec_snake_mackerel_ab_2.name,失影帯
+item.dredge_mat_spec_snake_mackerel_ab_2.desc,被膜用素材。潮窓万華鏡、沈船影絵幕、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_snake_mackerel_ab_2.flavor,灯りの下を魚が通り過ぎた。影が一部なくなっていた。
+item.dredge_mat_spec_gar_ab_1.name,潮握り爪束
+item.dredge_mat_spec_gar_ab_1.desc,伝動用素材。自動巻取匣、覗き客の呼び鈴 の製作に使用できる。
+item.dredge_mat_spec_gar_ab_1.flavor,握手する前に、まず指輪を外すこと。
+item.dredge_mat_spec_decorator_crab_ab_1.name,橙褶皮敷
+item.dredge_mat_spec_decorator_crab_ab_1.desc,被膜用素材。潮窓万華鏡、沈船影絵幕、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_decorator_crab_ab_1.flavor,一枚ずつ剥がすと、最も奥に古い折り目が隠れていた。
+item.dredge_mat_spec_barracuda_ab_1.name,自噛み刨刃
+item.dredge_mat_spec_barracuda_ab_1.desc,切断用素材。噛み合わせ裁紙刀、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_barracuda_ab_1.flavor,欠けた部分は、自分の歯と一つ残らず一致していた。
+item.dredge_mat_spec_stonefish_ab_2.name,殻移り探頭
+item.dredge_mat_spec_stonefish_ab_2.desc,観測用素材。潮窓万華鏡、覗き客の呼び鈴 の製作に使用できる。
+item.dredge_mat_spec_stonefish_ab_2.flavor,あなたのポケットの空き瓶を、ずいぶん前から狙っている。
+item.dredge_mat_spec_stingray_ab_1.name,墨晶金床
+item.dredge_mat_spec_stingray_ab_1.desc,支持用素材。噛み合わせ裁紙刀、沈船影絵幕 の製作に使用できる。
+item.dredge_mat_spec_stingray_ab_1.flavor,石工が割ると、両方の石が中央に詰め寄ってきた。
+item.dredge_mat_spec_gar_ab_2.name,笑裂楔歯
+item.dredge_mat_spec_gar_ab_2.desc,切断用素材。噛み合わせ裁紙刀、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_gar_ab_2.flavor,扉の隙間にはめると、扉全体が笑っているように見える。
+item.dredge_mat_spec_tullimonstrum_ab_1.name,匣入り重ね喉
+item.dredge_mat_spec_tullimonstrum_ab_1.desc,伝動用素材。自動巻取匣、覗き客の呼び鈴 の製作に使用できる。
+item.dredge_mat_spec_tullimonstrum_ab_1.flavor,内側の口を取り出すと、ようやく外側の口が空腹を訴えた。
+item.dredge_mat_spec_abyssal_gar_ab_1.name,双流胆管
+item.dredge_mat_spec_abyssal_gar_ab_1.desc,牽引用素材。自動巻取匣、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_abyssal_gar_ab_1.flavor,赤い方から血が流れ、緑の方は苦味を感じ取る。
+item.dredge_mat_spec_hammerhead_shark_ab_1.name,巡狩双眼筒
+item.dredge_mat_spec_hammerhead_shark_ab_1.desc,観測用素材。潮窓万華鏡、覗き客の呼び鈴 の製作に使用できる。
+item.dredge_mat_spec_hammerhead_shark_ab_1.flavor,片方は獲物を探し、もう片方はずっと背後を睨んでいる。
+item.dredge_mat_spec_wreckfish_ab_2.name,窒鰓石門
+item.dredge_mat_spec_wreckfish_ab_2.desc,支持用素材。噛み合わせ裁紙刀、沈船影絵幕 の製作に使用できる。
+item.dredge_mat_spec_wreckfish_ab_2.flavor,わずかな隙間しかないのに、小さな泡が列をなして出ていく。
+item.dredge_mat_spec_xiphactinus_ab_1.name,囁き浮核
+item.dredge_mat_spec_xiphactinus_ab_1.desc,供給用素材。掌潮灯 の製作に使用できる。
+item.dredge_mat_spec_xiphactinus_ab_1.flavor,耳を近づけて。質に入れられた品々の名を囁いている。
+item.dredge_mat_spec_wreckfish_ab_1.name,裂面震片
+item.dredge_mat_spec_wreckfish_ab_1.desc,被膜用素材。潮窓万華鏡、沈船影絵幕、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_wreckfish_ab_1.flavor,強く握ると、緩んだ窓ガラスが静かになる。
+item.dredge_mat_spec_scarlet_prawn_ab_1.name,肉食留具
+item.dredge_mat_spec_scarlet_prawn_ab_1.desc,伝動用素材。自動巻取匣、覗き客の呼び鈴、活触手の開錠器 の製作に使用できる。
+item.dredge_mat_spec_scarlet_prawn_ab_1.flavor,取り外すときには、指の数を確かめるのを忘れずに。
+item.dredge_mat_spec_aurora_jellyfish_ab_1.name,幻日分光傘
+item.dredge_mat_spec_aurora_jellyfish_ab_1.desc,観測用素材。潮窓万華鏡、覗き客の呼び鈴 の製作に使用できる。
+item.dredge_mat_spec_aurora_jellyfish_ab_1.flavor,壁に二筋の光が落ち、その間に三人目の影が立っている。
+item.dredge_mat_spec_rock_crab_ab_1.name,琥珀補修糊
+item.dredge_mat_spec_rock_crab_ab_1.desc,接着用素材。掌潮灯、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_rock_crab_ab_1.flavor,蟹の殻は六度割れた。糊には六層の潮が封じ込められている。
+item.dredge_mat_spec_cod_ab_3.name,斉鳴喉笛
+item.dredge_mat_spec_cod_ab_3.desc,伝動用素材。自動巻取匣、覗き客の呼び鈴 の製作に使用できる。
+item.dredge_mat_spec_cod_ab_3.flavor,船長が一斉に鳴らせと命じると、三つの声が三方向へ叫んだ。
+item.dredge_mat_spec_frilled_shark_ab_1.name,三尾捻り索
+item.dredge_mat_spec_frilled_shark_ab_1.desc,牽引用素材。自動巻取匣、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_frilled_shark_ab_1.flavor,三本の尾筋は、それぞれ自分こそ舵を取る一本だと思っている。
+item.dredge_mat_spec_sea_cucumber_ab_1.name,裏返し皮袋
+item.dredge_mat_spec_sea_cucumber_ab_1.desc,被膜用素材。潮窓万華鏡、沈船影絵幕、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_sea_cucumber_ab_1.flavor,裏返すと、洗濯表示には人間の寸法が記されていた。
+item.dredge_mat_spec_viperfish_ab_1.name,不休咬針
+item.dredge_mat_spec_viperfish_ab_1.desc,切断用素材。噛み合わせ裁紙刀、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_viperfish_ab_1.flavor,老漁師がいなくなっても、入れ歯には毎日一度餌を与える。
+item.dredge_mat_spec_sollasina_ab_1.name,五矛方位針
+item.dredge_mat_spec_sollasina_ab_1.desc,観測用素材。潮窓万華鏡、覗き客の呼び鈴 の製作に使用できる。
+item.dredge_mat_spec_sollasina_ab_1.flavor,五本の針は五方向を指す。ただ一本だけはいつも家を指す。
+item.dredge_mat_spec_mackerel_ab_2.name,潜行肉塊
+item.dredge_mat_spec_mackerel_ab_2.desc,接着用素材。掌潮灯、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_mackerel_ab_2.flavor,秤に載せたら動かさず、自分で中央まで這うのを待つ。
+item.dredge_mat_spec_grey_mullet_ab_2.name,金溢れ滴
+item.dredge_mat_spec_grey_mullet_ab_2.desc,供給用素材。掌潮灯 の製作に使用できる。
+item.dredge_mat_spec_grey_mullet_ab_2.flavor,行商人は一滴味わって以来、金貨を噛んで確かめなくなった。
+item.dredge_mat_spec_gulper_eel_ab_1.name,末餐呑口
+item.dredge_mat_spec_gulper_eel_ab_1.desc,切断用素材。噛み合わせ裁紙刀、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_gulper_eel_ab_1.flavor,皿の底の歯の輪は、最後の一口を食べた者のためにある。
+item.dredge_mat_spec_barracuda_ab_2.name,六稜伸縮節
+item.dredge_mat_spec_barracuda_ab_2.desc,伝動用素材。自動巻取匣、覗き客の呼び鈴、霜花噴射器 の製作に使用できる。
+item.dredge_mat_spec_barracuda_ab_2.flavor,潮騒が聞こえると、一目盛りずつ伸びる。
+item.dredge_mat_spec_cod_ab_1.name,不眠広角鏡
+item.dredge_mat_spec_cod_ab_1.desc,観測用素材。潮窓万華鏡、覗き客の呼び鈴 の製作に使用できる。
+item.dredge_mat_spec_cod_ab_1.flavor,裁判を最初から最後まで見たが、犯人の顔を思い出せない。
+item.dredge_mat_spec_cod_ab_2.name,餌挟み針櫛
+item.dredge_mat_spec_cod_ab_2.desc,切断用素材。噛み合わせ裁紙刀、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_cod_ab_2.flavor,歯の間に魚が一匹挟まり、その魚の口にも一匹いる。
+item.dredge_mat_spec_icefish_ab_1.name,氷裂楔片
+item.dredge_mat_spec_icefish_ab_1.desc,支持用素材。噛み合わせ裁紙刀、沈船影絵幕 の製作に使用できる。
+item.dredge_mat_spec_icefish_ab_1.flavor,暖炉のそばで一晩置くと、炉の扉に氷が張った。
+item.dredge_mat_spec_squat_lobster_ab_1.name,暗膜弾弓
+item.dredge_mat_spec_squat_lobster_ab_1.desc,被膜用素材。潮窓万華鏡、沈船影絵幕、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_squat_lobster_ab_1.flavor,両腕の間はぴんと張り、今しがた石を放ったようだ。
+item.dredge_mat_spec_crab_ab_1.name,向陽拍動嚢
+item.dredge_mat_spec_crab_ab_1.desc,供給用素材。掌潮灯 の製作に使用できる。
+item.dredge_mat_spec_crab_ab_1.flavor,窓際に移すと、店の時計が早く進み始めた。
+item.dredge_mat_spec_firefly_squid_ab_1.name,航路灯膜
+item.dredge_mat_spec_firefly_squid_ab_1.desc,被膜用素材。潮窓万華鏡、沈船影絵幕、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_firefly_squid_ab_1.flavor,事故報告書には灯台が二つある。海図には一つしかない。
+item.dredge_mat_spec_longfin_eel_ab_1.name,反発連筋
+item.dredge_mat_spec_longfin_eel_ab_1.desc,牽引用素材。自動巻取匣、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_longfin_eel_ab_1.flavor,両端を一つずつ結ぶと、もう喧嘩をしなくなる。
+item.dredge_mat_spec_sea_stars_ab_1.name,墜星指束
+item.dredge_mat_spec_sea_stars_ab_1.desc,牽引用素材。自動巻取匣、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_sea_stars_ab_1.flavor,砂から拾ったとき、小指が私の指にそっと絡んだ。
+item.dredge_mat_spec_nipponites_ab_1.name,鱗試し叉舌
+item.dredge_mat_spec_nipponites_ab_1.desc,牽引用素材。自動巻取匣、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_nipponites_ab_1.flavor,店の塗膜を一片こそげ取るのに、一晩かかった。
+item.dredge_mat_spec_tiger_mackerel_ab_2.name,水探り髭糸
+item.dredge_mat_spec_tiger_mackerel_ab_2.desc,牽引用素材。自動巻取匣、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_tiger_mackerel_ab_2.flavor,水が静まっても、糸の先はまだ深さを探っていた。
+item.dredge_mat_spec_flounder_ab_2.name,百孔濾皮
+item.dredge_mat_spec_flounder_ab_2.desc,被膜用素材。潮窓万華鏡、沈船影絵幕、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_flounder_ab_2.flavor,穴という穴を塞いだ。それはただ穴の位置を変えただけだった。
+item.dredge_mat_spec_kerygmachela_ab_1.name,水試し蛹糸
+item.dredge_mat_spec_kerygmachela_ab_1.desc,牽引用素材。自動巻取匣、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_kerygmachela_ab_1.flavor,水に触れると、糸の先が小さな疑問符を描く。
+item.dredge_mat_spec_lancetfish_ab_1.name,内照銀帆
+item.dredge_mat_spec_lancetfish_ab_1.desc,観測用素材。潮窓万華鏡、覗き客の呼び鈴 の製作に使用できる。
+item.dredge_mat_spec_lancetfish_ab_1.flavor,この銀帆に映るのは、自分の背中だけだ。
+item.dredge_mat_spec_catfish_ab_1.name,夜翼狩鉤
+item.dredge_mat_spec_catfish_ab_1.desc,切断用素材。噛み合わせ裁紙刀、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_catfish_ab_1.flavor,赤い一点が黒い翼の下に隠れている。光った時には、もう遅い。
+item.dredge_mat_spec_eel_ab_2.name,蛍虫巣
+item.dredge_mat_spec_eel_ab_2.desc,供給用素材。掌潮灯 の製作に使用できる。
+item.dredge_mat_spec_eel_ab_2.flavor,灯りを消すと、胸の中で引っ越しが始まる。
+item.dredge_mat_spec_paddlefish_ab_1.name,泥底金床板
+item.dredge_mat_spec_paddlefish_ab_1.desc,支持用素材。噛み合わせ裁紙刀、沈船影絵幕 の製作に使用できる。
+item.dredge_mat_spec_paddlefish_ab_1.flavor,潮が引くたび、金床に新しい槌の跡が一つ増える。
+item.dredge_mat_spec_red_snapper_ab_2.name,口封じ血痂
+item.dredge_mat_spec_red_snapper_ab_2.desc,接着用素材。掌潮灯、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_red_snapper_ab_2.flavor,薬屋がこれで口を封じた。掛けの話さえ外に漏れなくなった。
+item.dredge_mat_spec_devil_ray_ab_1.name,敗翼房飾り
+item.dredge_mat_spec_devil_ray_ab_1.desc,被膜用素材。潮窓万華鏡、沈船影絵幕、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_devil_ray_ab_1.flavor,一本ちぎると、残りがその空いた場所へ寄ってくる。
+item.dredge_mat_spec_tiger_mackerel_ab_1.name,露肋糸巻
+item.dredge_mat_spec_tiger_mackerel_ab_1.desc,支持用素材。噛み合わせ裁紙刀、沈船影絵幕 の製作に使用できる。
+item.dredge_mat_spec_tiger_mackerel_ab_1.flavor,仕立て屋が最後の巻きを解くと、魚の鼓動が指に触れた。
+item.dredge_mat_spec_sleeper_shark_ab_1.name,悪夢梭
+item.dredge_mat_spec_sleeper_shark_ab_1.desc,牽引用素材。自動巻取匣、水夫の網解き扣、眠者鱗盾 の製作に使用できる。
+item.dredge_mat_spec_sleeper_shark_ab_1.flavor,目を覚ますと、枕元に織りかけの悪夢が残っていた。
+item.dredge_mat_spec_snake_mackerel_ab_1.name,唸り尾笛
+item.dredge_mat_spec_snake_mackerel_ab_1.desc,供給用素材。掌潮灯 の製作に使用できる。
+item.dredge_mat_spec_snake_mackerel_ab_1.flavor,吹く前に耳を澄ませて。向こうでも誰かが吹こうとしているかもしれない。
+item.dredge_mat_spec_fangtooth_ab_1.name,失声喉膜
+item.dredge_mat_spec_fangtooth_ab_1.desc,被膜用素材。潮窓万華鏡、沈船影絵幕、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_fangtooth_ab_1.flavor,膜を隔てて、魚が水面で上げた最後の声が聞こえる。
+item.dredge_mat_spec_sergeant_fish_ab_1.name,緩潮渦輪
+item.dredge_mat_spec_sergeant_fish_ab_1.desc,伝動用素材。自動巻取匣、覗き客の呼び鈴 の製作に使用できる。
+item.dredge_mat_spec_sergeant_fish_ab_1.flavor,回転はひどく遅い。それなのに船はもう三周していた。
+item.dredge_mat_spec_moonfish_ab_2.name,岩刻み尖嘴
+item.dredge_mat_spec_moonfish_ab_2.desc,切断用素材。噛み合わせ裁紙刀、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_moonfish_ab_2.flavor,嘴の最も深い傷は、まったく同じ形の別の口につけられた。
+item.dredge_mat_spec_rattail_ab_1.name,浮油凝膏
+item.dredge_mat_spec_rattail_ab_1.desc,接着用素材。掌潮灯、雨音標本袋、霜花噴射器 の製作に使用できる。
+item.dredge_mat_spec_rattail_ab_1.flavor,海に注ぐと、油膜に沈没船の船底が映った。
+item.dredge_mat_spec_spider_crab_ab_1.name,傀儡操り糸
+item.dredge_mat_spec_spider_crab_ab_1.desc,牽引用素材。自動巻取匣、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_spider_crab_ab_1.flavor,糸は下へ垂れている。操り手はもっと深い所に住むのだろう。
+item.dredge_mat_spec_squid_ab_2.name,輪歯舌ローラー
+item.dredge_mat_spec_squid_ab_2.desc,伝動用素材。自動巻取匣、覗き客の呼び鈴 の製作に使用できる。
+item.dredge_mat_spec_squid_ab_2.flavor,老歯科医は、一番上の列は自分で詰めたと言う。
+item.dredge_mat_spec_blackmouth_salmon_ab_1.name,不休黒筋
+item.dredge_mat_spec_blackmouth_salmon_ab_1.desc,供給用素材。掌潮灯 の製作に使用できる。
+item.dredge_mat_spec_blackmouth_salmon_ab_1.flavor,船工はこれで時計にぜんまいを巻いた。時計は壊れたが、これは止まらなかった。
+item.dredge_mat_spec_snailfish_ab_2.name,牙結び血糸
+item.dredge_mat_spec_snailfish_ab_2.desc,牽引用素材。自動巻取匣、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_snailfish_ab_2.flavor,誰かが嘘をつくたび、糸が少し短くなる。
+item.dredge_mat_spec_char_ab_1.name,沸海火種
+item.dredge_mat_spec_char_ab_1.desc,供給用素材。掌潮灯 の製作に使用できる。
+item.dredge_mat_spec_char_ab_1.flavor,一粒でやかんの湯が沸く。二粒目はやかんに穴を開けた。
+item.dredge_mat_spec_sunfish_ab_1.name,残火炭瓦
+item.dredge_mat_spec_sunfish_ab_1.desc,支持用素材。噛み合わせ裁紙刀、沈船影絵幕、眠者鱗盾 の製作に使用できる。
+item.dredge_mat_spec_sunfish_ab_1.flavor,灯りを消しても、瓦の隙間に夕日が一筋残っている。
+item.dredge_mat_spec_barreleye_ab_1.name,逆回転瞳輪
+item.dredge_mat_spec_barreleye_ab_1.desc,観測用素材。潮窓万華鏡、覗き客の呼び鈴 の製作に使用できる。
+item.dredge_mat_spec_barreleye_ab_1.flavor,左目で見ると内へ回る。両目を閉じても回り続ける。
+item.dredge_mat_spec_snailfish_ab_1.name,眠り石繭
+item.dredge_mat_spec_snailfish_ab_1.desc,支持用素材。噛み合わせ裁紙刀、沈船影絵幕 の製作に使用できる。
+item.dredge_mat_spec_snailfish_ab_1.flavor,博物館は展示札の「化石」を「起こさないでください」に書き換えた。
+item.dredge_mat_spec_sea_slug_ab_1.name,偽笑顔皮
+item.dredge_mat_spec_sea_slug_ab_1.desc,被膜用素材。潮窓万華鏡、沈船影絵幕、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_sea_slug_ab_1.flavor,顔の皮を外すと、微笑みだけが手袋に残った。
+item.dredge_mat_spec_volcano_snail_ab_1.name,隔膜指套
+item.dredge_mat_spec_volcano_snail_ab_1.desc,伝動用素材。自動巻取匣、覗き客の呼び鈴、活触手の開錠器 の製作に使用できる。
+item.dredge_mat_spec_volcano_snail_ab_1.flavor,その手つきは、質流れになった物を取り戻そうとしているようだ。
+item.dredge_mat_spec_icefish_ab_3.name,星縫い銀糸
+item.dredge_mat_spec_icefish_ab_3.desc,牽引用素材。自動巻取匣、水夫の網解き扣、百眼探針 の製作に使用できる。
+item.dredge_mat_spec_icefish_ab_3.flavor,星図から消えた一画を、誰かが魚の鰭を縫うのに使った。
+item.dredge_mat_spec_toothfish_ab_1.name,影囚い浮胆
+item.dredge_mat_spec_toothfish_ab_1.desc,接着用素材。掌潮灯、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_toothfish_ab_1.flavor,振ると、中の影が手を伸ばして瓶の壁を支える。
+item.dredge_mat_spec_wolffish_ab_1.name,狼口蝶番
+item.dredge_mat_spec_wolffish_ab_1.desc,伝動用素材。自動巻取匣、覗き客の呼び鈴 の製作に使用できる。
+item.dredge_mat_spec_wolffish_ab_1.flavor,鍵屋が作ったのは外側の取っ手だけだ。
+item.dredge_mat_spec_black_sea_bass_ab_1.name,深潜り追跡鏡
+item.dredge_mat_spec_black_sea_bass_ab_1.desc,観測用素材。潮窓万華鏡、覗き客の呼び鈴、百眼探針 の製作に使用できる。
+item.dredge_mat_spec_black_sea_bass_ab_1.flavor,カウンターの灯を消すと、海底の街並みが浮かび上がる。
+item.dredge_mat_spec_stoplight_loosejaw_ab_1.name,白虫蜘蛛紗
+item.dredge_mat_spec_stoplight_loosejaw_ab_1.desc,被膜用素材。潮窓万華鏡、沈船影絵幕、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_stoplight_loosejaw_ab_1.flavor,虫たちはあの魚を縫い直そうとしている。
+item.dredge_mat_spec_sturgeon_ab_1.name,透骨導軌
+item.dredge_mat_spec_sturgeon_ab_1.desc,支持用素材。噛み合わせ裁紙刀、沈船影絵幕 の製作に使用できる。
+item.dredge_mat_spec_sturgeon_ab_1.flavor,最初の荷は半箱分が消えた。カウンターを拭いてからようやく見つかった。
+item.dredge_mat_spec_crown_of_thorns_ab_1.name,囁き喉冠
+item.dredge_mat_spec_crown_of_thorns_ab_1.desc,供給用素材。掌潮灯、淵底王冠 の製作に使用できる。
+item.dredge_mat_spec_crown_of_thorns_ab_1.flavor,声を落として。聞いた言葉を遠くまで運んでしまう。
+item.dredge_mat_spec_tilapia_mut_1.name,幽紋灯帯
+item.dredge_mat_spec_tilapia_mut_1.desc,被膜用素材。潮窓万華鏡、沈船影絵幕、雨音標本袋 の製作に使用できる。
+item.dredge_mat_spec_tilapia_mut_1.flavor,最初の薬瓶を注ぐと、水槽に紫の航路が一本増えた。
+item.dredge_mat_spec_tilapia_mut_2.name,餌奪い双引金
+item.dredge_mat_spec_tilapia_mut_2.desc,伝動用素材。自動巻取匣、覗き客の呼び鈴、双頭電矛 の製作に使用できる。
+item.dredge_mat_spec_tilapia_mut_2.flavor,二つの口は最後の一粒の餌を三日間取り合った。引き金も二つある。
+item.dredge_mat_spec_tilapia_mut_3.name,百視陣列
+item.dredge_mat_spec_tilapia_mut_3.desc,観測用素材。潮窓万華鏡、覗き客の呼び鈴、百眼探針 の製作に使用できる。
+item.dredge_mat_spec_tilapia_mut_3.flavor,調薬記録には「七日間観察」とある。八日目、記録係はカーテンを閉めた。
+item.dredge_mat_spec_eel_mut_1.name,疣棘鑢
+item.dredge_mat_spec_eel_mut_1.desc,切断用素材。噛み合わせ裁紙刀、水夫の網解き扣 の製作に使用できる。
+item.dredge_mat_spec_eel_mut_1.flavor,瓶底の薬のかすは、その背にきちんと並んでいる。
+item.dredge_mat_spec_eel_mut_2.name,裂喉歯鎖
+item.dredge_mat_spec_eel_mut_2.desc,切断用素材。噛み合わせ裁紙刀、水夫の網解き扣、共鳴裂歯鋸 の製作に使用できる。
+item.dredge_mat_spec_eel_mut_2.flavor,鰓の隙間に沿って数えると、歯形は薬瓶の口まで続く。
+item.dredge_mat_spec_eel_mut_3.name,白王骨座
+item.dredge_mat_spec_eel_mut_3.desc,支持用素材。噛み合わせ裁紙刀、沈船影絵幕、淵底王冠 の製作に使用できる。
+item.dredge_mat_spec_eel_mut_3.flavor,行商人は王冠の下に空き瓶を置き、恭しく一礼した。
+
+# v3.47.7 reworked craft designs
+item.dredge_craft_v2_kaleidoscope.name,潮窓万華鏡
+item.dredge_craft_v2_kaleidoscope.desc,薄膜を通すと海底の幻景が見える。取引専用の工芸品。
+item.dredge_craft_v2_kaleidoscope.flavor,祖父の船は、3番目の目盛りに合わせたときだけ見える。
+item.dredge_craft_v2_paper_cutter.name,噛み合わせ裁紙刀
+item.dredge_craft_v2_paper_cutter.desc,蓋を閉じると刃が自動で引っ込む。取引専用の工芸品。
+item.dredge_craft_v2_paper_cutter.flavor,帳簿係が借用書を切った翌日、債務者は指を一本届けてきた。
+item.dredge_craft_v2_line_reel.name,自動巻取匣
+item.dredge_craft_v2_line_reel.desc,蓋に軽く触れるだけで糸が巻き取られる。取引専用の工芸品。
+item.dredge_craft_v2_line_reel.flavor,糸をすべて巻き終えたのに、まだ岸に向かって何かを引いている。
+item.dredge_craft_v2_palm_lamp.name,掌潮灯
+item.dredge_craft_v2_palm_lamp.desc,ゲルの中に光る灯芯が浮かんでいる。取引専用の工芸品。
+item.dredge_craft_v2_palm_lamp.flavor,旧港が停電した夜、路地には固く握りしめた拳が並んでいた。
+item.dredge_craft_v2_doorbell.name,覗き客の呼び鈴
+item.dredge_craft_v2_doorbell.desc,扉に人が近づくと鏡の目がベルを鳴らす。取引専用の工芸品。
+item.dredge_craft_v2_doorbell.flavor,閉店から一時間経つと、最後の客のために必ず一度だけ鳴る。
+item.dredge_craft_v2_shadow_screen.name,沈船影絵幕
+item.dredge_craft_v2_shadow_screen.desc,光にかざすと海の怪物のシルエットが浮かび上がる。取引専用の工芸品。
+item.dredge_craft_v2_shadow_screen.flavor,子供たちは沈没の場面が大好きだ。船長は決して見ない。
+item.dredge_craft_v2_net_clasp.name,水夫の網解き扣
+item.dredge_craft_v2_net_clasp.desc,細い紐を引くと絡んだ網を切り開く。取引専用の工芸品。
+item.dredge_craft_v2_net_clasp.flavor,救助された船員は、網の向こうから誰かが引いてくれたことだけを覚えていた。
+item.dredge_craft_v2_rain_bag.name,雨音標本袋
+item.dredge_craft_v2_rain_bag.desc,軽く振ると雨音が聞こえる。取引専用の工芸品。
+item.dredge_craft_v2_rain_bag.flavor,二か月も日照りが続いた。それでも階下の住人がまた水漏れを訴えに来た。
+item.dredge_craft_v2_sleeper_shield.name,眠者鱗盾
+item.dredge_craft_v2_sleeper_shield.desc,貴重な収集品。
+item.dredge_craft_v2_sleeper_shield.flavor,盾の表面の目が閉じると、夜警の悪夢が始まる。
+item.dredge_craft_v2_abyss_crown.name,淵底王冠
+item.dredge_craft_v2_abyss_crown.desc,貴重な収集品。
+item.dredge_craft_v2_abyss_crown.flavor,前の持ち主が王冠を買い戻したとき、その頭はひと回り小さくなっていた。
+item.dredge_craft_v2_octomouth_bow.name,八口潮縛弩
+item.dredge_craft_v2_octomouth_bow.desc,取引用の収集品。使用効果や釣りの能力はない。
+item.dredge_craft_v2_octomouth_bow.flavor,8番目の口は、最初の持ち主の口笛にしか従わない。
+item.dredge_craft_v2_frost_sprayer.name,霜花噴射器
+item.dredge_craft_v2_frost_sprayer.flavor,港ではこれを使い、別れを告げる間もなかった一匹の魚を引き留めたことがある。
+item.dredge_craft_v2_resonant_saw.name,共鳴裂歯鋸
+item.dredge_craft_v2_resonant_saw.flavor,魚を一匹切り開くと、隣の水槽からも音がした。
+item.dredge_craft_v2_twin_spear.name,双頭電矛
+item.dredge_craft_v2_twin_spear.desc,取引用の収集品。使用効果や釣りの能力はない。
+item.dredge_craft_v2_twin_spear.flavor,二つの引き金を順に引くと、水底には三つ目の光がともった。
+item.dredge_craft_v2_living_lockpick.name,活触手の開錠器
+item.dredge_craft_v2_living_lockpick.desc,施錠された容器や海底宝箱を開ける。5回使用可能。
+item.dredge_craft_v2_living_lockpick.flavor,これが選ぶのは鍵だけだ。あの金庫は自分で口を開けた。
+item.dredge_craft_v2_living_lockpick.spentName,活触手の開錠器 (0)
+item.dredge_craft_v2_living_lockpick.spentDesc,使用回数を使い切った。売却のみ可能。
+item.dredge_craft_v2_eye_probe.name,百眼探針
+item.dredge_craft_v2_eye_probe.flavor,最後の探査では、すべての目が岸を向いていた。
+machine.rework.legacy,旧レシピ · 自動
+machine.rework.selectHint,製品選択（クリックで切替）
+machine.rework.stock,保管8枠
+machine.use.observe,観測
+machine.use.cut,切断
+machine.use.membrane,被膜
+machine.use.support,支持
+machine.use.traction,牽引
+machine.use.drive,伝動
+machine.use.energy,供給
+machine.use.adhesive,接着
+machine.rework.mixHint,素材8個、基本価格50以下、用途2種以上
+machine.rework.readyValue,消費 {0} 個 · 基本価格 {1}
+item.dredge_craft_v2_frost_sprayer.desc,生きた魚を水槽の外で2晩保護する。重複不可。3回使用可能。
+item.dredge_craft_v2_resonant_saw.desc,死んだ変異魚を手動で解体し、基礎価格45以下の主素材を1つ追加取得する。3回。
+item.dredge_craft_v2_eye_probe.desc,取引用の収集品。使用効果や釣りの能力はない。
+rework.tool.uses,残り回数：{0}
+rework.tool.frosted,魚を2晩保護しました。
+rework.tool.sawed,専用素材を1つ追加取得。
+rework.tool.bagfull,空き容量不足。道具は未使用。
+rework.tool.probed,候補の魚：{0}（釣果保証なし）。
+machine.rework.withdraw,素材を戻す
+machine.rework.withdrawHint,投入部と一時保管部の取り出せる素材をバッグに戻す。空きがなければ残す。
+machine.rework.withdrawResult,素材を {0} 個戻した。
+
+# ForgeGuide V2 localized UI and machine dismantling
+guide.title,淵骸の行商人・製作手帳
+guide.catalog,変異素材図鑑
+guide.catalog.short,素材図鑑
+guide.close,閉じる
+guide.footer,左右キーでページ移動 / カーソルを合わせるかタップして詳細表示
+guide.tab.intro,入門
+guide.tab.curio,工芸機
+guide.tab.armory,武具台
+guide.tab.box,箱詰機
+guide.tab.farm,養殖
+guide.intro.name,予約と入門
+guide.farm.name,養殖による採取
+guide.merchant,淵骸の行商人
+guide.instructions,使用方法
+guide.recipes,製品とレシピ
+guide.prev,前のページ
+guide.next,次のページ
+guide.back,戻る
+guide.jump,レシピへ移動
+guide.intro.title,淵骸の行商人を予約
+guide.intro.step1,1. ワイルドネットワークで {0} を支払い行商人を解放する。
+guide.intro.step2,2. 質屋の電話帳を開き、電話で予約する。
+guide.intro.step3,3. 翌日に来店。初めて商品を並べる際にこの手帳をもらえる。
+guide.intro.prices,機械の価格表
+guide.intro.view,レシピ
+guide.intro.size,各機械は3×3マス。電源不要。
+guide.intro.first,最初の商品 · {0}
+guide.intro.harvest,解体して採取するか、指定の夜数だけ養殖して回収する。
+guide.intro.lamp1,1. {0} で「{1}」を選ぶ。
+guide.intro.lamp2,2. {0} と {1} を1個ずつ入れる。
+guide.intro.lamp3,3. 2×2マス空け、翌日に回収する。
+guide.intro.recipe,このレシピへ
+guide.intro.note,製品は収集家ヴィヴィアンに売却可能。新品は基本価格の150%で買い取られる。
+guide.kill,解体
+guide.killOrFarm,解体または {0} 晩養殖
+guide.all,すべて見る
+guide.farm.collect,回収と一時保管
+guide.farm.rule1,成魚か老魚、健康60%以上、満腹度0超が条件。条件外では計時を停止し、毎回1個回収。
+guide.farm.rule2,魚1匹につき1個まで保管。回収後に計時を再開し、解体時にも回収できる。他の魚種は解体のみ。
+guide.nights,{0} 晩
+guide.machine.rule,3×3マス · 電源不要 · 1晩に1個
+guide.machine.step1,製品を選び、右ページのレシピに従い素材を入れる。
+guide.machine.step2,各用途から1個ずつ。用途が同じ素材は代用できる。
+guide.machine.stepSpecific,指定された素材を各1個。代用不可。
+guide.machine.step3,回収スペースを確保し、翌日に受け取る。空きがなければ素材は消費されない。
+guide.box.step1,基本価格50以下の素材を8個選ぶ。
+guide.box.step2,用途は最低2種類。複数回に分けて投入できる。
+guide.box.step3,2×2マス空け、翌日に封印箱を回収する。
+guide.box.example,例：{0} × 4 ＋ {1} × 4
+guide.farm.view,養殖で得る素材を見る
+guide.box.loot,箱の中身
+guide.box.common,通常 60% · 素材4～6個
+guide.box.fine,上質 28% · 素材3～5個
+guide.box.rare,希少 10% · 工芸品1個、素材2～3個
+guide.box.legend,伝説 2% · 収集品1個、素材3～5個
+guide.box.note,開封成功10回で希少、60回で伝説が確定。開封に失敗しても抽選結果を保持し、保証は重複しない。解体前に素材を回収する。
+guide.recipe.material,{0}素材 × 1 · いずれか1個
+guide.recipe.curio,商品は2×2マス。基本価格は両素材の基本価格の合計＋48。
+guide.recipe.collectible,収集品は3×3マス。収集家ヴィヴィアンに売却できる。
+guide.recipe.trade,取引用の収集品。釣りには使用できず、使用回数の消費もない。
+guide.recipe.tool,釣り場以外で使用。残り回数が減ると買取価格も下がる。
+guide.catalog.hint,魚の絵は素材の入手元、金色マスは占有位置。素材名にカーソルを合わせるかタップして詳細を確認。
+guide.catalog.search,魚名・素材・製品を検索
+guide.catalog.all,すべての用途
+guide.catalog.farm,養殖で得られる素材のみ
+guide.catalog.reset,リセット
+guide.catalog.back,現在のレシピに戻る
+guide.catalog.type,工芸用途
+guide.catalog.empty,該当項目がありません。絞り込みを解除してください。
+guide.catalog.count,{0} 件
+guide.catalog.stats,{0} · 基本価格 {1} · {2} / {3} マス · {4}
+guide.catalog.killOnly,解体のみ
+guide.catalog.every,{0} 晩ごとに1個
+guide.catalog.component,工芸部品。{0} の製作に使用できる。
+guide.box.desc,ダブルクリックまたは右クリックで開封。新しい封印箱の基本価格は投入素材8個の合計（96～400）。旧箱は価格を維持する。火曜日に来店するバーロウに未開封のまま売却も可能。
+machine.rework.dismantleConfirm,解体すると機械は原作の解体アイテムになります。機械内の全アイテムを先にバッグへ戻し、空きがないか取り出せないアイテムがある場合は中止します。解体しますか？
+machine.rework.dismantleBlocked,解体中止：バッグの空き不足、または機械内に取り出せないアイテムがあります。元のアイテムは保持されています。
+machine.rework.dismantleReady,機械内の全アイテムをバッグに戻しました。
+machine.rework.dismantleHint,先に全アイテムを回収します。空き不足なら解体を中止します。
+
+# ForgeGuide V2 localized material appearances
+guide.appearance.dredge_anchovy_ab_1,小魚三匹が暗い輪を作り、三つの淡黄色の点が埋まる。断面は焦点を共有する三つの目に似る。
+guide.appearance.dredge_searobin_ab_1,暗赤色の上顎が鎌状に曲がり、刃の背から白い骨釘が二本出る。
+guide.appearance.dredge_colossal_squid_ab_1,触腕の霜枝が四方へ分かれ、断面からバラ色がのぞく。
+guide.appearance.dredge_goliath_tigerfish_ab_1,突き出た茶色の角と楔形の頭骨が槌をなし、打面は明るい灰色に磨かれている。
+guide.appearance.dredge_tarpon_ab_1,鱗の下に銅褐色の泡が二つ膨らみ、下端に黒い鱗が突き出る。
+guide.appearance.dredge_osteostracan_ab_1,青白い二本の角が空の眼窩を覆い、中央の黒い裂け目が鼻梁まで走る。
+guide.appearance.dredge_deep_form_ab_1,墓碑のような背鱗が屏風状に並び、間に暗赤色の鰭膜が張る。
+guide.appearance.dredge_spiny_lobster_ab_1,紫の髭が乾くと巻き上がり、先の二節に冷たい桃色の光が残る。
+guide.appearance.dredge_eel_ab_1,黒い脊椎が稲妻の形に曲がり、曲がり角には逆向きの小棘が並ぶ。
+guide.appearance.dredge_arapaima_ab_1,橙褐色の革が腱の結び目でよじれ、片端から短い白い腱が伸びる。
+guide.appearance.dredge_sailfish_ab_1,白い旗鰭から細長い吻骨が伸び、中央は土色を帯びる。
+guide.appearance.dredge_giant_dragonfish_ab_1,ミント色の長い顎が灰青の網を挟み、網の隅に白い破片がたまる。
+guide.appearance.dredge_squid_ab_1,莢の金色の核から小さな巻き髭が伸び、残り二つの核は暗い。
+guide.appearance.dredge_mahi_mahi_ab_1,象牙色の二本の角が互いにかみ合い、内側に緑色の脈が突き出る。
+guide.appearance.dredge_anglerfish_ab_1,上下二列の針歯が内向きにかみ合い、後方で赤褐色の軸につながる。
+guide.appearance.dredge_mackerel_ab_1,藍色の球眼が半円状の腐った鱗から突き出し、琥珀色の瞳は片側を向く。
+guide.appearance.dredge_flounder_ab_1,茶黒い卵の核が淡桃色のゼリーに埋まり、透明な雫が側面から垂れる。
+guide.appearance.dredge_fiddler_crab_ab_1,青緑の粘り脂が関節からにじみ、錆色の欠片が二つ付着する。
+guide.appearance.dredge_stargazer_ab_1,一つ目が赤銅色の凹盤に埋まり、輪の四つの刻みが瞳の中心を指す。
+guide.appearance.dredge_cusk_eel_ab_1,紫がかった脂が歪んだ蝋燭状に固まり、中央から暗い腱の芯がのぞく。
+guide.appearance.dredge_sawfish_ab_1,氷青色の長棘が折れて紫の鉤となり、先端には青白い色が残る。
+guide.appearance.dredge_king_crab_ab_1,鉄灰色の鉤爪三本が冠状に巻き、内側が一つ前の輪の鉤を噛む。
+guide.appearance.dredge_trilobite_ab_1,三葉の石の隙間から錆色の嚢が顔を出し、尾に金色の髭が二本残る。
+guide.appearance.dredge_viperfish_ab_2,裂けた蛇口から真紅の軟組織が伸び、光に当たると短く縮む。
+guide.appearance.dredge_glowing_octopus_ab_1,八つの歯口が赤褐色の円盤になり、中心には紐を通せる穴がある。
+guide.appearance.dredge_lizardfish_ab_1,オリーブ色の前肢が前に折れて足裏の形をなし、爪先に泥の線がある。
+guide.appearance.dredge_stonefish_ab_1,剥がれた暗緑色の鱗が濃い糊に沈み、縁は垂れそうな蝋に似る。
+guide.appearance.dredge_tripod_spiderfish_ab_1,黄金褐色の管口に掌形の薄鰭がつながり、五本の掌骨が張る。
+guide.appearance.dredge_opabinia_ab_1,桃色の皺が伸び縮みし、両端に黒い点が一つずつある。
+guide.appearance.dredge_red_snapper_ab_1,血が鱗の下で暗赤色の塩滴になり、中央に白い輝線が残る。
+guide.appearance.dredge_black_grouper_ab_2,焦げた二枚の鱗の縁に角張った緑の弧がかかり、壊れた橋のように見える。
+guide.appearance.dredge_pale_skate_ab_1,乳白色の脊骨が残った皮を貫き、末端の節が三角形に尖る。
+guide.appearance.dredge_horseshoe_crab_ab_1,髑髏の殻の下から短い節骨の尾が伸び、根元に硫黄色の灯が見える。
+guide.appearance.dredge_coral_grouper_ab_1,青緑色の皮に三つのつながった穴が蝕まれ、縁はほぼ白い。
+guide.appearance.dredge_blue_crab_ab_1,紫の二本の腕が解ける結び目を作り、一端は萎び、他端に芽が出る。
+guide.appearance.dredge_black_grouper_ab_1,栗色の一本牙が上に突き、根元は厚い暗赤色の肉で覆われる。
+guide.appearance.dredge_bronze_whaler_ab_1,鮫鰭の二本の赤い腱が弓形に張り、根元に三角の軟骨がつながる。
+guide.appearance.dredge_sunfish_ab_2,白い目舌三本が別々の方向を向き、同じ青緑色の筋肉につながる。
+guide.appearance.dredge_nautilus_ab_1,巻貝の殻に船員の掌骨が挟まり、親指が外へ伸びる。
+guide.appearance.dredge_grey_mullet_ab_1,青黒い鰭髭が短い編み込みをなし、先が後ろ向きの小鉤三本に分かれる。
+guide.appearance.dredge_dunkleosteus_ab_1,赤い肉から幅広い肩骨が露出し、片側に弧を描く噛み跡がある。
+guide.appearance.dredge_blackfin_tuna_ab_1,青緑の上顎から不揃いの鋼針が垂れ、歯先が黄色がかる。
+guide.appearance.dredge_eagle_shark_ab_1,赤い液嚢から鉤状の血管が二本伸び、体から離れても動く。
+guide.appearance.dredge_goblin_shark_ab_1,灰青の皮から枝分かれした牙の房が三方向に伸びる。
+guide.appearance.dredge_coelacanth_ab_1,象牙色の重い甲が黒い脊にかみ合い、背に翼状の長い瓦が二枚せり上がる。
+guide.appearance.dredge_swordfish_ab_1,金属の長棘が桃色の腱の輪を貫き、根に削られた銘の跡が残る。
+guide.appearance.dredge_conger_eel_ab_1,二本の紫晶が一つの暗い台座を共有し、先端が合うところに銀点が残る。
+guide.appearance.dredge_blacktip_reef_shark_ab_1,長い灰色の顎が唇から喉奥まで伸び、歯の間隔が徐々に狭まる。
+guide.appearance.dredge_boreaspis_ab_1,極細の白い肋骨が三日月をなし、弧の内側に青緑の微光が浮く。
+guide.appearance.dredge_sea_scorpion_ab_1,黒い濃液が黄色い甲を破り、大小二つの光沢あるアスファルト状の塊になる。
+guide.appearance.dredge_ghost_shark_ab_1,淡桃色の鰭翼が二枚の上向きの帆となり、中央に赤い曲がった背が挟まる。
+guide.appearance.dredge_mackerel_ab_3,銅赤の鰓蓋に黒い目が三つ埋まり、それぞれ別の方向を向く。
+guide.appearance.dredge_oceanic_perch_ab_1,上下二つの四角い歯が閂のようにかみ合い、赤い隙間を残す。
+guide.appearance.dredge_giant_amphipod_ab_1,蝋黄色の寄生体が白い殻の二片からあふれ、断面に細い橙色の糸が走る。
+guide.appearance.dredge_icefish_ab_2,乳青色の肉泥が柔らかい塊に崩れ、上面に氷白色の硬い縁が残る。
+guide.appearance.dredge_giant_mud_crab_ab_1,黄褐色の長い舌が平らな歯の輪を抜け、先端が鞭のように巻く。
+guide.appearance.dredge_vetulicolia_ab_1,めくれた厚い唇に二列の幅広い臼歯が逆向きに並び、噛み合う石臼のようだ。
+guide.appearance.dredge_oarfish_ab_1,高い蛇の冠が血色の椎梁を支え、金白色の骨棘が両側に並ぶ。
+guide.appearance.dredge_moonfish_ab_1,白い肋骨が欠けた月の輪を作り、欠口に小骨二節が浮かぶ。
+guide.appearance.dredge_sailfish_ab_2,淡黄金色の上顎が細い骨柄へ折り返し、内側に虫のような赤い糸がある。
+guide.appearance.dredge_snake_mackerel_ab_2,焦げた黒い帯が角の欠けた小旗のように広がり、先が灰の点になる。
+guide.appearance.dredge_gar_ab_1,三本の灰黒色の鰭爪が逆向きにかみ合い、開くと中央の掌節が見える。
+guide.appearance.dredge_decorator_crab_ab_1,橙赤色の脳の皺が重なり、裏には暗褐色の甲の支えが残る。
+guide.appearance.dredge_barracuda_ab_1,紫の側骨の両面に自身の歯形があり、裂け目は小さな鉋刃となる。
+guide.appearance.dredge_stonefish_ab_2,空の魚頭骨に二つの小眼が隠れ、下顎から寄生者の紫の触角が出る。
+guide.appearance.dredge_stingray_ab_1,平らな石青の三角板の中央に黒晶があり、左右の端に白い稜線が出る。
+guide.appearance.dredge_gar_ab_2,裂けた幅広い歯二つが増殖した桃色の歯茎によって楔形に押される。
+guide.appearance.dredge_tullimonstrum_ab_1,緑の内外二重の喉が短い管を取り囲み、内側にも小さな歯の輪がある。
+guide.appearance.dredge_abyssal_gar_ab_1,分かれた腰から黒紫の細管二本が伸び、一方は緑、もう一方は赤を帯びる。
+guide.appearance.dredge_hammerhead_shark_ab_1,巨大なバラ色の球眼二つが横骨でつながり、下に短い腱が垂れる。
+guide.appearance.dredge_wreckfish_ab_2,灰色の骨塊が鰓に沿って石門状に重なり、空気の通る細い隙間だけが残る。
+guide.appearance.dredge_xiphactinus_ab_1,紫の甲が二弧に分かれて黒に近い球核を包み、間に暗紫の空隙がある。
+guide.appearance.dredge_wreckfish_ab_1,裂けた皮に揺れる灰青の鱗片がいくつか付き、裂け目は濃い青緑色。
+guide.appearance.dredge_scarlet_prawn_ab_1,海老の足が固い緑の留具に巻き、中央に桃白の吸盤の輪が見える。
+guide.appearance.dredge_aurora_jellyfish_ab_1,バラ色の傘の下から白い光が二筋に分かれ、末端に小棘が一つずつある。
+guide.appearance.dredge_rock_crab_ab_1,二つの殻の破片に鮮やかな橙色の樹脂が張り、気泡が一つ閉じ込められる。
+guide.appearance.dredge_cod_ab_3,鱈の喉三本が同じ銀の吹口へ並び、外縁に朱色の点が三つある。
+guide.appearance.dredge_frilled_shark_ab_1,異なる曲がり方の灰青色の尾筋三本が太い根の結び目に集まる。
+guide.appearance.dredge_sea_cucumber_ab_1,裏返しの桃色の皮袋。外にめくれた口から空の軟管が二本出る。
+guide.appearance.dredge_viperfish_ab_1,曲がった針のような長牙が濃い青緑の唇から伸び、根元に古い黒い肉が付く。
+guide.appearance.dredge_sollasina_ab_1,黄緑色の槍状の髭五本が五方向を向き、中央の黒甲から目柄が一対伸びる。
+guide.appearance.dredge_mackerel_ab_2,茶色い腫瘤三つが一塊に詰まり、暗赤色の細い線が表皮を横切る。
+guide.appearance.dredge_grey_mullet_ab_2,蜜金色の液滴が橙の泡皮に付き、上部にほぼ白い光点がある。
+guide.appearance.dredge_gulper_eel_ab_1,巨大な赤褐色の口が二段の鋸歯をなし、歯先がすべて喉の中心へ傾く。
+guide.appearance.dredge_barracuda_ab_2,霜緑色の六角骨管が入れ子になり、伸ばすと暗灰色の芯が見える。
+guide.appearance.dredge_cod_ab_1,巨大な青緑の虹彩がほぼ全レンズを占め、縁に細い赤の眼輪だけが残る。
+guide.appearance.dredge_cod_ab_2,暗い唇から白く光る尖牙四本が出て、隙間に銀魚の尾が挟まる。
+guide.appearance.dredge_icefish_ab_1,不透明な白氷が灰色の鱗を突き破り、斜面は淡青の硬い角に折れる。
+guide.appearance.dredge_squat_lobster_ab_1,二本の黒い長腕の間に錆赤色の筋膜が張る。
+guide.appearance.dredge_crab_ab_1,青緑の脳嚢が陽光で二つに膨らみ、根元を金色の殻が囲む。
+guide.appearance.dredge_firefly_squid_ab_1,橙白色の外套膜がランプの傘を作り、下縁に桃色の巻き縁がある。
+guide.appearance.dredge_longfin_eel_ab_1,背中合わせの黒い腱二組が同じ銀白色の縫い目を引き合う。
+guide.appearance.dredge_sea_stars_ab_1,深紅の星盤から指形の灰色の髭が束になって垂れる。
+guide.appearance.dredge_nipponites_ab_1,舌の先が二股に分かれ、小さな鈍い歯が舌根を押さえる。
+guide.appearance.dredge_tiger_mackerel_ab_2,青灰色の細い髭が糸状に巻き、末端に自ら小さな輪を作る。
+guide.appearance.dredge_flounder_ab_2,茶色の垂れ皮に大小の穴が開き、下端に灰色の液滴が垂れる。
+guide.appearance.dredge_kerygmachela_ab_1,柔らかい蛹の殻から桃紫色の探り髭が出て、先は小さな刷毛のようだ。
+guide.appearance.dredge_lancetfish_ab_1,銀色の帆棘が内向きに巻き、凹面には反射像が映る。
+guide.appearance.dredge_catfish_ab_1,黒い鉤状の髭の内側に血赤色の小翼が生える。
+guide.appearance.dredge_eel_ab_2,空の胸腔で金色に光る虫が肋骨に沿って並ぶ。
+guide.appearance.dredge_paddlefish_ab_1,平たい頭骨が石の金床状に広がり、長い辺に泥黄色の層がある。
+guide.appearance.dredge_red_snapper_ab_2,目を覆う咬筋から硬い血痂がにじみ、左右に桃白色のひびが走る。
+guide.appearance.dredge_devil_ray_ab_1,紫黒色の翼縁が長さの違う細い房に裂ける。
+guide.appearance.dredge_tiger_mackerel_ab_1,露出した肋骨が両端へ突き出し、中央には赤い肉が小さく巻かれている。
+guide.appearance.dredge_sleeper_shark_ab_1,淡紫色の梭状の長い吻から暗赤色の夢糸が垂れる。
+guide.appearance.dredge_snake_mackerel_ab_1,黒い尾が気道状に曲がり、二本の牙が笛の口を挟む。
+guide.appearance.dredge_fangtooth_ab_1,青黒い巨大な口が薄い白色の鼓膜を張っている。
+guide.appearance.dredge_sergeant_fish_ab_1,金線がねじれた脊椎に沿って巻かれ、渦輪になる。
+guide.appearance.dredge_moonfish_ab_2,石灰色の嘴に交差する刻みがあり、先端は黒い。
+guide.appearance.dredge_rattail_ab_1,乳黄色の油膏が泥白色の巻いた尾を包む。
+guide.appearance.dredge_spider_crab_ab_1,黒い球状関節の下に二本の硬い長足が吊り下がる。
+guide.appearance.dredge_squid_ab_2,黄色い臼歯が巻いた赤い舌を挟む。
+guide.appearance.dredge_blackmouth_salmon_ab_1,油光りする黒い筋束は萎縮し、切り口がなお脈打つ。
+guide.appearance.dredge_snailfish_ab_2,桃色の細い血糸の先に白い歯が一つ下がり、張ると閉じる。
+guide.appearance.dredge_char_ab_1,焦げ殻の中央に橙白色の小さな穴が焼き抜かれる。
+guide.appearance.dredge_sunfish_ab_1,黒い鱗が自然に落ち、瓦の下の金赤の裂け目から光が漏れる。
+guide.appearance.dredge_barreleye_ab_1,紫黒色の瞳の中で赤と緑の細い輪が逆方向に回る。
+guide.appearance.dredge_snailfish_ab_1,淡灰色の石の節が淡黄色の鰭先を封じ込めている。
+guide.appearance.dredge_sea_slug_ab_1,緑の皮がめくれて第二の口となり、皺の縁に偽歯が並ぶ。
+guide.appearance.dredge_volcano_snail_ab_1,金褐色の枯れた指三本が粘膜を抜け、指関節は回転する。
+guide.appearance.dredge_icefish_ab_3,水色の星点が細い糸で連なり、両端に鰭の縁が引っかかる。
+guide.appearance.dredge_toothfish_ab_1,黄緑色の球嚢に黒い影が浮かび、底に一本の血管が垂れる。
+guide.appearance.dredge_wolffish_ab_1,鉄青色の双顎が骨の蝶番でつながり、前歯が柵をなす。
+guide.appearance.dredge_black_sea_bass_ab_1,濁った黄色い半球の下に、小さな獲物の影絵が浮かぶ。
+guide.appearance.dredge_stoplight_loosejaw_ab_1,蜘蛛の巣状の薄皮に白い虫の殻が二つ付いている。
+guide.appearance.dredge_sturgeon_ab_1,透明な長い脊が軌条状に並び、先には青緑の肋条数本だけが残る。
+guide.appearance.dredge_crown_of_thorns_ab_1,放射状の赤い喉を白い牙が囲み、中心に黒点がある。
+guide.appearance.dredge_tilapia_mut_1,紫の側線が銀灰色の薄皮を横切り、曲がった部分に三つの蛍光点がともる。
+guide.appearance.dredge_tilapia_mut_2,二つの下顎が同じ肩骨に逆向きにかみ合い、片方が動くと他方が開く。
+guide.appearance.dredge_tilapia_mut_3,金緑色の小眼が高低をずらして並び、中央の一列は同時に向きを変える。
+guide.appearance.dredge_eel_mut_1,灰色の硬いこぶが粗い鑢をなし、一端はぬめる黒皮に包まれる。
+guide.appearance.dredge_eel_mut_2,紫の下顎が可動する歯鎖に伸び、密な歯が鰓の後ろまで並ぶ。
+guide.appearance.dredge_eel_mut_3,森白色の長い棘が青黒い頭骨の頂を突き破り、中空の骨冠を形作る。
+
+lb.board.sales,累計売上
+lb.board.bestSale,最高売却額
+lb.fish,魚種 · 品質 · 全長
+lb.rareFish,代表魚 · 品質 · 全長
+lb.singleFish,売却魚 · 品質 · 全長 · 重量
+lb.catchCount,累計匹数
+lb.deal,売却額
+info.meatRate,歩留まり：
+lb.board.sacrifice,深海の供物
+lb.board.chests,海底の宝探し
+lb.boxCount,開封数

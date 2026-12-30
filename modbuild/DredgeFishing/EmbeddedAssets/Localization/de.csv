@@ -1,0 +1,2289 @@
+# DredgeFishing (深空暗涌) German strings,
+# Format: key,value  (# starts a comment; \n inside a value means a line break; wrap in double quotes to keep leading/trailing spaces)
+common.locked,???
+# ---- mod name & mod list blurb (the game shows manifest.Name / manifest.Description as-is; swapped at runtime by current language) ----,
+mod.name,Tiefsee-Fang
+manifest.desc,Angle nachts, züchte mutierte Fische und erkunde die Gezeitenkammer. Fertige aus Mutationsmaterialien Kuriositäten oder versiegelte Kisten und erfülle die Aufträge des Sammlers.
+# ---- quality tiers (0..7) ----,
+grade.0,Gewöhnlich
+grade.1,Gut
+grade.2,Fein
+grade.3,Selten
+grade.4,Episch
+grade.5,Prismatisch
+grade.6,Legendär
+grade.7,Anomalie
+# ---- fish tooltip ----,
+active.short.day,Tag
+active.short.night,Nacht
+active.short.both,Tag & Nacht
+active.short.unknown,Unbekannt
+info.grade,Qualität: 
+info.size,Länge: 
+info.active,Aktiv: 
+info.yield.label,Schlachtausbeute: 
+info.yield.value,Ergibt {0}
+info.yield.part,{0}x {1}
+# ---- roe / hatching ----,
+roe.name.roe,{0}-Rogen
+roe.name.fry,{0}-Brut
+roe.desc,Jungtier lebendgebärender Fische. Nicht direkt verwendbar – setze es in einen Aquakultur-Tank oder die Tech-Fischbox und füttere es; nach etwa 2–3 Nächten wächst es zu einem adulten Fisch heran.
+hatch.fail,Schlüpfen fehlgeschlagen: Der Fisch ist nie aufgetaucht...
+hatch.bagFull,Nicht genug Platz im Beutel zum Schlüpfen (erst einen Platz freimachen)
+hatch.aberrant,★ JACKPOT! Anomalie geschlüpft: {0} ★
+hatch.ok,Geschlüpft: {0}
+# ---- galaxy fishing ground ----,
+location.title,Galaxie-Fischgrund
+gf.castButton,Auswerfen ({0} Credits)
+gf.empty,Diesmal hat nichts angebissen...
+gf.escaped,Der Fisch ist entwischt...
+gf.bagFull,Beutel voll – der gefangene Fisch passt nicht mehr hinein...
+gf.caught,Gefangen: {0}
+gf.remaining,Heutige Würfe übrig: {0} / {1}
+gf.noFish,An diesem Ort gibt es keine Fische mehr.
+gf.noCredit,Nicht genug Credits (ein Wurf kostet {0} Credits)
+gf.credit,Credits: {0}
+gf.tools,Rute Lv.{0} (Großfisch +{1}%)    Behälter Lv.{2} (Selten/Anomalie +{3}%)
+# ---- tools / fish buyer ----,
+tool.name.dredge_rod,Angelrute
+tool.name.dredge_basket,Tech-Fischbehälter
+tool.maxLevel,{0} ist bereits auf der Höchststufe
+tool.upgraded,{0} auf Lv.{1} aufgerüstet ({2})
+tool.effect.big,Großfisch-Chance +{0}%
+tool.effect.rare,Selten/Anomalie-Chance +{0}%
+tool.effect.capacity,Beckenraum {0}×{0}
+tool.global,Wirkt global – muss nicht aus dem Laden mitgenommen werden.
+tool.upgradeHint,Ziehe <color=#FFD27A>{0}</color> auf das Werkzeug, um es aufzurüsten (1 pro Stufe).
+tool.tankPanel,Behälter
+tool.tank.nestable,Kann aus dem Set entnommen und in anderen Rucksäcken oder Lagerkisten verstaut werden.
+tool.name.dredge_angler_kit,Angler-Set
+kit.desc,Ein alter Rucksack, den der pensionierte Fischzüchter einst selbst trug: ein verblasster Leinwandrucksack, eine vor Alter glattpolierte Holzrute und ein schwach blau leuchtender Tech-Fischbehälter in der Seitentasche. Er hat Fänge, Proviant und so manche lange Nacht im Seewind geschluckt. Umgehängt kannst du auch nach Einbruch der Dunkelheit losziehen und sammeln, was dir unterwegs in die Hände fällt.
+kit.slotPanel,Feste Plätze
+kit.slotRod,Rutenplatz
+kit.slotBasket,Fischbehälterplatz
+kit.storage,Lagerplatz
+mat.scrap_metal,Altmetall
+mat.metal_ingot,Metallbarren
+mat.cotton,Reißfester Baumwollstoff
+npc.buyer,Fisch- und Materialaufkäufer
+npc.farmerOffer,Der Pensionierte Fischzüchter hat Ware gebracht: {0}
+npc.buyerArrived,"Der Fisch- und Materialaufkäufer ist da: Er kauft Fisch, Materialien und leere Meeres-Truhen. Legen Sie die Ware, die Sie verkaufen möchten, auf das Regal hinter der Theke."
+npc.buyerLine1,"Ich bin der Fisch- und Materialaufkäufer, jeden Dienstag hier. Fisch, Garnelen, Krabben, Muscheln und allerlei Materialien – ich nehme alles. Aber ich kaufe nur, ich verkaufe nichts."
+npc.buyerLine2,"Was Sie hergeben, entscheiden Sie: Stellen Sie Fisch oder Materialien einfach auf das Regal hinter der Theke. Eins vorweg – ich habe nicht viel Geld dabei, zu teure Ware kann ich nicht auf einmal nehmen."
+npc.buyerLine3,"Übrigens mag ich Meeres-Truhen besonders gern – sobald Sie eine geöffnet und geleert haben, kaufe ich die leere Truhe selbst und zahle je nach Qualität."
+npc.typeFish,Fischwaren
+npc.typeChest,Meeres-Truhen
+# ---- specialty meats ----,
+meat.compose,{0} {1}
+meat.size.small,Kleines
+meat.size.tiny,Winziges
+meat.crab.name,Krabbenfleisch
+meat.crab.desc,Frisches Krabbenfleisch von einer Seekrabbe; fest und mager.
+meat.urchin.name,Seeigelfleisch
+meat.urchin.desc,Der essbare Teil von Seesternen und Seeigeln; süß und gehaltvoll.
+meat.squid.name,Tintenfischfleisch
+meat.squid.desc,Tintenfischfleisch, zart und bissfest.
+meat.shrimp.name,Garnelenfleisch
+meat.shrimp.desc,Geschälte frische Garnelen.
+meat.snail.name,Wellhornfleisch
+meat.snail.desc,Das essbare Fleisch von Wellhornschnecken und Schnecken, mit salzigem Meeresgeschmack.
+meat.fillet.large,Großes Fischfilet
+meat.fillet.normal,Fischfilet
+meat.fillet.small,Kleines Fischfilet
+meat.fillet.tiny,Winziges Fischfilet
+meat.fillet.eel,Aalfilet
+meat.fillet.eelSmall,Kleines Aalfilet
+meat.scrap,Fischreste
+meat.fish,Fischfleisch
+# ---- catch showcase ----,
+showcase.badge.new,NEU
+showcase.badge.found,GEFUNDEN
+showcase.price,Preis
+showcase.chance,Chance
+showcase.confirm,Bestätigen
+# ---- Dredge Codex ----,
+codex.name,Tiefen-Kodex
+codex.desc,Der Fisch-Kodex des Galaxie-Fischgrunds: Erfasst gefangene Fische, Anomalien und Rekordlängen. Klicken zum Lesen.
+codex.catches,Gefangen
+codex.value,Basiswert
+codex.credits,Credits
+codex.record,Rekordlänge
+codex.noRecord,Noch kein Rekord
+codex.aberrationLabel,ANOMALIEN
+codex.noAberration,— Keine Anomalien —
+codex.active.day,Tagaktiv
+codex.active.night,Nachtaktiv
+codex.active.both,Tag- & nachtaktiv
+# ---- tech fish tank UI ----,
+# ---- seabed chests ----,
+chest.wood.name,Hölzerne Meerestruhe
+chest.wood.desc,Eine alte, vom Meerwasser ausgebleichte Holztruhe; der Messingverschluss hält noch. Benötigt einen Goldenen Tiefenschlüssel.
+chest.wood.flavor,Von irgendeinem Wrack verloren – in den Fugen steckt noch Sand.
+chest.stone.name,Steinerne Meerestruhe
+chest.stone.desc,Aus einem einzigen Riffblock gehauen und von Algen überwuchert. Benötigt einen Goldenen Tiefenschlüssel.
+chest.stone.flavor,Sie schlummert tief in den dunklen Riffen, seit niemand sich erinnert.
+chest.silver.name,Silberne Meerestruhe
+chest.silver.desc,Eine schwere Truhe aus Silberstahl mit kalt wie Mondlicht glänzenden Nieten und Schloss. Benötigt einen Goldenen Tiefenschlüssel.
+chest.silver.flavor,Ein Silberschrank aus dem Frachtraum eines Wracks – Rost und Seepocken zeichnen seine Geschichte.
+chest.gold.name,Vergoldete Meerestruhe
+chest.gold.desc,Eine prunkvolle vergoldete Truhe, die noch am Meeresgrund schimmert. Benötigt einen Goldenen Tiefenschlüssel.
+chest.gold.flavor,Alte Tiefsee-Adlige sollen ihre kostbarsten Schätze hier eingeschlossen haben.
+chest.key.name,Goldener Tiefenschlüssel
+chest.key.desc,Ein schwerer goldener Schlüssel mit geschnitzten Wellen. Öffnet jede Meerestruhe.
+chest.key.flavor,An den Zähnen hängt noch etwas Meersalz.
+# ---- chest opening show ----,
+chest.reveal.opening,WIRD GEÖFFNET
+chest.reveal.item,{0} / {1}
+chest.reveal.next,WEITER
+chest.reveal.finish,ZUR BEUTE
+chest.reveal.showall,ALLE ZEIGEN
+chest.reveal.summary,TRUHE GEÖFFNET
+chest.reveal.total,GESAMTWERT
+chest.reveal.credits,Credits
+chest.reveal.done,BESTÄTIGEN
+chest.reveal.got,ERHALTEN
+chest.reveal.watermark,SCHATZ DER TIEFE
+# ---- special treasures (v3.6) ----,
+treasure.bonus,Im Schaufenster: Attraktivität deines Ladens +{0}
+treasure.pearl.name,Abgrundperle
+treasure.pearl.desc,Im festen Platz im Tiden-Sammlungssaal aufstellen, um zu aktivieren: Chance auf große Fische +4%. Kann auch verkauft oder in der Vitrine für mehr Ladenattraktivität ausgestellt werden.
+treasure.pearl.flavor,In die Innenseite der Perle ist eine winzige Nummer geritzt: ZHS-0714. Die Tiefseebargungsabteilung von ZhongHua Schiffsbau nutzte die Perlen als Ballast und kippte ganze Kisten in den Spalt vor der Station. Man sagt, das Wasser dort sei in jener Nacht grundlos warm geworden.
+treasure.shell.name,Meerjungfrauschale
+treasure.shell.desc,Im festen Platz im Tiden-Sammlungssaal aufstellen, um zu aktivieren: Gesamte Ladenattraktivität +10%. Kann auch verkauft oder in der Vitrine für mehr Ladenattraktivität ausgestellt werden.
+treasure.shell.flavor,Man sagt, wer ihr Perlmutt zu Pulver mahlt, verleiht Phanta einen Glanz, der nie ganz verblasst. Damen aus den Oberdecks tun dies heimlich – und in der von Ignition Lab veröffentlichten Rezeptur kam diese Zutat nie vor.
+treasure.compass.name,Wrackkompass
+treasure.compass.desc,Im festen Platz im Tiden-Sammlungssaal aufstellen, um zu aktivieren: Truhen-/Schlüsseldrop +20%; 3 % Chance, dass ein Truhengegenstand aus der Wertstufe 250+ stammt. Kann auch verkauft oder in der Vitrine für mehr Ladenattraktivität ausgestellt werden.
+treasure.compass.flavor,Auf der Bergungsliste der Republikanischen Flottenrequirierung (RFR) steht in Zeile sieben: „Ein Kompass. Die Nadel zeigt nicht nach Norden. Nähere dich nicht dem, worauf die Nadel zeigt.“ Von den dreizehn Einträgen ist er der einzige, der noch verschollen ist.
+treasure.bell.name,Geisterglocke
+treasure.bell.desc,Im festen Platz im Tiden-Sammlungssaal aufstellen, um zu aktivieren: Der erste Wurf pro Tag ist kostenlos und bringt nie Müll. Kann auch verkauft oder in der Vitrine für mehr Ladenattraktivität ausgestellt werden.
+treasure.bell.flavor,Das Transportschiff wurde aus dem Register getilgt, doch seine Glocke blieb zurück. Bergungsleute sagen: Häng sie über die Reling, und um Punkt drei Uhr morgens läutet sie von selbst – einmal. Nicht mehr, nicht weniger.
+treasure.lantern.name,Phantomlaterne
+treasure.lantern.desc,Im festen Platz im Tiden-Sammlungssaal aufstellen, um zu aktivieren: Neu gefangene Fische haben 12% Chance auf +1 Qualitätsstufe. Kann auch verkauft oder in der Vitrine für mehr Ladenattraktivität ausgestellt werden.
+treasure.lantern.flavor,Die Nachttransporteure des Markts beförderten Geisterwasser bei dieser Laterne. Später wurde das gesamte Transportschiff aus dem Register gestrichen; offiziell hat es nie existiert. Nur die Laterne brennt noch.
+treasure.pipe.name,Pfeife des Leuchtturmwächters
+treasure.pipe.desc,Im festen Platz im Tiden-Sammlungssaal aufstellen, um zu aktivieren: Großfisch- und Seltenheitsprüfung je +3 Prozentpunkte. Kann auch verkauft oder in der Vitrine für mehr Ladenattraktivität ausgestellt werden.
+treasure.pipe.flavor,Die Pfeife des letzten Wächters des alten Leuchtturms. In den Pfeifenkopf graviert: „Für den, der die nächste Wache hält.“ Der Leuchtturm erlosch vor siebzehn Jahren – doch in der Pfeife liegt noch eine halbe Ladung ungerauchten Tabaks.
+treasure.helmet.name,Tiefsee-Taucherhelm
+treasure.helmet.desc,Im festen Platz im Tiden-Sammlungssaal aufstellen, um zu aktivieren: Wurfkosten -2 Credits. Kann auch verkauft oder in der Vitrine für mehr Ladenattraktivität ausgestellt werden.
+treasure.helmet.flavor,Taucherhelm Nr. 13 der Tiefsee-Bergungsabteilung von ZhongHua Schiffsbau. In das Futter ist mit einem Tauchmesser gekratzt: „Steig nicht weiter hinab.“ Der Name von Taucher Nr. 13 wurde mit einem Schweißbrenner ausgebrannt.
+treasure.conch.name,Sirenenmuschel
+treasure.conch.desc,Im festen Platz im Tiden-Sammlungssaal aufstellen, um zu aktivieren: Mutationschance bei Eiern +2 Prozentpunkte; Mutationsfische +5% Verkaufswert. Kann auch verkauft oder in der Vitrine für mehr Ladenattraktivität ausgestellt werden.
+treasure.conch.flavor,ZhongHua Schiffsbau kopierte ihre Kammer im Maßstab 1:1 als Sonargehäuse. Drei Monate später kehrten alle Patrouillenboote der Sentinel-Klasse in die Werft zurück. Die Besatzungen sagten, im Sonar singe jemand. In den offiziellen Akten heißt es: erster Fall des Sentinel-Kollaps-Syndroms.
+treasure.emblem.name,Wild’s-Rides-Emblem
+treasure.emblem.desc,Im festen Platz im Tiden-Sammlungssaal aufstellen, um zu aktivieren: Neu gefangene Fische +5% Verkaufswert. Kann auch verkauft oder in der Vitrine für mehr Ladenattraktivität ausgestellt werden.
+treasure.emblem.flavor,Verdromtes Emblem eines frühen Wild’s-Rides-Schwebers, auf der Rückseite die Fahrgestellnummer WR-0017. Auf der Beweismittelliste des Unglücks der Tiefenflut vor siebzehn Jahren war der Wagen als „nie das Werk verlassen“ vermerkt. Jetzt steht er gegenüber deinem Laden – und hat sich seit drei Tagen nicht bewegt.
+treasure.cylinders.name,Doppelflasche
+treasure.cylinders.desc,Im festen Platz im Tiden-Sammlungssaal aufstellen, um zu aktivieren: 20% Chance auf kostenlosen Wurf. Kann auch verkauft oder in der Vitrine für mehr Ladenattraktivität ausgestellt werden.
+treasure.cylinders.flavor,Doppelflasche der Tiefsee-Bergungsabteilung von ZhongHua Schiffsbau. Auf der linken Flasche steht „13“, die rechte trägt gar keine Nummer. Ein Manometer zeigt längst null, das andere ist noch immer voll – und niemand wagt es, das Ventil zu öffnen.
+treasure.crown.name,Krone des Abgrunds
+treasure.crown.desc,Im festen Platz im Tiden-Sammlungssaal aufstellen, um zu aktivieren: Neu gefangene Fische mindestens Qualität „Fein“. Kann auch verkauft oder in der Vitrine für mehr Ladenattraktivität ausgestellt werden.
+treasure.crown.flavor,Vor siebzehn Jahren stand sie als Beweisstück Nr. 0 auf der Liste des Berichts über das Unglück der Tiefenflut. Nachdem der Bericht umgeschrieben worden war, verschwand sie. Jetzt steht sie in deinem Schaufenster – und der schwarze Schweber auf der anderen Straßenseite hat sich seit drei Tagen nicht bewegt.
+treasure.recorder.name,Blackbox der Tiefenflut
+treasure.recorder.desc,Im festen Platz im Tiden-Sammlungssaal aufstellen, um zu aktivieren: 50% Chance, gefangenen Müll in einen normalen Fisch umzuwandeln. Kann auch verkauft oder in der Vitrine für mehr Ladenattraktivität ausgestellt werden.
+treasure.recorder.flavor,Ein Flugschreiber, geborgen von der Unglücksstelle der Tiefenflut. Die siebzehn Sekunden Aufnahme enthalten nur Meeresrauschen – bis ganz zum Schluss jemand leise die Phanta-Werbemelodie summt. Ignition Lab besteht darauf, dass dieses Modell nie in jenem Schiff verbaut war.
+treasure.cross.name,Kreuz der versunkenen Kapelle
+treasure.cross.desc,Im festen Platz im Tiden-Sammlungssaal aufstellen, um zu aktivieren: Truhen geben +1 Gegenstand extra und enthalten immer mindestens einen „Fein“-Gegenstand (Wert ≥60). Kann auch verkauft oder in der Vitrine für mehr Ladenattraktivität ausgestellt werden.
+treasure.cross.flavor,Von der alten Hafenkapelle, die beim Landgewinnen vom Meer verschluckt wurde, blieb nur dieses korallenbewachsene Kreuz. Die Plakette auf der Rückseite liest sich „Gestiftet von Wild’s Rides“ – doch in jenem Jahr baute Wild’s noch Kutschen.
+# ---- 潮汐收藏室 (Tidal Collection Room) ----,
+room.title,Tiden-Sammlungssaal
+room.back,Zurück zum Laden
+room.status,Relikte {0}/13 · Aquarium {1}/{2}
+room.entryTitle,Tiden-Sammlungssaal
+room.entryHint,Klicken zum Betreten · Halten zum Ziehen
+room.entryTipTitle,Eingang zum Tiden-Sammlungssaal
+room.entryTip,Der Thunfisch an der Wand ist der Eingang: klicken zum Betreten; halten und ziehen zum Verschieben (auch Rechtsklick-Ziehen)
+room.tankName,Zentrales Aquarium
+room.tankHint,{0}/{1} Fische · Klicken zum Verwalten
+room.tankTitle,Zentrales Aquarium · {0}/{1}
+room.tabAdd,Fisch hinzufügen ({0})
+room.tabTank,Im Aquarium ({0}/{1})
+room.noBagFish,Keine lebenden Fische im Inventar
+room.noTankFish,Das Aquarium ist leer
+room.btnAdd,Hinzufügen
+room.btnTake,Entnehmen
+room.prevPage,Zurück
+room.nextPage,Weiter
+room.page,Seite {0} / {1}
+room.placeHint,Klicken zum Aufstellen im Sammlungssaal
+room.retrieveHint,Klicken zum Zurückholen ins Inventar
+room.valueShort,Wert {0}
+room.toast.placed,Aufgestellt: {0} ({1})
+room.toast.retrieved,Zurückgeholt: {0}
+room.toast.bagFull,Inventar ist voll — Zurückholen nicht möglich
+room.toast.fishAdded,Ins Aquarium gesetzt: {0}
+room.toast.fishTaken,Entnommen: {0}
+room.toast.tankFull,Aquarium ist voll (max. {0})
+room.bellFree,Die Geisterglocke läutet leise: Der erste Wurf heute ist kostenlos
+room.effect.pearl,Chance auf große Fische +4%
+room.effect.shell,Gesamte Ladenattraktivität +10%
+room.effect.compass,Truhen-/Schlüsseldrop +20%; 3 % Chance, dass ein Truhengegenstand aus der Wertstufe 250+ stammt
+room.effect.bell,Der erste Wurf pro Tag ist kostenlos und bringt nie Müll
+room.effect.lantern,Neu gefangene Fische haben 12% Chance auf +1 Qualitätsstufe
+room.effect.pipe,Großfisch- und Seltenheitsprüfung je +3 Prozentpunkte
+room.effect.helmet,Wurfkosten -2 Credits
+room.effect.conch,Mutationschance bei Eiern +2 Prozentpunkte; Mutationsfische +5% Verkaufswert
+room.effect.emblem,Neu gefangene Fische +5% Verkaufswert
+room.effect.cylinders,20% Chance auf kostenlosen Wurf
+room.effect.crown,Neu gefangene Fische mindestens Qualität „Fein“
+room.effect.recorder,50% Chance, gefangenen Müll in einen normalen Fisch umzuwandeln
+room.effect.cross,Truhen geben +1 Gegenstand extra und enthalten immer mindestens einen „Fein“-Gegenstand (Wert ≥60)
+altar.name,Stone Altar
+altar.desc,A Cthulhu-style stone altar that can only be hooked while fishing at a very low chance. Place fish and sacrifice them to build up offering points for deep-sea blessings; sacrificed fish turn into fish bones.
+altar.acc,Offering points: {0}/{1}
+altar.chance,Extremely rare fishing catch
+altar.title,Stone Altar · Deep Offering
+altar.gridHint,Click an empty slot to add a fish · Click a placed fish to take it back
+altar.barLabel,Offering
+altar.points,Offering points {0}/{1}
+altar.total,Lifetime offerings {0}
+altar.blessTitle,Current Blessing
+altar.blessingNone,No blessing yet
+altar.blessingReady,The bar is full - click Seek Blessing for a random blessing
+altar.blessingNeed,{0} more points until the next random blessing
+altar.blessingLeft,Uses left: {0}
+altar.blessMore,{0} more blessings active
+altar.addFish,Add Fish
+altar.sacrifice,Sacrifice
+altar.claim,Seek Blessing
+altar.close,Back
+altar.pickTitle,Choose fish to sacrifice
+altar.pickHint,Wähle mehrere Fische auf einmal – sie werden erst nach „Bestätigen“ auf den Altar gelegt
+altar.pickEmpty,No fish available to sacrifice
+altar.pickMeta,{0} · Value {1} · Offering +{2}
+altar.tipValue,Opferwert +{0}
+altar.btnAdd,Add
+altar.page,Page {0} / {1}
+altar.prev,Prev
+altar.next,Next
+altar.toast.added,Added: {0}
+altar.toast.sacrificed,Sacrificed {0} fish for {1} offering points
+altar.toast.note,and found {0} torn page(s) in the ashes
+altar.toast.claimed,Blessing received: {0}
+altar.toast.notEnough,Not enough offering points yet
+altar.toast.noStaged,Place some fish on the altar first
+altar.toast.full,The altar grid is full
+altar.freeCast,Altar blessing: this cast is free
+altar.bless.1.name,Tide Boon · Fine
+altar.bless.1.desc,The first fish caught during the next fish tide is at least Fine grade.
+altar.bless.2.name,Tide Boon · Rare
+altar.bless.2.desc,The first fish caught during the next fish tide is at least Rare grade.
+altar.bless.3.name,Deep Exemption
+altar.bless.3.desc,Your next 3 casts are free.
+altar.bless.4.name,Pact of the Giant
+altar.bless.4.desc,Your next catch is guaranteed to be a large fish.
+altar.bless.5.name,Abyssal Restlessness
+altar.bless.5.desc,Rare and aberration chances are increased for your next 3 catches.
+altar.bless.6.name,Calm Tide Prayer
+altar.bless.6.desc,Rare and aberration chances are reduced for your next 3 catches.
+altar.bless.7.name,Touch of Ascension
+altar.bless.7.desc,Your next catch gains +1 grade.
+fishbones.name,Fish Bones
+fishbones.desc,"Ein nach der Opferung übrig gebliebenes Fischskelett. Ziehe es auf ein anderes Skelett, um einen kleinen Haufen zu bilden, und füge weitere hinzu, um einen mittleren und einen großen Haufen zu erhalten."
+note.name,Torn Page #{0}
+note.desc,A soaked torn note whose writing seems to fit the last page of the Dredge Codex. Try dragging it onto the codex.
+note.drop,A torn page fell out of the fish!
+note.absorbed,Torn page pieced into the codex ({0}/{1})
+note.0.text,"Siebzehnte Nachtschicht. Diese Flut fehlt im Kalender, doch die See steht an meinem Fenster im vierten Stock. Unten kein Wasser, nur Schatten, die heraufsteigen."
+note.1.text,"Die Uhr des Observatoriums ging elf Minuten nach. Kaum hatte ich sie gestellt, zog jedes Rohr im Haus leise die Luft ein."
+note.2.text,Der Direktor nannte es 'Seenebel-Stress' und zog tags darauf ins Dachgeschoss. Die Umzugsleute trugen seinen Stuhl hinaus. Ihn nicht.
+note.3.text,Im Lüftungsschacht: halber Nachtdienstplan. 'Nach der siebten Flut nie auf Klopfen antworten — erst recht nicht aus einem Schrank.'
+note.4.text,2:40 Uhr. Das Becken im Wachraum leuchtete auf. Der Fisch drehte sich um und wies mit dem Schwanz zum Fenster — im Erdgeschoss.
+note.5.text,"Ich reichte meinen Bericht ein. Drei Stunden später kam er zurück, mit einem Vermerk: 'Ein Nachtdienst existierte hier nie.'"
+note.6.text,Also riss ich dieses Wachbuch in sieben Stücke und versteckte sie in fremden Regalen. Wenn du es zusammengesetzt hast — mach heute Nacht kein Licht. Sieh dir den Fisch an deiner Pfandhauswand an. Zeigt sein Schwanz zum Meer?
+codex.trail.page,Torn Pages
+codex.trail.title,The Torn Pages of the Dredge
+codex.trail.hint,Torn pages {0}/{1} · Drag paper notes onto the Dredge Codex to piece them together
+tide.kind.0,Niedrige Flut
+tide.kind.1,Springflut
+tide.kind.2,Abgrundflut
+tide.news.title,Galaktische Fischgründe · Gezeitenprognose
+tide.news.now,"Fischflut heute Nacht: {0} und {1} erscheinen in Schwärmen ({2}). Ihre Erscheinungsrate, Qualität und Chance auf seltene oder veränderte Exemplare sind heute Nacht erhöht."
+tide.news.second,Die Fischflut hält heute Nacht an: {0} und {1} schwärmen noch ({2}). Heute Nacht ist die letzte Gelegenheit.
+tide.news.lull,Heute ist das Meer ruhig.
+spirit.appear,After the shutter falls， a faint spirit glow seems to stir in the collection room's tank...
+spirit.clickHint,Spirit Fish · Click to collect
+spirit.collected,The spirit fish melts into the tank. In 2 days it will bless one fish
+spirit.status,Spirit glow: {0} day(s) left
+spirit.enchantDone,The glow fades: {0} is enchanted with {1}!
+spirit.boost.1,Grade Up
+spirit.boost.2,Weight Up
+spirit.boost.3,Length Up
+spirit.boost.4,Value Up
+spirit.enchantTag,Spirit Enchant
+codex.spirit.title,Geisterfisch
+codex.spirit.tag,NACHTAKTIV · BESUCH AUS DER TIEFE
+codex.spirit.desc,In Nächten mit heruntergelassenem Rolltor regt sich im Aquarium des Gezeitenraums bisweilen ein blasses blaues Licht. Mit einer kleinen Laterne gleitet er aus dem Riss heran, nur um den vom Meer genommenen Schimmer zurückzubringen.
+codex.spirit.condLabel,ERSCHEINT WENN
+codex.spirit.cond,Rolltor unten + Geisterlaterne platziert
+codex.spirit.durLabel,LEUCHTEN DAUERT
+codex.spirit.dur,2 Tage
+codex.spirit.effect,Beim Einsammeln leuchtet das Aquarium 2 Tage: Danach wird ein Fisch mit höchstens seltener Qualität im Becken verzaubert – Qualität, Gewicht, Länge oder Wert.
+codex.spirit.caught,GEFANGEN: {0}
+room.info.size,Länge: {0} cm (Kodex {1}–{2} cm)
+room.info.weight,Gewicht: {0} g
+room.info.value,Wert: {0}
+room.info.enchant,Geisterzauber: {0}
+# ---- v3.11.40 鱼缸喂食生态 ----,
+room.feed.btn,Füttern
+room.feed.done,Eine Handvoll Fischfutter fällt ins Becken~
+room.feed.empty,Noch keine Fische im Becken
+room.feed.full,Alle Fische sind für heute satt (jeder Fisch frisst höchstens 2-mal am Tag)
+room.info.feed,Heute gefüttert: {0}/{1}
+# ---- v3.11.41 鱼骨头堆合成 ----,
+fishbones.small.name,Kleiner Knochenhaufen
+fishbones.small.desc,"Zwei Fischskelette als Anfang, aufeinandergeschichtet, und schon steht ein kleiner Knochenhügel ({0}/5 Knochen). Mit 3 weiteren wird daraus ein mittlerer Haufen. Alte Angler sagen: Je höher der Haufen, desto größer war der Fisch — frag lieber nicht, wo das Fleisch geblieben ist."
+fishbones.medium.name,Mittlerer Knochenhaufen
+fishbones.medium.desc,"Sobald fünf Fischskelette beisammen sind, türmen sie sich zu einem ordentlichen Hügel ({0}/9 Knochen). Drück 4 weitere oben drauf, um einen großen Haufen zu bekommen. Der Nachbar sagt: Knochen stapelt man frisch, Rechnungen macht man früh — der Fisch kommt sowieso nicht zurück."
+fishbones.big.name,Großer Knochenhaufen
+fishbones.big.desc,"Ein Berg aus neun Fischskeletten, so ordentlich, dass selbst der Altar anerkennend nickt, und das Teil sieht gepflegter aus als so manche Zimmerpflanze im Laden. Der oberste Knochen liegt am ruhigsten — er hat sich mit seinem Schicksal abgefunden."
+room.info.grow,Wachstum: +{0} %
+# ---- v3.11.44 受精鱼卵 / 未受精鱼卵 ----,
+roe.name.fert,{0}-Rogen (befruchtet)
+roe.name.unfert,{0}-Rogen (unbefruchtet)
+roe.fert.desc,Befruchtetes Ei. Nicht direkt verwendbar – bewahre es in einem Aquakultur-Tank oder der Tech-Fischbox auf: nach etwa 2 Nächten schlüpft die Brut, nach etwa 2 weiteren Nächten entsteht ein adulter Fisch. Die Wahrscheinlichkeit für eine Aberration ist 1,5× höher.
+roe.unfert.desc,Unbefruchtetes Ei. Nicht direkt verwendbar – bewahre es in einem Aquakultur-Tank oder der Tech-Fischbox auf: nach etwa 2 Nächten schlüpft die Brut, nach etwa 2 weiteren Nächten entsteht ein adulter Fisch. Über Nacht mit einem gefütterten Männchen derselben Art wird es befruchtet.
+roe.name.fryling,{0}-Brut
+roe.fry.desc,Junge Brut. Nicht direkt verwendbar – setze sie in einen Aquakultur-Tank oder die Tech-Fischbox und füttere sie; nach etwa 2 Nächten wächst sie zu einem adulten Fisch heran.
+# ---- v3.11.49 科技鱼箱养殖玩法 / 领地鱼群 ----,
+info.tankFeed,Beckenfütterung:
+info.tankFeed.value,Heute {0}/{1} · Gesamt {2}
+info.tankGrade,Stufenfortschritt:
+info.tankGrade.value,{0}/{1} (Aufstieg zu {2} möglich)
+# ---- v3.11.51 钓鱼草料海草 / 科技鱼箱提示更新 ----,
+seaweed.name,Seegras
+seaweed.name.small,Kleines Seegras
+seaweed.desc,Ein Bündel breitblättriges Seegras, das eine Unterwasserströmung losgerissen hat – mit Salzflocken an den Blatträndern und feinem Sand zwischen den Wurzeln. Es trägt noch den frischen, salzigen Geruch der Flut; pflanzenfressende Fische halten es für eine willkommene grüne Mahlzeit.
+seaweed.desc.small,Ein biegsamer Streifen schmalen Seegrases, der sich beim Auswerfen gern am Haken verfängt. Aus der Nähe riecht er nach feuchtem Tang, und pflanzenfressende Fische knabbern ihn genüsslich ab.
+room.toast.saved,Automatisch gespeichert
+# ---- fish names & descriptions (v3.11.57: fish.<Id>.name / fish.<Id>.desc, exposed for Localization/*.csv + ModHelper.GetLocalized) ----
+fish.dredge_sea_scorpion.name,Seeskorpion
+fish.dredge_sea_scorpion.desc,"Da diese Riesenskorpione in der Lage sind, ihrer Beute Gift zu injizieren, sind sie gefährliche Raubtiere des Meeresbodens."
+fish.dredge_coral_grouper.name,Juwelen-Zackenbarsch
+fish.dredge_coral_grouper.desc,"Diesen großen Fisch findet man häufig an der Küste vorgelagerten Korallenriffen. Er macht Jagd auf kleinere Fische, die es wagen, die Deckung der Korallen zu verlassen."
+fish.dredge_anchovy_ab_1.name,Anchovis-König
+fish.dredge_anchovy_ab_1.desc,... und ihre Zahl soll stetig wachsen.
+fish.dredge_searobin_ab_1.name,Verknöcherte Seegrundel
+fish.dredge_searobin_ab_1.desc,Klickernde Mandibeln dienen diesem Bewohner der Tiefe als Mundwerkzeug. Sein kleiner Körper ist von dicken Knochen umhüllt.
+fish.dredge_colossal_squid.name,Koloss-Kalmar
+fish.dredge_colossal_squid.desc,"Dieser gewaltige Krake kämpft mit Tentakeln, die mit Haken versehen sind, gegen andere Riesen der Tiefsee."
+fish.dredge_black_grouper.name,Schwarzer Zackenbarsch
+fish.dredge_black_grouper.desc,"Ein Fisch von gedrungener Gestalt, die Haut schwarz gesprenkelt. Eine perfekte Tarnung in den dunklen Gewässern der Nacht."
+fish.dredge_colossal_squid_ab_1.name,Fahler Greifer
+fish.dredge_colossal_squid_ab_1.desc,"Eisige Hände greifen nach oben und überziehen alles, was sie berühren, mit einem harschen Raureif."
+fish.dredge_firefly_squid.name,Leuchtkalmar
+fish.dredge_firefly_squid.desc,"Dieser winzige, glitzernde Kalmar verbringt die meiste Zeit in der Tiefsee und kommt erst an die Oberfläche, wenn sein Leben sich dem Ende zuneigt."
+fish.dredge_xiphactinus.name,Xiphactinus
+fish.dredge_xiphactinus.desc,"Dieses prähistorische Raubtier ähnelt einem gigantischen Tarpun mit Reißzähnen und ist dafür bekannt, Beute so groß wie ein Mensch in Gänze zu fressen."
+fish.dredge_goliath_tigerfish_ab_1.name,Des Rohlings Kern
+fish.dredge_goliath_tigerfish_ab_1.desc,"Dämonischer Geist des Sumpfes. Erwachsene Hörner, verdreht, versteift. Ein Schädel, der jede Barriere durchbricht."
+fish.dredge_tarpon_ab_1.name,Blasen-Tarpun
+fish.dredge_tarpon_ab_1.desc,"Schuppen, die waberndem Fleisch gewichen sind. Von der Oberfläche magisch angezogen, geläutert von der Sonne."
+fish.dredge_kerygmachela.name,Kerygmachela
+fish.dredge_kerygmachela.desc,An der Basis der ausgeprägten Krallen liegen zusammengekniffene Augen. Mit dem winzigen Mund kann es nur kleine Beutetiere fressen.
+fish.dredge_giant_amphipod.name,Riesen-Flohkrebs
+fish.dredge_giant_amphipod.desc,"Nachdem es sich auf dem Grund des Meeres viele Jahre lang von herabsinkenden Kadavern nährte, hat dieses Krustentier eine beachtliche Größe erreicht."
+fish.dredge_osteostracan_ab_1.name,Gepanzerter Osteostracan
+fish.dredge_osteostracan_ab_1.desc,"Eine knöcherne Schale, durchdrungen von Spornen einer noch stärkeren Substanz. Eine gehörnte Mitra, die leere Augenhöhlen abschirmt."
+fish.dredge_deep_form_ab_1.name,Tiefenform
+fish.dredge_deep_form_ab_1.desc,"Die Tiefe hat etwas zusammengesetzt, das niemals hätte existieren dürfen. Seine Schuppen gleichen stummen Grabsteinen, und ein schwaches rotes Leuchten dringt zwischen den Membranen seiner Flossen hervor."
+fish.dredge_giant_mud_crab.name,Mangrovenkrabbe
+fish.dredge_giant_mud_crab.desc,Diese kannibalistischen Krabben verzehren ihre Artgenossen nach der Häutung.
+fish.dredge_spiny_lobster_ab_1.name,Grimmlanguste
+fish.dredge_spiny_lobster_ab_1.desc,Schillernde violette Fühler weichen vor trockener Luft zurück. Die im Panzer eingebettete Flüssigkeit beginnt zu entweichen.
+fish.dredge_eel_ab_1.name,Stachelaal
+fish.dredge_eel_ab_1.desc,"Ein gebrochenes Rückgrat, bizarr gewunden. Eine Reihe scharfer Zähne, die auf Rache aus sind."
+fish.dredge_arapaima_ab_1.name,Gebrochener Arapaima
+fish.dredge_arapaima_ab_1.desc,Aus der Haut gezogene Schuppen zu Leder geworden. Augen von den Qualen verkrampfter Muskeln verblichen. Knochen verrückt und verrückt gemacht.
+fish.dredge_sailfish_ab_1.name,Fahler Segelfisch
+fish.dredge_sailfish_ab_1.desc,"Eine kränkliche, fahle Färbung überzieht die Schuppen dieses normalerweise glatten und glänzenden Fisches. Trübe Augen verraten die Krankheit, die sich darunter ausbreitet."
+fish.dredge_giant_dragonfish_ab_1.name,Unantastbarer Lindwurmfisch
+fish.dredge_giant_dragonfish_ab_1.desc,Ein fadenscheiniger Kryptid in dunklen Tiefen. Er kriecht über Schlick und Meeresschnee und verschlingt Abfälle aus dem Himmel.
+fish.dredge_squid_ab_1.name,Brutkalmar
+fish.dredge_squid_ab_1.desc,"Tentakeln sprießen aus einem leuchtenden Kern, der in einem gallertartigen Sack ruht. Daneben liegen weitere schlafende Kerne."
+fish.dredge_mahi_mahi_ab_1.name,Fremdmakrele
+fish.dredge_mahi_mahi_ab_1.desc,Knöcherne Hörner schmiegen sich an grüngeäderte Kugeln. Verkümmerte Flossen und ein geschrumpfter Schwanz sind die einzigen Überbleibsel des Vorfahren.
+fish.dredge_king_crab.name,Königskrabbe
+fish.dredge_king_crab.desc,"Es wird vermutet, dass sie von Einsiedlerkrebsen abstammen. Ihre asymmetrischen Körper schrauben sich in verlassene Schalen."
+fish.dredge_sawfish.name,Sägefisch
+fish.dredge_sawfish.desc,Diese Haie nutzen ihre Sägen zum aufschlitzen ihrer Beute. Verlorene Zähne wachsen nie mehr nach.
+fish.dredge_anglerfish_ab_1.name,Berstender Anglerfisch
+fish.dredge_anglerfish_ab_1.desc,In der Tiefsee geht die Evolution ganz eigene Wege. Und in der Finsternis wird Brutalität zum letztgültigen Kriterium.
+fish.dredge_hammerhead_shark.name,Hammerhai
+fish.dredge_hammerhead_shark.desc,Ein große Hai-Art mit unverwechselbarer Silhouette. Diese Jäger haben unglaublich scharfe Augen.
+fish.dredge_mackerel_ab_1.name,Groteske Makrele
+fish.dredge_mackerel_ab_1.desc,Vergammelte Schuppen und hervorstehende Augen - was für ein Anblick.
+fish.dredge_flounder_ab_1.name,Zyklopenflunder
+fish.dredge_flounder_ab_1.desc,"Eine gallertartige Masse, die aus einer einzelnen Augenhöhle quillt. Was aussieht wie eine Pupille, ist in Wahrheit das Zentrum eines Eis."
+fish.dredge_sturgeon.name,Stör
+fish.dredge_sturgeon.desc,"Ein urzeitlich wirkender Fisch mit harten stachligen Schuppenplatten, die entlang des Rückens verlaufen."
+fish.dredge_fiddler_crab_ab_1.name,Tumorzwicker
+fish.dredge_fiddler_crab_ab_1.desc,Blaugrüne Geschwüre sondern eine schleimige Substanz ab. Die riesige Schere erzittert im Kampf um Selbstkontrolle.
+fish.dredge_stargazer_ab_1.name,Trichterseher
+fish.dredge_stargazer_ab_1.desc,Ein leuchtendes Auge dreht sich einer tiefen Höhle. Eine Antwort von oben.
+fish.dredge_cusk_eel_ab_1.name,Infernaal
+fish.dredge_cusk_eel_ab_1.desc,"Fett geworden dank der zahllosen Kadaver, die er in der Tiefe verzehrt hat. Der Vorbote perverser Barmherzigkeit für verlorene Seelen."
+fish.dredge_eagle_shark.name,Adlerhai
+fish.dredge_eagle_shark.desc,"Dieses uralte Relikt ähnelt heutigen Mantarochen und anderen Filtrierern und gleitet mit Flügeln, deren Spannweite der Körperlänge entspricht."
+fish.dredge_sunfish.name,Mondfisch
+fish.dredge_sunfish.desc,"Obwohl dieser Gigant als schwerster Knochenfisch der Welt gilt, hat er Angreifern nur wenig entgegenzusetzen."
+fish.dredge_sawfish_ab_1.name,Gepanzerter Stachelkiefer
+fish.dredge_sawfish_ab_1.desc,"Ein Jäger durch und durch, in perlmuttartiges Schillern gehüllt. Sobald die Widerhaken stecken bleiben, gibt es kein Zurück mehr."
+fish.dredge_moonfish.name,Gotteslachs
+fish.dredge_moonfish.desc,Ein schöne Art mit prächtig glitzerndem Schuppenkleid. Der einzige bekannte warmblütige Fisch.
+fish.dredge_king_crab_ab_1.name,Königskranz
+fish.dredge_king_crab_ab_1.desc,Eine schraubenzieherartige Krone aus Klauen. Ein Kreislauf der Erbfolge in der Tiefe.
+fish.dredge_snailfish.name,Scheibenbauch
+fish.dredge_snailfish.desc,"Dieser Fisch ist perfekt an den hohen Druck in großer Tiefe angepasst. Zerrt man ihn an die Oberfläche, implodiert er."
+fish.dredge_grey_mullet.name,Großkopfmeeräsche
+fish.dredge_grey_mullet.desc,"Ein unscheinbarer Fisch, den man in sandigen oder schlammigen Bereichen findet. Eine der wenigen Arten, die im Brackwasser überleben können."
+fish.dredge_trilobite_ab_1.name,Zysten-Trilobit
+fish.dredge_trilobite_ab_1.desc,"Eine uralte Infektion, die durch die Zeit getragen wurde. Nach ungeduldigem Schlaf erhebt sie sich aus den Felsen."
+fish.dredge_mahi_mahi.name,Goldmakrele
+fish.dredge_mahi_mahi.desc,"Dieser äußerst starke Raubfisch leuchtet beim Fang in einem goldenen Licht, das einige Stunden nach dem Tod jedoch zu einem stumpfen Grau verblasst."
+fish.dredge_viperfish_ab_2.name,Verfallener Viperfisch
+fish.dredge_viperfish_ab_2.desc,Eine Abkehr vom Licht? Oder die Rückkehr zur Lebensweise der Tiefe?
+fish.dredge_glowing_octopus_ab_1.name,Medusen-Oktopus
+fish.dredge_glowing_octopus_ab_1.desc,"Acht schnappende Mäuler kriechen übereinander, den Befehlen ihres schweigenden Meisters gehorchend."
+fish.dredge_lizardfish_ab_1.name,Wilder Eidechsenfisch
+fish.dredge_lizardfish_ab_1.desc,Ein zweibeiniger Körper mit primitiven Gliedmaßen bereitet sich auf den Aufstieg vor.
+fish.dredge_stonefish_ab_1.name,Wabbliger Steinfisch
+fish.dredge_stonefish_ab_1.desc,"Fleisch und Schuppen lösen sich von dieser Kreatur, die sich verzweifelt an ihre sterbliche Hülle klammert."
+fish.dredge_tripod_spiderfish_ab_1.name,Lauerfisch
+fish.dredge_tripod_spiderfish_ab_1.desc,"Ein einfaches Maul bedeckt das Ende eines zerknautschten, röhrenförmigen Körpers. Handähnliche Flossen sind angespannt und warten darauf zuzuschlagen."
+fish.dredge_opabinia_ab_1.name,Kriechende Larve
+fish.dredge_opabinia_ab_1.desc,Falten aus Fleisch ziehen sich in rhythmischen Wellen zusammen und wandern unablässig auf ihr Ziel zu.
+fish.dredge_red_snapper_ab_1.name,Blutschnapper
+fish.dredge_red_snapper_ab_1.desc,"Unter seinen Schuppen dringt fortwährend Blut hervor, das sich unter seinem Körper sammelt, egal, wo er sich aufhält."
+fish.dredge_black_grouper_ab_2.name,Elektrischer Zackenbarsch
+fish.dredge_black_grouper_ab_2.desc,"Eine mysteriöse grüne Energieschicht überzieht knisternd die Schuppen dieses Fischs. Er zappelt noch stundenlang weiter, nachdem man ihn aus dem Wasser geholt hat."
+fish.dredge_horseshoe_crab.name,Pfeilschwanzkrebs
+fish.dredge_horseshoe_crab.desc,"Sieht verrückt und widernatürlich aus, aber dieses Relikt der Vergangenheit verkauft sich hervorragend."
+fish.dredge_pale_skate_ab_1.name,Entstellter Rochen
+fish.dredge_pale_skate_ab_1.desc,Knochen treten an die Stelle von Knorpel und durchstoßen die weiche Haut. Eine entsetzliche neue Gestalt entsteht.
+fish.dredge_horseshoe_crab_ab_1.name,Totemkrabbe
+fish.dredge_horseshoe_crab_ab_1.desc,"Gelbe Lichtfetzen flackern in einer grausigen Hülle, einem schreienden Schädel mit knöchernem Schwanzfortsatz."
+fish.dredge_coelacanth.name,Quastenflosser
+fish.dredge_coelacanth.desc,"Ein uralter Riese, gezeichnet von der Last der Äonen. Die trägen Augen verdrehen sich und blicken dich traurig an."
+fish.dredge_coral_grouper_ab_1.name,Verzehrter Barsch
+fish.dredge_coral_grouper_ab_1.desc,Die einst schillernde Haut wirkt nun bleich und zerfressen. Froh über sein baldiges Ende leistet er kaum noch Widerstand.
+fish.dredge_blue_crab_ab_1.name,Knotenkrabbe
+fish.dredge_blue_crab_ab_1.desc,"Glitzernde violette Stränge sprießen aus hartem Fels, sich verknotend und wieder lösend, bis sie verwesen und Platz schaffen für neue Verwirrungen."
+fish.dredge_black_grouper_ab_1.name,Hauer-Zackenbarsch
+fish.dredge_black_grouper_ab_1.desc,Aus dem Maul dieses brutalen Jägers ragen wildschweinähnliche Hauer. Er ist fast blind und greift wahllos an.
+fish.dredge_bronze_whaler_ab_1.name,Bluthaut-Hai
+fish.dredge_bronze_whaler_ab_1.desc,Sehnen und Bänder überziehen die Flossen dieses blutigen Jägers. Die machtvollen Kiefer sind von offen liegenden Muskelsträngen umspannt.
+fish.dredge_sunfish_ab_2.name,Greller Mondfisch
+fish.dredge_sunfish_ab_2.desc,"Augenzungen, aus höhlenartigen Mäulern glotzend. Jede zeigt auf eigene Art tiefes Mitleid."
+fish.dredge_opabinia.name,Opabinia
+fish.dredge_opabinia.desc,Ein mit Krallen versehener Rüssel versorgt ein nach hinten gerichtetes Maul mit Nahrung. Lappenförmige Fortsätze entlang der Körpersegmente machen ein Fortbewegen im Wasser möglich.
+fish.dredge_nautilus_ab_1.name,Klammernder Nautilus
+fish.dredge_nautilus_ab_1.desc,"Die Hand eines vergessenen Seefahrers, der vor einem uralten Sturm Zuflucht gesucht hat. Heute kommt sie endlich an Land."
+fish.dredge_fangtooth.name,Fangzahnfisch
+fish.dredge_fangtooth.desc,Kleiner Fisch mit überproportional großen Zähnen. Diese schlanke Art liefert kaum Fleisch.
+fish.dredge_sea_stars.name,Seesterne
+fish.dredge_sea_stars.desc,Diese Sterne der Tiefe haben einen Augenfleck am Ende jedes Armes. Sie kriechen durch das schwache Licht und versammeln sich.
+fish.dredge_grey_mullet_ab_1.name,Flechten-Meeräsche
+fish.dredge_grey_mullet_ab_1.desc,"Aus den Kiemenplatten dieses kleinen Fisches sprießen zarte Tentakeln, die sich synchron bewegen und den Fisch so gegen seinen Willen vorantreiben."
+fish.dredge_tarpon.name,Tarpun
+fish.dredge_tarpon.desc,"Ein kräftiger Fisch, der heftige Schläge austeilen und bei Gefahr blitzschnell zwischen den Wurzeln der Mangroven verschwinden kann."
+fish.dredge_dunkleosteus_ab_1.name,Entschuppter Teufel
+fish.dredge_dunkleosteus_ab_1.desc,Der Aufstieg an die Spitze ist nicht umsonst und wird mit Haut und Schuppen bezahlt.
+fish.dredge_oceanic_perch.name,Pazifischer Rotbarsch
+fish.dredge_oceanic_perch.desc,Dieser leuchtend farbige kleine Fisch trägt scharfe Dornen an den Flossen.
+fish.dredge_blackfin_tuna_ab_1.name,Rasiermesserzahn-Thun
+fish.dredge_blackfin_tuna_ab_1.desc,"Halb Zähne, halb Muskeln ist der einzige Daseinszweck dieses Wesens die Jagd auf seine unglückseligen Beutetiere."
+fish.dredge_trilobite.name,Trilobit
+fish.dredge_trilobite.desc,Dieser dreilappige Gliederfüßer ist eines der erfolgreichsten aller frühen Tiere. Ihre Panzer hinterlassen oft makellose Fossilien.
+fish.dredge_eagle_shark_ab_1.name,Bluthai
+fish.dredge_eagle_shark_ab_1.desc,"Muskeln dehnen sich zu bandartigen Flügeln aus und schweben über den dunklen Herrschaftsbereich hinweg. Flüssigkeitssäcke wachsen, fallen dann ab und suchen einen neuen Wirt."
+fish.dredge_goblin_shark_ab_1.name,Schauerhai
+fish.dredge_goblin_shark_ab_1.desc,Schiefe Zähne brechen durch platzende Haut. Ein Maul ist nicht genug.
+fish.dredge_sea_cucumber.name,Seegurke
+fish.dredge_sea_cucumber.desc,Lediglich die ledrige Haut schützt ihren weichen Körper vor Fressfeinden. Innere Kalziumstrukturen sorgen für ein befriedigendes Knirschen.
+fish.dredge_coelacanth_ab_1.name,Des Gestalters Blütezeit
+fish.dredge_coelacanth_ab_1.desc,Das vorsintflutliche Ideal. Eine durch die Rüstung von Äonen verteidigte Form.
+fish.dredge_blue_crab.name,Blaukrabbe
+fish.dredge_blue_crab.desc,"Diese farbenfrohen Krabben besitzen zwei abgeflachte Beine, die wie Paddel funktionieren und sie zu hervorragenden Schwimmern machen."
+fish.dredge_longfin_eel.name,Langflossenaal
+fish.dredge_longfin_eel.desc,"Langer Aal mit zarten Finnen. Verbringt den Tag um die Wurzeln der Mangrovenbäume gewickelt, geht bei Nacht auf die Jagd."
+fish.dredge_swordfish_ab_1.name,Elfenbeinpfähler
+fish.dredge_swordfish_ab_1.desc,"Fetzen aus geflenstem Fleisch verlaufen um einen Dorn aus unmöglichem Metall. Unter vertäuten Sehnen trägt er einen Namen, an den sich niemand erinnert."
+fish.dredge_decorator_crab.name,Seespinne
+fish.dredge_decorator_crab.desc,Diese mit Geröllartigem bedeckte Kreatur ähnelt kaum noch einer Krabbe.
+fish.dredge_conger_eel_ab_1.name,Sprossenaal
+fish.dredge_conger_eel_ab_1.desc,Kristalline Wucherungen durchbrechen die Haut dieses Wesens. Seine scharfen Formen reiben sich klingend aneinander.
+fish.dredge_char.name,Saibling
+fish.dredge_char.desc,"Diese widerstandsfähigen Fische leben in tiefen Seen und kalten Meeren. Ihr Aussehen kann unterschiedlich sein, aber normalerweise haben sie einen leuchtend roten Körper."
+fish.dredge_blacktip_reef_shark_ab_1.name,Klaffrachen-Hai
+fish.dredge_blacktip_reef_shark_ab_1.desc,"Ein mächtiger Leib, geteilt von einem riesigen, grinsenden Maul. Die Zahnreihen erstrecken sich bis in die Tiefen seines Rachens."
+fish.dredge_barracuda.name,Barracuda
+fish.dredge_barracuda.desc,"Dieser furchterregende Fisch ist zu erstaunlichen Sprints in der Lage. Er tötet seine Beute, indem er sie mitten entzwei beißt."
+fish.dredge_tripod_spiderfish.name,Dreibeinfisch
+fish.dredge_tripod_spiderfish.desc,"Dieser Fisch wartet in der Dunkelheit, auf stelzenartigen Flossen ruhend. Er ist der Strömung zugewandt und kann seine Beute mit seinen kleineren Vorderflossen in sein offenes Maul leiten."
+fish.dredge_boreaspis_ab_1.name,Boreale Schale
+fish.dredge_boreaspis_ab_1.desc,"Ein eisiger Wind pfeift durch ein Knochengerippe, verdichtet zu einem geisterhaften Polarlicht."
+fish.dredge_sea_scorpion_ab_1.name,Ausbrechender Skorpion
+fish.dredge_sea_scorpion_ab_1.desc,"Seine Beine zittern, als würde er immer noch auf einem imaginären Meeresboden krabbeln. Die triefende Schwärze hat ihr Chitingefängnis überwunden."
+fish.dredge_ghost_shark_ab_1.name,Raptorenhai
+fish.dredge_ghost_shark_ab_1.desc,"Ein grinsendes, himmelwärts geöffnetes Maul. Flügelartige Flossen, bereit zum Abheben."
+fish.dredge_spiny_lobster.name,Stachellanguste
+fish.dredge_spiny_lobster.desc,"Wenn sie sich bedroht fühlen, reiben diese köstlichen Kreaturen ihre langen Antennenfühler am Körper und erzeugen so ein lautes Geräusch."
+fish.dredge_mackerel_ab_3.name,Vieläugige Makrele
+fish.dredge_mackerel_ab_3.desc,"Mit Augäpfeln gespickte Kiemenplatten. Überflüssig, aber dennoch manisch in Bewegung. Alle Augen starren durch dich hindurch."
+fish.dredge_paddlefish.name,Löffelstör
+fish.dredge_paddlefish.desc,"Diese großen, langsamen Fische kommen in trägen Flüssen und Küstengewässern vor. Ihre Anzahl sinkt rasant."
+fish.dredge_swordfish.name,Schwertfisch
+fish.dredge_swordfish.desc,"Diese starken und wendigen Fische besitzen ein spezielles Organ, das ihre Augen und ihr Gehirn wärmt und so ihre Beutefangfähigkeiten steigert."
+fish.dredge_cod.name,Kabeljau
+fish.dredge_cod.desc,Reichlich vorhanden und schlicht.
+fish.dredge_oceanic_perch_ab_1.name,Knirscherbarsch
+fish.dredge_oceanic_perch_ab_1.desc,"Augenlos und seelenlos. Wird nur angetrieben von seiner Fresslust. Ein Bedürfnis, das schon viele Male gestillt wurde."
+fish.dredge_sea_slug.name,Meeresschnecke
+fish.dredge_sea_slug.desc,"Diese kleine Schnecke verbringt den Großteil ihres Lebens damit, an Vegetation zu haften und sich von giftigen Schwämmen zu ernähren."
+fish.dredge_giant_amphipod_ab_1.name,Gebrochenes Gefäß
+fish.dredge_giant_amphipod_ab_1.desc,Williger Wirt oder Opfergefäß?
+fish.dredge_anchovy.name,Anchovis
+fish.dredge_anchovy.desc,Die winzigen Anchovis werden sowohl von Menschen als auch anderen Tieren in rauen Mengen verzehrt. Ihren riesigen Beständen kann das aber nichts anhaben.
+fish.dredge_icefish_ab_2.name,Aufgetauter Antarktisdorsch
+fish.dredge_icefish_ab_2.desc,"Das Fleisch löst sich in glitschigen Klumpen vom Leib dieses Fischs, der die eisigen Gewässer seiner Heimat niemals hätte verlassen dürfen."
+fish.dredge_giant_mud_crab_ab_1.name,Schmierkreischer
+fish.dredge_giant_mud_crab_ab_1.desc,"Die peitschenartige gelbe Zunge schlängelt sich aus einem Maul voller flacher Zähne, menschenähnliche Augäpfel lugen zwischen tropfenden Klauen hervor."
+fish.dredge_blackfin_tuna.name,Schwarzflossen-Thun
+fish.dredge_blackfin_tuna.desc,Dieser beliebte Fisch ist nicht einfach zu erlegen. Der starke muskulöse Körper macht ihn aber zum perfekten Speisefisch.
+fish.dredge_barreleye.name,Gespensterfisch
+fish.dredge_barreleye.desc,"Ein bizarres Wesen mit durchsichtigem Kopf und zwei schlauchförmigen Augäpfeln, die sowohl nach oben als auch nach vorne gedreht werden können."
+fish.dredge_vetulicolia_ab_1.name,Enthüllter Vetulicolia
+fish.dredge_vetulicolia_ab_1.desc,"Mit aufgebrochenem Schnabel und zurückgeschobenen Lippen wird eine Reihe unförmiger Backenzähne freigelegt, die in angespannten Zahnfleischmuskeln sitzen."
+fish.dredge_oarfish_ab_1.name,Der Regentin Last
+fish.dredge_oarfish_ab_1.desc,"Eine königliche Schlange, mit Knochen gekrönt. Das Erbe der Ewigkeit, endlich berufen."
+fish.dredge_abyssal_gar.name,Abgründiger Knochenhecht
+fish.dredge_abyssal_gar.desc,"Sein Körper ist schlank und steif, mit langen, spitzen Kiefern. Sie schwimmen fast aufrecht und schlagen ihre Flossen gegen die schwache Strömung, um an Ort und Stelle zu bleiben."
+fish.dredge_moonfish_ab_1.name,Skelett-Gotteslachs
+fish.dredge_moonfish_ab_1.desc,"Klappernde Knochen halten einen geisterhaften Körper zusammen, der über keinerlei Organe verfügt."
+fish.dredge_wreckfish.name,Wrackbarsch
+fish.dredge_wreckfish.desc,"Siedelt in Höhlen und Schiffswracks und kann groß genug werden, um Jagd auf kleine Haie zu machen."
+fish.dredge_sailfish_ab_2.name,Haken-Segelfisch
+fish.dredge_sailfish_ab_2.desc,Aus verfärbten Muskeln ragen Knochenspindeln hervor. Der hakenförmige Schnabel ist nach innen gekrümmt und will Größeres anlocken.
+fish.dredge_snake_mackerel_ab_2.name,Zerfledderte Makrele
+fish.dredge_snake_mackerel_ab_2.desc,"Dieser Fisch zieht ein Gewirr von Bändern hinter sich her, dessen Form sich um den schemenhaften Kopf zusammenzieht. Ein Streif gleitet vorüber und entschwindet in der Tiefe."
+fish.dredge_red_snapper.name,Roter Schnapper
+fish.dredge_red_snapper.desc,"Ein sehr beliebter Speisefisch, den man vor allem in felsigen Küstengewässern und an Riffen findet."
+fish.dredge_gar_ab_1.name,Klauenfinnen-Knochenhecht
+fish.dredge_gar_ab_1.desc,"Aus den Flossen ragen hässliche lange Krallen, die zittern und sich zusammenzuziehen wie eine zugreifende Hand."
+fish.dredge_decorator_crab_ab_1.name,Kortex-Schmuckkrabbe
+fish.dredge_decorator_crab_ab_1.desc,Aus dem Kopf dieses Wesens ragen orangefarbene Gewebefalten. Sichelartige Gliedmaßen dienen der Fortbewegung.
+fish.dredge_tullimonstrum.name,Tullimonstrum
+fish.dredge_tullimonstrum.desc,"Diese bizarre Kreatur ernährt sich über ein Maul am Ende eines langen Rüssels. An zwei filigranen, spindeldürren Stielen bewegen sich zwei Augen."
+fish.dredge_barracuda_ab_1.name,Wilder Barracuda
+fish.dredge_barracuda_ab_1.desc,"Er windet sich verzweifelt, seine Kiefer schnappen zu und zerreißen das eigene Fleisch. Eine von Hass zerfressene Kreatur."
+fish.dredge_stonefish_ab_2.name,Bezauberter Steinfisch
+fish.dredge_stonefish_ab_2.desc,"Hohle Schalen, einen feindseligen Bewohner beherbergend. Die Augen im Inneren unruhig suchend nach einer Behausung, die mehr Sicherheit bietet."
+fish.dredge_stingray_ab_1.name,Splitterrochen
+fish.dredge_stingray_ab_1.desc,Die steinerne Haut dieses Rochen spannt sich um einen schwarzen Kern aus Kristall. Die Fragmente reiben geräuschvoll aneinander.
+fish.dredge_gar_ab_2.name,Grinsender Knochenhecht
+fish.dredge_gar_ab_2.desc,Muskulöses Zahnfleisch schwillt an und lässt scharfe Zähne aufeinander krachen. Weiches Fleisch wird sofort durchtrennt.
+fish.dredge_tullimonstrum_ab_1.name,Axialmatrone
+fish.dredge_tullimonstrum_ab_1.desc,Mäuler innerhalb Mäuler. Kammern innerhalb Kammern. Der Griff der Matrone endet tödlich.
+fish.dredge_abyssal_gar_ab_1.name,Gegabelter Knochenhecht
+fish.dredge_abyssal_gar_ab_1.desc,Der einst kräftige Körper hat sich geteilt und klammert sich in gewundenen Kanälen aus Blut und Galle ans Leben.
+fish.dredge_hammerhead_shark_ab_1.name,Glotzhai
+fish.dredge_hammerhead_shark_ab_1.desc,"Auf fleischigen Stielen sitzen knollenartige Augäpfel, beständig Energie aus dem Körper saugend. Die Suche ist nie vorüber."
+fish.dredge_conger_eel.name,Meeraal
+fish.dredge_conger_eel.desc,"Versteckt sich während des Tages gerne in Schiffswracks oder Felsnischen, geht nur bei Nacht auf die Jagd."
+fish.dredge_black_sea_bass.name,Schwarzer Sägebarsch
+fish.dredge_black_sea_bass.desc,Die dunklen Bänder an den Flanken sind eine perfekte Tarnung und machen ihn zum gefürchteten Jäger der Nacht. Wenn man ein Shrimp ist.
+fish.dredge_sollasina.name,Sollasina
+fish.dredge_sollasina.desc,"Ein entfernter Verwandter der heutigen Seegurken und Seeigel, der ähnlich einer Spinne auf der Suche nach Nahrung am Meeresboden entlangkrabbelt."
+fish.dredge_glowing_octopus.name,Leuchtender Oktopus
+fish.dredge_glowing_octopus.desc,Dieser bemerkenswerte Oktopus entsendet aus seinen Saugnäpfen wirbelnde Lichtstrahlen.
+fish.dredge_wreckfish_ab_2.name,Knochen-Wrackbarsch
+fish.dredge_wreckfish_ab_2.desc,"Aufgrund der knöchernen Auswüchse hat er Mühe, seine Flossen zu bewegen, auch seine Kiemen werden davon fast verschlossen."
+fish.dredge_sailfish.name,Segelfisch
+fish.dredge_sailfish.desc,"Unglaublich flink, bringt aber nicht viel ein."
+fish.dredge_mackerel.name,Blaue Makrele
+fish.dredge_mackerel.desc,"Praktisch wertlos, aber genug, um den Hunger zu stillen."
+fish.dredge_sleeper_shark.name,Schlafhai
+fish.dredge_sleeper_shark.desc,"Dieser Raubfisch der kalten, dunklen Tiefe schleicht sich an seine Beute an. Einzelne Exemplare können mehr als 400 Jahre alt werden."
+fish.dredge_xiphactinus_ab_1.name,Urschatten
+fish.dredge_xiphactinus_ab_1.desc,Flüsternde violette Platten umkreisen und schließen sich um einen schattenhaften Kern. Formen der Dunkelheit füllen die Zwischenräume.
+fish.dredge_wreckfish_ab_1.name,Zerschmetterter Wrackbarsch
+fish.dredge_wreckfish_ab_1.desc,"Eine rissige Hülle aus schuppigen Platten, die über pulsierendes verfärbtes Fleisch schabt."
+fish.dredge_scarlet_prawn_ab_1.name,Egelgarnele
+fish.dredge_scarlet_prawn_ab_1.desc,Dieser winzige Parasit schabt das Fleisch seines Wirtstiers ab. Die mit Widerhaken versehenen Beinchen sorgen für sicheren Halt.
+fish.dredge_aurora_jellyfish_ab_1.name,Parhelion-Qualle
+fish.dredge_aurora_jellyfish_ab_1.desc,"Im Schirm sitzen zwei leuchtende Spitzen, die Tentakeln sind mit Nesseln besetzt."
+fish.dredge_rock_crab_ab_1.name,Splitterkrabbe
+fish.dredge_rock_crab_ab_1.desc,"Bernsteinfarbener Klebstoff hält die zerbrochenen Fragmente zusammen. Ein Tiefseebewohner, durch den Druck zersplittert."
+fish.dredge_cod_ab_3.name,Dreiköpfiger Kabeljau
+fish.dredge_cod_ab_3.desc,"Drei Köpfe, sich windend und zappelnd. Drei Mäuler, weit aufgerissen, dann schnappend. Drei Leben in einem Leib. Ein Schicksal, gebündelt zu vielen."
+fish.dredge_frilled_shark_ab_1.name,Krümmhai
+fish.dredge_frilled_shark_ab_1.desc,Drei sich windende Schwänze. Drei Leiber hinter einem Schädel. Dreimal will der Leib gefüttert sein.
+fish.dredge_sea_cucumber_ab_1.name,Invertierte Hülse
+fish.dredge_sea_cucumber_ab_1.desc,"Fleisch, vorgefallen und auf den Meeresboden abgeworfen. Eine ausgeschiedene Häutung, bereit anderes zu umhüllen."
+fish.dredge_goblin_shark.name,Koboldhai
+fish.dredge_goblin_shark.desc,Dieser Hai fängt seine Beute mit seiner langen Schnauze und vorstehenden Kiefern in völliger Finsternis.
+fish.dredge_viperfish_ab_1.name,Verkommener Viperfisch
+fish.dredge_viperfish_ab_1.desc,"Die knirschenden Zähne sind der einzige Hinweis darauf, dass in diesem verdorrten Körper noch Leben steckt. Seine Beißlust währt ewig."
+fish.dredge_snake_mackerel.name,Schlangenmakrele
+fish.dredge_snake_mackerel.desc,"Schlank, mit stumpfen schwarzen Augen und einer langen Schnauze. Ein gieriges Maul voller langer spitzer Zähne."
+fish.dredge_eel.name,Grauer Aal
+fish.dredge_eel.desc,"Eine schleimige Kreatur, bedeckt mit dem Schlick des Meeresbodens."
+fish.dredge_sollasina_ab_1.name,Wander-Sollasina
+fish.dredge_sollasina_ab_1.desc,"Fünf Spürspeere zucken und zeigen. Aus der Schale ragen zwei Stiele hervor, deren Augen das Ungesehene sehen."
+fish.dredge_mackerel_ab_2.name,Klumpen-Makrele
+fish.dredge_mackerel_ab_2.desc,Eine sich windende klumpige Masse durchzieht den Leib unter dem Schuppenkleid. Wie lange kann man so überleben?
+fish.dredge_grey_mullet_ab_2.name,Glänzende Meeräsche
+fish.dredge_grey_mullet_ab_2.desc,"Die Schuppen sind zu großen Pusteln angeschwollen, im Inneren leuchtet eine goldene Flüssigkeit."
+fish.dredge_gulper_eel_ab_1.name,Der Hungersnot Ende
+fish.dredge_gulper_eel_ab_1.desc,Vertilger in der Tiefe. Öffner der Schlünde. Verschlinger der Verlorenen.
+fish.dredge_arapaima.name,Arapaima
+fish.dredge_arapaima.desc,"Diese riesigen Fische haben außerordentlich starke Schuppen, die aus Schichten von Mineralien und Fasern aufgebaut sind. Um in trägen Gewässern überleben zu können, müssen sie Luft von der Oberfläche atmen."
+fish.dredge_dunkleosteus.name,Dunkleosteus
+fish.dredge_dunkleosteus.desc,"Als eines der ersten Spitzenraubtiere zermalmt dieser knöcherne Riese seine Beute mit den stärksten Kiefern, die es je gab."
+fish.dredge_osteostracan.name,Osteostracan
+fish.dredge_osteostracan.desc,"Dieser gepanzerte, kieferlose Fisch jagt in starken Strömungen und saugt mittels Unterdruck kleinere Fische in sein Maul."
+fish.dredge_catfish.name,Wels
+fish.dredge_catfish.desc,Mit seinen Barteln kann dieser große Jäger im Schlamm versteckte Leckerbissen aufspüren.
+fish.dredge_barracuda_ab_2.name,Ziehharmonika-Barracuda
+fish.dredge_barracuda_ab_2.desc,"Ein sich ausdehnender Körper, der nach jedem Atemzug wieder in sich zusammensinkt. Natur, zerlegt in mechanische Einzelbewegung."
+fish.dredge_vetulicolia.name,Vetulicolia
+fish.dredge_vetulicolia.desc,"Über dieses augenlose, fremdartig aussehende Wesen ist nicht viel bekannt. Der Fossilienbestand reicht bis in die Zeit des Kambriums zurück."
+fish.dredge_cod_ab_1.name,Glotzaugen-Kabeljau
+fish.dredge_cod_ab_1.desc,Die nach außen starrenden Augen scheinen von einem größeren Wesen geliehen zu sein und das Erblickte kaum verarbeiten zu können.
+fish.dredge_volcano_snail.name,Schuppenfuß-Schnecke
+fish.dredge_volcano_snail.desc,"Dieses riesige Wesen lebt in der Nähe hydrothermaler Schlote. Der ""Fuß"" ist bedeckt von Hunderten eisernen Platten, was bedeutet, dass man diese Schnecke mit einem Magneten fangen kann."
+fish.dredge_squat_lobster.name,Kauerlanguste
+fish.dredge_squat_lobster.desc,"Dieses von winzigen Borsten und Stacheln bedeckte Wesen ist vermutlich blind. Es lebt von Giftstoffen, die von hydrothermalen Schloten ausgestoßen werden."
+fish.dredge_cod_ab_2.name,Säbelzahn-Kabeljau
+fish.dredge_cod_ab_2.desc,"Unglaublich scharfe Zähne, zwischen denen die Reste der letzten Mahlzeit hängen. Hungriger Blick."
+fish.dredge_icefish_ab_1.name,Fraktaler Antarktisdorsch
+fish.dredge_icefish_ab_1.desc,"Eiskristalle durchbrechen seinen Körper und entstellen Schuppen, Zähne und Flossen."
+fish.dredge_searobin.name,Panzergrundel
+fish.dredge_searobin.desc,"Ein kleiner Fisch mit panzerartigen Schuppen. Tastfühler an der Körperunterseite helfen ihm, Beute im Sand aufzuspüren."
+fish.dredge_squat_lobster_ab_1.name,Dunkelkneifer
+fish.dredge_squat_lobster_ab_1.desc,Muskelstränge spannen ihr Netz zwischen tintenschwarzen Beinen. Tief im Inneren wächst düster der Kern.
+fish.dredge_crab_ab_1.name,Zerebralkrabbe
+fish.dredge_crab_ab_1.desc,Eine blaugrüne Masse quillt aus diesem kleinen Krustentier. Das pulsierende Wachstum beschleunigt sich bei Sonneneinstrahlung.
+fish.dredge_firefly_squid_ab_1.name,Strahlender Kalmar
+fish.dredge_firefly_squid_ab_1.desc,Ein Leuchtfeuer aus der Tiefe. Die Ahnung eines neuen Horizonts.
+fish.dredge_longfin_eel_ab_1.name,Zwillingsaale
+fish.dredge_longfin_eel_ab_1.desc,"Unaufhörlich auseinanderstrebend, doch getrennt würden sie nie überleben. Hasserfüllte Zwillinge, aneinandergekettet."
+fish.dredge_sea_stars_ab_1.name,Gefallene Sterne
+fish.dredge_sea_stars_ab_1.desc,Eine Ansammlung von in der Dunkelheit vereinten Asteroidea. Fingerartige Wurzeln reichen tief in den Meeresboden.
+fish.dredge_nipponites_ab_1.name,Elender Nipper
+fish.dredge_nipponites_ab_1.desc,Stumpfe Zähne und eine gespaltene Zunge prüfen die Flanken vorbeiziehender Kreaturen. Eine einzelne gelöste Schuppe reicht aus.
+fish.dredge_tiger_mackerel_ab_2.name,Bartmakrele
+fish.dredge_tiger_mackerel_ab_2.desc,"Die haarfeinen Barteln, die aus Maul und Flanken wachsen, bewegen sich noch lang, wenn der Fisch schon nicht mehr zappelt."
+fish.dredge_spider_crab.name,Spinnenkrabbe
+fish.dredge_spider_crab.desc,Eine unfassbar riesige Krabbe aus der Tiefsee.
+fish.dredge_goliath_tigerfish.name,Riesen-Tigersalmler
+fish.dredge_goliath_tigerfish.desc,"Dieser riesige Fisch ist nicht nur ein furchterregender, sondern auch ein äußerst aggressiver Jäger. Die Zähne sind so lang, dass sie den anderen Kiefer durchbohren."
+fish.dredge_flounder_ab_2.name,Fleckenflunder
+fish.dredge_flounder_ab_2.desc,"Lappige Haut, perforiert von unzähligen Löchern. Darunter breitet sich eine unförmige Masse aus."
+fish.dredge_kerygmachela_ab_1.name,Treibende Chrysalis
+fish.dredge_kerygmachela_ab_1.desc,Eine prüfende Ranke schnalzt durch das Wasser um sie herum. Verkostung. Analyse. Die Wände der Chrysalis beginnen schwächer zu werden.
+fish.dredge_lancetfish_ab_1.name,Silbriger Lanzenfisch
+fish.dredge_lancetfish_ab_1.desc,"Eine äußere Reflexion, die sich nach innen dreht und windet. Der Schub der Selbstbeobachtung, verloren durch Selbstbesessenheit."
+fish.dredge_catfish_ab_1.name,Nachtschwingenwels
+fish.dredge_catfish_ab_1.desc,"Zwischen den Wurzeln der Mangroven sucht er mit seinen Barteln nach Beute. Ein einst träger Fisch, der nun mit purpurnen Flossen dahinsaust."
+fish.dredge_eel_ab_2.name,Wirtsaal
+fish.dredge_eel_ab_2.desc,Leuchtende Formen flackern und winden sich im geblähten Brustkorb. Der Rest des Fischs ist verwittert und ausgelaugt.
+fish.dredge_gar.name,Knochenhecht
+fish.dredge_gar.desc,Ein ungewöhnlich langer und schlanker Fisch. Die dicken Schuppen erstrecken sich über die gesamte Körperseite.
+fish.dredge_viperfish.name,Viperfisch
+fish.dredge_viperfish.desc,"Diese länglichen Fische lauern am Meeresboden auf Beute, die sie blitzschnell ergreifen können."
+fish.dredge_nautilus.name,Nautilus
+fish.dredge_nautilus.desc,"Er schwimmt, indem er Wasser durch seinen aus vielen Kammern bestehenden Panzer treibt. Sie gehören zu den wenigen Arten, die eine plötzliche Erschütterung aus der Tiefe überleben können."
+fish.dredge_paddlefish_ab_1.name,Ambossstör
+fish.dredge_paddlefish_ab_1.desc,Ein gegen die Alluvialböden der Welt flachgehämmerter Kopf. Jeder Gestalter braucht eine Oberfläche.
+fish.dredge_red_snapper_ab_2.name,Schnappender Schnäpper
+fish.dredge_red_snapper_ab_2.desc,"Geschwollene Lider hängen schwer über den Augen, gesprungene Lippen bluten aus vernarbten Rissen."
+fish.dredge_devil_ray_ab_1.name,Verwester Rochen
+fish.dredge_devil_ray_ab_1.desc,"Sich zersetzende Schwimmhäute überspannen die Flügel dieses Rochens. Windet er sich, reißen die Sehnen."
+fish.dredge_anglerfish.name,Anglerfisch
+fish.dredge_anglerfish.desc,"Dieser Jäger der Tiefsee lockt seine Beute mit einem leuchtenden Köder an, der vor seinem offenen Rachen pendelt."
+fish.dredge_stargazer.name,Himmelsgucker
+fish.dredge_stargazer.desc,Mit oben liegenden Augen liegt er im Hinterhalt und blickt zum Himmel auf der Suche nach herabfallendem Futter.
+fish.dredge_lancetfish.name,Lanzenfisch
+fish.dredge_lancetfish.desc,Mit seiner beeindruckend großen Rückenflosse und seinen rasiermesserscharfen Reißzähnen stellt dieser hinterhältige Räuber nichtsahnender Beute im offenen Gewässer nach.
+fish.dredge_wolffish.name,Seewolf
+fish.dredge_wolffish.desc,"Sie fressen zwar keine anderen Fische, aber mit ihren starken Zähnen zermalmen sie Mollusken und Krustentiere."
+fish.dredge_tiger_mackerel_ab_1.name,Gehäutete Makrele
+fish.dredge_tiger_mackerel_ab_1.desc,"Zerfetztes Fleisch, freiliegende Muskeln und Knochen. Dieser eklige Fisch kann nicht lange gelebt haben."
+fish.dredge_sleeper_shark_ab_1.name,Des Schläfers Qual
+fish.dredge_sleeper_shark_ab_1.desc,Ein Alptraumsucher. Ein Todesträumer in einem wachenden Abgrund.
+fish.dredge_snake_mackerel_ab_1.name,Serpentinenmakrele
+fish.dredge_snake_mackerel_ab_1.desc,Schlägt mit dem Schwanz um sich und schnappt zu. Ein Zischen dringt aus dem Maul und dann aus den brodelnden Wassern.
+fish.dredge_toothfish.name,Seehecht
+fish.dredge_toothfish.desc,Einer der größten Fische in Gewässern mit Minusgraden. Dieser gierige Räuber füllt die gleiche ökologische Nische wie der Hai.
+fish.dredge_aurora_jellyfish.name,Auroraqualle
+fish.dredge_aurora_jellyfish.desc,Erleuchtet die Tiefe mit einem sanften Schimmern. Die Art hat nur wenige Feinde und vermehrt sich rasant.
+fish.dredge_devil_ray.name,Teufelsrochen
+fish.dredge_devil_ray.desc,"Diese Rochen, die sich nur langsam fortbewegen und wachsen, eignen sich nicht als Speisefisch."
+fish.dredge_rattail.name,Grenadierfisch
+fish.dredge_rattail.desc,Die wohl am häufigsten vorkommenden Tiefseefische. Sammeln sich in großer Zahl um unterseeische Strukturen.
+fish.dredge_stonefish.name,Steinfisch
+fish.dredge_stonefish.desc,Diese übellaunig aussehende Kreatur speichert in ihren Rückenflossen eine große Menge Gift. Hier ist äußerste Vorsicht geboten.
+fish.dredge_flounder.name,Golfflunder
+fish.dredge_flounder.desc,"Ein erbärmlicher, feiger, auf dem Meeresboden hausender Fisch."
+fish.dredge_fangtooth_ab_1.name,Verfluchter Fangzahnfisch
+fish.dredge_fangtooth_ab_1.desc,"Ein schwächlicher Geist, leicht zu überrumpeln. Kreischend wurde er der Tiefe entrissen, nun liegt er kraftlos da."
+fish.dredge_sergeant_fish_ab_1.name,Wirbelstürmer
+fish.dredge_sergeant_fish_ab_1.desc,"Ein langsamer Wirbel verzerrt seinen Körper, ihn in eine unbekannte Dimension ziehend."
+fish.dredge_stoplight_loosejaw.name,Tiefsee-Bartelfisch
+fish.dredge_stoplight_loosejaw.desc,"Dieser glutäugige Räuber jagt mit nadelspitzen Zähnen. Sein Magen ist so dehnbar, dass er Beutetiere aufnehmen kann, die größer sind als er selbst."
+fish.dredge_moonfish_ab_2.name,Geschnabelter Gotteslachs
+fish.dredge_moonfish_ab_2.desc,"Ein felsartiger Körper voller Narben und Schrammen. Ein alles zermalmender Schnabel, Werkzeug des tiefsten Schreckens."
+fish.dredge_lizardfish.name,Eidechsenfisch
+fish.dredge_lizardfish.desc,Eines der am tiefsten lebenden Spitzenraubtiere. Diese Fische versuchen alles zu fressen - einschließlich ihrer Artgenossen.
+fish.dredge_rattail_ab_1.name,Erstarrter Grenadierfisch
+fish.dredge_rattail_ab_1.desc,"Das Fleisch dieses Bewohners der Tiefe hat sich in zähen Modder verwandelt, der ölige Gallertmasse absondert, die den gesamten Körper bedeckt."
+fish.dredge_spider_crab_ab_1.name,Schattenspinne
+fish.dredge_spider_crab_ab_1.desc,"Lange Gliedmaßen hängen leblos am Körper, der mit geschwärzten Kugeln bestückt ist. Das Wesen erwartet den Ruf der Leere."
+fish.dredge_blackmouth_salmon.name,Königslachs
+fish.dredge_blackmouth_salmon.desc,"Du hast ein Versprechen zu halten, Königslachs. Und noch viele Kilometer zu schwimmen, bevor du schlafen darfst."
+fish.dredge_squid_ab_2.name,Hakenkalmar
+fish.dredge_squid_ab_2.desc,Tastende Zungen winden sich wild um vergilbte schiefe Zahnreihen. Die oberste Zahnreihe ist nahezu menschenähnlich.
+fish.dredge_blackmouth_salmon_ab_1.name,Verrottender Königslachs
+fish.dredge_blackmouth_salmon_ab_1.desc,"Das Fleisch dieses unermüdlichen Fischs ist durchzogen von schimmernder Schwärze. Die Muskeln sind in Auflösung begriffen, und dennoch schwimmt er weiter."
+fish.dredge_snailfish_ab_2.name,Fress-Scheibenbauch
+fish.dredge_snailfish_ab_2.desc,"Fleischige Finger mit Zähnen an ihren Spitzen, ein klammernder Griff, der bis in die dunkelsten Tiefen hinabreicht."
+fish.dredge_char_ab_1.name,Blasensaibling
+fish.dredge_char_ab_1.desc,Versengtes Fleisch umhüllt einen glühenden Kern. Um ihn herum kocht das Wasser in Blasen.
+fish.dredge_ghost_shark.name,Geisterhai
+fish.dredge_ghost_shark.desc,"Diesem Phantom der Tiefe, das man auch als Chimäre bezeichnet, fehlen die Zähne eines Hais, stattdessen besitzt es drei Knochenplatten, um seine Nahrung zu zermalmen."
+fish.dredge_fiddler_crab.name,Winkerkrabbe
+fish.dredge_fiddler_crab.desc,"Eine normal große Krabbe mit einer irrwitzig großen Schere. Sie kann damit sehr fest zwicken, doch das Ärmchen ist zerbrechlich und kann leicht abgeknipst werden."
+fish.dredge_pale_skate.name,Bleicher Rochen
+fish.dredge_pale_skate.desc,"Dieser Rochen siedelt besonders tief im Ozean. Man glaubt, dass er hydrothermale Quellen als Brutanlage für seine Gelege nutzt."
+fish.dredge_sunfish_ab_1.name,Verkohlter Mondfisch
+fish.dredge_sunfish_ab_1.desc,Splittrig abblätternde Schuppen und der knisternde Körper fühlt sich heiß an.
+fish.dredge_barreleye_ab_1.name,Nichtsauge
+fish.dredge_barreleye_ab_1.desc,"In seinen Augen wirbelt ein endlos wiederkehrendes Muster in rot und grün. Die Tiefsee brennt sich dir in die Seele ein, wenn du ihn ansiehst."
+fish.dredge_crown_of_thorns.name,Dornenkronenseestern
+fish.dredge_crown_of_thorns.desc,Dieser Seestern ist dank der zahllosen Stacheln an seinen Armen extrem wehrhaft. Er ist ein gefährlicher Schädling und sollte nicht verkauft werden.
+fish.dredge_giant_dragonfish.name,Riesendrachenfisch
+fish.dredge_giant_dragonfish.desc,Schwache Lichter säumen seinen Körper und erleuchten die Tiefen.
+fish.dredge_snailfish_ab_1.name,Verkalkter Scheibenbauch
+fish.dredge_snailfish_ab_1.desc,Harrt in der Ruhephase aus und wartet auf seinen großen Moment.
+fish.dredge_sea_slug_ab_1.name,Schneckenimitation
+fish.dredge_sea_slug_ab_1.desc,"Törichte Häppchen der Tiefe begehen Fehler, aus denen sie nicht mehr lernen können."
+fish.dredge_scarlet_prawn.name,Scharlachrote Garnele
+fish.dredge_scarlet_prawn.desc,Findet man in den Tiefen fast aller Meere. Ihre Schwärme fallen über Krabben und andere kleine Fische her.
+fish.dredge_squid.name,Pfeilkalmar
+fish.dredge_squid.desc,"Erhebt sich des Nachts aus den Tiefen der See, um zu fressen - oder gefressen zu werden."
+fish.dredge_boreaspis.name,Boreaspis
+fish.dredge_boreaspis.desc,Eine lange knöcherne Schnauze hilft beim Freilegen von Beute im Untergrund und ein dicker Kopfschild dient als starke Verteidigung bei Angriffen.
+fish.dredge_stingray.name,Stachelrochen
+fish.dredge_stingray.desc,"Durchaus schmackhaft, bedarf jedoch sorgfältiger Zubereitung."
+fish.dredge_volcano_snail_ab_1.name,Schockschnecke
+fish.dredge_volcano_snail_ab_1.desc,Knochige Fingerlein durchstoßen eine schleimige Membran und suchen unbeirrbar ihr Ziel. Die Augen fixieren dich mit einem Ausdruck der Raserei.
+fish.dredge_blacktip_reef_shark.name,Schwarzspitzen-Riffhai
+fish.dredge_blacktip_reef_shark.desc,"Diese Fische sind bei Tage völlig untätig, und gehen erst auf die Jagd, wenn die Sonne sinkt."
+fish.dredge_bronze_whaler.name,Bronzehai
+fish.dredge_bronze_whaler.desc,"Ein wundervoll bunter, aber tödlicher Jäger."
+fish.dredge_icefish_ab_3.name,Astral-Antarktisdorsch
+fish.dredge_icefish_ab_3.desc,"Sein Körper wird von Lichtkonstellationen durchtanzt, die Flosse an Fleisch, Wirbelsäule an Knochen heften."
+fish.dredge_gulper_eel.name,Pelikanaal
+fish.dredge_gulper_eel.desc,"Diesen Aal haben erst wenige Menschen je zu Gesicht bekommen. Er kann sein Maul weiter öffnen, als sein Körper lang ist."
+fish.dredge_cusk_eel.name,Bartmännchen
+fish.dredge_cusk_eel.desc,"Ein mickrig aussehender Aal, der sich gern in Felsspalten versteckt."
+fish.dredge_toothfish_ab_1.name,Knolliger Seehecht
+fish.dredge_toothfish_ab_1.desc,"Adern durchziehen einen ausgedehnten, mit Flüssigkeit gefüllten Körper, in dem sich ein Schatten regt."
+fish.dredge_crab.name,Gemeine Strandkrabbe
+fish.dredge_crab.desc,Ein derbe Kruste und klappernde Scheren. In einem Käfig nahe der Küste gefangen.
+fish.dredge_wolffish_ab_1.name,Großmaul-Seewolf
+fish.dredge_wolffish_ab_1.desc,Die Zähne klammern sich ins Fleisch und bilden eine brutale Falle. In der Tiefe werden noch zahllose Opfer ihr Ende finden.
+fish.dredge_frilled_shark.name,Kragenhai
+fish.dredge_frilled_shark.desc,"Gilt als lebendes Fossil. Obwohl es sich um einen Hai handelt, bewegt er sich fort wie ein Aal. Gebiss mit über 300 nadelspitzen Zähnen."
+fish.dredge_black_sea_bass_ab_1.name,Schlafbarsch
+fish.dredge_black_sea_bass_ab_1.desc,"Wirbelnde Formen in wulstigen, milchigen Augäpfeln. Ein lichtscheuer Geselle, perfekt gerüstet für die Jagd unter Wasser."
+fish.dredge_stoplight_loosejaw_ab_1.name,Dämon-Tiefsee-Bartelfisch
+fish.dredge_stoplight_loosejaw_ab_1.desc,Hautfetzen hängen ihm wie Spinnweben von den Flossen. Die freiliegenden Muskeln sind übersät mit winzigem weißen Gewürm.
+fish.dredge_sergeant_fish.name,Riffbarsch
+fish.dredge_sergeant_fish.desc,"Dieser Fisch frisst praktisch alles, was kleiner ist, als er selbst - dazu zählen auch Jungtiere der eigenen Art."
+fish.dredge_sturgeon_ab_1.name,Leuchtender Stör
+fish.dredge_sturgeon_ab_1.desc,"Die simplen Mechanismen des Lebens, die als zartes Skelett Gestalt annehmen."
+fish.dredge_rock_crab.name,Taschenkrebs
+fish.dredge_rock_crab.desc,Ein beliebter Speisekrebs.
+fish.dredge_oarfish.name,Riemenfisch
+fish.dredge_oarfish.desc,Eine prächtig gekräuselte Seeschlange. Die irisierenden Schuppen des riesigen Körpers fangen das einfallende Licht ein.
+fish.dredge_nipponites.name,Nipponites
+fish.dredge_nipponites.desc,"Eine sich windende Schale dient dieser kleinen Kreatur als Zuhause, deren Augen und Tentakel wedelnd aus der Öffnung ragen."
+fish.dredge_tiger_mackerel.name,Tigermakrele
+fish.dredge_tiger_mackerel.desc,"Etwas gehaltvoller als andere Makrelenarten, aber auch schwieriger zu fangen."
+fish.dredge_crown_of_thorns_ab_1.name,Krone von Nadir
+fish.dredge_crown_of_thorns_ab_1.desc,"Ein fraktales Tor, über den Abgrund hinausreichend. Aus seinem Schlund dringt unheilvolles Flüstern."
+fish.dredge_icefish.name,Antarktisdorsch
+fish.dredge_icefish.desc,Eines der wenigen Wirbeltiere mit transparentem Blut. Sein glasiges Fleisch verschmilzt mit dem Eis der Umgebung.
+# ---- end fish names & descriptions ----,
+# v3.14.0 relic free placement,
+room.putRelic,Relikt aufstellen
+room.putRelicTitle,Relikte aufstellen ({0})
+room.chestEmpty,Keine Relikte zum Aufstellen im Inventar
+room.relic.flip,Spiegeln
+room.relicHint,Linksklick: auswählen · halten zum Ziehen · Ecken ziehen zum Skalieren · Rechtsklick: einlagern
+room.confirm.title,Relikt einlagern
+room.confirm.retrieve,„{0}“ zurück ins Inventar legen?
+room.confirm.yes,Einlagern
+room.confirm.no,Abbrechen
+ach.toast.label,Erfolg freigeschaltet!
+ach.first.title,Erste Begegnung: {0}
+ach.first.desc,Fangen Sie {0} zum ersten Mal.
+ach.ten.title,{0} · Alter Freund
+ach.ten.desc,Fangen Sie {0} insgesamt {1}-mal.
+ach.ab.title,Aberrante Begegnung: {0}
+ach.ab.desc,Fangen Sie die aberrante Form von {0} zum ersten Mal.
+ach.relic.title,Versunkener Schatz · {0}
+ach.relic.desc,Erhalten Sie die Reliquie „{0}“ zum ersten Mal. Der Erfolg bleibt auch nach Verkauf oder Rücknahme erhalten.
+ach.relic_all.title,Reliquiensammler
+ach.relic_all.desc,Sammeln Sie alle {0} Tiefsee-Reliquien.
+ach.window.title,Tiefsee-Erfolge
+ach.window.subtitle,DredgeFishing · Sammlung der Anglererfolge
+ach.window.progress,Freigeschaltet {0} / {1}
+ach.window.points,Erfolgspunkte  {0}
+ach.window.prev,Zurück
+ach.window.next,Weiter
+ach.window.page,Seite {0} / {1} · {2} Einträge
+ach.window.got,Freigeschaltet
+ach.window.lock,Gesperrt
+ach.window.empty,Keine Erfolge passen zu diesem Filter.
+ach.window.hint,Esc oder Klick außerhalb zum Schließen
+ach.tab.all,Alle
+ach.tab.first,Erste Begegnungen
+ach.tab.ten,Alte Freunde ×10
+ach.tab.ab,Aberrante Formen
+ach.tab.relic,Reliktsammlung
+ach.tab.mile,Reise-Meilensteine
+ach.filter.all,Alle
+ach.filter.got,Freigeschaltet
+ach.filter.lock,Gesperrt
+ach.tab.side.ach,Erfolge
+ach.tab.side.ach.tip,Erfolge
+ach.tab.side.lb,Rangliste
+ach.tab.side.lb.tip,Rangliste
+lb.window.title,Rangliste
+lb.window.subtitle,Tiefsee-Angler · Globale Steam-Ranglisten
+lb.window.refresh,Aktualisieren
+lb.window.prev,Zurück
+lb.window.next,Weiter
+lb.board.casts,Würfe gesamt
+lb.board.catches,Fänge gesamt
+lb.board.rare,Seltene Fänge
+lb.board.maxsize,Größter Fang
+lb.board.codex,Kodex-Arten
+lb.board.achpts,Erfolgspunkte
+lb.col.rank,Rang
+lb.col.player,Spieler
+lb.col.score,Wert
+lb.my.label,Mein Wert
+lb.my.loading,Lädt
+lb.my.rank,Weltrang #{0} / {1}
+lb.my.boardScore,Steam-Eintrag {0}
+lb.my.unranked,Noch ohne Rang · „Aktualisieren“ zum Senden
+lb.my.noscore,Noch ohne Rang · fangen Sie zuerst Fische
+lb.page,Seite {0} / {1} · {2} Angler
+lb.loading,Steam-Rangliste wird geladen…
+lb.empty,Noch keine Einträge. Fangen Sie zuerst Fische!
+lb.status.synced,Mit den neuesten Steam-Daten synchronisiert
+lb.err.notReady,Steam ist nicht bereit. Starten Sie das Spiel über Steam und versuchen Sie es erneut.
+lb.err.offline,Steam ist nicht angemeldet oder offline.
+lb.err.unknown,Steam ist derzeit nicht verfügbar: 
+lb.err.timeout,Zeitüberschreitung bei der Steam-Rangliste. Bitte später aktualisieren.
+lb.err.find,Steam-Ranglistenabfrage fehlgeschlagen. Bitte später erneut versuchen.
+lb.err.create,Steam hat die Rangliste nicht erstellt oder die App erlaubt dies nicht.
+lb.err.mismatch,Ranglistendefinition stimmt nicht überein; nicht gelesen.
+lb.err.download,Steam-Rangliste konnte nicht geladen werden. Bitte später erneut versuchen.
+lb.err.mobile,Globale Ranglisten sind in der Mobilversion nicht verfügbar (Steam-Funktionen nur auf dem PC). Deine lokale Bestleistung wird oben weiterhin angezeigt.
+lb.notice.uploadFailed,Steam hat die Wertübertragung nicht bestätigt; vorhandene Rangliste wird angezeigt.
+lb.notice.rateLimit,Zu viele Übertragungen (max. 10 pro 10 Minuten); vorhandene Rangliste wird angezeigt.
+lb.score.codex,{0} / {1} Arten
+lb.score.points,{0} Pkt.
+ach.m_cast_1.title,Erster Wurf
+ach.m_cast_1.desc,Erster Wurf ausgeführt.
+ach.m_cast_25.title,Rhythmus gefunden
+ach.m_cast_25.desc,Insgesamt 25 Würfe.
+ach.m_cast_100.title,Hundert Würfe
+ach.m_cast_100.desc,Insgesamt 100 Würfe.
+ach.m_cast_500.title,Vom Angeln besessen
+ach.m_cast_500.desc,Insgesamt 500 Würfe.
+ach.m_cast_1500.title,Tiefsee-Veteran
+ach.m_cast_1500.desc,Insgesamt 1.500 Würfe.
+ach.m_catch_1.title,Erster Fang
+ach.m_catch_1.desc,Ersten Fisch gefangen.
+ach.m_catch_10.title,Kleiner Fang
+ach.m_catch_10.desc,Insgesamt 10 Fische gefangen.
+ach.m_catch_50.title,Voller Fang
+ach.m_catch_50.desc,Insgesamt 50 Fische gefangen.
+ach.m_catch_200.title,Reichlich gefüllt
+ach.m_catch_200.desc,Insgesamt 200 Fische gefangen.
+ach.m_catch_500.title,König der Tiefsee
+ach.m_catch_500.desc,Insgesamt 500 Fische gefangen.
+ach.m_species_10.title,Erste Bekannte
+ach.m_species_10.desc,10 normale Arten im Kodex.
+ach.m_species_30.title,Auge des Naturforschers
+ach.m_species_30.desc,30 normale Arten im Kodex.
+ach.m_species_60.title,Meeresforscher
+ach.m_species_60.desc,60 normale Arten im Kodex.
+ach.m_species_103.title,Lebende Enzyklopädie
+ach.m_species_103.desc,Alle 103 normalen Arten im Kodex.
+ach.m_ab_1.title,Erste Aberration
+ach.m_ab_1.desc,1 aberrante Variante im Kodex.
+ach.m_ab_10.title,Sammler des Aberranten
+ach.m_ab_10.desc,10 aberrante Varianten im Kodex.
+ach.m_ab_50.title,Spurenleser des Fremden
+ach.m_ab_50.desc,50 aberrante Varianten im Kodex.
+ach.m_ab_127.title,Katalog der Tiefe
+ach.m_ab_127.desc,Alle 127 aberranten Varianten im Kodex.
+ach.m_grade_excellent.title,Guter Anfang
+ach.m_grade_excellent.desc,Zum ersten Mal einen Fisch in exzellenter Qualität gefangen.
+ach.m_grade_rare.title,Seltener Fund
+ach.m_grade_rare.desc,Zum ersten Mal einen Fisch in seltener Qualität gefangen.
+ach.m_grade_epic.title,Epischer Hauch
+ach.m_grade_epic.desc,Zum ersten Mal einen Fisch in epischer Qualität gefangen.
+ach.m_grade_prism.title,Prismatischer Glanz
+ach.m_grade_prism.desc,Zum ersten Mal einen Fisch in prismatischer Qualität gefangen.
+ach.m_grade_legend.title,Legende erwacht
+ach.m_grade_legend.desc,Zum ersten Mal einen Fisch in legendärer Qualität gefangen.
+ach.m_grade_legend_10.title,Legendensammler
+ach.m_grade_legend_10.desc,Insgesamt 10 legendäre Fische gefangen.
+ach.m_giant_100.title,Metergroßer Riese
+ach.m_giant_100.desc,Fangen Sie einen Fisch mit mindestens 100 cm Länge.
+ach.m_giant_300.title,Drei-Meter-Monster
+ach.m_giant_300.desc,Fangen Sie einen Fisch mit mindestens 300 cm Länge.
+ach.m_giant_700.title,Titan der Tiefe
+ach.m_giant_700.desc,Fangen Sie einen Fisch mit mindestens 700 cm Länge.
+ach.m_day_10.title,Tagfischer
+ach.m_day_10.desc,Insgesamt 10 tagaktive Fische gefangen.
+ach.m_night_10.title,Nachtfischer
+ach.m_night_10.desc,Insgesamt 10 nachtaktive Fische gefangen.
+ach.m_daily_15.title,Ein voller Angeltag
+ach.m_daily_15.desc,15 Würfe an einem Tag.
+ach.m_feed_1.title,Erster Leckerbissen
+ach.m_feed_1.desc,Füttern Sie einen Fisch einmal.
+ach.m_feed_25.title,Fürsorglicher Halter
+ach.m_feed_25.desc,Füttern Sie Fische insgesamt 25-mal.
+ach.m_feed_100.title,Futterexperte
+ach.m_feed_100.desc,Füttern Sie Fische insgesamt 100-mal.
+ach.m_feed_species_5.title,Festmahl für fünf
+ach.m_feed_species_5.desc,Füttern Sie 5 verschiedene Fischarten.
+ach.m_gradeup_1.title,Qualitätssprung
+ach.m_gradeup_1.desc,Erleben Sie erstmals eine Qualitätssteigerung durch Futter.
+ach.m_gradeup_10.title,Weg der Wandlung
+ach.m_gradeup_10.desc,Insgesamt 10 Qualitätssteigerungen.
+ach.m_seaweed_bite_1.title,Erster Seegrasbiss
+ach.m_seaweed_bite_1.desc,Sehen Sie, wie ein Fisch erstmals Tank-Seegras frisst.
+ach.m_seaweed_bite_30.title,Seegras-Mäher
+ach.m_seaweed_bite_30.desc,Insgesamt 30 Bisse ins Tank-Seegras.
+ach.m_seaweed_grow_1.title,Neuer Trieb
+ach.m_seaweed_grow_1.desc,Im Technikbecken sprießt erstmals Seegras.
+ach.m_territory_1.title,Reviertverteidiger
+ach.m_territory_1.desc,Vertreiben Sie erstmals einen Eindringling aus einem Revier.
+ach.m_death_1.title,Abschied in der Tiefe
+ach.m_death_1.desc,Zum ersten Mal stirbt ein Fisch im Technikbecken.
+ach.m_ach_25.title,Aufsteigender Stern
+ach.m_ach_25.desc,Insgesamt 25 Erfolge freigeschaltet.
+ach.m_ach_100.title,Erfolgsjäger
+ach.m_ach_100.desc,Insgesamt 100 Erfolge freigeschaltet.
+ach.m_ach_250.title,Tiefsee-Berühmtheit
+ach.m_ach_250.desc,Insgesamt 250 Erfolge freigeschaltet.
+ach.m_first_103.title,Alle ersten Begegnungen
+ach.m_first_103.desc,Alle 103 normalen Fischarten gefangen.
+altar.btnPick,Auswählen
+altar.btnSelected,Gewählt
+altar.btnPickConfirm,Bestätigen
+altar.btnPickClear,Leeren
+altar.pickStatus,Gewählt: {0} · freie Altarplätze: {1}
+altar.toast.capacity,Auf den Altar passen höchstens 9 Fische
+altar.toast.nonePicked,Wähle zuerst mindestens einen Fisch aus
+altar.toast.stagedMany,Auf den Altar gelegt: {0} Fische
+gf.panelSubtitle,Sternenmeer-Angeln · Rückkauf vor Ort
+gf.costLabel,Kosten pro Wurf
+gf.costValue,{0} Credits
+gf.remainLabel,Würfe heute übrig
+gf.remainValue,{0} / {1}
+gf.rodTitle,Rute Stufe {0}
+gf.rodSub,Große Fische +{0}%
+gf.basketTitle,Fischkiste Stufe {0}
+gf.basketSub,Selten/Abartig +{0}%
+gf.returnButton,Zurück
+gf.recycleButton,Fang verkaufen
+gf.recycleButtonN,Fang verkaufen ({0})
+gf.recycleSummary,Fang dieser Tour: {0} Fische · Rückkaufwert {1} Credits
+gf.recycleSummaryEmpty,Fang dieser Tour: 0 Fische · Rückkaufwert 0 Credits
+gf.recycleTitle,Rückkauf vor Ort
+gf.recycleHint,Verkaufe die in dieser Tour gefangenen Fische vor Ort für 80% des Listenwerts (20% weniger) – Credits sofort gutgeschrieben; im Pfandhaus gibt es den vollen Preis
+gf.recycleStatus,Gewählt: {0} · {1} Credits
+gf.recycleMeta,Qualität: {0}
+gf.recycleMetaCm,Qualität: {0} · {1} cm
+gf.priceText,{0} Credits
+gf.recycleEmpty,Noch kein Fang zum Verkaufen
+gf.recycleNone,Noch kein Fang zum Verkaufen
+gf.recycleNoneSelected,Markiere zuerst die Fische zum Verkauf
+gf.recycleSelectAll,Alle
+gf.recycleUnselectAll,Auswahl leeren
+gf.recycleSell,{0} verkaufen ({1} Credits)
+gf.recycleSellNone,Auswahl verkaufen
+gf.recycleToast,{0} Fische für {1} Credits verkauft
+altar.bless.8.name,Gabe des Doppelschweifs
+altar.bless.8.desc,Dein nächster Fischfang bringt zusätzlich einen Fisch derselben Art und Qualitätsstufe.
+altar.bless.9.name,Bund des klaren Wassers
+altar.bless.9.desc,Deine nächsten 3 Würfe bringen garantiert Fisch – kein Plunder, Seegras, Rogen, Kisten oder Relikte.
+altar.bless.10.name,Bund des versunkenen Schiffs
+altar.bless.10.desc,Dein nächster Wurf bringt garantiert eine Meerestruhe.
+altar.bless.11.name,Abgrundregung
+altar.bless.11.desc,Der nächste Jungfisch, der im Zuchtbecken heranwächst, wird eine Abart.
+altar.bless.12.name,Sternenmantel
+altar.bless.12.desc,Dein nächster Fang hat mindestens prismatische Qualität.
+altar.bless.13.name,Das Spiel des Meeresgottes
+altar.bless.13.desc,Dein nächster Fang ist entweder Gewöhnlich oder Legendär (50/50).
+altar.bless.14.name,Vergoldete Schuppen
+altar.bless.14.desc,Deine nächsten 3 gefangenen Fische erzielen +50% Verkaufswert.
+altar.bless.15.name,Wandelnde Flut
+altar.bless.15.desc,Deine nächsten 3 Handfütterungen im Tech-Fischbecken erhöhen die Qualität garantiert, sobald die Schwelle erreicht ist.
+altar.bless.16.name,Flut des Lebens
+altar.bless.16.desc,Dein nächster Wurf bringt garantiert einen befruchteten Fischrogen.
+altar.twinCaught,Gabe des Doppelschweifs: zusätzlicher Fisch gleicher Qualität erhalten
+altar.twinBagFull,Gabe des Doppelschweifs: Tasche voll, zusätzlicher Fisch passte nicht hinein
+bless.rarity.0,Silber
+bless.rarity.1,Vergoldet
+bless.rarity.2,Prismatisch
+bless.card.title,Segen der Tiefe
+bless.card.subtitle,Aus der Dunkelheit kriecht eine Tentakel heran und reicht drei Karten des Schicksals — wähle eine.
+bless.card.hint,Zum Prüfen zeigen · Karte anklicken zum Wählen · Esc zum Ablehnen
+bless.card.charges,Anwendungen ×{0}
+bless.card.once,Nur einmal
+bless.card.instant,Sofort aktiv
+ach.tab.altar,Altar & Segen
+altar.dualHookCaught,Doppelhaken: zusätzlicher Fisch gefangen
+altar.dualHookBagFull,Doppelhaken: Beutel voll, Zusatzfisch verloren
+altar.mirrorCaught,Spiegel der Aberration: Bonus-Aberration erhalten
+altar.mirrorBagFull,Spiegel der Aberration: Beutel voll, Aberration verloren
+altar.bless.17.name,Doppelhaken
+altar.bless.17.desc,Die nächsten 3 Fänge bringen je einen zusätzlichen zufälligen Fisch (eigene Stufe und Größe).
+altar.bless.18.name,Vorteil
+altar.bless.18.desc,Bei den nächsten 5 Fängen wird die Stufe zweimal gewürfelt und der bessere Wert genommen.
+altar.bless.19.name,Gabe der Tiefe
+altar.bless.19.desc,Die nächsten 3 Würfe: Chance auf Truhen, Schlüssel und Relikte ×3.
+altar.bless.20.name,Pakt mit dem Giganten
+altar.bless.20.desc,Der nächste Fang erhält die maximale Größe (100 %).
+altar.bless.21.name,Sofortige Vergütung
+altar.bless.21.desc,Erhalte sofort 60 Altarpunkte zurück (belegt keinen Segensplatz).
+altar.bless.22.name,Echo des Opfers
+altar.bless.22.desc,Die nächsten 2 Opfer bringen doppelt so viele Altarpunkte.
+altar.bless.23.name,Ruf des Unbekannten
+altar.bless.23.desc,Die nächsten 5 Würfe bevorzugen noch nicht im Kodex erfasste Fischarten (danach normale Auswahl).
+altar.bless.24.name,Spiegel der Aberration
+altar.bless.24.desc,Beim nächsten normalen Fisch gibt es zusätzlich seine aberrante Variante (eigene Größe und Preis).
+altar.bless.25.name,Goldene Hand
+altar.bless.25.desc,Die nächsten 5 Fänge werden 35 % teurer verkauft.
+altar.bless.26.name,Flut des Überflusses
+altar.bless.26.desc,Die nächsten 3 Handfütterungen im Technikbecken verdoppeln das Wachstum (Länge und Gewicht).
+altar.bless.27.name,Glückstreffer
+altar.bless.27.desc,Der nächste Fang wird zum doppelten Preis verkauft.
+altar.bless.28.name,Tiefenrhythmus
+altar.bless.28.desc,Die nächsten 3 Würfe garantieren Fisch mit mindestens seltener Stufe.
+ach.altar.sac_first.title,Erstes Opfer
+ach.altar.sac_first.desc,Opfere dem Steinaltar zum ersten Mal einen Fisch.
+ach.altar.sac_10.title,Zehn Schwänze
+ach.altar.sac_10.desc,Opfere insgesamt {0} Fische am Steinaltar.
+ach.altar.sac_50.title,Gastmahl der Tiefe
+ach.altar.sac_50.desc,Opfere insgesamt {0} Fische am Steinaltar.
+ach.altar.sac_150.title,Endloses Ritual
+ach.altar.sac_150.desc,Opfere insgesamt {0} Fische am Steinaltar.
+ach.altar.sac_rare.title,Kostbares Opfer
+ach.altar.sac_rare.desc,Opfere einen seltenen Fisch (Stufe ≥ 4) oder besser.
+ach.altar.sac_legend.title,Legendäres Opfer
+ach.altar.sac_legend.desc,Opfere einen legendären Fisch (Stufe ≥ 6).
+ach.altar.sac_ab.title,Verzerrtes Opfer
+ach.altar.sac_ab.desc,Opfere einen aberranten Fisch (Stufe 7).
+ach.altar.points_100.title,Erste Gabe
+ach.altar.points_100.desc,Sammle {0} Opferpunkte.
+ach.altar.points_1000.title,Frommer Sammler
+ach.altar.points_1000.desc,Sammle {0} Opferpunkte.
+ach.altar.points_5000.title,Jünger der Tiefe
+ach.altar.points_5000.desc,Sammle {0} Opferpunkte.
+ach.altar.bless_first.title,Gunst der Tiefe
+ach.altar.bless_first.desc,Wähle zum ersten Mal einen Segen aus drei Karten.
+ach.altar.bless_5.title,Wachsende Gnade
+ach.altar.bless_5.desc,Erhalte {0} Segnungen.
+ach.altar.bless_25.title,Steter Beistand
+ach.altar.bless_25.desc,Erhalte {0} Segnungen.
+ach.altar.bless_100.title,Überreich beschenkt
+ach.altar.bless_100.desc,Erhalte {0} Segnungen.
+ach.altar.bless_epic.title,Prismatische Gabe
+ach.altar.bless_epic.desc,Wähle zum ersten Mal eine prismatische Segenskarte.
+ach.altar.bless_gamble.title,Wette mit dem Gott
+ach.altar.bless_gamble.desc,Wähle den Segen „Wette des Meeres“.
+ach.altar.bless_combo_3.title,Dreifache Gnade
+ach.altar.bless_combo_3.desc,Halte gleichzeitig {0} verschiedene Segen.
+ach.altar.bless_combo_5.title,Fünffache Gnade
+ach.altar.bless_combo_5.desc,Halte gleichzeitig {0} verschiedene Segen.
+ach.altar.distinct_5.title,Vielseitig
+ach.altar.distinct_5.desc,Erhalte {0} verschiedene Segen.
+ach.altar.distinct_10.title,Wunderkatalog
+ach.altar.distinct_10.desc,Erhalte {0} verschiedene Segen.
+ach.altar.distinct_20.title,Meer der Gnade
+ach.altar.distinct_20.desc,Erhalte {0} verschiedene Segen.
+ach.altar.distinct_all.title,Vollständiges Pantheon
+ach.altar.distinct_all.desc,Sammle alle {0} verschiedenen Segen.
+# ---- v3.22.0: display tanks / specimen room / mutagen / extractor / abyssal specimen dealer / artificial aberrations ----,
+pick.prev,Zurück
+pick.next,Weiter
+pick.count,{0} Einträge
+pick.page,Seite {0}/{1} · {2} Einträge
+ui.close,Schließen
+mutagen.empty,Diese Mutagen-Flasche ist bereits leer
+mutagen.fail.invalid,Dieses Ziel lässt sich nicht mehr mutieren
+mutagen.fail.nospace,Nicht genug Platz im Rucksack für den mutierten Fisch
+mutagen.applied,{0} ist nun mutiert (Stufe {1}), {2} Anwendungen übrig
+mutagen.applied.usedUp,{0} ist nun mutiert (Stufe {1}); die Flasche ist leer
+item.dredge_mutagen.name,Mutagen-Flasche
+item.dredge_mutagen.desc,Auf befruchtete Eier oder einen erwachsenen Fisch mit Mutationszweig anwenden: Eier schlüpfen zu 100 % als Aberration; ein erwachsener Fisch wechselt direkt in die nächste Form (mehrstufige Zweige lassen sich weiter dosieren). 3 Anwendungen pro Flasche.\nÜbrig: {0}. Rechtsklick „Benutzen“, dann Ziel anklicken; „Ausrüsten“ erlaubt mehrere Anwendungen; ausgerüstet auf sich selbst klicken zum Trinken (−25 Verstand).
+item.dredge_mutagen.flavor,Die Flasche trägt noch das alte Etikett „Vieh-Steroid-Serum“, doch der Inhalt interessiert sich nur für Fische.
+item.dredge_mutagen_extractor.name,Mutations-Extraktor
+item.dredge_mutagen_extractor.desc,Lege einen aberranten Fisch ein – über Nacht wird er zu 1 Fläschchen Mutagen.
+item.dredge_mutagen_extractor.flavor,Das Messinggehäuse summt leise, violettes Licht rinnt durch die Röhren – es glaubt, dass Aberration recycelbar ist.
+item.dredge_eel_roe.name,Aal-Eier
+item.dredge_eel_roe.desc,Unbefruchtete Aal-Eier. Im Zuchtbecken brauchen sie einen erwachsenen männlichen Aal, um befruchtet zu werden.
+item.dredge_eel_roe.fert.name,Befruchtete Aal-Eier
+item.dredge_eel_roe.fert.desc,Befruchtete Aal-Eier schlüpfen im Zuchtbecken nach etwa 2 Nächten. Wurden sie mit Mutagen behandelt, schlüpft ein künstlich mutierter Aal.
+extractor.title,Mutations-Extraktor
+extractor.hint.empty,Die Maschine ist leer.
+extractor.hint.empty2,Einen aberranten Fisch hineinsetzen, um über Nacht 1 Flasche Mutagen zu extrahieren.
+extractor.btn.put,Aberranten Fisch einsetzen
+extractor.btn.collect,Mutagen entnehmen
+extractor.state.processing,Extraktion läuft…
+extractor.state.processingTip,Nach Ladenschluss läuft die Maschine über Nacht von selbst; lass sie im Pfandhaus.
+extractor.state.done,Extraktion abgeschlossen
+extractor.state.doneDesc,Eine frische Flasche Mutagen hat sich abgesetzt und wartet.
+extractor.remaining,Noch {0} Nächte
+extractor.pick.title,Aberranten Fisch wählen
+extractor.pick.sub,{0} aberrante Fische im Rucksack
+extractor.pick.empty,Keine aberranten Fische im Rucksack
+extractor.pick.subItem,Länge {0} cm
+extractor.pick.subItemNoCm,Aberranter Fisch
+extractor.status.processing,{0} wird extrahiert (noch {1} Nächte)
+extractor.status.done,{0}: Extraktion fertig, wartet auf Abholung
+extractor.status.empty,Leer
+extractor.fail.busy,Im Extraktor ist noch ein Fisch in Arbeit
+extractor.fail.notAberrated,Nur aberrante Fische können hier hinein
+extractor.fail.bagFull,Rucksack voll, keine Flasche Mutagen passt hinein
+extractor.started,„{0}“ in den Extraktor gesetzt
+extractor.collected,1 Flasche Mutagen entnommen
+extractor.panel.input,EINGABE
+extractor.panel.output,AUSGABE
+extractor.panel.status,STATUS
+extractor.panel.idle,BEREIT
+extractor.panel.wait,WARTET AUF NACHT
+extractor.panel.ready,FERTIG
+extractor.panel.full,AUSGABE VOLL
+extractor.panel.tipIdle,Fisch links ablegen
+extractor.panel.tipReady,Rechts Fläschchen nehmen
+extractor.panel.counts,Fische {0} · Fläschchen {1}
+extractor.status.waitingCount,Eingang: {0} aberrante Fische. Pro Nacht wird 1 Fisch verbraucht.
+extractor.status.readyCount,Ausgabe: {0} Mutagen-Fläschchen — bitte entnehmen.
+merchant.name,Abgrund-Reliktenhändler
+merchant.node.title,Abgrund-Reliktenhändler
+merchant.node.subtitle,Wild-Netzwerk · Geheimnisvoller Händler
+merchant.node.desc,Nach dem Freischalten erscheint die Nummer des Abgrund-Reliktenhändlers im Telefonbuch des Pfandhauses. Er verkauft Mutagen-Flaschen und Mutations-Extraktoren und bringt künstlich mutierte Tilapia- und Aal-Eier mit; ruf an, und er kommt am nächsten Tag.
+merchant.node.bought,Freigeschaltet · im Telefonbuch
+merchant.unlocked,Du hast den Abgrund-Reliktenhändler erreicht – seine Nummer steht nun im Telefonbuch.
+merchant.line1,Hm… endlich ist jemand Wilds Leitungen bis zu mir gefolgt. Schau dich um; nichts davon sollte im Wasser existieren.
+merchant.offer,Abgrund-Reliktenhändler stellt „{0}“ aus
+merchant.roeName,Befruchtete Tilapia-Eier
+merchant.phone.line1,Hallo?… Nicht auflegen. Ich bin der Abgrund-Reliktenhändler – ich handle mit Fischen, die es nicht geben sollte.
+merchant.phone.line2,Mutagen-Flaschen, Extraktoren… und frisch befruchtete Aal- und Tilapia-Eier.
+merchant.phone.line3,Willst du mich sehen? Ich komme morgen vorbei. Nur an diesem einen Tag.
+merchant.phone.orderYes,Bring morgen alles mit (Besuch buchen)
+merchant.phone.orderNo,Heute lieber nicht
+merchant.phone.ordered,Abgemacht. Halt morgen die Credits bereit, ich komme bestimmt.
+merchant.phone.already,Hatten wir uns nicht schon einig? Bis morgen.
+merchant.phone.goodbye,Kein Interesse? Dann angel weiter.
+fish.dredge_tilapia_mut_1.name,Leuchtader-Tilapia
+fish.dredge_tilapia_mut_1.desc,Die erste Berührung des Mutagens zeichnet eine violette Lichtlinie unter ihre Schuppen. Ruhig, beinahe schön – und keine gewöhnliche Tilapia mehr.
+fish.dredge_tilapia_mut_2.name,Zweiköpfige Tilapia
+fish.dredge_tilapia_mut_2.desc,Aus den Schultern bricht ein zweiter Kopf; zwei Mäuler streiten um einen Körper – ein weiteres Meisterwerk einer missratenen Flasche.
+fish.dredge_tilapia_mut_3.name,Tausendäugige Tilapia
+fish.dredge_tilapia_mut_3.desc,Nach Dosis um Dosis brechen unzählige Augen durch ihr Fleisch – und jedes einzelne beobachtet dich.
+fish.dredge_eel_mut_1.name,Warzenstachel-Aal
+fish.dredge_eel_mut_1.desc,Die einst glatte Haut starrt vor warzigen Stacheln; jeder ein verhärteter Knoten, den das Mutagen zurückließ.
+fish.dredge_eel_mut_2.name,Berstmaul-Aal
+fish.dredge_eel_mut_2.desc,Das Maul reißt bis zur Kehle auf – wo einst Kiemenschlitze waren, steht nun eine Reihe dichter Zähne.
+fish.dredge_eel_mut_3.name,Knochenkamm-Aal
+fish.dredge_eel_mut_3.desc,Aus dem Schädel ragt eine Krone aus blankem Knochen; tiefer lässt sich der Aal nicht treiben.
+altar.bless.29.name,Prismatische Vorahnung
+altar.bless.29.desc,Bei der nächsten Segnung sind alle drei Segenskarten prismatisch.
+altar.bless.30.name,Transmutation
+altar.bless.30.desc,Verwandle sofort alle Segnungen, die du besitzt, in ebenso viele zufällige neue Segnungen (besitzt du keine, erhältst du stattdessen 2 zufällige Segnungen).
+altar.bless.31.name,Glückliche Flut
+altar.bless.31.desc,Bei der nächsten Segnung erscheinen prismatische Segnungen deutlich häufiger (Gewicht ×6) und seltene Segnungen häufiger (Gewicht ×2).
+altar.bless.32.name,Auffrischgerät
+altar.bless.32.desc,Dauerhaft: Bei jeder Segnung lässt sich jede Segenskarte 1 Mal zusätzlich auffrischen.
+altar.bless.33.name,Vergoldeter Pakt
+altar.bless.33.desc,Bei der nächsten Segnung sind alle drei Segnungen mindestens von seltener Qualität.
+altar.toast.transmuted,Transmutation abgeschlossen – neue Segnungen erhalten: {0}
+ach.altar.transmute_1.title,Schicksal neu geschmiedet
+ach.altar.transmute_1.desc,Wähle erstmals die Segnung „Transmutation“ und forme alle deine Segnungen neu.
+ach.altar.refresh_10.title,Kartenkenner
+ach.altar.refresh_10.desc,Frische Segenskarten insgesamt {0} Mal auf.
+ach.altar.refresh_epic.title,Prismatisch gezogen
+ach.altar.refresh_epic.desc,Erhalte durch Auffrischen eine prismatische Segenskarte.
+bless.card.subtitle.ocean,Die Flut rauscht aus der Tiefe, und drei in Algen gehüllte Karten tauchen auf – wähle eine.
+bless.card.subtitle.abyss,Aus der Dunkelheit kriecht eine Tentakel heran und reicht drei Karten des Schicksals – wähle eine.
+bless.card.hint.ocean,Zum Ansehen zeigen · Klicken zum Wählen · „Auffrischen“ tauscht die Karte · Esc zum Verzichten
+bless.card.hint.abyss,Zum Ansehen zeigen · Klicken zum Wählen · „Auffrischen“ fordert das Schicksal heraus · Esc zum Verzichten
+bless.card.refresh,Auffrischen ×{0}
+bless.card.refreshed,Aufgefrischt
+bless.card.skin,Stil · {0}
+bless.skin.ocean,Atem des Meeres
+bless.skin.abyss,Abgrundgott
+item.blueblood.name,Blaublut-Phiole
+item.blueblood.desc,Eine Phiole kobaltblauen Blutes aus einem Pfeilschwanzkrebs. Eine Luxusware, begehrt auf dem Schwarzmarkt.
+item.blueblood.flavor,Sein Blut ist blau, weil darin nicht wirklich Blut fließt.
+blueblood.drawn,Eine Phiole Blaublut aus dem Pfeilschwanzkrebs entnommen.
+blueblood.bagfull,Kein Platz im Beutel für die Blaublut-Phiole.
+meat.tuna.name,Thunfischfleisch
+meat.tuna.desc,Reichlich durchwachsenes, dunkelrotes Fleisch — Zutat der besten Küche.
+meat.salmon.name,Lachsfilet
+meat.salmon.desc,Orange-rosiges Filet mit Fettadern, zartschmelzend.
+mutagen.drink,Drink it yourself (−25 Sanity)
+sanity.enterDeep,The light dims around you... something is watching from the dark.
+sanity.enterMad,Your mind is breaking — Security will not ignore this.
+sanity.castOver,Cast {0} times today: −1 Sanity
+sanity.drinkMutagen,You drank the mutagen: −25 Sanity, aberrant fish draw closer.
+sanity.drug.dream,Dream Dust lifts you up: −12 Sanity
+sanity.drug.nightmare,Nightmare Dust crawls through your veins: −20 Sanity
+sanity.drug.blackInjector,Black injector: −15 Sanity
+sanity.drug.whiteInjector,Experimental white injector: −12 Sanity
+sanity.drug.pinkInjector,Pink injector: −6 Sanity
+sanity.drug.fanta,Fentanyl pill: −8 Sanity
+sanity.drug.zyanide,The pill numbs your tongue: −12 Sanity
+sanity.drug.alcohol,Rubbing alcohol: −5 Sanity
+sanity.immunivax,Immunivax does its work; the world falls quiet again. (Sanity {0})
+sanity.rehabLog,Security inspection: sent to forced rehab for insanity — one business day skipped.
+sanity.rehabToast,Security inspection: forced rehab, one day skipped.
+sanity.hud,Sanity {0}
+npc.cultist,Hooded Stranger
+npc.cultistLine1,...You smell of Them. I only buy that kind of fish. The deformed ones. The ones that should not live.
+npc.cultistLine2,Do not ask what I do with them. We do not talk when the things under the sea are awake.
+npc.cultistLine3,If you ever see eyes in the dark — do not blink, do not look back — and bring it to me.
+npc.cultistArrived,Ein vermummter Fremder geht zur Theke - er kauft nur mutierte Fische.
+npc.cultistTag,Aberrant fish
+npc.cultistRewardReport,Security took the cultist away. Report bounty +{0} credits.
+npc.cultistRewardShoot,You shot the cultist down. Security claimed the scene and paid you +{0} credits. The smell of blood leaves you dazed...
+npc.cultistUiTitle,A hooded stranger is here, buying only aberrant fish
+npc.cultistBtnReport,Report (bounty 350)
+npc.cultistBtnShoot,Shoot to kill (bounty 600)
+npc.cultistBtnHide,Hide
+npc.cultistMut,Crawling One
+npc.cultistMutLine1,Hee... hee... those fish... they took root in my belly and grew me new eyes...
+npc.cultistMutLine2,Now I can see what sleeps beneath the sea. They say bring more of them - more.
+npc.cultistMutLine3,Why do you step back? ...Give me the aberrant fish. My teeth are no longer teeth.
+npc.cultistMutArrived,Etwas kaum noch Menschliches geht zur Theke - es kauft mutierte Fische.
+npc.cultistMutating,As the hooded one swallows the fish, something tears in his throat... next time he comes, he will not be a man.
+npc.cultistMutUiTitle,The Crawling One is here, buying only aberrant fish
+npc.cultistRewardReportMut,Security takes that "thing" away. Report bounty +{0} credits.
+npc.cultistRewardShootMut,You shoot the "thing" down. Security claims the scene and pays you +{0} credits. You cannot forget the sound it made.
+npc.noble,Noble Collector
+npc.nobleArrived,The Noble Collector has arrived - he buys only aberrant fish, and pays more than anyone.
+npc.nobleArrivedOrder,The Noble Collector arrives with an order: one {0} at least {1} cm long. A separate bonus awaits.
+npc.nobleLine1,Brought something good? I only deal in two things now: aberrant materials and the crafts made from them.
+npc.nobleLine2,No fish, not even mutated ones. I buy materials at 20% off and crafts at a 50% premium.
+npc.nobleLine3,Bring me the craft I name and the bonus is yours.
+npc.nobleOrderLine,This time I want a "{0}". Bring it to me for an extra {1} gold.
+npc.nobleOrderLine2,Remember: no fish. Only materials and crafts.
+npc.nobleOrderDone,That "{0}" is exactly right. Your extra {1} gold is paid.
+npc.poor,Destitute Fisher
+npc.poorArrived,A ragged fellow has come with a creel of fish - he sells cheap, so you can resell at a profit.
+npc.poorLine1,Boss... spare me a thought. Caught just this morning. Cheap - whatever you can spare.
+npc.poorLine2,I need the money, you need the goods. Sell these to your rich customers - you will not lose out.
+npc.farmwife,Farmwife
+npc.farmwifeArrived,The farmwife brings a creel from her pond - she sells cheap and buys aberrant fish to feed her craving.
+npc.farmwifeLine1,Fresh from my pond, boss, cheap for you. And... do you still have those "strange-looking" fish?
+npc.farmwifeLine2,Ever since I ate one of those aberrant fish, I feel warm all over - even my dreams smell sweet.
+npc.farmwifeLine3,If you have any, I pay by the scale. ...Call it a craving I borrowed from my husband.
+npc.farmwifeLight,Gaunt Farmwife
+npc.farmwifeLightArrived,"The farmwife looks pale and worn out - she wants only aberrant fish, and nothing else catches her eye."
+npc.farmwifeLightLine1,Shopkeeper... do you have any of those strange-looking fish? I've been so tired lately. Maybe one would perk me up.
+npc.farmwifeLightLine2,The fish from my pond... they don't taste like anything lately. I can't explain why.
+npc.farmwifeLightLine3,"As many as you have, I'll pay by weight. ...Don't stare at my face. I know I look awful."
+npc.farmwifeBecomeLight,"After swallowing the aberrant fish, the farmwife turns pale and worn out... something seems to have appeared on her cheek."
+npc.farmwifeMut,Mutated Farmwife
+npc.farmwifeMutArrived,Die Bäuerin ist vollständig mutiert... Sicherheitsdienst oder Ihre Waffe können sich um sie kümmern.
+npc.farmwifeMutLine1,(She no longer speaks. Only a sound like gills opening and closing comes from her throat.)
+npc.farmwifeMutLine2,(Splits like gill slits open across her skin; her fingers lengthen into webbed claws. She tilts her head toward the counter.)
+npc.farmwifeMutLine3,(Scaled drool drips from her mouth. She has not come to buy fish - she is hungry.)
+npc.farmwifeBecomeMut,The farmwife's body begins to twist... next time she comes, she will not be human.
+npc.farmwifeUiTitle,The mutated farmwife is in the shop. What will you do?
+npc.farmwifeReportReward,Security drags the mutated farmwife away. Report bounty +{0} credits.
+npc.farmwifeShootReward,You gun down the mutated farmwife. Security claims the scene and pays you +{0} credits. Her shape will not leave your mind...
+npc.cultistArrestClient1,Was macht ihr?! Ich bin nur ein Kunde - lasst mich los!
+npc.cultistArrestSec1,Sicherheitsdienst. Sie wurden wegen Ankaufs verbotener mutierter Fische gemeldet. Kommen Sie mit.
+npc.cultistArrestSec2,Die Meldung stimmt. Das Kopfgeld geht an den Ladenbesitzer. Wir nehmen ihn mit.
+npc.cultistMutArrestClient1,Hsss... fasst mich nicht an! Seht ihr sie nicht... die Wände sind voller Augen...
+npc.cultistMutArrestSec1,Sicherheitsdienst! Das Ziel ist schwer mutiert. Verstärkung angefordert - nicht in die Augen sehen!
+npc.cultistMutArrestSec2,Eindämmung abgeschlossen. Ladenbesitzer - die Meldeprämie ist vermerkt. Um den Rest kümmern wir uns.
+npc.cultistShotSec1,Sicherheitsdienst bestätigt den Tatort. Das Ziel ist gefallen; keine Anzeichen einer Ausbreitung.
+npc.cultistShotSec2,Ihr Kopfgeld wird auf Ihr Konto gebucht. Waffe weg; die Reinigung übernehmen wir.
+npc.cultistMutShotSec1,Sicherheitsdienst bestätigt. Das schwer mutierte Ziel ist tot; die Gefahr gebannt.
+npc.cultistMutShotSec2,Das Eindämmungsteam kümmert sich um die Überreste. Kopfgeld vermerkt. Gute Arbeit; Ladenbesitzer.
+npc.farmwifeMutArrestClient1,Ich... hatte nur Hunger... die Fische sprechen in meinem Bauch... lasst mich zurück...
+npc.farmwifeMutArrestSec1,Sicherheitsdienst. Eine Meldung spricht von einer schwer mutierten Frau ohne klares Bewusstsein.
+npc.farmwifeMutArrestSec2,Der Transportwagen ist da. Ihre Meldeprämie wird vermerkt. Um den Rest kümmern wir uns.
+npc.farmwifeMutShotSec1,Sicherheitsdienst bestätigt: Das mutierte Ziel ist getötet; der Tatort ist gesichert.
+npc.farmwifeMutShotSec2,Kopfgeld vermerkt. Die restliche Aufräumarbeit übernehmen wir.
+# ---- 科技鱼箱界面词条（v3.42.0 清理展示鱼缸时误删，现恢复）----,
+tank.roster,Fische im Behälter
+tank.view,Ansehen
+tank.manage,Verwalten
+tank.status.view,Ansicht\nZum Bewegen in die Verwaltung wechseln
+tank.status.manage,Verwaltung\nFische, Eier, Brut & Futter ein-/auslagern
+tank.putDown,Lege zuerst den Gegenstand in der Hand ab
+tank.empty,Keine Fische
+tank.total,Gesamt {0}
+tank.hint.aqua,„Füttern“ gibt Snacks (max. 2 pro Fisch/Tag; nachts weiter Futterautomat/Futter/Fleisch)\nGruppen von 3-5 spielen · Pflanzenfresser-Reviere greifen Einzelgäste an\nAm Boden wächst manchmal Seegras, das langsam abgeweidet wird
+tank.gradeUp,Stufe aufgestiegen! {0}
+tank.float.grow,+{0} cm
+tank.float.dead,Vom Schwarm erlegt...
+tank.cat.meat,Raub / Allesfresser
+tank.cat.herb,Pflanzenfresser
+tank.cat.roe,Eier / Brut
+tank.cat.food,Algen / Futter
+sanity.tab.title,Verstand
+sanity.tab.lucid,Klar
+sanity.tab.unease,Unruhig
+sanity.tab.distort,Verzerrt
+sanity.tab.deep,Abgrundblick
+sanity.tab.mad,Wahnsinn
+sanity.tab.hint,Wenig Verstand lockt mehr abartige Fische. Unter 10: Entzug durch die Sicherheit.
+npc.hooded,Odric Vane
+npc.hoodedArrived,"Ein vermummter Gläubiger, Odric Vane, ist mit mehreren veränderten Fischen zu deinem Laden gekommen – ob du sie kaufst, liegt bei dir."
+npc.hoodedLine1,"…Sprich leiser. Man nennt mich Odric, oder einfach „den Vermummten“. Ich laufe Botengänge für das aus, was unten liegt."
+npc.hoodedLine2,"Diese Fische gehören nicht unter gewöhnliche Leute. Ich habe sie auf deinen Tresen gelegt, zum üblichen Preis."
+npc.hoodedLine3,"Kauf sie oder lass es. Wenn du sie abweist, finden sie nachts allein zurück."
+npc.farmwifeMedium,Marked Farmwife
+npc.farmwifeMediumArrived,"Something is growing on the farmwife's face and neck - she wants only aberrant fish, and her eyes look less human every day."
+npc.farmwifeMediumLine1,"The fish... that fish... something is moving under my cheek. Quick, give me one."
+npc.farmwifeMediumLine2,The pond fish are not enough any more. The gills on my neck... they keep opening and closing for that kind of fish.
+npc.farmwifeMediumLine3,"Bring me as many as you have. If the money runs short, take my wedding bangle."
+npc.farmwifeBecomeMedium,"After swallowing the aberrant fish, several gill slits split open along the farmwife's neck... she starts licking her lips."
+npc.cultistLight,Pale Hooded Stranger
+npc.cultistMedium,Half-Worm Walker
+npc.cultistBecomeLight,"The hooded stranger coughs as he swallows the fish; deep in his hood, a faint yellow glimmer seems to appear."
+npc.cultistBecomeMedium,The hooded stranger lifts a corner of his hood - three yellow eyes shine in the dark. He is turning into something else.
+npc.buyerLight,Sickly Buyer
+npc.buyerMedium,Marked Buyer
+npc.buyerHeavy,Monster Buyer
+npc.buyerBecomeLight,"The buyer's face pales as he takes the aberrant fish, and a faint gill slit seems to open on his neck... he will still come back."
+npc.buyerBecomeMedium,A cloudy yellow eye gleams under the buyer's hood and grey scales rise on his skin - he is still buying fish.
+npc.buyerBecomeHeavy,"The buyer's head is no longer human... trailing tentacles, he will still come to the shop for fish."
+npc.cultistLightLine1,Cough... there is always something stuck in my throat lately. Got any of those deformed fish? I only take those.
+npc.cultistLightLine2,Don't stare. I just haven't slept. Something keeps calling me from downstairs at night.
+npc.cultistLightLine3,"I won't even look at normal fish. Bring me the kind that should not be alive, and I'll pay."
+npc.cultistMediumLine1,"Heh... Does my hood look tighter to you? Something is growing inside, and I have to feed it."
+npc.cultistMediumLine2,"I can hear it clearer now - beneath the sea, inside the walls, under your counter. They are all hungry."
+npc.cultistMediumLine3,Give me the aberrant fish. Don't be afraid. My jaw just... doesn't close properly anymore.
+npc.buyerLightLine1,"Ahem... same as usual. Fish, materials, empty chests - I take them all. My throat is a little sore today, but the price is the same."
+npc.buyerLightLine2,"I keep feeling cold lately, and my neck itches strangely... Never mind. Lay out your goods and let me have a look."
+npc.buyerLightLine3,"Empty sea chests still count, of course. ...Don't stare behind my ear. Probably just the damp - a touch of rash."
+npc.buyerMediumLine1,"Huff... you're here. Fish, materials, empty chests - I'll take them. Only I need to sit closer today; I can't see well in the lamplight."
+npc.buyerMediumLine2,"The doctor says it's nothing, just eczema. But look - these scales are getting harder, and I can't scrape them clean."
+npc.buyerMediumLine3,"Don't worry, I still know how to work the scales. Bring the empty chests; I'll count your money the same as always."
+npc.buyerHeavyLine1,...Fish... chests... heh. I can smell the coin in your pouch. Lay it all out.
+npc.buyerHeavyLine2,"I used to buy only dead fish. Now they whisper in my throat - bring more, bring more."
+npc.buyerHeavyLine3,Leave the empty chests too... urp. They'll make a fine nest for the little things in my head.
+npc.poorLine3,"...Still, if money is tight today, boss, just pretend I never came. I'll leave the basket here; give what you can."
+item.dredge_mat_scale_1.name,Coarse Scale
+item.dredge_mat_scale_1.desc,Aberrant material harvested from mutated fish. Base value 25 gold.
+item.dredge_mat_scale_2.name,Glossy Scale
+item.dredge_mat_scale_2.desc,Aberrant material harvested from mutated fish. Base value 65 gold.
+item.dredge_mat_scale_3.name,Verdigris-Eaten Scale
+item.dredge_mat_scale_3.desc,Aberrant material harvested from mutated fish. Base value 140 gold.
+item.dredge_mat_scale_4.name,Regal Heavy Scale
+item.dredge_mat_scale_4.desc,Aberrant material harvested from mutated fish. Base value 260 gold.
+item.dredge_mat_shell_1.name,Shattered Shell
+item.dredge_mat_shell_1.desc,Aberrant material harvested from mutated fish. Base value 30 gold.
+item.dredge_mat_shell_2.name,Green-Pincer Shell
+item.dredge_mat_shell_2.desc,Aberrant material harvested from mutated fish. Base value 75 gold.
+item.dredge_mat_shell_3.name,Ossified Carapace
+item.dredge_mat_shell_3.desc,Aberrant material harvested from mutated fish. Base value 150 gold.
+item.dredge_mat_shell_4.name,Crown Carapace
+item.dredge_mat_shell_4.desc,Aberrant material harvested from mutated fish. Base value 240 gold.
+item.dredge_mat_spine_1.name,Broken Spine
+item.dredge_mat_spine_1.desc,Aberrant material harvested from mutated fish. Base value 25 gold.
+item.dredge_mat_spine_2.name,Venom Spine
+item.dredge_mat_spine_2.desc,Aberrant material harvested from mutated fish. Base value 75 gold.
+item.dredge_mat_spine_3.name,Spine Cluster
+item.dredge_mat_spine_3.desc,Aberrant material harvested from mutated fish. Base value 140 gold.
+item.dredge_mat_spine_4.name,Thousand-Needle Ball
+item.dredge_mat_spine_4.desc,Aberrant material harvested from mutated fish. Base value 260 gold.
+item.dredge_mat_tendril_1.name,Slimy Tendril Thread
+item.dredge_mat_tendril_1.desc,Aberrant material harvested from mutated fish. Base value 25 gold.
+item.dredge_mat_tendril_2.name,Tough Tendril Cartilage
+item.dredge_mat_tendril_2.desc,Aberrant material harvested from mutated fish. Base value 70 gold.
+item.dredge_mat_tendril_3.name,Ashen-Purple Tentacle
+item.dredge_mat_tendril_3.desc,Aberrant material harvested from mutated fish. Base value 135 gold.
+item.dredge_mat_tendril_4.name,Giant Tendon Rope
+item.dredge_mat_tendril_4.desc,Aberrant material harvested from mutated fish. Base value 250 gold.
+item.dredge_mat_jaw_1.name,Serrated Tooth Shard
+item.dredge_mat_jaw_1.desc,Aberrant material harvested from mutated fish. Base value 30 gold.
+item.dredge_mat_jaw_2.name,Hooked Jaw Tooth
+item.dredge_mat_jaw_2.desc,Aberrant material harvested from mutated fish. Base value 80 gold.
+item.dredge_mat_jaw_3.name,Ancient Jaw Plate
+item.dredge_mat_jaw_3.desc,Aberrant material harvested from mutated fish. Base value 155 gold.
+item.dredge_mat_jaw_4.name,Behemoth Jawbone
+item.dredge_mat_jaw_4.desc,Aberrant material harvested from mutated fish. Base value 280 gold.
+item.dredge_mat_fin_1.name,Torn Fin Membrane
+item.dredge_mat_fin_1.desc,Aberrant material harvested from mutated fish. Base value 20 gold.
+item.dredge_mat_fin_2.name,Translucent Fin Membrane
+item.dredge_mat_fin_2.desc,Aberrant material harvested from mutated fish. Base value 60 gold.
+item.dredge_mat_fin_3.name,Spiny Fan Fin
+item.dredge_mat_fin_3.desc,Aberrant material harvested from mutated fish. Base value 120 gold.
+item.dredge_mat_fin_4.name,Oarfish Fin Crest
+item.dredge_mat_fin_4.desc,Aberrant material harvested from mutated fish. Base value 240 gold.
+item.dredge_mat_gland_1.name,Luminous Gland Granule
+item.dredge_mat_gland_1.desc,Aberrant material harvested from mutated fish. Base value 30 gold.
+item.dredge_mat_gland_2.name,Swollen Light Sac
+item.dredge_mat_gland_2.desc,Aberrant material harvested from mutated fish. Base value 70 gold.
+item.dredge_mat_gland_3.name,Active Light Gland
+item.dredge_mat_gland_3.desc,Aberrant material harvested from mutated fish. Base value 140 gold.
+item.dredge_mat_gland_4.name,Starlight Gland Marrow
+item.dredge_mat_gland_4.desc,Aberrant material harvested from mutated fish. Base value 260 gold.
+item.dredge_mat_eye_1.name,Cloudy Eye Crystal
+item.dredge_mat_eye_1.desc,Aberrant material harvested from mutated fish. Base value 35 gold.
+item.dredge_mat_eye_2.name,Slit-Pupil Core
+item.dredge_mat_eye_2.desc,Aberrant material harvested from mutated fish. Base value 85 gold.
+item.dredge_mat_eye_3.name,Many-Eye Cluster
+item.dredge_mat_eye_3.desc,Aberrant material harvested from mutated fish. Base value 160 gold.
+item.dredge_mat_eye_4.name,Old-One Eye Marrow
+item.dredge_mat_eye_4.desc,Aberrant material harvested from mutated fish. Base value 300 gold.
+item.dredge_mat_fossil_1.name,Ancient Bone Shard
+item.dredge_mat_fossil_1.desc,Aberrant material harvested from mutated fish. Base value 35 gold.
+item.dredge_mat_fossil_2.name,Fossil Bone Plate
+item.dredge_mat_fossil_2.desc,Aberrant material harvested from mutated fish. Base value 85 gold.
+item.dredge_mat_fossil_3.name,Primeval Spine Plate
+item.dredge_mat_fossil_3.desc,Aberrant material harvested from mutated fish. Base value 165 gold.
+item.dredge_mat_fossil_4.name,Origin Armor Core
+item.dredge_mat_fossil_4.desc,Aberrant material harvested from mutated fish. Base value 300 gold.
+item.dredge_mat_ex_frost_tendril.name,Frostbound Giant Tentacle
+item.dredge_mat_ex_frost_tendril.desc,A colossal frost-crusted tentacle cut from a mutated squid.
+item.dredge_mat_ex_amorphous_embryo.name,Amorphous Embryo Mass
+item.dredge_mat_ex_amorphous_embryo.desc,A shapeless embryo mass that still twitches faintly.
+item.dredge_mat_ex_flayed_plate.name,Flayed Armor Plate
+item.dredge_mat_ex_flayed_plate.desc,A stripped armored plate veined with old vessel scars.
+item.dredge_mat_ex_shaper_notochord.name,Shaper's Notochord
+item.dredge_mat_ex_shaper_notochord.desc,A flexible luminous notochord said to reshape living flesh.
+item.dredge_mat_ex_crown_finray.name,Crown-Bearing Fin Ray
+item.dredge_mat_ex_crown_finray.desc,A long hard fin ray whose tip forks into a tiny crown.
+item.dredge_mat_ex_gaze_hammerbone.name,Gaze Hammerbone
+item.dredge_mat_ex_gaze_hammerbone.desc,A hammer-shaped bone set with an eye that never blinks.
+item.dredge_mat_ex_primal_jawbone.name,Primal Jawbone
+item.dredge_mat_ex_primal_jawbone.desc,A complete jawbone of a primeval mutant, its teeth still sharp.
+item.dredge_mat_ex_sleeper_shieldscale.name,Sleeper's Shield Scale
+item.dredge_mat_ex_sleeper_shieldscale.desc,The largest shield scale of the sleeper shark, thick as a buckler.
+item.dredge_mat_ex_abyss_crownspine.name,Abyssal Crown Spine
+item.dredge_mat_ex_abyss_crownspine.desc,A natural crown of spines weeping dark marrow.
+item.dredge_mat_ex_myriad_eyecluster.name,Myriad-Eye Cluster
+item.dredge_mat_ex_myriad_eyecluster.desc,A fleshy cluster of countless tiny eyes, each slowly turning.
+item.dredge_mat_ex_splitjaw_ring.name,Split-Jaw Tooth Ring
+item.dredge_mat_ex_splitjaw_ring.desc,A ring formed from locked upper and lower jaws.
+item.dredge_mat_ex_marrow_crown.name,Bone-Crown Marrow
+item.dredge_mat_ex_marrow_crown.desc,Marrow drawn from the bone-crowned fish, warm as if still alive.
+item.dredge_craft_jaw_pistol.name,Jawbone Blunderbuss
+item.dredge_craft_jaw_pistol.desc,A short blunderbuss built from a primal jawbone and hammerbone.
+item.dredge_craft_gaze_lamp.name,Gaze Searchlight
+item.dredge_craft_gaze_lamp.desc,A searchlight set with a many-eyed cluster that never stops staring.
+item.dredge_craft_acid_sprayer.name,Acid Sac Sprayer
+item.dredge_craft_acid_sprayer.desc,A sprayer built from an amorphous embryo and glowing glands.
+item.dredge_craft_fin_chakram.name,Finbone Chakram
+item.dredge_craft_fin_chakram.desc,A chakram woven from crown fin rays and a shaper's notochord.
+item.dredge_craft_bone_saw.name,Bone-Crown Saw
+item.dredge_craft_bone_saw.desc,A bone saw set with split-jaw teeth and marrow.
+item.dredge_craft_tendril_lockpick.name,Living Tendril Lockpick
+item.dredge_craft_tendril_lockpick.desc,Select and click a locked container or sea chest to unlock it. 5 uses.
+item.dredge_craft_rainbow_inlay.name,Iridescent Scale Inlay
+item.dredge_craft_rainbow_inlay.desc,An inlay of polished aberrant scales and shell.
+item.dredge_craft_gland_bottle.name,Glandlight Glass Bottle
+item.dredge_craft_gland_bottle.desc,A glass bottle holding a dimly glowing living gland.
+item.dredge_craft_tentacle_specimen.name,Tentacle Specimen Ornament
+item.dredge_craft_tentacle_specimen.desc,A preserved tentacle floating in a jar as unsettling decor.
+item.dredge_craft_bone_windchime.name,Bone Wind Chime
+item.dredge_craft_bone_windchime.desc,A wind chime strung from aberrant jaw plates and fins.
+item.dredge_craft_multieye_orb.name,Many-Eyed Orb
+item.dredge_craft_multieye_orb.desc,A crystal orb embedded with many tiny eyes.
+item.dredge_craft_sleeper_shield.name,Sleeper Scale Shield
+item.dredge_craft_sleeper_shield.desc,A round shield made from sleeper shield scales and origin bone.
+item.dredge_craft_abyss_crown.name,Abyssal Crown
+item.dredge_craft_abyss_crown.desc,A crown of abyssal spines and rare materials, coveted by collectors.
+item.dredge_craft_tendril_lockpick.spentName,Spent Tendril Lockpick
+item.dredge_craft_tendril_lockpick.spentDesc,Its living tendrils have gone dormant; now only a collectible.
+lockpick.uses,Uses remaining: {0}
+lockpick.unlocked,Unlocked. Uses remaining: {0}
+item.dredge_mach_armory.name,Aberrations-Montagebank
+item.dredge_mach_armory.desc,Je Nacht ein Handelsobjekt oder Werkzeug aus den drei angegebenen Materialien. Alte Rezepte bleiben verfügbar.
+item.dredge_mach_armory.flavor,Der Schraubstock trägt acht Bissspuren. Laut Händler wollte die erste Armbrust nicht loslassen.
+item.dredge_mach_curio.name,Blutgezeiten-Werkmaschine
+item.dredge_mach_curio.desc,Fertigt pro Nacht eine Ware oder ein Sammlerstück. Neue und alte Rezepte verfügbar.
+item.dredge_mach_curio.flavor,Am Gehäuse sind zwei Schilder befestigt. Auf dem unteren steht: Fundbüro.
+item.dredge_mach_boxpress.name,Kistenpresse der Alten Tage
+item.dredge_mach_boxpress.desc,Presst über Nacht acht Materialien mit je höchstens 50 Grundwert und mindestens zwei Funktionen zur Kiste. Alte Rezepte bleiben verfügbar.
+item.dredge_mach_boxpress.flavor,Auf dem Wartungszettel steht nur ein Satz: Beim Blinzeln die Hände wegnehmen.
+item.dredge_old_sealed_box.name,Versiegelte Kiste der Alten Tage
+item.dredge_old_sealed_box.desc,Doppelklick oder Rechtsklick zum Öffnen. Neue Kisten: Grundwert der acht Materialien zusammen (96–400); alte Kisten behalten ihren Wert. Bei erfolglosem Öffnen bleibt das gespeicherte Ergebnis erhalten.
+item.dredge_old_sealed_box.flavor,An der Innenseite des Deckels ist ein Fingerabdruck. Er gleicht dem Abdruck des Empfängers auf dem Lieferschein.
+chest.oldseal.name,Old-Day Sealed Box
+chest.oldseal.desc,The lid opens in a cloud of old dust.
+chest.oldseal.flavor,Some things should not sleep so long beneath the sea.
+sealedbox.bagfull,Not enough space to open the sealed box.
+type.dredge_material,Aberrant Material
+type.dredge_crafted,Aberrant Craft
+type.dredge_aberrant,Aberrant
+info.materialDropLabel,Material drop: 
+info.materialDrop,{0} x1 (plus random drops)
+info.materialDropExLabel,Material drop: 
+info.materialDropEx,{0} x1 + same-tier main {1} x1 (plus random drops)
+info.farmDropLabel,Farming yield: 
+info.farmDrop,Adult fish yields {0} every {1} nights
+info.farmPendingLabel,Pending: 
+info.farmPending,{0} (pending; dropped when harvested)
+machine.title.armory,Old-Day Armory Bench
+machine.title.curio,Brackish Curio Lathe
+machine.title.boxpress,Old-Day Box Press
+machine.panel.input,INPUT
+machine.panel.output,OUTPUT
+machine.panel.status,STATUS
+machine.status.idle,Waiting for material
+machine.status.tipIdle,Processes once per night, up to 1 item
+machine.status.ready,Tonight's output: {0}
+machine.status.readySub,Will consume {0} materials
+machine.status.need,Need a matching recipe
+machine.status.have,{0} materials in input
+machine.status.full,Ausgabe blockiert
+machine.status.clear,Platz für {0} schaffen
+
+guide.open,Werkbuch
+spirit.received,Geisterfisch gesammelt
+altar.tableSpace,Oben auf der Theke 2×1 Felder freihalten. Die übrigen Fische bleiben erhalten.
+forgebook.name,Werkbuch des Tiefseehändlers
+forgebook.desc,"Doppelklick zum Nachschlagen von Maschinen, Materialien und Rezepten."
+forgebook.story,Alle Seiten sind trocken. Sogar der Seetang zwischen ihnen ist trocken.
+forgebook.received,Der Händler schenkt dir sein Werkbuch. Doppelklick im Inventar zum Lesen.
+forgebook.noSpace,Schaffe 2×3 Felder Platz und hole das Buch über den Buchreiter im Kodex ab.
+forgebook.how,Schalte den Händler im Netzwerk frei und rufe ihn an. Beim ersten Auslegen der Waren schenkt er dir das Buch.
+kit.nightCarry,Der Tank ist herausnehmbar. Nachts kann nur das Angelset ihn tragen. Das Set kann auch allein mitgenommen werden.
+
+# v3.47.5 fishing risk
+gf.riskSubtitle,Vorsicht vor Fischangriffen · Fang verwerten
+gf.castCountLabel,Würfe heute
+gf.castCountValue,{0} Würfe
+gf.castCountOver,{0} Würfe · Nächster: -1 Verstand
+gf.woundBlock,"Behandle deine frische Wunde, bevor du weiterangelst."
+gf.sanityBlock,Dein Verstand ist erschöpft. Du kannst nicht angeln.
+gf.woundBtn,Verletzt · Kein Wurf
+gf.sanityBtn,Kein Verstand · Kein Wurf
+gf.attackLucky,"Glück bewahrte dich vor dem Angriff, doch der Fisch entkam."
+gf.attackMinor,Ein Fisch griff an! Du wurdest leicht verletzt und er entkam.
+gf.attackMajor,Ein Fisch griff heftig an! Du wurdest schwer verletzt und er entkam.
+
+# v3.47.7 dedicated material registry (translated labels provisional)
+item.dredge_mat_spec_anchovy_ab_1.name,Schwarm-Otolith
+item.dredge_mat_spec_anchovy_ab_1.desc,Fertigungsbauteil: Optik. Geeignet zur Herstellung von: Wächter-Türklingel.
+item.dredge_mat_spec_anchovy_ab_1.flavor,Lagere die drei getrennt. Am Morgen drängten sie sich wieder zusammen.
+item.dredge_mat_spec_searobin_ab_1.name,Zinnobersichel
+item.dredge_mat_spec_searobin_ab_1.desc,Fertigungsbauteil: Schneiden. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_searobin_ab_1.flavor,Der Fischschlachter verlor eine Sichel und gewann eine neue Regel.
+item.dredge_mat_spec_colossal_squid_ab_1.name,Frostarmblüte
+item.dredge_mat_spec_colossal_squid_ab_1.desc,Fertigungsbauteil: Energie. Geeignet zur Herstellung von: Frostblütensprüher.
+item.dredge_mat_spec_colossal_squid_ab_1.flavor,"Selbst als alles geschmolzen war, hielt das Wasser noch eine kleine Winterblüte fest."
+item.dredge_mat_spec_goliath_tigerfish_ab_1.name,Rammstirn
+item.dredge_mat_spec_goliath_tigerfish_ab_1.desc,Fertigungsbauteil: Stütze. Geeignet zur Herstellung von: Wrack-Schattenschirm.
+item.dredge_mat_spec_goliath_tigerfish_ab_1.flavor,Es passt genau in die Delle an der unteren Schleusentür.
+item.dredge_mat_spec_tarpon_ab_1.name,Sonnenblase
+item.dredge_mat_spec_tarpon_ab_1.desc,Fertigungsbauteil: Membran. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_tarpon_ab_1.flavor,Nach einem Tag in der Sonne hört man nachts Stimmen vom Strand.
+item.dredge_mat_spec_osteostracan_ab_1.name,Hohlaugenmaske
+item.dredge_mat_spec_osteostracan_ab_1.desc,Fertigungsbauteil: Stütze. Geeignet zur Herstellung von: Wrack-Schattenschirm.
+item.dredge_mat_spec_osteostracan_ab_1.flavor,"Jeder, der sie trug, sagte, seine Augen säßen an der falschen Stelle."
+item.dredge_mat_spec_deep_form_ab_1.name,Grabsteinflosse
+item.dredge_mat_spec_deep_form_ab_1.desc,Fertigungsbauteil: Membran. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_deep_form_ab_1.flavor,Auf dem kleinsten Grabstein steht das Datum des nächsten Jahres.
+item.dredge_mat_spec_spiny_lobster_ab_1.name,Leuchtschneckenfühler
+item.dredge_mat_spec_spiny_lobster_ab_1.desc,Fertigungsbauteil: Zug. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_spiny_lobster_ab_1.flavor,Der Händler bindet damit sein Kleingeld. Beim Wechseln muss er sie erst überreden loszulassen.
+item.dredge_mat_spec_eel_ab_1.name,Grollwirbelsplitter
+item.dredge_mat_spec_eel_ab_1.desc,Fertigungsbauteil: Schneiden. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_eel_ab_1.flavor,"Das letzte Stück krümmte sich zu dem hin, der ihm den Zahn zog."
+item.dredge_mat_spec_arapaima_ab_1.name,Knotenleder
+item.dredge_mat_spec_arapaima_ab_1.desc,Fertigungsbauteil: Membran. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_arapaima_ab_1.flavor,Der Gerber löste den Knoten. Seine eigene Schulter schmerzte drei Tage lang.
+item.dredge_mat_spec_sailfish_ab_1.name,Kreideflaggenknochen
+item.dredge_mat_spec_sailfish_ab_1.desc,Fertigungsbauteil: Stütze. Geeignet zur Herstellung von: Wrack-Schattenschirm.
+item.dredge_mat_spec_sailfish_ab_1.flavor,Jemand zeichnete damit im Nebel eine Linie zurück zum Hafen.
+item.dredge_mat_spec_giant_dragonfish_ab_1.name,Meeresschneekiefersieb
+item.dredge_mat_spec_giant_dragonfish_ab_1.desc,Fertigungsbauteil: Membran. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_giant_dragonfish_ab_1.flavor,"Im feinen Netz bleibt manchmal eine halbe, unbekannte Sternkarte hängen."
+item.dredge_mat_spec_squid_ab_1.name,Erwachende Eilampe
+item.dredge_mat_spec_squid_ab_1.desc,Fertigungsbauteil: Energie. Geeignet zur Herstellung von: Gezeiten-Handlampe.
+item.dredge_mat_spec_squid_ab_1.flavor,"Als das erste Licht anging, hörte der Nachtwächter ein Klopfen am Glas."
+item.dredge_mat_spec_mahi_mahi_ab_1.name,Kugeladerreif
+item.dredge_mat_spec_mahi_mahi_ab_1.desc,Fertigungsbauteil: Stütze. Geeignet zur Herstellung von: Wrack-Schattenschirm.
+item.dredge_mat_spec_mahi_mahi_ab_1.flavor,"Mit jeder Drehung wird es enger, und von innen kommt ein Stöhnen."
+item.dredge_mat_spec_anglerfish_ab_1.name,Fallenkieferfeder
+item.dredge_mat_spec_anglerfish_ab_1.desc,Fertigungsbauteil: Antrieb. Geeignet zur Herstellung von: Wächter-Türklingel.
+item.dredge_mat_spec_anglerfish_ab_1.flavor,Es schließt augenblicklich. Zum Aufhebeln brauchte die Mannschaft drei Schichten.
+item.dredge_mat_spec_mackerel_ab_1.name,Kugelaugenlager
+item.dredge_mat_spec_mackerel_ab_1.desc,Fertigungsbauteil: Optik. Geeignet zur Herstellung von: Wächter-Türklingel.
+item.dredge_mat_spec_mackerel_ab_1.flavor,Nach Ladenschluss patrouilliert es noch über die Theke.
+item.dredge_mat_spec_flounder_ab_1.name,Trugpupillengelee
+item.dredge_mat_spec_flounder_ab_1.desc,Fertigungsbauteil: Klebstoff. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_flounder_ab_1.flavor,Der Gutachter korrigierte sich dreimal. Am Ende schrieb er: ein Gelege.
+item.dredge_mat_spec_fiddler_crab_ab_1.name,Grünes Scherengelenkfett
+item.dredge_mat_spec_fiddler_crab_ab_1.desc,Fertigungsbauteil: Klebstoff. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_fiddler_crab_ab_1.flavor,Der Krabbenkorb-Reparateur schmiert damit die Gelenke. Auch seine eigenen.
+item.dredge_mat_spec_stargazer_ab_1.name,Sternorakelscheibe
+item.dredge_mat_spec_stargazer_ab_1.desc,Fertigungsbauteil: Optik. Geeignet zur Herstellung von: Abgrundkrone.
+item.dredge_mat_spec_stargazer_ab_1.flavor,Richte es auf den Nachthimmel. Das Auge in der Scheibe blinzelt zuerst.
+item.dredge_mat_spec_cusk_eel_ab_1.name,Leichenöltalgkerze
+item.dredge_mat_spec_cusk_eel_ab_1.desc,Fertigungsbauteil: Energie. Geeignet zur Herstellung von: Gezeiten-Handlampe.
+item.dredge_mat_spec_cusk_eel_ab_1.flavor,"Ein Schiff, auf dem diese Kerze einmal brannte, hatte nie zu wenige Passagiere."
+item.dredge_mat_spec_sawfish_ab_1.name,Regenbogendornhaken
+item.dredge_mat_spec_sawfish_ab_1.desc,Fertigungsbauteil: Schneiden. Geeignet zur Herstellung von: Achtmäulige Armbrust.
+item.dredge_mat_spec_sawfish_ab_1.flavor,Die Angelschnur riss dreimal; am Haken hängt noch die erste.
+item.dredge_mat_spec_king_crab_ab_1.name,Erbgangsfeder
+item.dredge_mat_spec_king_crab_ab_1.desc,Fertigungsbauteil: Antrieb. Geeignet zur Herstellung von: Resonanzzahnsäge.
+item.dredge_mat_spec_king_crab_ab_1.flavor,Die Klaue des Vorgängers zieht noch immer die Feder seines Nachfolgers auf.
+item.dredge_mat_spec_trilobite_ab_1.name,Steingekapselter Erreger
+item.dredge_mat_spec_trilobite_ab_1.desc,Fertigungsbauteil: Klebstoff. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_trilobite_ab_1.flavor,"Die Geologen bestanden darauf, es in sein ursprüngliches Zeitalter zurückzubringen."
+item.dredge_mat_spec_viperfish_ab_2.name,Lichtscheue Blutsträhne
+item.dredge_mat_spec_viperfish_ab_2.desc,Fertigungsbauteil: Zug. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_viperfish_ab_2.flavor,Bei ausgeschaltetem Licht gemessen war sie zwei Fuß länger als im Kontobuch.
+item.dredge_mat_spec_glowing_octopus_ab_1.name,Achtmäulige Winde
+item.dredge_mat_spec_glowing_octopus_ab_1.desc,Fertigungsbauteil: Antrieb. Geeignet zur Herstellung von: Achtmäulige Armbrust.
+item.dredge_mat_spec_glowing_octopus_ab_1.flavor,"Sieben Mäuler feilschten, das achte biss sich an der Waage fest."
+item.dredge_mat_spec_lizardfish_ab_1.name,Strandläuferkralle
+item.dredge_mat_spec_lizardfish_ab_1.desc,Fertigungsbauteil: Stütze. Geeignet zur Herstellung von: Wrack-Schattenschirm.
+item.dredge_mat_spec_lizardfish_ab_1.flavor,"Der Schuster sah sie an und fragte, wo die andere sei."
+item.dredge_mat_spec_stonefish_ab_1.name,Schuppenkleister
+item.dredge_mat_spec_stonefish_ab_1.desc,Fertigungsbauteil: Klebstoff. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_stonefish_ab_1.flavor,Das gestern geflickte Fischernetz trägt heute ein kleines Stück Kieme.
+item.dredge_mat_spec_tripod_spiderfish_ab_1.name,Lauerhandsegel
+item.dredge_mat_spec_tripod_spiderfish_ab_1.desc,Fertigungsbauteil: Membran. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_tripod_spiderfish_ab_1.flavor,An windstillen Tagen winkt es von selbst.
+item.dredge_mat_spec_opabinia_ab_1.name,Kriechbalg
+item.dredge_mat_spec_opabinia_ab_1.desc,Fertigungsbauteil: Antrieb. Geeignet zur Herstellung von: Wächter-Türklingel.
+item.dredge_mat_spec_opabinia_ab_1.flavor,"Solange er da ist, bleibt im Lager immer jemand wach."
+item.dredge_mat_spec_red_snapper_ab_1.name,Purpursalzträne
+item.dredge_mat_spec_red_snapper_ab_1.desc,Fertigungsbauteil: Energie. Geeignet zur Herstellung von: Gezeiten-Handlampe.
+item.dredge_mat_spec_red_snapper_ab_1.flavor,Das Meerwasser verdampfte. Der eine Tropfen quillt noch immer hervor.
+item.dredge_mat_spec_black_grouper_ab_2.name,Jadebogenbrücke
+item.dredge_mat_spec_black_grouper_ab_2.desc,Fertigungsbauteil: Energie. Geeignet zur Herstellung von: Doppelkopf-Elektrospeer.
+item.dredge_mat_spec_black_grouper_ab_2.flavor,Der alte Elektriker erkennt das Geräusch: die letzte Sekunde vor dem Stromausfall der ganzen Stadt.
+item.dredge_mat_spec_pale_skate_ab_1.name,Hautbrechender Knochendorn
+item.dredge_mat_spec_pale_skate_ab_1.desc,Fertigungsbauteil: Schneiden. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_pale_skate_ab_1.flavor,Der Fischknochen drang durch die Haut wie eine Strebe durch einen alten Regenschirm.
+item.dredge_mat_spec_horseshoe_crab_ab_1.name,Totenlichtschwanzdocht
+item.dredge_mat_spec_horseshoe_crab_ab_1.desc,Fertigungsbauteil: Energie. Geeignet zur Herstellung von: Gezeiten-Handlampe.
+item.dredge_mat_spec_horseshoe_crab_ab_1.flavor,Das Bestattungsschiff ließ sich davon leiten. Auf der Rückfahrt brannte stets ein Licht mehr.
+item.dredge_mat_spec_coral_grouper_ab_1.name,Ätzblütennetz
+item.dredge_mat_spec_coral_grouper_ab_1.desc,Fertigungsbauteil: Membran. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_coral_grouper_ab_1.flavor,Alle Fische entkamen; gefangen wurde nur eine Handvoll verblichener Schatten.
+item.dredge_mat_spec_blue_crab_ab_1.name,Selbstlösender Knoten
+item.dredge_mat_spec_blue_crab_ab_1.desc,Fertigungsbauteil: Zug. Geeignet zur Herstellung von: Lebender Tentakelschlüssel.
+item.dredge_mat_spec_blue_crab_ab_1.flavor,"Wenn du nicht hinsiehst, löst es sich freiwillig."
+item.dredge_mat_spec_black_grouper_ab_1.name,Blindsturmhauer
+item.dredge_mat_spec_black_grouper_ab_1.desc,Fertigungsbauteil: Schneiden. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_black_grouper_ab_1.flavor,Beim Nachstreichen des Kai-Pfostens wurde sie auf dessen Rückseite entdeckt.
+item.dredge_mat_spec_bronze_whaler_ab_1.name,Blutsegelbogensehne
+item.dredge_mat_spec_bronze_whaler_ab_1.desc,Fertigungsbauteil: Zug. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_bronze_whaler_ab_1.flavor,Voll gespannt spüren die Fingerkuppen den Puls einer anderen Hand.
+item.dredge_mat_spec_sunfish_ab_2.name,Barmherzigkeitszungenspiegel
+item.dredge_mat_spec_sunfish_ab_2.desc,Fertigungsbauteil: Optik. Geeignet zur Herstellung von: Wächter-Türklingel.
+item.dredge_mat_spec_sunfish_ab_2.flavor,"Von den drei Augen bringt es nur eines nicht übers Herz, dich anzusehen."
+item.dredge_mat_spec_nautilus_ab_1.name,Heimkehrhandknochen
+item.dredge_mat_spec_nautilus_ab_1.desc,Fertigungsbauteil: Stütze. Geeignet zur Herstellung von: Wrack-Schattenschirm.
+item.dredge_mat_spec_nautilus_ab_1.flavor,An der alten Narbe in der Handfläche erkannte die Witwe ihren Mann.
+item.dredge_mat_spec_grey_mullet_ab_1.name,Schleppbartzopf
+item.dredge_mat_spec_grey_mullet_ab_1.desc,Fertigungsbauteil: Zug. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_grey_mullet_ab_1.flavor,Die ganze Nacht schleppte er sich zurück ins Meer. Es fehlte nur ein Zoll.
+item.dredge_mat_spec_dunkleosteus_ab_1.name,Blankes Schulterblatt
+item.dredge_mat_spec_dunkleosteus_ab_1.desc,Fertigungsbauteil: Stütze. Geeignet zur Herstellung von: Wrack-Schattenschirm.
+item.dredge_mat_spec_dunkleosteus_ab_1.flavor,Mit der Haut wurde auch das Brandzeichen einer alten Flotte entfernt.
+item.dredge_mat_spec_blackfin_tuna_ab_1.name,Stahldrahtzahnleiste
+item.dredge_mat_spec_blackfin_tuna_ab_1.desc,Fertigungsbauteil: Schneiden. Geeignet zur Herstellung von: Doppelkopf-Elektrospeer.
+item.dredge_mat_spec_blackfin_tuna_ab_1.flavor,Die ersten Angelschnüre aus Stahldraht stammten aus seinem Maul.
+item.dredge_mat_spec_eagle_shark_ab_1.name,Wirtssuchende Blutblase
+item.dredge_mat_spec_eagle_shark_ab_1.desc,Fertigungsbauteil: Klebstoff. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_eagle_shark_ab_1.flavor,Lockere den Korken nur ein wenig. Schon sucht sie sich einen neuen Wirt.
+item.dredge_mat_spec_goblin_shark_ab_1.name,Gabelzahndorn
+item.dredge_mat_spec_goblin_shark_ab_1.desc,Fertigungsbauteil: Schneiden. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_goblin_shark_ab_1.flavor,"Am schwersten abzuwehren ist der Dorn, der aus dem Griff selbst wächst."
+item.dredge_mat_spec_coelacanth_ab_1.name,Urzeitliche Rückenplatte
+item.dredge_mat_spec_coelacanth_ab_1.desc,Fertigungsbauteil: Stütze. Geeignet zur Herstellung von: Schläferschuppenschild.
+item.dredge_mat_spec_coelacanth_ab_1.flavor,Sieben Ausgaben der Seekarte; das Sandmuster auf dieser Platte blieb unverändert.
+item.dredge_mat_spec_swordfish_ab_1.name,Namenloser Durchschlagnagel
+item.dredge_mat_spec_swordfish_ab_1.desc,Fertigungsbauteil: Schneiden. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_swordfish_ab_1.flavor,Die Inschrift wurde glattgeschliffen. Die Finger fühlen noch einen Familiennamen.
+item.dredge_mat_spec_conger_eel_ab_1.name,Echokristallgabel
+item.dredge_mat_spec_conger_eel_ab_1.desc,Fertigungsbauteil: Energie. Geeignet zur Herstellung von: Resonanzzahnsäge.
+item.dredge_mat_spec_conger_eel_ab_1.flavor,"Ein Schlag, zwei Antworten aus der Ferne. Die dritte kommt aus der Schublade."
+item.dredge_mat_spec_blacktip_reef_shark_ab_1.name,Kehlentiefsäge
+item.dredge_mat_spec_blacktip_reef_shark_ab_1.desc,Fertigungsbauteil: Schneiden. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_blacktip_reef_shark_ab_1.flavor,"Am Ende des Sägeschnitts stellte sich heraus, dass dort noch eine Zahnreihe war."
+item.dredge_mat_spec_boreaspis_ab_1.name,Polarlichtrippenbogen
+item.dredge_mat_spec_boreaspis_ab_1.desc,Fertigungsbauteil: Energie. Geeignet zur Herstellung von: Gezeiten-Handlampe.
+item.dredge_mat_spec_boreaspis_ab_1.flavor,Die Kinder des Fischerdorfs halten ihn in den Wind und warten auf grünes Licht am Himmel.
+item.dredge_mat_spec_sea_scorpion_ab_1.name,Nachtschwemmengift
+item.dredge_mat_spec_sea_scorpion_ab_1.desc,Fertigungsbauteil: Klebstoff. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_sea_scorpion_ab_1.flavor,Der Tintenladen nimmt es nicht mehr an. Beim letzten Mal kroch die Rechnung von selbst davon.
+item.dredge_mat_spec_ghost_shark_ab_1.name,Himmelsflügelsegel
+item.dredge_mat_spec_ghost_shark_ab_1.desc,Fertigungsbauteil: Membran. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_ghost_shark_ab_1.flavor,"Häng es an die Mastspitze. Wer über Bord fällt, wird zum Himmel schauen."
+item.dredge_mat_spec_mackerel_ab_3.name,Wanderkiemenperle
+item.dredge_mat_spec_mackerel_ab_3.desc,Fertigungsbauteil: Optik. Geeignet zur Herstellung von: Wächter-Türklingel.
+item.dredge_mat_spec_mackerel_ab_3.flavor,Ein Gruppenfoto von ihnen ist schwieriger als eines von der ganzen Straße.
+item.dredge_mat_spec_oceanic_perch_ab_1.name,Hungriger Riegel
+item.dredge_mat_spec_oceanic_perch_ab_1.desc,Fertigungsbauteil: Antrieb. Geeignet zur Herstellung von: Wächter-Türklingel.
+item.dredge_mat_spec_oceanic_perch_ab_1.flavor,Nach dem Schließen der Tür verschwand das Nachtmahl durch den Spalt.
+item.dredge_mat_spec_giant_amphipod_ab_1.name,Wirtsversiegelungswachs
+item.dredge_mat_spec_giant_amphipod_ab_1.desc,Fertigungsbauteil: Klebstoff. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_giant_amphipod_ab_1.flavor,Auf den beiden Schalenhälften ist je ein nach außen drückender Handabdruck.
+item.dredge_mat_spec_icefish_ab_2.name,Schmelzeis-Fleischquark
+item.dredge_mat_spec_icefish_ab_2.desc,Fertigungsbauteil: Klebstoff. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_icefish_ab_2.flavor,"Noch bevor das Eis schmolz, war der Fisch bereits zerflossen."
+item.dredge_mat_spec_giant_mud_crab_ab_1.name,Schreiende Peitschenzunge
+item.dredge_mat_spec_giant_mud_crab_ab_1.desc,Fertigungsbauteil: Zug. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_giant_mud_crab_ab_1.flavor,Das Nebelhorn am Kai ist außer Betrieb. Jemand hängte dieses Ding in den Wind.
+item.dredge_mat_spec_vetulicolia_ab_1.name,Zahnfleischschleifrad
+item.dredge_mat_spec_vetulicolia_ab_1.desc,Fertigungsbauteil: Antrieb. Geeignet zur Herstellung von: Wächter-Türklingel.
+item.dredge_mat_spec_vetulicolia_ab_1.flavor,Drei Münzen zermahlen; ein Milchzahn kam wieder heraus.
+item.dredge_mat_spec_oarfish_ab_1.name,Himmelstragender Kronenbalken
+item.dredge_mat_spec_oarfish_ab_1.desc,Fertigungsbauteil: Stütze. Geeignet zur Herstellung von: Wrack-Schattenschirm.
+item.dredge_mat_spec_oarfish_ab_1.flavor,"Der Kronenträger wurde immer kleiner. Die Chroniken berichten nur, die Krone sei gewachsen."
+item.dredge_mat_spec_moonfish_ab_1.name,Leerlaufmondrad
+item.dredge_mat_spec_moonfish_ab_1.desc,Fertigungsbauteil: Antrieb. Geeignet zur Herstellung von: Wächter-Türklingel.
+item.dredge_mat_spec_moonfish_ab_1.flavor,Zwischen den Rippen ist nichts. Trotzdem wird es einmal im Monat voll.
+item.dredge_mat_spec_sailfish_ab_2.name,Rückmaul-Köderhaken
+item.dredge_mat_spec_sailfish_ab_2.desc,Fertigungsbauteil: Schneiden. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_sailfish_ab_2.flavor,"Auch der Köder, der am Haken blieb, war einst ein Angler."
+item.dredge_mat_spec_snake_mackerel_ab_2.name,Schattenloses Band
+item.dredge_mat_spec_snake_mackerel_ab_2.desc,Fertigungsbauteil: Membran. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_snake_mackerel_ab_2.flavor,Ein Fisch schwamm unter der Lampe hindurch. Ein Stück seines Schattens fehlte.
+item.dredge_mat_spec_gar_ab_1.name,Gezeitengreifkrallen
+item.dredge_mat_spec_gar_ab_1.desc,Fertigungsbauteil: Antrieb. Geeignet zur Herstellung von: Wächter-Türklingel.
+item.dredge_mat_spec_gar_ab_1.flavor,"Nimm die Ringe ab, bevor du die Hand reichst."
+item.dredge_mat_spec_decorator_crab_ab_1.name,Orangenfaltenpolster
+item.dredge_mat_spec_decorator_crab_ab_1.desc,Fertigungsbauteil: Membran. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_decorator_crab_ab_1.flavor,Schicht für Schicht abgezogen. Ganz innen lag eine alte Knickfalte.
+item.dredge_mat_spec_barracuda_ab_1.name,Selbstfressende Hobelklinge
+item.dredge_mat_spec_barracuda_ab_1.desc,Fertigungsbauteil: Schneiden. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_barracuda_ab_1.flavor,Die Kerben entsprechen genau seinen eigenen Zähnen.
+item.dredge_mat_spec_stonefish_ab_2.name,Schalenwanderfühler
+item.dredge_mat_spec_stonefish_ab_2.desc,Fertigungsbauteil: Optik. Geeignet zur Herstellung von: Wächter-Türklingel.
+item.dredge_mat_spec_stonefish_ab_2.flavor,Schon lange hat sie es auf die leere Flasche in deiner Tasche abgesehen.
+item.dredge_mat_spec_stingray_ab_1.name,Tintenkristallamboss
+item.dredge_mat_spec_stingray_ab_1.desc,Fertigungsbauteil: Stütze. Geeignet zur Herstellung von: Wrack-Schattenschirm.
+item.dredge_mat_spec_stingray_ab_1.flavor,Der Steinmetz spaltete ihn. Beide Hälften drängten wieder zur Mitte.
+item.dredge_mat_spec_gar_ab_2.name,Lachrisskeilzahn
+item.dredge_mat_spec_gar_ab_2.desc,Fertigungsbauteil: Schneiden. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_gar_ab_2.flavor,Stecke ihn in den Türspalt. Die ganze Tür scheint zu lachen.
+item.dredge_mat_spec_tullimonstrum_ab_1.name,Schachtelkehle
+item.dredge_mat_spec_tullimonstrum_ab_1.desc,Fertigungsbauteil: Antrieb. Geeignet zur Herstellung von: Wächter-Türklingel.
+item.dredge_mat_spec_tullimonstrum_ab_1.flavor,"Erst als das innere Maul entfernt wurde, schrie das äußere vor Hunger."
+item.dredge_mat_spec_abyssal_gar_ab_1.name,Doppelstromgallengang
+item.dredge_mat_spec_abyssal_gar_ab_1.desc,Fertigungsbauteil: Zug. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_abyssal_gar_ab_1.flavor,"Am roten Ende blutet es, am grünen schmeckt es bitter."
+item.dredge_mat_spec_hammerhead_shark_ab_1.name,Jagddoppelrohr
+item.dredge_mat_spec_hammerhead_shark_ab_1.desc,Fertigungsbauteil: Optik. Geeignet zur Herstellung von: Wächter-Türklingel.
+item.dredge_mat_spec_hammerhead_shark_ab_1.flavor,"Ein Rohr sucht nach Beute, das andere schaut stets nach hinten."
+item.dredge_mat_spec_wreckfish_ab_2.name,Erstickendes Kiementor
+item.dredge_mat_spec_wreckfish_ab_2.desc,Fertigungsbauteil: Stütze. Geeignet zur Herstellung von: Wrack-Schattenschirm.
+item.dredge_mat_spec_wreckfish_ab_2.flavor,Nur ein schmaler Spalt blieb; winzige Blasen reihten sich noch immer auf dem Weg hinaus.
+item.dredge_mat_spec_xiphactinus_ab_1.name,Flüsternder Schwimmkern
+item.dredge_mat_spec_xiphactinus_ab_1.desc,Fertigungsbauteil: Energie. Geeignet zur Herstellung von: Gezeiten-Handlampe.
+item.dredge_mat_spec_xiphactinus_ab_1.flavor,Hör genau hin. Er murmelt die Namen der verpfändeten Dinge.
+item.dredge_mat_spec_wreckfish_ab_1.name,Rissflächenschwingplatte
+item.dredge_mat_spec_wreckfish_ab_1.desc,Fertigungsbauteil: Membran. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_wreckfish_ab_1.flavor,Drück sie fest zusammen. Die lockere Fensterscheibe hört auf zu klirren.
+item.dredge_mat_spec_scarlet_prawn_ab_1.name,Fleischfressender Riegel
+item.dredge_mat_spec_scarlet_prawn_ab_1.desc,Fertigungsbauteil: Antrieb. Geeignet zur Herstellung von: Lebender Tentakelschlüssel.
+item.dredge_mat_spec_scarlet_prawn_ab_1.flavor,Zähle nach dem Abziehen deine Finger nach.
+item.dredge_mat_spec_aurora_jellyfish_ab_1.name,Nebensonnenprismenschirm
+item.dredge_mat_spec_aurora_jellyfish_ab_1.desc,Fertigungsbauteil: Optik. Geeignet zur Herstellung von: Wächter-Türklingel.
+item.dredge_mat_spec_aurora_jellyfish_ab_1.flavor,Zwei Lichtstrahlen fallen auf die Wand. Dazwischen steht der Schatten eines Dritten.
+item.dredge_mat_spec_rock_crab_ab_1.name,Bernstein-Flickkleber
+item.dredge_mat_spec_rock_crab_ab_1.desc,Fertigungsbauteil: Klebstoff. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_rock_crab_ab_1.flavor,Sechsmal zerbrach der Krabbenpanzer. Sechs Gezeiten sind im Harz eingeschlossen.
+item.dredge_mat_spec_cod_ab_3.name,Chorkehlpfeife
+item.dredge_mat_spec_cod_ab_3.desc,Fertigungsbauteil: Antrieb. Geeignet zur Herstellung von: Wächter-Türklingel.
+item.dredge_mat_spec_cod_ab_3.flavor,Der Kapitän befahl den gemeinsamen Ruf. Drei Stimmen riefen in drei Richtungen.
+item.dredge_mat_spec_frilled_shark_ab_1.name,Dreischwanz-Torsionsseil
+item.dredge_mat_spec_frilled_shark_ab_1.desc,Fertigungsbauteil: Zug. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_frilled_shark_ab_1.flavor,Jede der drei Schwanzsehnen hält sich für diejenige am Ruder.
+item.dredge_mat_spec_sea_cucumber_ab_1.name,Umgestülpter Ledersack
+item.dredge_mat_spec_sea_cucumber_ab_1.desc,Fertigungsbauteil: Membran. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_sea_cucumber_ab_1.flavor,Dreh den Beutel um. Auf dem Waschetikett steht eine menschliche Kleidergröße.
+item.dredge_mat_spec_viperfish_ab_1.name,Ruhelose Beißnadel
+item.dredge_mat_spec_viperfish_ab_1.desc,Fertigungsbauteil: Schneiden. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_viperfish_ab_1.flavor,"Seit der alte Fischer fort ist, muss sein Gebiss täglich gefüttert werden."
+item.dredge_mat_spec_sollasina_ab_1.name,Fünfspeer-Kompassnadel
+item.dredge_mat_spec_sollasina_ab_1.desc,Fertigungsbauteil: Optik. Geeignet zur Herstellung von: Wächter-Türklingel.
+item.dredge_mat_spec_sollasina_ab_1.flavor,Fünf Nadeln weisen in fünf Richtungen. Nur eine zeigt immer nach Hause.
+item.dredge_mat_spec_mackerel_ab_2.name,Schleichender Fleischklumpen
+item.dredge_mat_spec_mackerel_ab_2.desc,Fertigungsbauteil: Klebstoff. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_mackerel_ab_2.flavor,Rühr ihn auf der Waage nicht an; er kriecht von selbst in die Mitte.
+item.dredge_mat_spec_grey_mullet_ab_2.name,Überquellende Goldträne
+item.dredge_mat_spec_grey_mullet_ab_2.desc,Fertigungsbauteil: Energie. Geeignet zur Herstellung von: Gezeiten-Handlampe.
+item.dredge_mat_spec_grey_mullet_ab_2.flavor,Der Händler probierte einen Tropfen. Seitdem hat er auf keine Goldmünze mehr gebissen.
+item.dredge_mat_spec_gulper_eel_ab_1.name,Letztschlundmaul
+item.dredge_mat_spec_gulper_eel_ab_1.desc,Fertigungsbauteil: Schneiden. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_gulper_eel_ab_1.flavor,"Der Zahnkranz am Tellerrand ist für den bestimmt, der den letzten Bissen nimmt."
+item.dredge_mat_spec_barracuda_ab_2.name,Sechskant-Teleskopglied
+item.dredge_mat_spec_barracuda_ab_2.desc,Fertigungsbauteil: Antrieb. Geeignet zur Herstellung von: Frostblütensprüher.
+item.dredge_mat_spec_barracuda_ab_2.flavor,"Sobald die Brandung rauscht, fährt es um ein Glied aus."
+item.dredge_mat_spec_cod_ab_1.name,Schlafloser Weitwinkelspiegel
+item.dredge_mat_spec_cod_ab_1.desc,Fertigungsbauteil: Optik. Geeignet zur Herstellung von: Wächter-Türklingel.
+item.dredge_mat_spec_cod_ab_1.flavor,Er verfolgte den ganzen Prozess und erinnert sich doch nicht an das Gesicht des Angeklagten.
+item.dredge_mat_spec_cod_ab_2.name,Köderklemmnadeln
+item.dredge_mat_spec_cod_ab_2.desc,Fertigungsbauteil: Schneiden. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_cod_ab_2.flavor,Zwischen den Zähnen steckt ein Fisch. In dessen Maul steckt noch einer.
+item.dredge_mat_spec_icefish_ab_1.name,Eisspaltkeil
+item.dredge_mat_spec_icefish_ab_1.desc,Fertigungsbauteil: Stütze. Geeignet zur Herstellung von: Wrack-Schattenschirm.
+item.dredge_mat_spec_icefish_ab_1.flavor,"Eine Nacht neben dem Kamin genügte, und die Ofentür war vereist."
+item.dredge_mat_spec_squat_lobster_ab_1.name,Dunkelschwimmhaut-Schleuder
+item.dredge_mat_spec_squat_lobster_ab_1.desc,Fertigungsbauteil: Membran. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_squat_lobster_ab_1.flavor,"Zwischen ihren Armen ist alles straff, als hätte sie gerade einen Stein abgeschossen."
+item.dredge_mat_spec_crab_ab_1.name,Sonnenwärts schlagender Beutel
+item.dredge_mat_spec_crab_ab_1.desc,Fertigungsbauteil: Energie. Geeignet zur Herstellung von: Gezeiten-Handlampe.
+item.dredge_mat_spec_crab_ab_1.flavor,Stell sie ans Fenster. Die Uhr im Laden geht dann schneller.
+item.dredge_mat_spec_firefly_squid_ab_1.name,Lotsenlichtmantel
+item.dredge_mat_spec_firefly_squid_ab_1.desc,Fertigungsbauteil: Membran. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_firefly_squid_ab_1.flavor,Im Unfallbericht stehen zwei Leuchttürme. Auf der Seekarte ist nur einer.
+item.dredge_mat_spec_longfin_eel_ab_1.name,Abstoßende Doppelsehne
+item.dredge_mat_spec_longfin_eel_ab_1.desc,Fertigungsbauteil: Zug. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_longfin_eel_ab_1.flavor,"Ein Knoten an jedem Ende, und schon streiten sie nicht mehr."
+item.dredge_mat_spec_sea_stars_ab_1.name,Sternsturz-Fingerbüschel
+item.dredge_mat_spec_sea_stars_ab_1.desc,Fertigungsbauteil: Zug. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_sea_stars_ab_1.flavor,"Als ich es aus dem Sand hob, hakte sein kleiner Finger sich zart bei mir ein."
+item.dredge_mat_spec_nipponites_ab_1.name,Schuppenprüf-Gabelzunge
+item.dredge_mat_spec_nipponites_ab_1.desc,Fertigungsbauteil: Zug. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_nipponites_ab_1.flavor,"Eine ganze Nacht brauchte sie, um einen Farbsplitter aus dem Laden zu hebeln."
+item.dredge_mat_spec_tiger_mackerel_ab_2.name,Wasserlotfühlerfaden
+item.dredge_mat_spec_tiger_mackerel_ab_2.desc,Fertigungsbauteil: Zug. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_tiger_mackerel_ab_2.flavor,Das Wasser wurde still. Das Fadenende tastet noch immer nach dem Grund.
+item.dredge_mat_spec_flounder_ab_2.name,Hundertloch-Filterhaut
+item.dredge_mat_spec_flounder_ab_2.desc,Fertigungsbauteil: Membran. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_flounder_ab_2.flavor,Jedes Loch wurde geflickt. Die Löcher sind einfach umgezogen.
+item.dredge_mat_spec_kerygmachela_ab_1.name,Wasserprüf-Puppenfaden
+item.dredge_mat_spec_kerygmachela_ab_1.desc,Fertigungsbauteil: Zug. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_kerygmachela_ab_1.flavor,"Berührt der Faden Wasser, zeichnet seine Spitze ein kleines Fragezeichen."
+item.dredge_mat_spec_lancetfish_ab_1.name,Innenleuchtendes Silbersegel
+item.dredge_mat_spec_lancetfish_ab_1.desc,Fertigungsbauteil: Optik. Geeignet zur Herstellung von: Wächter-Türklingel.
+item.dredge_mat_spec_lancetfish_ab_1.flavor,In diesem Silbersegel siehst du nur deinen eigenen Rücken.
+item.dredge_mat_spec_catfish_ab_1.name,Nachtflügel-Jagdhaken
+item.dredge_mat_spec_catfish_ab_1.desc,Fertigungsbauteil: Schneiden. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_catfish_ab_1.flavor,"Der rote Fleck verbirgt sich unter dem schwarzen Flügel. Leuchtet er auf, ist es zu spät."
+item.dredge_mat_spec_eel_ab_2.name,Glühwürmchennest
+item.dredge_mat_spec_eel_ab_2.desc,Fertigungsbauteil: Energie. Geeignet zur Herstellung von: Gezeiten-Handlampe.
+item.dredge_mat_spec_eel_ab_2.flavor,"Sobald das Licht erlischt, beginnt im Brustkorb der Umzug."
+item.dredge_mat_spec_paddlefish_ab_1.name,Schlammgrundamboss
+item.dredge_mat_spec_paddlefish_ab_1.desc,Fertigungsbauteil: Stütze. Geeignet zur Herstellung von: Wrack-Schattenschirm.
+item.dredge_mat_spec_paddlefish_ab_1.flavor,Bei jeder Ebbe erscheint auf dem Amboss eine neue Hammerspur.
+item.dredge_mat_spec_red_snapper_ab_2.name,Schweigeblutkruste
+item.dredge_mat_spec_red_snapper_ab_2.desc,Fertigungsbauteil: Klebstoff. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_red_snapper_ab_2.flavor,Die Apotheke versiegelt damit alles. Nicht einmal die Nachricht über offene Schulden drang wieder hinaus.
+item.dredge_mat_spec_devil_ray_ab_1.name,Welke Flügelquaste
+item.dredge_mat_spec_devil_ray_ab_1.desc,Fertigungsbauteil: Membran. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_devil_ray_ab_1.flavor,Reiß einen Strang ab. Die übrigen rücken an die Lücke heran.
+item.dredge_mat_spec_tiger_mackerel_ab_1.name,Rippenfreies Spulengestell
+item.dredge_mat_spec_tiger_mackerel_ab_1.desc,Fertigungsbauteil: Stütze. Geeignet zur Herstellung von: Wrack-Schattenschirm.
+item.dredge_mat_spec_tiger_mackerel_ab_1.flavor,"Als der Schneider die letzte Windung löste, ertastete er den Herzschlag eines Fisches."
+item.dredge_mat_spec_sleeper_shark_ab_1.name,Albtraumweberschiffchen
+item.dredge_mat_spec_sleeper_shark_ab_1.desc,Fertigungsbauteil: Zug. Geeignet zur Herstellung von: Schläferschuppenschild.
+item.dredge_mat_spec_sleeper_shark_ab_1.flavor,Beim Erwachen lag auf dem Kissen ein Stück unvollendeter Albtraum.
+item.dredge_mat_spec_snake_mackerel_ab_1.name,Zischende Schwanzpfeife
+item.dredge_mat_spec_snake_mackerel_ab_1.desc,Fertigungsbauteil: Energie. Geeignet zur Herstellung von: Gezeiten-Handlampe.
+item.dredge_mat_spec_snake_mackerel_ab_1.flavor,"Hör zuerst hin, ehe du hineinbläst. Auf der anderen Seite will vielleicht auch jemand blasen."
+item.dredge_mat_spec_fangtooth_ab_1.name,Stumme Kehlmembran
+item.dredge_mat_spec_fangtooth_ab_1.desc,Fertigungsbauteil: Membran. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_fangtooth_ab_1.flavor,Durch die Membran hört man den letzten Schrei des Fisches an der Oberfläche.
+item.dredge_mat_spec_sergeant_fish_ab_1.name,Träge Gezeitenturbine
+item.dredge_mat_spec_sergeant_fish_ab_1.desc,Fertigungsbauteil: Antrieb. Geeignet zur Herstellung von: Wächter-Türklingel.
+item.dredge_mat_spec_sergeant_fish_ab_1.flavor,Sie dreht sich sehr langsam. Das Schiff hat aber schon drei Runden gedreht.
+item.dredge_mat_spec_moonfish_ab_2.name,Felsritzer-Schnabel
+item.dredge_mat_spec_moonfish_ab_2.desc,Fertigungsbauteil: Schneiden. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_moonfish_ab_2.flavor,Die tiefste Kerbe am Schnabel stammt von einem genau gleichen Maul.
+item.dredge_mat_spec_rattail_ab_1.name,Treibölbalsam
+item.dredge_mat_spec_rattail_ab_1.desc,Fertigungsbauteil: Klebstoff. Geeignet zur Herstellung von: Frostblütensprüher.
+item.dredge_mat_spec_rattail_ab_1.flavor,"Ins Meer gegossen, spiegelte der Ölfilm den Rumpf eines Wracks."
+item.dredge_mat_spec_spider_crab_ab_1.name,Marionettenfaden
+item.dredge_mat_spec_spider_crab_ab_1.desc,Fertigungsbauteil: Zug. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_spider_crab_ab_1.flavor,Die Fäden hängen nach unten. Der Puppenspieler lebt wohl noch tiefer.
+item.dredge_mat_spec_squid_ab_2.name,Ringzahnzungenrolle
+item.dredge_mat_spec_squid_ab_2.desc,Fertigungsbauteil: Antrieb. Geeignet zur Herstellung von: Wächter-Türklingel.
+item.dredge_mat_spec_squid_ab_2.flavor,"Der alte Zahnarzt meinte, die oberste Reihe habe er selbst gefüllt."
+item.dredge_mat_spec_blackmouth_salmon_ab_1.name,Rastloser Schwarzmuskel
+item.dredge_mat_spec_blackmouth_salmon_ab_1.desc,Fertigungsbauteil: Energie. Geeignet zur Herstellung von: Gezeiten-Handlampe.
+item.dredge_mat_spec_blackmouth_salmon_ab_1.flavor,Ein Schiffsarbeiter zog damit eine Uhr auf. Die Uhr ging kaputt; er hörte nicht auf.
+item.dredge_mat_spec_snailfish_ab_2.name,Zahnfessel-Blutfaden
+item.dredge_mat_spec_snailfish_ab_2.desc,Fertigungsbauteil: Zug. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_snailfish_ab_2.flavor,Bei jeder Lüge wird der Faden ein Stück kürzer.
+item.dredge_mat_spec_char_ab_1.name,Siedemeerfunke
+item.dredge_mat_spec_char_ab_1.desc,Fertigungsbauteil: Energie. Geeignet zur Herstellung von: Gezeiten-Handlampe.
+item.dredge_mat_spec_char_ab_1.flavor,"Ein Funke genügt, um einen Kessel Wasser zu kochen. Der zweite brennt durch den Kessel."
+item.dredge_mat_spec_sunfish_ab_1.name,Glutkohleplatte
+item.dredge_mat_spec_sunfish_ab_1.desc,Fertigungsbauteil: Stütze. Geeignet zur Herstellung von: Schläferschuppenschild.
+item.dredge_mat_spec_sunfish_ab_1.flavor,Nach dem Löschen des Lichts blieb in der Fuge ein Streifen Sonnenuntergang.
+item.dredge_mat_spec_barreleye_ab_1.name,Rückwärtsdrehender Pupillenring
+item.dredge_mat_spec_barreleye_ab_1.desc,Fertigungsbauteil: Optik. Geeignet zur Herstellung von: Wächter-Türklingel.
+item.dredge_mat_spec_barreleye_ab_1.flavor,Das linke Auge sieht ihn nach innen drehen. Mit beiden Augen geschlossen dreht er sich noch.
+item.dredge_mat_spec_snailfish_ab_1.name,Schlafender Steinkokon
+item.dredge_mat_spec_snailfish_ab_1.desc,Fertigungsbauteil: Stütze. Geeignet zur Herstellung von: Wrack-Schattenschirm.
+item.dredge_mat_spec_snailfish_ab_1.flavor,Das Museum ersetzte auf dem Schild »Fossil« durch »Bitte nicht wecken«.
+item.dredge_mat_spec_sea_slug_ab_1.name,Falschgrinsehaut
+item.dredge_mat_spec_sea_slug_ab_1.desc,Fertigungsbauteil: Membran. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_sea_slug_ab_1.flavor,"Die Maske wurde abgenommen, aber das Lächeln blieb am Handschuh haften."
+item.dredge_mat_spec_volcano_snail_ab_1.name,Membranfingerling
+item.dredge_mat_spec_volcano_snail_ab_1.desc,Fertigungsbauteil: Antrieb. Geeignet zur Herstellung von: Lebender Tentakelschlüssel.
+item.dredge_mat_spec_volcano_snail_ab_1.flavor,"Die Geste wirkt, als wolle sie etwas zurückfordern, dessen Pfandfrist abgelaufen ist."
+item.dredge_mat_spec_icefish_ab_3.name,Sternnaht-Silberfaden
+item.dredge_mat_spec_icefish_ab_3.desc,Fertigungsbauteil: Zug. Geeignet zur Herstellung von: Hundertaugen-Sonde.
+item.dredge_mat_spec_icefish_ab_3.flavor,"Der fehlende Strich auf der Sternkarte wurde benutzt, um eine Fischflosse zuzunähen."
+item.dredge_mat_spec_toothfish_ab_1.name,Schattenkerker-Schwimmblase
+item.dredge_mat_spec_toothfish_ab_1.desc,Fertigungsbauteil: Klebstoff. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_toothfish_ab_1.flavor,Schüttle sie. Der Schatten darin streckt eine Hand aus und stützt sich an der Flaschenwand ab.
+item.dredge_mat_spec_wolffish_ab_1.name,Wolfsmaul-Türscharnier
+item.dredge_mat_spec_wolffish_ab_1.desc,Fertigungsbauteil: Antrieb. Geeignet zur Herstellung von: Wächter-Türklingel.
+item.dredge_mat_spec_wolffish_ab_1.flavor,Der Schlosser fertigte nur den Griff außen.
+item.dredge_mat_spec_black_sea_bass_ab_1.name,Tiefentauch-Spurenspiegel
+item.dredge_mat_spec_black_sea_bass_ab_1.desc,Fertigungsbauteil: Optik. Geeignet zur Herstellung von: Hundertaugen-Sonde.
+item.dredge_mat_spec_black_sea_bass_ab_1.flavor,Lösch das Licht über der Theke. Darauf taucht das Bild einer Straße auf dem Meeresgrund auf.
+item.dredge_mat_spec_stoplight_loosejaw_ab_1.name,Weißwurm-Spinnengewebe
+item.dredge_mat_spec_stoplight_loosejaw_ab_1.desc,Fertigungsbauteil: Membran. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_stoplight_loosejaw_ab_1.flavor,"Die Würmer versuchen, den Fisch wieder zusammenzunähen."
+item.dredge_mat_spec_sturgeon_ab_1.name,Durchscheinende Knochenschiene
+item.dredge_mat_spec_sturgeon_ab_1.desc,Fertigungsbauteil: Stütze. Geeignet zur Herstellung von: Wrack-Schattenschirm.
+item.dredge_mat_spec_sturgeon_ab_1.flavor,"Eine halbe Kiste der ersten Lieferung verschwand. Man fand sie erst, nachdem die Theke trocken gewischt war."
+item.dredge_mat_spec_crown_of_thorns_ab_1.name,Flüsterkehlkrone
+item.dredge_mat_spec_crown_of_thorns_ab_1.desc,Fertigungsbauteil: Energie. Geeignet zur Herstellung von: Abgrundkrone.
+item.dredge_mat_spec_crown_of_thorns_ab_1.flavor,"Sprich leise. Sie trägt das, was sie hört, sehr weit fort."
+item.dredge_mat_spec_tilapia_mut_1.name,Geistermuster-Lichtband
+item.dredge_mat_spec_tilapia_mut_1.desc,Fertigungsbauteil: Membran. Geeignet zur Herstellung von: Regenprobenbeutel.
+item.dredge_mat_spec_tilapia_mut_1.flavor,Nach dem ersten Fläschchen Medizin erschien im Becken eine violette Fahrtroute.
+item.dredge_mat_spec_tilapia_mut_2.name,Futterstreit-Doppelabzug
+item.dredge_mat_spec_tilapia_mut_2.desc,Fertigungsbauteil: Antrieb. Geeignet zur Herstellung von: Doppelkopf-Elektrospeer.
+item.dredge_mat_spec_tilapia_mut_2.flavor,Drei Tage stritten zwei Mäuler um das letzte Futterkorn. Auch die Abzüge bilden ein Paar.
+item.dredge_mat_spec_tilapia_mut_3.name,Hundertblick-Anordnung
+item.dredge_mat_spec_tilapia_mut_3.desc,Fertigungsbauteil: Optik. Geeignet zur Herstellung von: Hundertaugen-Sonde.
+item.dredge_mat_spec_tilapia_mut_3.flavor,Im Medikamentenprotokoll stand: sieben Tage beobachten. Am achten zog der Protokollführer den Vorhang zu.
+item.dredge_mat_spec_eel_mut_1.name,Warzendornfeile
+item.dredge_mat_spec_eel_mut_1.desc,Fertigungsbauteil: Schneiden. Geeignet zur Herstellung von: Seemann-Netzverschluss.
+item.dredge_mat_spec_eel_mut_1.flavor,Die Rückstände vom Flaschenboden reihen sich auf seinem Rücken säuberlich auf.
+item.dredge_mat_spec_eel_mut_2.name,Spaltkehl-Zahnkette
+item.dredge_mat_spec_eel_mut_2.desc,Fertigungsbauteil: Schneiden. Geeignet zur Herstellung von: Resonanzzahnsäge.
+item.dredge_mat_spec_eel_mut_2.flavor,"Folgt man der Kiemenspalte, reichen die Zahnabdrücke bis zum Hals des Arzneifläschchens."
+item.dredge_mat_spec_eel_mut_3.name,Weißkönigs-Knochensockel
+item.dredge_mat_spec_eel_mut_3.desc,Fertigungsbauteil: Stütze. Geeignet zur Herstellung von: Abgrundkrone.
+item.dredge_mat_spec_eel_mut_3.flavor,Der Händler stellte die leere Flasche unter die Krone und verbeugte sich feierlich.
+
+# v3.47.7 reworked craft designs
+item.dredge_craft_v2_kaleidoscope.name,Gezeitenfenster-Kaleidoskop
+item.dredge_craft_v2_kaleidoscope.desc,Durch eine dünne Membran sieht man Trugbilder des Meeresgrunds. Nur Handelsgut.
+item.dredge_craft_v2_kaleidoscope.flavor,Großvaters Schiff sieht man erst bei der dritten Drehung.
+item.dredge_craft_v2_paper_cutter.name,Beißender Papierschneider
+item.dredge_craft_v2_paper_cutter.desc,Die Klinge zieht sich beim Schließen des Deckels von selbst zurück. Nur Handelsgut.
+item.dredge_craft_v2_paper_cutter.flavor,Der Buchhalter schnitt damit einen Schuldschein. Am nächsten Tag brachte der Schuldner einen Finger.
+item.dredge_craft_v2_line_reel.name,Selbstaufrollende Spule
+item.dredge_craft_v2_line_reel.desc,"Ein sanftes Antippen des Deckels genügt, um die Schnur aufzuwickeln. Nur Handelsgut."
+item.dredge_craft_v2_line_reel.flavor,"Die Schnur ist eingeholt, doch es zieht noch immer ans Ufer."
+item.dredge_craft_v2_palm_lamp.name,Gezeiten-Handlampe
+item.dredge_craft_v2_palm_lamp.desc,Ein Docht schwebt im Gel. Nur Handelsgut.
+item.dredge_craft_v2_palm_lamp.flavor,"Als im alten Hafen der Strom ausfiel, war die ganze Gasse voller geballter Fäuste."
+item.dredge_craft_v2_doorbell.name,Wächter-Türklingel
+item.dredge_craft_v2_doorbell.desc,"Nähert sich jemand der Tür, läutet das Spiegelauge die Klingel. Nur Handelsgut."
+item.dredge_craft_v2_doorbell.flavor,Eine Stunde nach Ladenschluss klingelt es für den letzten Gast noch einmal.
+item.dredge_craft_v2_shadow_screen.name,Wrack-Schattenschirm
+item.dredge_craft_v2_shadow_screen.desc,Gegen das Licht erscheinen die Umrisse von Seeungeheuern. Nur Handelsgut.
+item.dredge_craft_v2_shadow_screen.flavor,Die Kinder lieben die Szene des Untergangs. Der Kapitän schaut nie hin.
+item.dredge_craft_v2_net_clasp.name,Seemann-Netzverschluss
+item.dredge_craft_v2_net_clasp.desc,Ein Zug an der feinen Schnur schneidet verhedderte Netze auf. Nur Handelsgut.
+item.dredge_craft_v2_net_clasp.flavor,"Der gerettete Matrose erinnerte sich nur daran, dass jemand am anderen Netzende zog."
+item.dredge_craft_v2_rain_bag.name,Regenprobenbeutel
+item.dredge_craft_v2_rain_bag.desc,Sanftes Schütteln lässt Regengeräusche erklingen. Nur Handelsgut.
+item.dredge_craft_v2_rain_bag.flavor,Zwei Monate Dürre. Die Nachbarn unten beklagen sich wieder über ein Leck.
+item.dredge_craft_v2_sleeper_shield.name,Schläferschuppenschild
+item.dredge_craft_v2_sleeper_shield.desc,Wertvolles Sammlerstück.
+item.dredge_craft_v2_sleeper_shield.flavor,"Schließt sich das Auge auf dem Schild, beginnt der Albtraum des Nachtwächters."
+item.dredge_craft_v2_abyss_crown.name,Abgrundkrone
+item.dredge_craft_v2_abyss_crown.desc,Wertvolles Sammlerstück.
+item.dredge_craft_v2_abyss_crown.flavor,"Als der letzte Käufer die Krone auslöste, war sein Kopfumfang kleiner."
+item.dredge_craft_v2_octomouth_bow.name,Achtmäulige Armbrust
+item.dredge_craft_v2_octomouth_bow.desc,Sammlerstück nur zum Handel; keine aktive Wirkung oder Angelfunktion.
+item.dredge_craft_v2_octomouth_bow.flavor,Das achte Maul hört nur auf den Pfiff des ersten Besitzers.
+item.dredge_craft_v2_frost_sprayer.name,Frostblütensprüher
+item.dredge_craft_v2_frost_sprayer.flavor,"Am Kai hielt man damit einmal einen Fisch fest, der sich noch nicht verabschieden konnte."
+item.dredge_craft_v2_resonant_saw.name,Resonanzzahnsäge
+item.dredge_craft_v2_resonant_saw.flavor,"Als ein Fisch aufgesägt wurde, klang das Becken nebenan ebenfalls auf."
+item.dredge_craft_v2_twin_spear.name,Doppelkopf-Elektrospeer
+item.dredge_craft_v2_twin_spear.desc,Sammlerstück nur zum Handel; keine aktive Wirkung oder Angelfunktion.
+item.dredge_craft_v2_twin_spear.flavor,Die beiden Abzüge wurden nacheinander betätigt. Unter Wasser erschien ein drittes Licht.
+item.dredge_craft_v2_living_lockpick.name,Lebender Tentakelschlüssel
+item.dredge_craft_v2_living_lockpick.desc,Öffnet verschlossene Behälter oder Tiefseetruhen. 5 Anwendungen.
+item.dredge_craft_v2_living_lockpick.flavor,Er knackt nur Schlösser. Der Tresor öffnete sein Maul von selbst.
+item.dredge_craft_v2_living_lockpick.spentName,Lebender Tentakelschlüssel (0)
+item.dredge_craft_v2_living_lockpick.spentDesc,Keine Anwendungen mehr; nur noch verkäuflich.
+item.dredge_craft_v2_eye_probe.name,Hundertaugen-Sonde
+item.dredge_craft_v2_eye_probe.flavor,Bei der letzten Prüfung blickten alle Augen zum Ufer.
+machine.rework.legacy,Alte Rezepte · Auto
+machine.rework.selectHint,Produkt auswählen (klicken)
+machine.rework.stock,Acht Lagerplätze
+machine.use.observe,Optik
+machine.use.cut,Schneiden
+machine.use.membrane,Membran
+machine.use.support,Stütze
+machine.use.traction,Zug
+machine.use.drive,Antrieb
+machine.use.energy,Energie
+machine.use.adhesive,Klebstoff
+machine.rework.mixHint,8 Materialien; je höchstens 50; mindestens 2 Verwendungsarten
+machine.rework.readyValue,Verbraucht {0} · Basiswert {1}
+item.dredge_craft_v2_frost_sprayer.desc,Bewahrt einen lebenden Fisch zwei Nächte außerhalb eines Beckens; nicht stapelbar. 3 Anwendungen.
+item.dredge_craft_v2_resonant_saw.desc,Filetiert eine tote Aberration manuell und gibt ein zusätzliches Hauptmaterial mit Basiswert bis 45. 3 Anwendungen.
+item.dredge_craft_v2_eye_probe.desc,Sammlerstück nur zum Handel; keine aktive Wirkung oder Angelfunktion.
+rework.tool.uses,Verbleibende Anwendungen: {0}
+rework.tool.frosted,Fisch für zwei Nächte konserviert.
+rework.tool.sawed,Ein zusätzliches Spezialmaterial erhalten.
+rework.tool.bagfull,Nicht genug Platz; Werkzeug nicht benutzt.
+rework.tool.probed,Möglicher Fisch: {0} (nicht garantiert).
+machine.rework.withdraw,Material zurückgeben
+machine.rework.withdrawHint,"Entnehmbare Materialien aus Einwurf und Vorrat kommen zurück ins Inventar. Ist es voll, bleiben sie an Ort und Stelle."
+machine.rework.withdrawResult,{0} Materialien zurückgegeben.
+
+# ForgeGuide localized interface and text
+guide.title,Werkbuch des Tiefseehändlers
+guide.catalog,Materiallexikon der Mutationen
+guide.catalog.short,Materiallexikon
+guide.close,Schließen
+guide.footer,Blättern mit den Pfeiltasten / Für Objektdetails zeigen oder antippen
+guide.tab.intro,Einführung
+guide.tab.curio,Werkmaschine
+guide.tab.armory,Montagebank
+guide.tab.box,Kistenpresse
+guide.tab.farm,Zucht
+guide.intro.name,Anruf und Einführung
+guide.farm.name,Materialgewinnung aus Zucht
+guide.merchant,Abgrund-Reliktenhändler
+guide.instructions,Anleitung
+guide.recipes,Waren und Rezepte
+guide.prev,Zurück
+guide.next,Weiter
+guide.back,Zurück
+guide.jump,Rezept auswählen
+guide.intro.title,Reliktenhändler bestellen
+guide.intro.step1,1. Schalte den Reliktenhändler für {0} im Wild-Netzwerk frei.
+guide.intro.step2,2. Öffne das Telefonbuch des Pfandhauses und rufe ihn an.
+guide.intro.step3,3. Er kommt am nächsten Tag und schenkt dir beim ersten Auslegen der Waren dieses Buch.
+guide.intro.prices,Maschinenpreise
+guide.intro.view,Rezept
+guide.intro.size,Jede Maschine belegt 3×3 Felder und benötigt keinen Strom.
+guide.intro.first,Erste Ware · {0}
+guide.intro.harvest,Schlachte die Fische oder sammle Materialien nach den angegebenen Zuchtnächten.
+guide.intro.lamp1,1. Wähle „{1}“ in der Maschine {0}.
+guide.intro.lamp2,2. Gib je ein Stück {0} und {1} hinein.
+guide.intro.lamp3,3. Halte 2×2 Felder frei und hole die Ware am nächsten Tag ab.
+guide.intro.recipe,Zum Rezept
+guide.intro.note,Fertige Waren können an die Sammlerin Vivian verkauft werden. Neue Waren bringen 150 % ihres Grundwerts.
+guide.kill,Schlachten
+guide.killOrFarm,Schlachten oder {0} Nächte züchten
+guide.all,Alle anzeigen
+guide.farm.collect,Sammeln und Lagern
+guide.farm.rule1,Ausgewachsen oder alt; mindestens 60 % Gesundheit und Sättigung über 0. Andernfalls pausiert die Zeitmessung. Je Abholung ein Stück.
+guide.farm.rule2,Ein Material je Fisch lagerbar. Nach der Abholung beginnt die Frist erneut. Auch beim Schlachten erhältst du das gelagerte Material. Andere Fischarten liefern nur beim Schlachten Material.
+guide.nights,{0} Nächte
+guide.machine.rule,3×3 Felder · Kein Strom · Ein Stück pro Nacht
+guide.machine.step1,Wähle das Produkt und fülle die Zutaten nach dem Rezept rechts ein.
+guide.machine.step2,Wähle je ein Material pro Kategorie; Materialien mit gleicher Funktion sind austauschbar.
+guide.machine.stepSpecific,"Je ein Stück der angegebenen Materialien, kein Ersatz möglich."
+guide.machine.step3,Halte Abholplatz frei und hole das Produkt am nächsten Tag ab. Bei Platzmangel werden keine Materialien verbraucht.
+guide.box.step1,Wähle 8 Materialien mit je höchstens 50 Grundwert.
+guide.box.step2,Mindestens zwei Verwendungsarten; portionsweises Einlegen ist möglich.
+guide.box.step3,Halte 2×2 Felder frei und hole die versiegelte Kiste am nächsten Tag ab.
+guide.box.example,Beispiel: {0} × 4 + {1} × 4
+guide.farm.view,Zuchtquellen ansehen
+guide.box.loot,Kisteninhalt
+guide.box.common,Gewöhnlich 60 % · 4–6 Materialien
+guide.box.fine,Hochwertig 28 % · 3–5 Materialien
+guide.box.rare,"Selten 10 % · 1 Handwerksware, 2–3 Materialien"
+guide.box.legend,"Legendär 2 % · 1 Sammlerstück, 3–5 Materialien"
+guide.box.note,"Spätestens nach 10 erfolgreichen Öffnungen selten, nach 60 legendär. Bei erfolglosem Öffnen bleibt das gespeicherte Ergebnis erhalten; keine doppelten Garantien. Materialien vor dem Zerlegen entnehmen."
+guide.recipe.material,Material ({0}) × 1 · Beliebiges dieser Art
+guide.recipe.curio,Waren belegen 2×2 Felder. Grundwert: Summe der beiden Rohstoffwerte + 48.
+guide.recipe.collectible,Sammlerstücke belegen 3×3 Felder. Verkauf an die Sammlerin Vivian möglich.
+guide.recipe.trade,"Reines Sammlerstück zum Verkauf, keine Angel- oder Verbrauchsfunktion."
+guide.recipe.tool,Nur außerhalb des Angelgebiets verwendbar. Der Rückkaufpreis sinkt mit der Zahl der verbleibenden Anwendungen.
+guide.catalog.hint,"Das Fischbild zeigt die Quelle, goldene Felder den Platzbedarf. Für Details Materialnamen zeigen oder antippen."
+guide.catalog.search,"Fische, Materialien, Waren suchen"
+guide.catalog.all,Alle Funktionen
+guide.catalog.farm,Nur Zuchtmaterialien
+guide.catalog.reset,Zurücksetzen
+guide.catalog.back,Zum aktuellen Rezept
+guide.catalog.type,Verwendungsart
+guide.catalog.empty,Keine Treffer. Setze die Filter zurück.
+guide.catalog.count,{0} Einträge
+guide.catalog.stats,{0} · Grundwert {1} · {2} / {3} Felder · {4}
+guide.catalog.killOnly,Nur Schlachten
+guide.catalog.every,Ein Stück alle {0} Nächte
+guide.catalog.component,"Fertigungsbauteil, geeignet für {0}."
+guide.box.desc,Doppelklick oder Rechtsklick zum Öffnen. Der Grundwert neuer versiegelter Kisten entspricht der Summe der acht Materialien (96–400); alte Kisten behalten ihren Wert. Ungeöffnet an den Dienstagshändler Barlow verkäuflich.
+machine.rework.dismantleConfirm,Beim Zerlegen entstehen normale Zerlegungsprodukte. Der Inhalt der Maschine wird zuerst ins Inventar zurückgelegt; bei Platzmangel oder gesperrten Objekten wird abgebrochen. Zerlegen?
+machine.rework.dismantleBlocked,Zerlegen abgebrochen: Inventar voll oder nicht entnehmbare Objekte in der Maschine. Die ursprünglichen Objekte bleiben erhalten.
+machine.rework.dismantleReady,Der gesamte Maschineninhalt wurde ins Inventar zurückgelegt.
+machine.rework.dismantleHint,Zuerst alles entnehmen. Bei Platzmangel wird das Zerlegen abgebrochen.
+
+# ForgeGuide material appearance descriptions
+guide.appearance.dredge_anchovy_ab_1,Drei kleine Fische bilden einen dunklen Ring mit beigen Punkten; der Schnitt gleicht drei auf einen Punkt gerichteten Augen.
+guide.appearance.dredge_searobin_ab_1,Der dunkelrote Oberkiefer ist sichelförmig; zwei weiße Knochenstifte ragen aus dem Klingenrücken.
+guide.appearance.dredge_colossal_squid_ab_1,Frostzweige am Tentakel streben in alle Richtungen; der Bruch schimmert rosa.
+guide.appearance.dredge_goliath_tigerfish_ab_1,Braunes Stirnhorn und keilförmiger Schädel bilden einen Rammbock mit glänzend grauer Stoßfläche.
+guide.appearance.dredge_tarpon_ab_1,Zwei kupferbraune Blasen wölben sich unter den Schuppen; unten ragt eine schwarze Schuppe hervor.
+guide.appearance.dredge_osteostracan_ab_1,Blassblaue Doppelhörner umrahmen leere Augenhöhlen; ein schwarzer Riss reicht bis zum Nasenrücken.
+guide.appearance.dredge_deep_form_ab_1,"Grabsteinartige Rückenschuppen bilden einen Faltschirm, verbunden durch dunkelrote Flossenhaut."
+guide.appearance.dredge_spiny_lobster_ab_1,Der violette Fühler rollt sich beim Trocknen ein; seine letzten zwei Glieder leuchten kühlrosa.
+guide.appearance.dredge_eel_ab_1,Das schwarze Rückgrat knickt wie ein Blitz; am Knick stehen rückwärts gerichtete Dornen.
+guide.appearance.dredge_arapaima_ab_1,Orangebraunes Leder ist um Sehnen verknotet; ein weißer Sehnenstummel hängt heraus.
+guide.appearance.dredge_sailfish_ab_1,Unter der bleichen Flaggenflosse hängt ein langer Schnauzenknochen mit ockerfarbener Mitte.
+guide.appearance.dredge_giant_dragonfish_ab_1,Ein mintgrüner Langkiefer hält ein graublaues Sieb mit weißen Flocken am Rand.
+guide.appearance.dredge_squid_ab_1,Ein goldener Kapselkern streckt eine kurze Ranke aus; zwei weitere bleiben dunkel.
+guide.appearance.dredge_mahi_mahi_ab_1,Zwei elfenbeinfarbene Hörner greifen ineinander; innen ragt eine grüne Ader hervor.
+guide.appearance.dredge_anglerfish_ab_1,Zwei Reihen langer Nadelzähne greifen nach innen ineinander; hinten sitzt eine rotbraune Achse.
+guide.appearance.dredge_mackerel_ab_1,Das indigoblaue Kugelauge ragt aus einem halben Ring fauler Schuppen; seine Bernsteinpupille blickt zur Seite.
+guide.appearance.dredge_flounder_ab_1,Ein braunschwarzer Eikern steckt in blassrosa Gelee; seitlich hängt ein klarer Tropfen.
+guide.appearance.dredge_fiddler_crab_ab_1,Blaugrünes Fett sickert am Gelenk hervor und hält zwei rostbraune Splitter fest.
+guide.appearance.dredge_stargazer_ab_1,Ein Einzelauge sitzt in einer konkaven Kupferscheibe; vier Kerben zeigen zur Pupille.
+guide.appearance.dredge_cusk_eel_ab_1,"Violettes Fett gerinnt zur schiefen Kerze, in deren Mitte ein dunkler Sehnendocht liegt."
+guide.appearance.dredge_sawfish_ab_1,Ein eisblauer Langdorn knickt zum violetten Haken ab; an der Spitze schimmert blasses Blauweiß.
+guide.appearance.dredge_king_crab_ab_1,Drei eisengraue Klauen bilden eine Krone; innen beißt sich der Ring am Haken der vorigen Windung fest.
+guide.appearance.dredge_trilobite_ab_1,Eine rostfarbene Blase ragt aus einem Trilobitenspalt; am Ende sitzen zwei goldene Fühler.
+guide.appearance.dredge_viperfish_ab_2,Purpurrotes Gewebe hängt aus einem gespaltenen Schlangenmaul und schrumpft bei Licht zur Strähne.
+guide.appearance.dredge_glowing_octopus_ab_1,Acht Zahnmäuler sind zu einer rotbraunen Winde verdreht; in der Mitte ein Seilloch.
+guide.appearance.dredge_lizardfish_ab_1,Die olivfarbene Vordergliedmaße ist nach vorn zum Fuß geknickt; Schlamm säumt die Zehen.
+guide.appearance.dredge_stonefish_ab_1,"Lose dunkelgrüne Schuppen stecken in zähem Brei, dessen Rand wie Wachs tropft."
+guide.appearance.dredge_tripod_spiderfish_ab_1,Ein goldbraunes Rohrmaul trägt eine handförmige Flosse mit fünf angespannten Handknochen.
+guide.appearance.dredge_opabinia_ab_1,Rosa Falten ziehen sich zusammen und dehnen sich; an jedem Ende sitzt ein schwarzer Punkt.
+guide.appearance.dredge_red_snapper_ab_1,Blut gerinnt unter Schuppen zu einem dunkelroten Salztropfen mit weißem Glanzstrich.
+guide.appearance.dredge_black_grouper_ab_2,Zwei verkohlte Schuppenränder tragen geknickte grüne Lichtbögen wie eine zerbrochene Brücke.
+guide.appearance.dredge_pale_skate_ab_1,Ein milchweißer Wirbel durchbohrt Hautreste; sein letztes Glied ist dreieckig zugespitzt.
+guide.appearance.dredge_horseshoe_crab_ab_1,Unter dem Schädelpanzer hängt ein gegliederter Knochenschwanz; seine Wurzel leuchtet schwefelgelb.
+guide.appearance.dredge_coral_grouper_ab_1,Bleichgrüne Haut weist drei verbundene Fraßlöcher mit fast weißen Rändern auf.
+guide.appearance.dredge_blue_crab_ab_1,"Zwei violette Arme bilden einen lösbaren Knoten; ein Ende verdorrt, das andere treibt aus."
+guide.appearance.dredge_black_grouper_ab_1,Ein kastanienbrauner Hauer zeigt nach oben; seine Wurzel sitzt in dunkelrotem Fleisch.
+guide.appearance.dredge_bronze_whaler_ab_1,Zwei rote Flossensehnen spannen sich zum Bogen und münden in einen Dreiecksknorpel.
+guide.appearance.dredge_sunfish_ab_2,"Drei weiße Augenzungen blicken in verschiedene Richtungen, verbunden durch blaugrünen Muskel."
+guide.appearance.dredge_nautilus_ab_1,Ein menschlicher Handknochen steckt im Schneckenhaus; der Daumen ragt nach außen.
+guide.appearance.dredge_grey_mullet_ab_1,Dunkelblaue Flossenbarteln sind zu einem kurzen Zopf mit drei nach hinten gerichteten Haken verdrillt.
+guide.appearance.dredge_dunkleosteus_ab_1,Unter rotem Muskel liegt ein breites Schulterblatt mit einer bogenförmigen Bissspur frei.
+guide.appearance.dredge_blackfin_tuna_ab_1,Vom blaugrünen Oberkiefer hängen Stahlstifte verschiedener Länge mit gelblichen Spitzen.
+guide.appearance.dredge_eagle_shark_ab_1,"Zwei hakenartige Adern wachsen aus einem roten Flüssigkeitssack, der selbst abgetrennt zuckt."
+guide.appearance.dredge_goblin_shark_ab_1,Auf graublauer Haut wachsen Bündel gegabelter Zähne in drei Richtungen.
+guide.appearance.dredge_coelacanth_ab_1,Schwerer Elfenbeinpanzer umschließt ein schwarzes Rückgrat; zwei flügelartige Platten wölben sich am Rücken.
+guide.appearance.dredge_swordfish_ab_1,Ein langer Metallstachel durchstößt rosa Sehnen; am Ansatz sind glattgeschliffene Schriftspuren.
+guide.appearance.dredge_conger_eel_ab_1,Zwei violette Kristalle teilen dieselbe dunkle Basis; aneinanderstoßende Spitzen hinterlassen Silberpunkte.
+guide.appearance.dredge_blacktip_reef_shark_ab_1,Der graue Langkiefer reicht von der Lippe bis zur Kehle; die Zähne werden dichter.
+guide.appearance.dredge_boreaspis_ab_1,Feine weiße Rippen bilden eine Mondsichel mit schwachem blauem Licht im Innern.
+guide.appearance.dredge_sea_scorpion_ab_1,Zähe schwarze Flüssigkeit bricht durch gelben Panzer und gerinnt zu zwei glänzenden Pechklumpen.
+guide.appearance.dredge_ghost_shark_ab_1,Rosaweiße Flossenflügel bilden zwei aufgerichtete Segel um ein gebogenes Stück roten Rückens.
+guide.appearance.dredge_mackerel_ab_3,Drei schwarze Augen sitzen im kupferroten Kiemendeckel; ihre Pupillen zeigen in drei Richtungen.
+guide.appearance.dredge_oceanic_perch_ab_1,Zwei kantige Zähne greifen wie ein Schieberiegel ineinander und lassen eine rote Fuge.
+guide.appearance.dredge_giant_amphipod_ab_1,Ein wachsgelber Parasit quillt aus zwei weißen Schalenhälften; feine orange Fäden säumen den Bruch.
+guide.appearance.dredge_icefish_ab_2,"Milchblauer Fleischbrei fällt als weicher Block zusammen, oben noch mit hartem Eissaum."
+guide.appearance.dredge_giant_mud_crab_ab_1,Eine ingwergelbe Langzunge schnellt aus abgeriebenen Zähnen und rollt sich zur Peitsche ein.
+guide.appearance.dredge_vetulicolia_ab_1,Zwei Reihen breiter Backenzähne liegen umgedreht auf dicken Lippen wie ineinandergreifende Mahlsteine.
+guide.appearance.dredge_oarfish_ab_1,Eine hohe Schlangenkrone trägt einen blutroten Wirbelbalken mit goldweißen Knochenstacheln beidseits.
+guide.appearance.dredge_moonfish_ab_1,Weiße Rippen umschließen einen Sichelmond; an der Lücke schweben zwei kleine Knochen.
+guide.appearance.dredge_sailfish_ab_2,Ein blassgoldener Oberkiefer klappt zum feinen Knochengriff zurück; innen liegt ein wurmartiger roter Faden.
+guide.appearance.dredge_snake_mackerel_ab_2,Das verkohlte Band entfaltet sich zur kleinen Fahne mit fehlender Ecke und aschigem Saum.
+guide.appearance.dredge_gar_ab_1,Drei dunkelgraue Flossenkrallen greifen rückwärts ineinander; gelöst zeigen sie das Mittelhandgelenk.
+guide.appearance.dredge_decorator_crab_ab_1,Orange-rote Hirnfalten liegen geschichtet auf einer dunkelbraunen Panzerstütze.
+guide.appearance.dredge_barracuda_ab_1,Ein violetter Seitenknochen trägt beidseitig eigene Zahnspuren; der Riss bildet eine Hobelklinge.
+guide.appearance.dredge_stonefish_ab_2,Zwei kleine Augen lauern im leeren Fischschädel; violette Fühler ragen aus dem Unterkiefer.
+guide.appearance.dredge_stingray_ab_1,Ein schwarzer Kristall sitzt in einer flachen steinblauen Dreiecksplatte mit weißen Graten an beiden Enden.
+guide.appearance.dredge_gar_ab_2,Zwei gespaltene breite Zähne sind von rosa Zahnfleischwucherungen zum Keil zusammengedrückt.
+guide.appearance.dredge_tullimonstrum_ab_1,Zwei grüne Kehlen stecken ineinander um ein Rohrstück; innen wächst ein kleiner Zahnkranz.
+guide.appearance.dredge_abyssal_gar_ab_1,"Zwei schwarzviolette Röhrchen ragen aus dem gespaltenen Leib; eines grünlich, das andere rot."
+guide.appearance.dredge_hammerhead_shark_ab_1,Riesige rosarote Kugelaugen sind durch einen Querknochen verbunden; unten hängt eine kurze Sehne.
+guide.appearance.dredge_wreckfish_ab_2,Graue Knochenblöcke bilden entlang der Kiemenspalte ein Tor mit schmaler Atemöffnung.
+guide.appearance.dredge_xiphactinus_ab_1,Zwei violette Panzerbögen umschließen einen fast schwarzen Kugelkern mit dunkelviolettem Zwischenraum.
+guide.appearance.dredge_wreckfish_ab_1,Zitternde blaugraue Schuppen sitzen auf rissiger Haut; die Spalten sind tiefblaugrün.
+guide.appearance.dredge_scarlet_prawn_ab_1,Garnelenfüße rollen sich zu einer festen grünen Klammer mit rosaweißen Saugnäpfen innen.
+guide.appearance.dredge_aurora_jellyfish_ab_1,"Unter dem rosaroten Schirm gehen zwei weiße Lichtstrahlen hervor, jeder mit einem Stachel am Ende."
+guide.appearance.dredge_rock_crab_ab_1,Zwischen zwei Schalenstücken spannt sich ein helloranger Klebetropfen mit eingeschlossener Luftblase.
+guide.appearance.dredge_cod_ab_3,Drei Kabeljaukehlen münden parallel in ein silbernes Mundstück mit drei zinnoberroten Punkten.
+guide.appearance.dredge_frilled_shark_ab_1,Drei unterschiedlich gebogene graublaue Schwanzsehnen laufen in einem kräftigen Grundknoten zusammen.
+guide.appearance.dredge_sea_cucumber_ab_1,Der rosa Hautbeutel ist nach innen gewendet; an der ausgestülpten Öffnung hängen zwei leere Schläuche.
+guide.appearance.dredge_viperfish_ab_1,Eine lange gebogene Zahnnadel ragt aus tiefblauer Lippe; am Ansatz sitzt altes schwarzes Fleisch.
+guide.appearance.dredge_sollasina_ab_1,Fünf gelbgrüne Speerfühler zeigen in verschiedene Richtungen; aus dem schwarzen Panzer ragen zwei Augenstiele.
+guide.appearance.dredge_mackerel_ab_2,Drei braune Geschwülste drängen sich zusammen; feine dunkelrote Linien durchziehen ihre Haut.
+guide.appearance.dredge_grey_mullet_ab_2,Ein honiggoldener Tropfen hängt an orangefarbener Blasenhaut und trägt oben einen fast weißen Glanzpunkt.
+guide.appearance.dredge_gulper_eel_ab_1,"Ein rotbraunes Riesenmaul bildet zwei Sägebänke, deren Zahnspitzen sämtlich zur Kehle weisen."
+guide.appearance.dredge_barracuda_ab_2,Frostgrüne Sechskantrohre stecken teleskopisch ineinander; ausgezogen zeigen sie einen dunkelgrauen Kern.
+guide.appearance.dredge_cod_ab_1,Eine riesige blaugrüne Iris füllt fast die ganze Spiegelfläche; nur ein schmaler roter Rand bleibt.
+guide.appearance.dredge_cod_ab_2,Vier weiße Fangzähne ragen aus dunkler Lippe; ein silberner Fischschwanz klemmt dazwischen.
+guide.appearance.dredge_icefish_ab_1,Opakes weißes Eis durchbricht graue Schuppen; seine Schräge bildet eine harte blassblaue Kante.
+guide.appearance.dredge_squat_lobster_ab_1,Zwischen zwei langen schwarzen Armen spannt sich rostrote Muskelhaut.
+guide.appearance.dredge_crab_ab_1,Ein blaugrüner Hirnsack wölbt sich in der Sonne in zwei Lappen; unten ein goldener Schalenring.
+guide.appearance.dredge_firefly_squid_ab_1,Der orangeweiße Mantel spannt sich zum Lampenschirm mit einem rosa gerollten Saum.
+guide.appearance.dredge_longfin_eel_ab_1,Zwei einander abgewandte schwarze Sehnenbündel ziehen an derselben silberweißen Naht.
+guide.appearance.dredge_sea_stars_ab_1,Unter der weinroten Sternscheibe hängt ein Bündel grauer fingerförmiger Barteln.
+guide.appearance.dredge_nipponites_ab_1,Die Zungenspitze ist gegabelt; ein kleiner stumpfer Zahn drückt auf den Zungengrund.
+guide.appearance.dredge_tiger_mackerel_ab_2,Ein dünner blaugrauer Fühler rollt sich zum Faden; sein Ende bildet eine eigene Schlaufe.
+guide.appearance.dredge_flounder_ab_2,Herabhängende braune Haut ist von verschieden großen Löchern übersät; unten hängt ein grauer Brei-Tropfen.
+guide.appearance.dredge_kerygmachela_ab_1,Ein rosavioletter Tastfühler ragt aus der weichen Puppenhülle; seine Spitze gleicht einem Pinsel.
+guide.appearance.dredge_lancetfish_ab_1,Silberne Segeldornen rollen sich nach innen; die konkave Seite spiegelt Bilder.
+guide.appearance.dredge_catfish_ab_1,Ein kurzer blutroter Flügel wächst an der Innenseite eines schwarzen Hakenfühlers.
+guide.appearance.dredge_eel_ab_2,In der leeren Brusthöhle reihen sich goldene Leuchtwürmer an den Rippen auf.
+guide.appearance.dredge_paddlefish_ab_1,Ein flacher Schädel öffnet sich zum Steinamboss mit schlammgelbem Längsrand.
+guide.appearance.dredge_red_snapper_ab_2,Eine harte Kruste aus dem augenbedeckenden Kaumuskel trägt beidseits rosaweiße Risse.
+guide.appearance.dredge_devil_ray_ab_1,Der violettschwarze Flügelrand ist in ungleich lange dünne Streifen zerbrochen.
+guide.appearance.dredge_tiger_mackerel_ab_1,Freiliegende Rippen ragen beidseits vor; in der Mitte windet sich eine Spule roten Fleisches.
+guide.appearance.dredge_sleeper_shark_ab_1,Eine blassviolette spindelförmige Schnauze zieht einen dunkelroten Traumfaden hinter sich her.
+guide.appearance.dredge_snake_mackerel_ab_1,"Der dunkle Schwanz ist zum Luftkanal gebogen, dessen Pfeifenöffnung zwei Fangzähne fassen."
+guide.appearance.dredge_fangtooth_ab_1,Ein riesiges blauschwarzes Maul spannt eine dünne weiße Trommelhaut.
+guide.appearance.dredge_sergeant_fish_ab_1,Ein goldener Faden windet sich längs des verdrehten Rückgrats zum Schneckenrad.
+guide.appearance.dredge_moonfish_ab_2,Der kalkgraue Schnabel trägt gekreuzte Ritzspuren; seine Spitze ist pechschwarz.
+guide.appearance.dredge_rattail_ab_1,"Milchgelbe Salbe umhüllt einen schlammweißen, eingerollten Schwanz."
+guide.appearance.dredge_spider_crab_ab_1,Unter schwarzen Kugelgelenken baumeln zwei starre lange Füße.
+guide.appearance.dredge_squid_ab_2,Gelbe Backenzähne klemmen eine gekräuselte rote Zunge ein.
+guide.appearance.dredge_blackmouth_salmon_ab_1,Das öligschwarze Muskelbündel ist geschrumpft; sein Schnittende pulsiert noch.
+guide.appearance.dredge_snailfish_ab_2,"An einem dünnen rosa Blutfaden hängt ein weißer Zahn, der sich beim Spannen schließt."
+guide.appearance.dredge_char_ab_1,Mitten in der verkohlten Schale brennt ein kleines orangeweißes Loch.
+guide.appearance.dredge_sunfish_ab_1,Schwarze Schuppen lösen sich; goldrote Risse leuchten unter der Panzerplatte.
+guide.appearance.dredge_barreleye_ab_1,In der violettschwarzen Pupille drehen zwei feine rote und grüne Ringe in Gegenrichtung.
+guide.appearance.dredge_snailfish_ab_1,Hellgraue Steinglieder umschließen eine blassgelbe Flossenspitze.
+guide.appearance.dredge_sea_slug_ab_1,Grüne Haut stülpt sich zum zweiten Maul um; in den Falten steckt eine Reihe falscher Zähne.
+guide.appearance.dredge_volcano_snail_ab_1,Drei goldbraune verdorrte Finger ragen aus der Schleimhaut; ihre Gelenke sind drehbar.
+guide.appearance.dredge_icefish_ab_3,"Blassblaue Sternpunkte hängen an einem Faden, dessen Enden an Flossenrändern haken."
+guide.appearance.dredge_toothfish_ab_1,"Ein schwarzer Schatten schwebt in gelbgrüner Schwimmblase, an der unten eine Ader hängt."
+guide.appearance.dredge_wolffish_ab_1,Zwei stahlblaue Kiefer sind durch ein Knochenscharnier verbunden; die Schneidezähne bilden ein Gitter.
+guide.appearance.dredge_black_sea_bass_ab_1,Unter der trübgelben Halbkugel tauchen winzige Beutesilhouetten auf.
+guide.appearance.dredge_stoplight_loosejaw_ab_1,Auf der dünnen spinnwebartigen Haut kleben zwei weiße Wurmhüllen.
+guide.appearance.dredge_sturgeon_ab_1,Transparente lange Wirbel bilden eine Schiene; am Ende bleiben nur einige blaue Rippen.
+guide.appearance.dredge_crown_of_thorns_ab_1,Ein radialer roter Kehlring trägt rundum weiße Zähne und in der Mitte einen schwarzen Punkt.
+guide.appearance.dredge_tilapia_mut_1,Eine violette Seitenlinie durchzieht silbergraue Haut; an der Kurve leuchten drei Punkte.
+guide.appearance.dredge_tilapia_mut_2,"Zwei Unterkiefer greifen um dasselbe Schulterblatt; betätigt man einen, öffnet sich der andere."
+guide.appearance.dredge_tilapia_mut_3,"Kleine goldgrüne Augen stehen versetzt, die mittlere Reihe dreht sich gemeinsam."
+guide.appearance.dredge_eel_mut_1,Graue harte Knoten bilden eine grobe Feile mit nasser schwarzer Haut an einem Ende.
+guide.appearance.dredge_eel_mut_2,"Ein violetter Unterkiefer zieht sich zur beweglichen Zahnkette aus, dicht gezähnt bis hinter die Kiemen."
+guide.appearance.dredge_eel_mut_3,Lange bleiche Stacheln brechen aus dem blauschwarzen Schädeldach und wölben sich zur hohlen Knochenkrone.
+
+lb.board.sales,Fischumsatz
+lb.board.bestSale,Rekordverkauf
+lb.fish,Fisch · Qualität · Länge
+lb.rareFish,Fang · Qualität · Länge
+lb.singleFish,Fisch · Qualität · Länge · Gewicht
+lb.catchCount,Anzahl
+lb.deal,Verkaufspreis
+info.meatRate,Fleischausbeute: 
+lb.board.sacrifice,Fischopfer
+lb.board.chests,Schatzsuche
+lb.boxCount,Geöffnete Truhen

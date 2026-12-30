@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HTML_TITLE</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101d22;color:#eae4cd;font:16px/1.55 'Microsoft YaHei',sans-serif}button,input,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #4c6668;background:#1b3036;border-radius:4px;padding:6px 12px}button:hover,button:focus-visible,button.on{border-color:#e4bb72;color:#ffdc96;background:#334243}h1,h2,h3,p{margin:0}h1{font-size:23px;letter-spacing:1px}h2{font-size:25px}small{font-size:14px}header,nav,.flex,.row,.pager,.top,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.pager,.top,.line{justify-content:space-between}header{padding:16px 0}body>div:first-child{width:min(94%,1240px);margin:auto}nav{gap:5px}nav button{font-size:15px}.muted{color:#aac1bd}#hero{padding:12px 0 20px}#hero #q{width:min(100%,340px);cursor:text}#hero label,input[type=checkbox]{cursor:pointer}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(355px,100%),1fr));gap:14px;padding-bottom:24px}
+article{min-width:0;background:#192e34;padding:18px;border-top:2px solid #588485;border-radius:4px}article .top{flex-wrap:nowrap}article img{width:29%;height:83px}article h3{color:#ffcf81;font-size:20px}article p{margin:13px 0;font-size:15px;min-height:47px}article footer{margin-top:10px;padding-top:10px;border-top:1px solid #3d5252;font-size:14px;color:#b6cec9}article strong{font-size:14px;color:#9ce0ba}
+img{object-fit:contain;image-rendering:pixelated;display:block}.grid{display:grid;gap:2px;flex-shrink:0}.grid span{width:12px;height:12px;background:#30494c}.grid .yes{background:#e7b667}
+#book{margin-top:8px}#tabs{padding-left:12px;gap:6px}#tabs button{border:0;border-radius:5px 5px 0 0;padding:9px 18px;background:#33474c;color:#efe3c3}#tabs .on{background:#e3bd7d;color:#222e32}#spread{display:grid;grid-template-columns:1fr 1fr;background:#6b4332;border:5px solid #684533;box-shadow:0 10px 28px #030b0e99;border-radius:9px;padding:4px;color:#283632}
+section{min-width:0;padding:24px clamp(20px,3vw,44px);background:linear-gradient(90deg,#d4be92,#f1e4c4 3%,#f1e6c9 89%,#decfab 98%,#ad9671);border-radius:5px 1px 1px 5px;position:relative}section+section{background:linear-gradient(90deg,#ad9671,#e7d7b4 4%,#f2e7ca 10%,#efe2c1 97%,#d5c095);border-radius:1px 5px 5px 1px;border-left:1px solid #987e55}section .line{font-size:14px;letter-spacing:1.5px;border-bottom:2px solid #8a744a;padding-bottom:7px;color:#68532d;margin-bottom:13px}
+section h2{font: bold 29px/1.45 'SimSun',serif;color:#233f3b}section h3{font-size:17px;color:#81412c;margin:15px 0 6px}section b{color:#813c22}section small{color:#715432}section p{margin:8px 0}section img{height:59px;width:80px}section button,section select{color:#234d45;background:#f6edcf;border:1px solid #b39b6c;padding:6px 10px}section button:hover,section button:focus-visible,section button.on{background:#23514d;color:#fff5cf;border-color:#23514d}section select{max-width:100%}.machine{background-repeat:no-repeat;background-size:300% auto;width:min(210px,70%);aspect-ratio:1;margin:2px auto 4px;image-rendering:auto}.label{text-align:center;font-size:14px;letter-spacing:1px;color:#664929}ol{margin:9px 0;padding-left:1.65em}li{padding:3px 0}li::marker{color:#96452f;font-weight:bold}.stamp{background:#e1d3af;padding:10px 13px;border-left:4px solid #9c5638;font-size:15px;margin:14px 0}.recipe{padding:9px 0;border-bottom:1px solid #baa67b;display:flex;align-items:center;gap:12px;min-height:80px}.recipe div{flex:1}.recipe button{font-size:14px}.recipe strong{display:block;color:#22453e}.recipe img{width:23%;max-width:95px}
+[data-item]{cursor:help;outline-offset:3px}section [data-item]:hover,article h3:hover{text-decoration:underline dotted;text-underline-offset:4px}#tip{position:fixed;z-index:9;max-width:min(322px,93vw);padding:15px 17px;background:#122328;color:#f0eddb;border:2px solid #b7985d;border-radius:5px;box-shadow:0 5px 20px #0006;pointer-events:none;font-size:15px}#tip strong{color:#ffcf81;font-size:18px}#tip p{border-top:1px solid #6f674f;margin-top:8px;padding-top:8px;color:#c6ccc0}#tip div{margin-top:4px}.pager{padding:13px 0}.pager select{max-width:48%}.hint{font-size:14px;color:#a5bab9;margin-bottom:15px}#options{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}#options button{font-size:14px}aside{padding-bottom:12px}
+@media(max-width:830px){#spread{grid-template-columns:1fr}section,section+section{background:#efe3c3;border:0;padding:18px}section+section{border-top:2px dashed #ad936a}#tabs{padding:0;gap:3px}#tabs button{font-size:14px;padding:7px}section h2{font-size:24px}.machine{width:150px}.pager button{font-size:14px;padding:6px}header{gap:6px}.recipe{gap:6px}.recipe button{padding:4px}.recipe img{width:20%}body{font-size:15px}}
+</style><body><div><header><h1 id="title"></h1><nav><button id="a">取材图鉴</button><button id="b">造物手册</button></nav></header>
+<div id="catalog"><div class="muted">鱼图为材料来源，金色格为占用位置。悬停或点按材料名查看物品详情。</div>
+<div class="flex" id="hero"><input id="q" type="search" placeholder="查鱼名、材料或成品"><select id="k" aria-label="工艺用途"><option value="">全部用途</option></select><label><input type="checkbox" id="f">仅养殖产材</label><span id="count"></span><button id="reset">重置</button></div><div id="cards"></div></div>
+<div id="book"><nav id="tabs"></nav><div id="spread"><section id="left"></section><section id="right"></section></div><div class="pager"><button id="prev">◀ 上一页</button><select id="jump" aria-label="选择配方"></select><button id="next">下一页 ▶</button></div>
+<aside class="hint">设计预览　·　← → 翻页　·　悬停或点按物品查看详情　·　配方中的鱼图代表取材来源</aside></div></div>
+<div id="tip" hidden></div>
+<script>
+const [fish,recipes,info,pics]=DATA_HERE;
+const $=s=>document.getElementById(s),image=n=>'<img src="'+pics[n]+'" alt="'+n+'">',item=(n,tag='strong')=>'<'+tag+' tabindex="0" data-item="'+n+'">'+n+'</'+tag+'>';
+function icon(n,linked){return '<img tabindex="0" data-item="'+linked+'" src="'+pics[n]+'" alt="'+n+'">'}
+const q=$('q'),k=$('k'),f=$('f'),tip=$('tip');
+for(const t of new Set(fish.map(r=>r[4])))k.add(new Option(t,t));
+function grid(m,n){let rows=m.split('/');return '<div class="grid" tabindex="0" data-item="'+n+'" style="grid-template-columns:repeat('+rows[0].length+',12px)">'+[...rows.join('')].map(x=>'<span class="'+(x==='1'?'yes':'')+'"></span>').join('')+'</div>'}
+function draw(){
+let list=fish.filter(r=>(!f.checked||r[5])&&(!k.value||k.value==r[4])&&r.join(' ').includes(q.value.trim()));
+$('count').textContent=list.length+' 项';
+$('cards').innerHTML=list.map(([i,name,n,p,t,days,size,num,m,d,u])=>'<article><div class="top">'+image(name)+'<div><small class="muted">'+i+'　'+name+'</small>'+item(n,'h3')+'</div>'+grid(m,n)+'</div><p>'+d+'</p><div class="line"><span>'+t+' · 基础价 '+p+'</span><span>'+size+' / '+num+' 格</span></div><footer>'+(days?'<strong>每 '+days+' 夜一件</strong>':'仅宰杀')+'　'+u+'</footer></article>').join('')||'没有匹配项，试试重置筛选。'}
+q.oninput=k.onchange=f.onchange=draw;
+$('reset').onclick=()=>{q.value=k.value='';f.checked=false;draw()};
+let page=0,mode=BOOK_MODE;
+function show(b){mode=b;$('catalog').hidden=!!b;$('book').hidden=!b;$('a').className=b?'':'on';$('b').className=b?'on':'';$('title').textContent=document.title=b?'渊骸行商造物手册':'畸变取材图鉴';tip.hidden=true;if(b)flip(page);else draw();scrollTo(0,0)}
+$('a').onclick=()=>show(0);$('b').onclick=()=>show(1);
+const machines=['腥潮工艺机','异骸军械台','旧日沉箱机'],group=i=>i<10?0:i<16?1:2;
+const line=(a,b)=>'<div class="line"><span>'+a+'</span><span>'+b+'</span></div>',ol=ls=>'<ol>'+ls.map(v=>'<li>'+v+'</li>').join('')+'</ol>';
+function part(r,extra=''){return '<div class="recipe">'+image(r[1])+'<div>'+item(r[2])+'<small>'+r[1]+(r[5]?' · 宰杀或养殖 '+r[5]+' 夜':' · 宰杀')+'</small></div>'+extra+'</div>'}
+function ingredients(req){return req.split(' ').map((key,i)=>{
+if(+key)return part(fish[+key-1],'<b>× 1</b>');
+let choices=fish.filter(r=>r[4]===key);return '<h3>'+key+'材料 × 1　<small>任选一种</small></h3>'+part(choices[0],'<button data-pick="'+key+'">全部 '+choices.length+' 种</button>')}).join('')}
+const starts=[17,0,10,16,18],titles=['入门','工艺机','军械台','沉箱机','养殖'];
+function flip(num){
+page=(num+19)%19;tip.hidden=true;
+const g=group(page),chapter=page==17?0:page==18?4:g+1;
+$('tabs').innerHTML=titles.map((t,i)=>'<button class="'+(i===chapter?'on':'')+'" data-go="'+starts[i]+'">'+t+'</button>').join('');
+$('jump').value=page;
+let l=line('渊骸行商　/　'+titles[chapter],String((page+2)%19*2+1).padStart(2,0)),r=line(page<17?'成品与配方':'使用说明',String((page+2)%19*2+2).padStart(2,0));
+if(page===17){
+l+='<div class="row">'+image('行商')+'<h2>预约渊骸行商</h2></div>'+ol(['在王尔德网络花费 600 解锁渊骸行商。','打开当铺电话簿，拨号预约。','次日上门，首次摆货时赠送本手册。'])+'<h3>机器价目</h3>'+machines.map((n,i)=>'<div class="recipe"><div>'+item(n)+'</div><b>'+[350,600,450][i]+'</b><button data-go="'+starts[i+1]+'">看配方</button></div>').join('')+'<p>每台占 3×3 格，无需供电。</p>';
+r+='<div class="row">'+icon('手册','渊骸行商造物手册')+item('渊骸行商造物手册','h2')+'</div><h3>第一件商品 · 掌心潮灯</h3><p>宰杀取材，或养到下列夜数后收取。</p>'+part(fish[75])+part(fish[12])+ol(['在腥潮工艺机选「掌心潮灯」。','放入琥珀补胶和初醒卵灯，各一件。','留出 2×2 空位，次日取货。'])+'<button data-go="3">翻到这张配方</button><div class="stamp">成品可交给收藏家维维安。全新成品按基础价的 150% 回收。</div>';
+}else if(page===18){
+let farm=fish.filter(x=>x[5]).sort((a,b)=>a[5]-b[5]);
+l+='<h2>养殖取材</h2><p>成年或老年，健康至少 60%，饱食大于 0。未达标暂停计时，每次收一件。</p>';
+r+='<h2>收取与暂存</h2><p>每条鱼只存一件。领走后重新计时，宰杀时一并取出。其余鱼种只可宰杀取材。</p>';
+let rows=farm.map(x=>'<div class="recipe" style="min-height:54px;padding:4px 0"><img style="height:43px" src="'+pics[x[1]]+'" alt="'+x[1]+'"><div>'+item(x[2])+'<small>'+x[1]+'</small></div><b>'+x[5]+' 夜</b></div>');l+=rows.slice(0,8).join('');r+=rows.slice(8).join('');
+}else{
+let [n,req,d]=recipes[page],m=machines[g];
+l+=item(m,'h2')+'<div class="machine" tabindex="0" data-item="'+m+'" style="background-position:'+['50%','0%','100%'][g]+' center"></div><div class="label">占地 3×3　·　无需供电　·　每晚一件</div>';
+if(g<2){
+l+=ol(['选择成品，按右页配方投料。',page<8?'每类任选一件，可替换同用途材料。':'指定材料各一件，不能替换。','留出取货空间，次日收取。空间不足不扣料。'])+'<div id="options">'+recipes.map(([name],i)=>group(i)==g?'<button data-go="'+i+'" class="'+(i===page?'on':'')+'">'+name+'</button>':'').join('')+'</div>';
+r+='<div class="row">'+(pics[n]?icon(n,n):'')+item(n,'h2')+'</div><p>'+d+'</p>'+ingredients(req)+'<div class="stamp">'+(page<8?'商品占 2×2 格。基础价为两件原料的基础价之和再加 48。':page<10?'典藏品占 3×3 格。可交给收藏家维维安。':'使用后回收价随剩余次数减少而降低。耗尽后按残件回收。')+'</div>';
+}else{
+l+=ol(['选 8 件基础价不超过 50 的材料。','至少涵盖两种工艺用途，可分批投放。','留出 2×2 空位，次日取走封箱。'])+'<div class="stamp">示例　琥珀补胶 × 4 ＋ 初醒卵灯 × 4</div><button data-go="18">查看养殖来源</button>';
+r+='<div class="row">'+icon(n,n)+item(n,'h2')+'</div><p>'+d+'</p><h3>箱内物品</h3>'+['普通　60%　材料 4–6 件','精良　28%　材料 3–5 件','稀有　10%　工艺品 1 件，材料 2–3 件','传说　2%　典藏品 1 件，材料 3–5 件'].map(t=>'<p>'+t+'</p>').join('')+'<div class="row">'+icon('眠者鳞盾','眠者鳞盾')+item('眠者鳞盾')+'</div><div class="row">'+icon('渊底王冠','渊底王冠')+item('渊底王冠')+'</div><div class="stamp">最多开 10 箱必得稀有或以上，最多 60 箱必得传说。空间不足时封箱保留。</div>';
+}}
+$('left').innerHTML=l;$('right').innerHTML=r;
+document.querySelectorAll('.machine').forEach(e=>e.style.backgroundImage='url('+pics.machines+')');
+}
+for(let i=0;i<19;i++){let j=(i+17)%19;$('jump').add(new Option((i+1)+' / 19　'+(j==17?'预约与入门':j==18?'养殖取材':recipes[j][0]),j))}
+$('jump').onchange=e=>flip(+e.target.value);$('prev').onclick=()=>flip(page-1);$('next').onclick=()=>flip(page+1);
+function detail(e){let n=e.dataset.item,[a,b]=info[n];tip.innerHTML='<strong>'+n+'</strong><div>'+a+'</div><p>'+b+'</p>';tip.hidden=false;
+let rect=e.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-10,rect.left))+'px';tip.style.top=Math.max(6,rect.bottom+tip.offsetHeight+14>innerHeight?rect.top-tip.offsetHeight-8:rect.bottom+8)+'px'}
+document.addEventListener('pointerover',e=>{let a=e.target.closest('[data-item]');if(a&&e.pointerType==='mouse')detail(a);else tip.hidden=true});
+document.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&e.target.closest('[data-item]'))tip.hidden=true});
+document.addEventListener('focusin',e=>{if(e.target.dataset.item)detail(e.target);else tip.hidden=true});
+document.addEventListener('click',e=>{let a=e.target.closest('[data-item]');if(a)return detail(a);tip.hidden=true;let {go,pick}=e.target.dataset;if(go!==undefined)flip(+go);if(pick){k.value=pick;q.value='';f.checked=false;show(0)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')tip.hidden=true;if(!mode||e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')flip(page+1);if(e.key==='ArrowLeft')flip(page-1)});
+window.addEventListener('scroll',()=>tip.hidden=true);show(mode);
+</script></body></html>

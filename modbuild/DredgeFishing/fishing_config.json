@@ -1,0 +1,16 @@
+{
+  "roeChance": 0.2,
+  "aberrationHatchChance": 0.05,
+  "valueMultiplier": 1.0,
+  "weightMultiplier": 1.0,
+  "roeValueRatio": 0.25,
+  "toolBonusPerLevel": 1.0,
+  "enableFarmerShop": true,
+  "chestChance": 0.06,
+  "chestKeyChance": 0.05,
+  "vanillaJunkChance": 0.03,
+  "seaweedChance": 0.08,
+  "treasureChance": 0.005,
+  "chestRelicChanceRatio": 0.8,
+  "fishOverrides": []
+}

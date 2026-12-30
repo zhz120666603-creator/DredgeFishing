@@ -1,0 +1,11 @@
+gf.riskSubtitle,Beware fish attacks · Recycle catches
+gf.castCountLabel,Casts today
+gf.castCountValue,{0} casts
+gf.castCountOver,{0} casts · Next: -1 sanity
+gf.woundBlock,Treat your fresh injury before fishing again.
+gf.sanityBlock,Your sanity is depleted. You cannot fish.
+gf.woundBtn,Injured · Cannot cast
+gf.sanityBtn,No sanity · Cannot cast
+gf.attackLucky,"Luck saved you from a fish attack, but it escaped."
+gf.attackMinor,A fish attacked! You were lightly wounded and it escaped.
+gf.attackMajor,A fish attacked viciously! You were seriously wounded and it escaped.

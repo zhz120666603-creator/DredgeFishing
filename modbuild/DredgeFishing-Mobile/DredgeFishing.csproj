@@ -1,0 +1,170 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- 【手机移植版 · 自动生成，不要手改】由 ../sync_mobile_from_pc.py 从 ../DredgeFishing 同步生成。
+       改代码请改 PC 工程，再运行同步脚本（带 build 参数会同时编译双端）。 -->
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <AssemblyName>DredgeFishing</AssemblyName>
+    <RootNamespace>DredgeFishing</RootNamespace>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>CS0436;CS0169;CS0649;CS0067;CS0414;CS0626;NU1701</NoWarn>
+    <GameManaged>E:\steam\steamapps\common\Probably Stolen\Probably Stolen_Data\Managed</GameManaged>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="DredgeFishingMod.cs" />
+    <Compile Include="FishingRiskRules.cs" />
+    <Compile Include="GalaxyPanelGuard.cs" />
+    <Compile Include="ScavengingPanelFix.cs" />
+    <Compile Include="GalaxyFishingUI.cs" />
+    <Compile Include="InputCompat.cs" />
+    <Compile Include="MainMenuGuard.cs" />
+    <Compile Include="EmbeddedAssets.cs" />
+    <Compile Include="Loc.cs" />
+    <Compile Include="FishingTools.cs" />
+    <Compile Include="FishShowcase.cs" />
+    <Compile Include="FishMeats.cs" />
+    <Compile Include="FunctionalFish.cs" />
+    <Compile Include="SanitySystem.cs" />
+    <Compile Include="StatusSanityBar.cs" />
+    <Compile Include="CultNpc.cs" />
+    <Compile Include="AberrantMeatFx.cs" />
+    <Compile Include="DredgeNpcs.cs" />
+    <Compile Include="CodexBook.cs" />
+    <Compile Include="ForgeGuide.cs" />
+    <Compile Include="GuideGift.cs" />
+    <Compile Include="generated\GuideEntries.g.cs" />
+    <Compile Include="MeatKcalGuard.cs" />
+    <Compile Include="TooltipSafety.cs" />
+    <Compile Include="DredgeAquaculturePatch.cs" />
+    <Compile Include="TechTankAquaculture.cs" />
+    <Compile Include="SeaChests.cs" />
+    <Compile Include="SpecialTreasures.cs" />
+    <Compile Include="ChestReveal.cs" />
+    <Compile Include="TideRoomState.cs" />
+    <Compile Include="TideRoomUI.cs" />
+    <Compile Include="TideRoomRelics.cs" />
+    <Compile Include="FishHoverInfo.cs" />
+    <Compile Include="FishPricing.cs" />
+    <Compile Include="TideSpaceWindow.cs" />
+    <Compile Include="TideRoomEntry.cs" />
+    <Compile Include="AltarSystem.cs" />
+    <Compile Include="AltarUI.cs" />
+    <Compile Include="AltarAudio.cs" />
+    <Compile Include="BlessingCardUI.cs" />
+    <Compile Include="BonePileAudio.cs" />
+    <Compile Include="BonePiles.cs" />
+<Compile Include="Seaweed.cs" />
+    <Compile Include="LoreNotes.cs" />
+    <Compile Include="TideEvents.cs" />
+    <Compile Include="SpiritFish.cs" />
+    <Compile Include="generated\FishData.g.cs" />
+    <Compile Include="generated\ToolData.g.cs" />
+    <Compile Include="FishAchievements.cs" />
+    <Compile Include="FishExtraRuntime.cs" />
+    <Compile Include="FishExtraUi.cs" />
+    <Compile Include="AchievementToast.cs" />
+    <Compile Include="AchievementWindow.cs" />
+    <Compile Include="CodexSideTabs.cs" />
+    <Compile Include="FishItemGlow.cs" />
+    <Compile Include="DredgeUI.cs" />
+    <Compile Include="DredgeMutagen.cs" />
+    <Compile Include="DredgeMaterials.cs" />
+    <Compile Include="DredgeReworkData.g.cs" />
+    <Compile Include="DredgeReworkTools.cs" />
+    <Compile Include="DredgeMaterialData.g.cs" />
+    <Compile Include="DredgeCraftMachines.cs" />
+    <Compile Include="DredgeMerchant.cs" />
+    <Compile Include="Tank\**\*.cs" />
+  </ItemGroup>
+
+  <!-- v3.9：贴图与本地化 CSV 内嵌进 DLL，单 DLL 分发即可用（LogicalName = DredgeFishing.EmbeddedAssets.Textures.* / Localization.*） -->
+  <ItemGroup>
+    <EmbeddedResource Include="EmbeddedAssets\Textures\**\*.png" />
+    <EmbeddedResource Include="EmbeddedAssets\Localization\*.csv" />
+    <EmbeddedResource Include="EmbeddedAssets\Audio\*.wav" />
+    <EmbeddedResource Include="..\..\深空暗涌v348新图\ChatGPT原图\04_旧日军械台_腥潮工艺机_旧日沉箱机.png" LogicalName="DredgeFishing.Guide.Machines.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(GameManaged)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp-firstpass">
+      <HintPath>$(GameManaged)\Assembly-CSharp-firstpass.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(GameManaged)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(GameManaged)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameManaged)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(GameManaged)\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>$(GameManaged)\UnityEngine.UIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(GameManaged)\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(GameManaged)\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AudioModule">
+      <HintPath>$(GameManaged)\UnityEngine.AudioModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AnimationModule">
+      <HintPath>$(GameManaged)\UnityEngine.AnimationModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.PhysicsModule">
+      <HintPath>$(GameManaged)\UnityEngine.PhysicsModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ParticleSystemModule">
+      <HintPath>$(GameManaged)\UnityEngine.ParticleSystemModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ImageConversionModule">
+      <HintPath>$(GameManaged)\UnityEngine.ImageConversionModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AssetBundleModule">
+      <HintPath>$(GameManaged)\UnityEngine.AssetBundleModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(GameManaged)\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.JSONSerializeModule">
+      <HintPath>$(GameManaged)\UnityEngine.JSONSerializeModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>$(GameManaged)\Unity.TextMeshPro.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
