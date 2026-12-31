@@ -4,7 +4,8 @@
 
 ## 当前版本 / Current Version
 
-- GitHub 开发源码：**v3.47.51**（电脑 / 手机）；Steam 创意工坊正式版本：**v3.47.49**。
+- GitHub 开发源码：**v3.47.52**（电脑 / 手机）；Steam 创意工坊正式版本：**v3.47.49**。
+- v3.47.52 修复快速交通地图上收藏室鱼形入口误显示；电脑和手机均在地图打开时隐藏，关闭回到店铺恢复。双端离线回归及游戏扫描通过，实际游戏内效果待验证。
 - v3.47.51 修复拾荒界面兼容问题：仅对原版拾荒、返回按钮补充必要监听，避免误绑定其他 MOD（如回收处）的按钮、重复消耗次数，并保留其他 MOD 的监听和禁用状态。双端构建、游戏扫描、离线回归通过；实际游戏内兼容性仍待验证。
 - v3.47.49 包含五档海底宝箱、成就徽章、渔获品质特效与数值修复。
 - This repository updates the main mod only; the optional story add-on is not included in this update. Historical handoff documents may be older than the current source; use the manifest and this section for current status.

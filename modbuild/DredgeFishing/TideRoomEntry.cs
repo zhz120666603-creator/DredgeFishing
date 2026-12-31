@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -368,6 +368,8 @@ namespace DredgeFishing
                 // 当铺的 EmporiumEntry / PlayerStore 依然存在，必须按 MapUIManager 的外出状态一并隐藏。
                 MapUIManager map = MapUIManager.Instance;
                 if (map != null && (map.IsOutside || map.IsInTransit)) return false;
+                // Destination selection is neither outside nor in transit yet.
+                if (TransitUI.IsOpen) return false;
                 // v3.11.7：不再因为「打开了某个界面」就把入口 SetActive(false)。
                 // 入口 Canvas 的 sortingOrder 是 -1000（在所有界面之下），其它界面打开时只会自然盖住它；
                 // 只要窗口没有压到鱼的位置，鱼就继续显示在原处，窗口挪开/关闭后也一直在原位。
@@ -390,6 +392,23 @@ namespace DredgeFishing
                 _instance.SetVisible(_instance._canShow);
             }
             catch { }
+        }
+
+
+        // TransitUI.Open runs inside the native asynchronous blackscreen callback.
+        // Hide during that exact opening frame; do not depend on the polling delay.
+        [HarmonyLib.HarmonyPatch(typeof(TransitUI), nameof(TransitUI.Open))]
+        private static class TransitRoomEntryOpen
+        {
+            private static void Postfix() => RefreshVisibilityImmediate();
+        }
+
+        // The native shop return finishes before this postfix, so restore only if
+        // the ordinary visibility gate permits it (not outside/in transit/showcase).
+        [HarmonyLib.HarmonyPatch(typeof(MapUIManager), nameof(MapUIManager.CloseUI))]
+        private static class TransitRoomEntryClose
+        {
+            private static void Postfix() => RefreshVisibilityImmediate();
         }
 
         // Letterbox 模式（非 16:9 屏幕出现黑边）下，游戏会把所有 UI 画布切到 UICamera 的
@@ -454,7 +473,7 @@ namespace DredgeFishing
             {
                 SyncCanvasMode();
                 float now = Time.unscaledTime;
-                if (TideRoomUI.IsOpen)
+                if (TideRoomUI.IsOpen || TransitUI.IsOpen)
                 {
                     _canShow = false;
                     SetVisible(false);
