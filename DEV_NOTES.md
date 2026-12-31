@@ -584,7 +584,23 @@ PC 实际启动 1.0.2.2，Steam 工坊 ModDevBridgeNext 0.6.0 compatible 已连�
 - 双端构建0错误0警告，tests/check_fixes69.py实际C#摘取测试（空耐久feature、鱼卵类型、沉底坐标、全鱼种螃蟹识别）；check_v3477.py、check_guide_entry.py、check_ui60.py、check_room_swim.py通过。原版ModScanner 3016/2930 methods flags=0，ZIP 11/834 CRC/DLL一致。游戏退出后安装已核验11文件、保留配置，PC DLL C959B36A45C41581，Mobile E495549D4375F5B4。备份v3.47.68-hotfix-before/本地安装；实际PC/手机画面、旧档和tooltip待用户实测。Steam/GitHub正式仍v3.47.56，替夜v0.1.9未改。
 - 玩家激活截图为原版102-REV2权限确认界面（非本Mod加载崩溃）；实际原版 ModEnablePromptUI.Activate 调用 ModLoader.ConfirmPlayerClick 验证真实左键释放、鼠标在按钮且调用栈非其他Mod，否则日志[ModLoader] Refused to activate a mod。原版账号查询及安全列表提示并非本Mod代码；正式包扫描、公开状态和官方签名信任清单已确认正常。请玩家联网重启Steam/游戏后手动左键确认，若仍失败发该GameLog日志。不绕过原版授权，不更改能力声明或安全列表，不删除存档。等待玩家日志。
 
+## v3.47.70 提示框第二处异常兼容（2027-01-01 05:15 小云）
+- 用户本机以新档复测，背包（基础）等提示仍丢分类和价值。实际GameLog_2027-01-01_05-11-50.txt 中84个 tooltip recovered（含原版背包和主包鱼卵/造物），全部新根因 InsInjectorHelper.CreateDebugTooltip；v3.47.69 原耐久项异常未再出现。
+- 原版1.0.2.2反编译确认该函数仅给 INS_INJECTOR_TAG 且 devMode 的注射器添加 ISSUE_* 开发调试标记，非注射器应不执行。实际第三方物品详情美化 Better Item Tooltips v1.10.37 同时为94个helper加观察补丁；不能仅凭堆栈断定第三方是根因。新增 InjectorDebugTooltipGuard 只隔离此开发调试辅助函数，保留真实调试注射器正常路径；仅捕获该辅助函数 NullReferenceException，不拦截其他异常、不移除第三方补丁、不改变玩家物品/价值/调试标记、正常验货/药品信息。
+- tests/check_tooltip70.py 提取实际 C# 前缀与 finalizer，验证普通/真实注射器、开发模式关/开、空上下文、异常仍保留名称/分类/估值/说明/来源；旧 check_fixes69.py 双端通过。双端构建0错误0警告，ModScanner 3018/2932 methods flags=0，ZIP 11/834 CRC/DLL一致；本地已安装核验11文件，保留配置，PC DLL 28F6C894DF917C61，手机D6DBEE7FAFB34D08。备份v3.47.69-tooltip-debug-before和旧本地安装。待用户实际游戏复测，不宣称已排除全部未知兼容问题。
+- 正式v3.47.69双端发布已获用户确认（另行记录最终结果）；v3.47.70仅本地开发，未获发布批准，替夜v0.1.9保持不变。
+
+
 
 ## v3.47.69 正式工坊发布（2027-01-01 05:16 小云）
 - 用户05:10确认双端Steam与GitHub，按已确认版本及发布说明执行。PC 05:12:37 成功 ManifestID 6776900101732713197；手机首次清单上传超时，保持同一校验包重试，05:15:53 成功 ManifestID 638328457914505400。双端SteamCMD均明确 Committing update...Success / Workshop Upload finished : OK；工坊公开API result=1、visibility=0、banned=0，AppID 4348910，PC 102294698 bytes / 手机 134520102 bytes 与正式目录一致。发布/v3.47.69 下VDF、校验哈希、日志及回执归档。Steam桌面会话在05:11:25被SteamCMD替换，已提醒用户上传后重新登录。替夜v0.1.9未发布。
 - GitHub准备提交此次获批的 v3.47.69 双端源码及相关测试和文档，未包含替夜源码、安装/清理脚本本地改动、游戏程序、存档、发布凭据及临时预览。另有本地 v3.47.70 后续提示修复，不混入本次发布。
+
+- GitHub main 提交 eea00c42a65feb1895be2738e5d26b367ce23829 已推送并用远端 ls-remote 核验一致；双端 manifest 均v3.47.69、爱发电链接保留；本地v3.47.70保持最新开发版。
+
+- 用户05:17实机确认「没问题了」，截图美工刀显示武器/近战武器/工具/日用品、预估价值28和完整说明。新GameLog_2027-01-01_05-16-46.txt 实际Better Item Tooltips仍挂94/94 helper，统计54次提示生成/50种名称、tooltip recovered=0；基础背包显示450及双击打开，美工刀28及分类/说明。PC实机通过；手机仍仅为离线测试。用户05:17:43明确确认上传v3.47.70双端Steam及GitHub。
+
+
+## v3.47.70 正式发布（2027-01-01 05:19 小云）
+- 用户05:17确认PC实机物品详情正常，并明确授权双端Steam与GitHub更新；实际54次提示/50种物品、0次异常。PC工坊05:18:55 ManifestID 6429708158985361505；手机05:19:19 ManifestID 2231337852804634701，均 SteamCMD Committing update...Success 与 Workshop Upload finished : OK。工坊公开API result=1、visibility=0、banned=0，AppID 4348910；PC 102295210 bytes / 手机 134520102 bytes 与锁定发布包逐字节体积一致。配置、存档、替夜v0.1.9未改；手机实机仍待设备测试。发布/v3.47.70 下保存预检、VDF、确认说明及发布回执。
+- GitHub 同步本次正式双端源代码、第二处异常回归及文档，不包含其他MOD、游戏程序、存档、登录凭据或本地清理脚本。Steam桌面仍有本次较早的 Session Replaced 记录，上传结束后提醒用户重新上线。

@@ -33,6 +33,34 @@ namespace DredgeFishing
         }
     }
 
+    // Native 1.0.2.2 optional developer-only injector annotations.
+    // A live log showed this helper throws for unrelated backpacks and fish
+    // when a tooltip observer is present. Keep the original condition while
+    // avoiding dispatch for non-injectors, and isolate only this helper's NRE.
+    [HarmonyPatch(typeof(InsInjectorHelper), nameof(InsInjectorHelper.CreateDebugTooltip))]
+    internal static class InjectorDebugTooltipGuard
+    {
+        [HarmonyPriority(Priority.First)]
+        private static bool Prefix(RichTextBuilder builder, GameItem item)
+        {
+            if (builder == null || item == null) return false;
+            try
+            {
+                return item.IsTag("INS_INJECTOR_TAG") &&
+                    PlayerStore.Instance != null && PlayerStore.Instance.devMode;
+            }
+            catch (NullReferenceException) { return false; }
+        }
+
+        [HarmonyPriority(Priority.Last)]
+        private static Exception Finalizer(Exception __exception)
+        {
+            // Native debug-only diagnostic is not required for normal item
+            // cards; preserve the builder accumulated by all other helpers.
+            return __exception is NullReferenceException ? null : __exception;
+        }
+    }
+
     [HarmonyPatch(typeof(GameItemElement), "GetTooltipBasic")]
     internal static class TooltipBasicSafetyPatch
     {
