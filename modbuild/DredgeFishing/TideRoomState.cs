@@ -1,4 +1,4 @@
-﻿﻿using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
@@ -120,6 +120,7 @@ namespace DredgeFishing
         // v3.47.0：旧日封箱保底计数（连续未出稀有 / 连续未出传说）
         public int sealedSinceRare;
         public int sealedSinceLegend;
+        public int seaChestSinceSilver;
     }
 
     /// <summary>
@@ -163,6 +164,9 @@ namespace DredgeFishing
         internal static string _nobleOrderFish = "";
         internal static float _nobleOrderCm;
         internal static int _sealedSinceRare, _sealedSinceLegend;
+        private static int _seaChestSinceSilver;
+        public const int SeaChestPityLimit = 100;
+        public static bool SeaChestPityDue { get { return _stateReady && _seaChestSinceSilver >= SeaChestPityLimit; } }
         internal static int _tideWeek = -1, _tideStartWeekday = -1, _tideStartDay = -1, _tideKind;
         internal static string _tideFishA = "", _tideFishB = "";
         internal static int _nextTideStartWeekday = -1, _nextTideKind;
@@ -297,6 +301,19 @@ namespace DredgeFishing
             else if (rarity >= 2) { _sealedSinceRare = 0; _sealedSinceLegend = Mathf.Max(0, _sealedSinceLegend + 1); }
             else { _sealedSinceRare++; _sealedSinceLegend++; }
             Save();
+        }
+
+        // Only an accepted silver-or-better catch resets the stored streak.
+        public static void RecordSeaChestDelivery(string kind)
+        {
+            if (!_stateReady || !SeaChests.IsSilverOrBetter(kind) || _seaChestSinceSilver == 0) return;
+            _seaChestSinceSilver = 0;
+            Save();
+        }
+
+        internal static int CountSeaChestCast(int count)
+        {
+            return Math.Min(SeaChestPityLimit, Math.Max(0, Math.Min(SeaChestPityLimit, count)) + 1);
         }
 
         public static void AddBlessRefreshBonus(int n)
@@ -490,6 +507,7 @@ namespace DredgeFishing
             _buyerMutatedFish = 0; _cultGone = 0; _farmwifeGone = 0; _buyerGone = 0; _cultRulesV346 = 1;
             _nobleOrderDay = -1; _nobleOrderFish = ""; _nobleOrderCm = 0f; _nobleOrderDoneDay = -1;
             _sealedSinceRare = 0; _sealedSinceLegend = 0;
+            _seaChestSinceSilver = 0;
             _tideWeek = -1; _tideStartWeekday = -1; _tideStartDay = -1; _tideKind = 0;
             _tideFishA = ""; _tideFishB = "";
             _nextTideStartWeekday = -1; _nextTideKind = 0; _nextTideFishA = ""; _nextTideFishB = "";
@@ -732,6 +750,7 @@ namespace DredgeFishing
             }
             _sealedSinceRare = Mathf.Max(0, data.sealedSinceRare);
             _sealedSinceLegend = Mathf.Max(0, data.sealedSinceLegend);
+            _seaChestSinceSilver = Mathf.Clamp(data.seaChestSinceSilver, 0, SeaChestPityLimit);
             _blessings.Clear();
             List<BlessEntry> bless = null;
             if (!string.IsNullOrEmpty(data.blessBlob))
@@ -793,7 +812,7 @@ namespace DredgeFishing
                 || _blessRefreshBonus > 0
                 || _tideStartDay >= 0 || _tideWeek >= 0 || _spiritCaught > 0 || GuideGiftState > 0
                 || _spiritRollDay >= 0 || _spiritPresentDay >= 0 || _spiritBuffEndDay >= 0
-                || _fishCastCount > 0 || _fishCastDay >= 0 || FishAchievements.HasAnyData;
+                || _fishCastCount > 0 || _fishCastDay >= 0 || _seaChestSinceSilver > 0 || FishAchievements.HasAnyData;
         }
 
         /// <summary>v3.15.0 存档格式版本：5 = 增加成就数据 achBlob；v3.42.0 起 8 = 移除标本室与全部展示鱼缸（旧字段忽略）。</summary>
@@ -912,6 +931,7 @@ namespace DredgeFishing
             data.nobleOrderDay = _nobleOrderDay; data.nobleOrderFish = _nobleOrderFish ?? "";
             data.nobleOrderCm = _nobleOrderCm; data.nobleOrderDoneDay = _nobleOrderDoneDay;
             data.sealedSinceRare = _sealedSinceRare; data.sealedSinceLegend = _sealedSinceLegend;
+            data.seaChestSinceSilver = _seaChestSinceSilver;
             SyncLegacyBlessingFields();
             data.altarBlessing = _altarBlessing; data.altarBlessingLeft = _altarBlessingLeft;
             data.blessList = _blessings.ToArray();
@@ -1834,11 +1854,14 @@ namespace DredgeFishing
         }
 
         /// <summary>记录一次今日抛竿，并立即写入图鉴书随存档保存。</summary>
-        public static void AddFishCastToday()
+        public static void AddFishCastToday() { AddFishCastToday(false); }
+
+        internal static void AddFishCastToday(bool chestEligible)
         {
             int day = CurrentDay();
             if (_fishCastDay != day) { _fishCastDay = day; _fishCastCount = 0; }
             _fishCastCount++;
+            if (_stateReady && chestEligible) _seaChestSinceSilver = CountSeaChestCast(_seaChestSinceSilver);
             try { FishAchievements.OnCast(_fishCastCount, false); } catch { }
             Save();
         }

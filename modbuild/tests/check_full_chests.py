@@ -18,7 +18,7 @@ namespace UnityEngine {class Random{
 class Test{
  const int InnerW=7,InnerH=5;
  record ChestDef(string Kind,int MaxItemValue,long GuaranteeValue=0,float ToolChance=.18f,float KeyChance=.2f);
- record PoolEntry(string Id,long Value=10);
+ record PoolEntry(string Id,long Value=10,int Weight=10);
  record FishRecord(string Id="mut",int Value=90,int W=2,int H=2,bool Aberration=true);
  class GameItem{
   public string identifier;public object contentWindow=null;
@@ -35,7 +35,7 @@ class Test{
   public void SetTransform(int a,int b,bool f,int turn){x=a;y=b;}
  }
  class GameGridInventory{
-  public int filled;public bool mutated;
+  public int filled;public bool mutated,vanilla;
   bool[,] cells=new bool[7,5];
   public bool HasFreeCell()=>filled<35;
   public Slot TryInventorySlot(GameItem item,int n,GridShapeBuilder s){
@@ -48,7 +48,7 @@ class Test{
     public bool IsValid()=>true;
     public int TryAcceptOnce(int n){
       for(int x=s.x;x<s.x+s.width;x++){g.cells[x,s.y]=true;g.filled++;}
-      item.parentInventory=g;g.mutated|=item.identifier=="mut";return n;
+      item.parentInventory=g;g.mutated|=item.identifier=="mut";g.vanilla|=item.identifier=="vanilla";return n;
     }
   }
  }
@@ -73,7 +73,8 @@ class Test{
  static PoolEntry PickGuarantee(ChestDef d,long v)=>null;
  static PoolEntry PickTool(ChestDef d)=>new("MACHINE");
  static PoolEntry PickNormal(ChestDef d,int n)=>new(UnityEngine.Random.value<.4f?"mut":"loot");
- static PoolEntry[] singles={new("roe")};
+ static List<PoolEntry> singles=new(){new("roe")};
+ static List<PoolEntry> _pool=new(){new("vanilla")};
 """+method('Forbidden')+method('IsHypertechItem')+src[src.index('        private static bool Allowed('):src.index('        // ---------- 开箱结算')]+"""
  static void Main(){
  foreach(var d in new ChestDef[]{"""+','.join(f'new ChestDef("{s}",{n})' for s,n in defs)+"""}){
@@ -85,10 +86,10 @@ class Test{
   i.unitValue--;i.unitCount++;if(Allowed(d,i,1))throw new Exception("stack");
   for(int n=0;n<200;n++){
    grid=new();FillChest(new GameItem(),d);
-   if(grid.filled!=35||grid.mutated!=(d.Kind=="aberrant"))throw new Exception(d.Kind);
+   if(grid.filled!=35||grid.mutated!=(d.Kind=="aberrant")||!grid.vanilla)throw new Exception(d.Kind);
   }
  }
- Console.WriteLine("PASS 1000 simulated 35-cell chests, five caps, stacks, exclusions, mutation gate");
+ Console.WriteLine("PASS 1000 simulated 35-cell chests, five caps, stacks, exclusions, mutation gate, guaranteed available vanilla");
  }}
 """
 with tempfile.TemporaryDirectory(dir=b/'.build-cache') as d:

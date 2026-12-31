@@ -596,11 +596,10 @@ namespace DredgeFishing
                 bool noSanity = GalaxyFishingLocation.CastBlockedBySanity;
                 int rod = FishingTools.RodLevel;
                 int basket = FishingTools.BasketLevel;
-                int bonus = DredgeFishingMod.Config.toolBonusPerLevel;
                 int pearlBonus = TideRoomState.IsActive("pearl") ? 4 : 0;
                 int pipeBonus = TideRoomState.IsActive("pipe") ? 3 : 0;
-                int largeBonus = rod * bonus + pearlBonus + pipeBonus;
-                int rareBonus = basket * bonus + pipeBonus;
+                int largeBonus = FishingTools.FishBonusPercent(rod) + pearlBonus + pipeBonus;
+                int rareBonus = FishingTools.FishBonusPercent(basket) + pipeBonus;
 
                 if (_costValue != null) _costValue.text = Loc.T("gf.costValue", cost);
                 if (_remainValue != null)
@@ -609,9 +608,9 @@ namespace DredgeFishing
                     _remainValue.color = over ? LightGold : Teal;
                 }
                 if (_rodTitle != null) _rodTitle.text = Loc.T("gf.rodTitle", rod);
-                if (_rodSub != null) _rodSub.text = Loc.T("gf.rodSub", largeBonus);
+                if (_rodSub != null) _rodSub.text = Loc.T("gf.rodSub", largeBonus) + " · " + Loc.T("gf.chestBonus", SeaChests.EquipmentChestBonusPercent(rod, 0));
                 if (_basketTitle != null) _basketTitle.text = Loc.T("gf.basketTitle", basket);
-                if (_basketSub != null) _basketSub.text = Loc.T("gf.basketSub", rareBonus);
+                if (_basketSub != null) _basketSub.text = Loc.T("gf.basketSub", rareBonus) + " · " + Loc.T("gf.chestBonus", SeaChests.EquipmentChestBonusPercent(0, basket));
                 if (_castBtn != null && _castBtn.Label != null)
                 {
                     _castBtn.Enabled = !wounded && !noSanity;

@@ -42,13 +42,15 @@ namespace DredgeFishing
         // （旧版 toolDropChance 字段已移除：垃圾场不再掉落鱼竿 / 鱼箱，工具只由每周一的 NPC 出售。）
 
         // 每件工具每级提供的加成百分比（鱼竿=大体型，鱼篓=稀有/畸变）。
-        public int toolBonusPerLevel = 1;
+        public const int DefaultToolBonusPerLevel = 3;
+        public int toolBonusPerLevel = DefaultToolBonusPerLevel;
 
         // 退休水产养殖户上门时是否上架工具并收购鱼。
         public bool enableFarmerShop = true;
 
-        // 钓鱼时钓出「海底宝箱」与「深海金钥」的概率（0~1，默认 6% / 5%；旧配置里缺这个字段时同样用默认值）。
-        public float chestChance = 0.06f;
+        // 钓鱼时钓出「海底宝箱」与「深海金钥」的概率（0~1，默认 5% / 5%；旧配置里缺这个字段时同样用默认值）。
+        public const float DefaultChestChance = 0.05f;
+        public float chestChance = DefaultChestChance;
         public float chestKeyChance = 0.05f;
 
         // 银河钓场抛竿时钩到原版杂物（垃圾 / 废金属 / 玻璃碎片 / 空酒瓶 / 金属螺丝 / 普通电子零件）的概率。
@@ -2205,6 +2207,13 @@ namespace DredgeFishing
             }
         }
 
+        // Migrate the old shipped default, retain other deliberate custom chances.
+        internal static float NormalizeChestChance(float chance)
+        {
+            return (!float.IsFinite(chance) || chance <= 0f || chance > 1f || chance == 0.06f || chance == 0.03f)
+                ? FishingConfig.DefaultChestChance : chance;
+        }
+
         private static FishingConfig LoadConfig()
         {
             FishingConfig cfg = new FishingConfig();
@@ -2230,10 +2239,10 @@ namespace DredgeFishing
             if (cfg.valueMultiplier <= 0f) cfg.valueMultiplier = 1f;
             if (cfg.weightMultiplier <= 0f) cfg.weightMultiplier = 1f;
             if (cfg.roeValueRatio <= 0f) cfg.roeValueRatio = 0.25f;
-            if (cfg.toolBonusPerLevel < 0 || cfg.toolBonusPerLevel > 10) cfg.toolBonusPerLevel = 1;
+            cfg.toolBonusPerLevel = FishingTools.NormalizeToolBonus(cfg.toolBonusPerLevel);
             // 旧版 fishing_config.json 没有这两个字段：JsonUtility 反序列化后会是 0，
             // 因此 0 也视为「未配置 → 用默认掉率」，而不是「不掉宝箱」。
-            if (cfg.chestChance <= 0f || cfg.chestChance > 1f) cfg.chestChance = 0.06f;
+            cfg.chestChance = NormalizeChestChance(cfg.chestChance);
             if (cfg.chestKeyChance <= 0f || cfg.chestKeyChance > 1f) cfg.chestKeyChance = 0.05f;
             // 同理：旧配置没有 vanillaJunkChance，缺省 0 视为「未配置 → 用默认的 3%」。
             if (cfg.vanillaJunkChance <= 0f || cfg.vanillaJunkChance > 1f) cfg.vanillaJunkChance = 0.03f;
@@ -2373,7 +2382,20 @@ namespace DredgeFishing
             public bool UseRareTideBlessing;
         }
 
+        internal static bool IsSeaChestCastEligible()
+        {
+            if (AltarSystem.HasBlessing(AltarSystem.BlessChestNext)) return true;
+            return !AltarSystem.HasBlessing(AltarSystem.BlessLifeEgg)
+                && !AltarSystem.HasBlessing(AltarSystem.BlessPureWater)
+                && !AltarSystem.HasBlessing(AltarSystem.BlessRareTide);
+        }
+
         public static CatchPlan RollCatchPlan(int rodLevel, int basketLevel, bool suppressJunk = false)
+        {
+            return RollCatchPlan(rodLevel, basketLevel, suppressJunk, false);
+        }
+
+        internal static CatchPlan RollCatchPlan(int rodLevel, int basketLevel, bool suppressJunk, bool silverPityDue)
         {
             CatchPlan plan = new CatchPlan();
             bool lootBoost = AltarSystem.HasBlessing(AltarSystem.BlessLootBoost);
@@ -2385,6 +2407,7 @@ namespace DredgeFishing
             {
                 ChestDef bChest = SeaChests.PickKind(basketLevel);
                 if (bChest == null && SeaChests.All != null && SeaChests.All.Length > 0) bChest = SeaChests.All[0];
+                bChest = SeaChests.ApplySilverPity(bChest, silverPityDue);
                 if (bChest != null)
                 {
                     plan.IsChest = true;
@@ -2416,13 +2439,14 @@ namespace DredgeFishing
 
             // 沉船罗盘：宝箱 / 金钥掉率相对 +20%（分别独立判定，与原来一致）。
             float chestMul = TideRoomState.IsActive("compass") ? 1.2f : 1f;
-            float chestChance = Config != null ? Mathf.Clamp01(Config.chestChance * chestMul * lootMul) : 0f;
+            float chestChance = Config != null ? SeaChests.ChestCastChance(Config.chestChance, rodLevel, basketLevel, chestMul, lootMul) : 0f;
             float keyChance = Config != null ? Mathf.Clamp01(Config.chestKeyChance * chestMul * lootMul) : 0f;
 
             // 先掷「海底宝箱」与「深海金钥」（都不受卵/鱼池影响）。
-            if (!pureWater && chestChance > 0f && UnityEngine.Random.value < chestChance)
+            if (!pureWater)
             {
-                ChestDef cdef = SeaChests.PickKind(basketLevel);
+                ChestDef cdef = chestChance > 0f && UnityEngine.Random.value < chestChance ? SeaChests.PickKind(basketLevel) : null;
+                cdef = SeaChests.ApplySilverPity(cdef, silverPityDue);
                 if (cdef != null)
                 {
                     plan.IsChest = true;
@@ -2506,14 +2530,14 @@ namespace DredgeFishing
 
             // 鱼竿：每级 +toolBonusPerLevel% 概率钓到大体型鱼。
             // 潮汐收藏室：深渊明珠 +4%，守夜人的烟斗 +3%（可与鱼竿叠加，最高 100%）。
-            float largeChance = rodLevel * (Config != null ? Config.toolBonusPerLevel : 1) / 100f;
+            float largeChance = FishingTools.FishBonusPercent(rodLevel) / 100f;
             if (TideRoomState.IsActive("pearl")) largeChance += 0.04f;
             if (TideRoomState.IsActive("pipe")) largeChance += 0.03f;
             bool large = largeChance > 0f && UnityEngine.Random.value < Mathf.Clamp01(largeChance);
 
             // 鱼篓：每级 +toolBonusPerLevel% 概率获得稀有/畸变；守夜人的烟斗再 +3%。
             // 深空潮汐鱼汛 + 祭坛祝福：进一步修正稀有/畸变概率。
-            float luckyChance = basketLevel * (Config != null ? Config.toolBonusPerLevel : 1) / 100f;
+            float luckyChance = FishingTools.FishBonusPercent(basketLevel) / 100f;
             if (TideRoomState.IsActive("pipe")) luckyChance += 0.03f;
             luckyChance += TideEvents.LuckyChanceDelta();
             float blessLucky = AltarSystem.LuckyChanceDelta();
@@ -3317,7 +3341,9 @@ public override GameObject PanelObject
                 }
                 committed = true;
                 // 免费竿也记入次数与理智软限制；使用现有按存档/游戏日计数。
-                try { TideRoomState.AddFishCastToday(); } catch { }
+                bool chestEligible = DredgeFishingMod.IsSeaChestCastEligible();
+                try { TideRoomState.AddFishCastToday(chestEligible); } catch { }
+                bool silverPityDue = chestEligible && TideRoomState.SeaChestPityDue;
                 try { SanitySystem.OnSpotCast(); } catch { }
                 if (bellFree)
                 {
@@ -3329,13 +3355,13 @@ public override GameObject PanelObject
                 }
 
                 // 空竿不进入收线阶段。
-                if (HealthData.RollBadLuck())
+                if (!silverPityDue && HealthData.RollBadLuck())
                 {
                     StoreUIManager.Instance.Notify(Loc.T("gf.empty"));
                     AudioManager.Instance.Play2("debris");
                     return;
                 }
-                var plan = DredgeFishingMod.RollCatchPlan(FishingTools.RodLevel, FishingTools.BasketLevel, bellFree);
+                var plan = DredgeFishingMod.RollCatchPlan(FishingTools.RodLevel, FishingTools.BasketLevel, bellFree, silverPityDue);
                 if (plan != null && plan.Fish != null)
                 {
                     bool checkedAttack = false;
@@ -3465,6 +3491,7 @@ public override GameObject PanelObject
                     // 鱼已确认进入背包，这时候才真正消耗本次用到的祭坛祝福 / 鱼汛保底。
                     if (catchPlan != null)
                     {
+                        if (catchPlan.IsChest) TideRoomState.RecordSeaChestDelivery(catchPlan.ChestKind);
                         // v3.21.0「深渊馈赠」：本竿确认入包后消耗一次（鱼/宝箱/金钥/藏品等任意鱼获都生效）。
                         if (catchPlan.UseLootBoostBlessing) AltarSystem.ConsumeOne(AltarSystem.BlessLootBoost);
                         if (catchPlan.Fish != null)

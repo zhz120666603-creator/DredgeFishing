@@ -35,6 +35,7 @@ namespace DredgeFishing
                 if (item == null || !SeaChests.IsSeaChest(item)) return;
 
                 // LockHelper.UnlockContainer 会把 unitValue 改成 15，这里改回箱子售价。
+                SeaChests.RestoreAppearance(item);
                 SeaChests.RestoreValue(item);
 
                 // 读档时 LoadLockedContainer → UnlockContainer(force:true) 自动解锁，不弹演出。
@@ -116,7 +117,6 @@ namespace DredgeFishing
         private const float PanelH = 660f;
         private const float OpenSeconds = 2.65f;
         private const float OpenMoment = 1.55f;
-        private const float ItemSeconds = 1.6f;
         private const float ChestY = 22f;
         private const float ChestW = 436f;
         private const float ChestH = 291f;
@@ -169,6 +169,8 @@ namespace DredgeFishing
         // ---- 根 ----
         private CanvasGroup _group;
         private RectTransform _panel;
+        private ChestTidalFilaments _tidalFilaments;
+        private float _tidalStart;
         private Image _dim, _bgGlow, _vignette, _flash;
         private readonly List<Mote> _bokeh = new List<Mote>();
         private readonly List<Mote> _dust = new List<Mote>();
@@ -373,7 +375,10 @@ namespace DredgeFishing
             Image haze = CImage(_panel, "Panel haze", 0f, 50f, 980f, 600f, Alpha(_tint, 0.11f));
             haze.sprite = ShowcaseSprites.Glow;
 
-            CImage(_panel,"Tidal filaments",0f,0f,PanelW-22f,PanelH-24f,Alpha(_bright,.42f)).sprite=ShowcaseSprites.TideVeil;
+            var tideNode = CNode(_panel, "Tidal filaments", 0f, 0f, PanelW - 22f, PanelH - 24f);
+            _tidalFilaments = tideNode.gameObject.AddComponent<ChestTidalFilaments>();
+            _tidalFilaments.Configure(ShowcaseSprites.TideVeil, Alpha(_bright, .42f));
+            _tidalStart = Time.unscaledTime;
 
 
             Image border = CImage(_panel, "Panel border", 0f, 0f, PanelW, PanelH, Alpha(_tint, 0.62f));
@@ -778,14 +783,14 @@ namespace DredgeFishing
             _openingLabel.text = Loc.T("chest.reveal.opening");
             for (int i = 0; i < _sparks.Count; i++) _sparks[i].color = Alpha(_bright, 0f);
 
-            PlayClip(_openChime, 0.7f);
+            PlayClip(_openChime, 0.27f);
         }
 
         private void OnOpenMoment()
         {
             if (_openSprite != null) _chestImg.sprite = _openSprite;
             // 开盖音效按箱体材质区分：木板嘎吱 / 沉闷石声 / 金属铰链 / 鎏金共鸣。
-            PlayClip(_openClip, 0.95f);
+            PlayClip(_openClip, 0.72f);
 
         }
 
@@ -834,7 +839,7 @@ namespace DredgeFishing
 
             if (_itemClip != null) { try { UnityEngine.Object.Destroy(_itemClip); } catch { } }
             try { _itemClip = ShowcaseSynth.Reveal(tier); } catch { _itemClip = null; }
-            PlayClip(_itemClip, 0.75f);
+            PlayClip(_itemClip, 0.43f);
         }
 
         private void _tintForItemGlow()
@@ -873,7 +878,7 @@ namespace DredgeFishing
                 _cards[i].Root.localScale = Vector3.one;
             }
             _sumTotal.text = FormatNumber(0L) + "  " + Loc.T("chest.reveal.credits");
-            PlayClip(_openClip, 0.58f);
+            // Opening Foley plays only at the lid opening, not again on the summary.
         }
 
         private void BeginClose()
@@ -913,6 +918,7 @@ namespace DredgeFishing
             _panel.anchoredPosition = new Vector2(0f, -10f * (1f - fade));
 
             UpdateBackdrop(raw);
+            if (_tidalFilaments != null) _tidalFilaments.Tick(Time.unscaledTime - _tidalStart);
 
             float age = Time.unscaledTime - _phaseAt;
             if (_phase == Phase.Opening) UpdateOpening(raw, dt);
@@ -1270,7 +1276,7 @@ namespace DredgeFishing
             }
 
             // 像「开箱时刻」一样每件自动停留约 1.6s；点击 / 空格可提前切到下一件。
-            if (age >= ItemSeconds) AdvanceItem();
+            // Reward remains until the player selects Next / Show all.
         }
 
         private void UpdateSummary(float age, float dt)
@@ -1363,7 +1369,6 @@ namespace DredgeFishing
                 {
                     if (_btnAllHover && IsActive(_btnAll)) { EnterSummary(); return; }
                     if (_btnNextHover && IsActive(_btnNext)) { AdvanceItem(); return; }
-                    AdvanceItem(); // 像开箱时刻一样：点任意处也可切到下一件
                     return;
                 }
                 if (advanceKey) { AdvanceItem(); return; }
@@ -1509,6 +1514,68 @@ namespace DredgeFishing
         private static Font GetFont()
         {
             return Loc.UiFont();
+        }
+    }
+
+    // The existing tide-veil artwork is warped by a small fixed grid; no new image
+    // or per-frame object allocation, and all four edges stay inside the original panel.
+    internal sealed class ChestTidalFilaments : MaskableGraphic
+    {
+        private const int Columns = 32, Rows = 10;
+        private Sprite _sprite;
+        private float _age, _nextUpdate;
+        public override Texture mainTexture => _sprite != null ? _sprite.texture : s_WhiteTexture;
+
+        internal void Configure(Sprite sprite, Color tint)
+        {
+            _sprite = sprite;
+            color = tint;
+            raycastTarget = false;
+            SetAllDirty();
+        }
+
+        internal void Tick(float age)
+        {
+            if (age < _nextUpdate) return;
+            _age = age;
+            _nextUpdate = age + 1f / 30f;
+            SetVerticesDirty();
+        }
+
+        internal static Vector2 Offset(float u, float v, float age)
+        {
+            float edge = Mathf.Sin(Mathf.PI * u) * Mathf.Sin(Mathf.PI * v);
+            float phase = age * 0.75f;
+            float dx = 11f * edge * Mathf.Sin(v * 6.283185f + phase * 0.72f);
+            float dy = edge * (12f * Mathf.Sin(u * 7.1f - phase) +
+                              4f * Mathf.Sin(u * 13.4f + v * 3f + phase * 0.55f));
+            return new Vector2(dx, dy);
+        }
+
+        protected override void OnPopulateMesh(VertexHelper vh)
+        {
+            vh.Clear();
+            if (_sprite == null) return;
+            Rect r = GetPixelAdjustedRect();
+            Vector4 uv = UnityEngine.Sprites.DataUtility.GetOuterUV(_sprite);
+            Color32 tint = new Color(color.r, color.g, color.b,
+                color.a * (0.92f + 0.08f * Mathf.Sin(_age * 0.55f)));
+            for (int y = 0; y <= Rows; y++)
+            for (int x = 0; x <= Columns; x++)
+            {
+                float u = x / (float)Columns, v = y / (float)Rows;
+                Vector2 o = Offset(u, v, _age);
+                Vector3 pos = new Vector3(Mathf.Clamp(Mathf.Lerp(r.xMin, r.xMax, u) + o.x, r.xMin, r.xMax),
+                    Mathf.Clamp(Mathf.Lerp(r.yMin, r.yMax, v) + o.y, r.yMin, r.yMax), 0f);
+                vh.AddVert(pos, tint, new Vector2(Mathf.Lerp(uv.x, uv.z, u), Mathf.Lerp(uv.y, uv.w, v)));
+            }
+            for (int y = 0; y < Rows; y++)
+            for (int x = 0; x < Columns; x++)
+            {
+                int i = y * (Columns + 1) + x, j = i + Columns + 1;
+                vh.AddTriangle(i, j, j + 1);
+                vh.AddTriangle(j + 1, i + 1, i);
+            }
         }
     }
 }

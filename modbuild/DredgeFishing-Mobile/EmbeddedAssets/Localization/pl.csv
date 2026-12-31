@@ -2355,3 +2355,6 @@ chest.aberrant.name,Wypaczona skrzynia głębin
 chest.aberrant.desc,Tylko ta skrzynia może zawierać zmutowane ryby. Wymaga złotego klucza głębin.
 chest.aberrant.flavor,"Dziurka od klucza mrugnęła, zanim dotknął jej klucz."
 chest.limit,Limit wartości przedmiotu: {0} kredytów
+tool.effect.chest,Szansa na skrzynię +{0:0.#}%
+tool.effect.chestTier,Szansa na srebrną lub lepszą skrzynię +{0:0.#}% (po złowieniu skrzyni)
+gf.chestBonus,Skrzynia +{0:0.#}%

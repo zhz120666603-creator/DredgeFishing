@@ -679,16 +679,27 @@ namespace DredgeFishing
             RefreshTooltip(tool, def);
             try { tool.Validate(); } catch { }
 
-            string upgradeDetail = EffectText(def, next);
+            string upgradeDetail = EffectText(def, next) + " · " + Loc.T("gf.chestBonus", SeaChests.EquipmentChestBonusPercent(next, 0));
             if (def.Id == BasketId)
                 upgradeDetail += " · " + Loc.T("tool.effect.capacity", TankSizeForLevel(next));
             StoreUIManager.Instance.Notify(Loc.T("tool.upgraded", Loc.ToolName(def), next, upgradeDetail));
             AudioManager.Instance.Play2("click_vintage");
         }
 
+        internal static int NormalizeToolBonus(int bonus)
+        {
+            return bonus < 0 || bonus > 10 || bonus == 1 ? FishingConfig.DefaultToolBonusPerLevel : bonus;
+        }
+
+        internal static int FishBonusPercent(int level)
+        {
+            int bonus = DredgeFishingMod.Config != null ? DredgeFishingMod.Config.toolBonusPerLevel : FishingConfig.DefaultToolBonusPerLevel;
+            return Math.Max(0, Math.Min(level, Math.Max(ToolData.Rod.MaxLevel, ToolData.Basket.MaxLevel))) * bonus;
+        }
+
         private static string EffectText(ToolData.ToolDef def, int level)
         {
-            int pct = level * DredgeFishingMod.Config.toolBonusPerLevel;
+            int pct = FishBonusPercent(level);
             if (def.Id == RodId)
                 return Loc.T("tool.effect.big", pct);
             return Loc.T("tool.effect.rare", pct);
@@ -705,6 +716,9 @@ namespace DredgeFishing
             string desc =
                 "<color=#6FD6D6>" + Loc.ToolName(def) + " Lv." + level + "/" + def.MaxLevel + "</color>\n" +
                 "<color=#FFFFFF>" + EffectText(def, level) + "</color>\n";
+            desc += "<color=#FFFFFF>" + Loc.T("tool.effect.chest", SeaChests.EquipmentChestBonusPercent(level, 0)) + "</color>\n";
+            if (def.Id == BasketId)
+                desc += "<color=#FFFFFF>" + Loc.T("tool.effect.chestTier", SeaChests.EquipmentHighTierBonusPercent(level)) + "</color>\n";
             if (def.Id == RodId)
                 desc += "<color=#FFFFFF>" + Loc.T("tool.global") + "</color>\n";
             if (def.Id == BasketId)

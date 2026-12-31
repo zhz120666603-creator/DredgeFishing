@@ -2355,3 +2355,6 @@ chest.aberrant.name,Coffre abyssal aberrant
 chest.aberrant.desc,Seul ce coffre peut contenir des poissons aberrants. Ouvrez-le avec la clé dorée des abysses.
 chest.aberrant.flavor,"Avant même que la clé entre, la serrure cligna des yeux."
 chest.limit,Valeur par objet : {0} crédits maximum
+tool.effect.chest,Chance de coffre +{0:0.#}%
+tool.effect.chestTier,Chance de coffre argent ou supérieur +{0:0.#}% (si coffre pêché)
+gf.chestBonus,Coffre +{0:0.#}%

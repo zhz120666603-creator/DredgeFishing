@@ -2353,3 +2353,6 @@ chest.aberrant.name,Aberrant seabed chest
 chest.aberrant.desc,The only seabed chest that can contain aberrant fish. Requires an Abyssal Golden Key.
 chest.aberrant.flavor,"Before the key touched the lock, the keyhole blinked."
 chest.limit,Item value limit: {0} credits
+tool.effect.chest,Chest drop chance +{0:0.#}%
+tool.effect.chestTier,Silver-or-better chest tier chance +{0:0.#}% (when catching a chest)
+gf.chestBonus,Chest +{0:0.#}%

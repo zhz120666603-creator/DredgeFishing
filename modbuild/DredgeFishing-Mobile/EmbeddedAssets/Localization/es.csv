@@ -2355,3 +2355,6 @@ chest.aberrant.name,Cofre abisal aberrante
 chest.aberrant.desc,Solo este cofre puede contener peces aberrantes. Requiere la llave dorada abisal.
 chest.aberrant.flavor,"Antes de introducir la llave, el ojo de la cerradura parpadeó."
 chest.limit,Valor máximo por objeto: {0} créditos
+tool.effect.chest,Probabilidad de cofre +{0:0.#}%
+tool.effect.chestTier,Probabilidad de plata o superior +{0:0.#}% (al pescar un cofre)
+gf.chestBonus,Cofre +{0:0.#}%

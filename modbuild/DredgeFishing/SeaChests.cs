@@ -86,7 +86,7 @@ namespace DredgeFishing
             new ChestDef
             {
                 Kind = "wood", Id = "dredge_chest_wood", Sprite = "chest_wood",
-                Value = 20, Weight = 48,
+                Value = 100, Weight = 520,
                 GuaranteeValue = 0, KeyChance = 0.10f, ToolChance = 0.15f,
                 MaxItemValue = 100, Theme = Rgb(224, 164, 90),
                 BandWeights = new[] { 50, 32, 15, 3, 0, 0, 0 }
@@ -94,7 +94,7 @@ namespace DredgeFishing
             new ChestDef
             {
                 Kind = "stone", Id = "dredge_chest_stone", Sprite = "chest_stone",
-                Value = 50, Weight = 28,
+                Value = 100, Weight = 250,
                 GuaranteeValue = 60, KeyChance = 0.12f, ToolChance = 0.18f,
                 MaxItemValue = 250, Theme = Rgb(127, 212, 204),
                 BandWeights = new[] { 28, 30, 20, 14, 8, 0, 0 }
@@ -102,7 +102,7 @@ namespace DredgeFishing
             new ChestDef
             {
                 Kind = "silver", Id = "dredge_chest_silver", Sprite = "chest_silver",
-                Value = 100, Weight = 16,
+                Value = 100, Weight = 170,
                 GuaranteeValue = 160, KeyChance = 0.16f, ToolChance = 0.20f,
                 MaxItemValue = 500, Theme = Rgb(196, 216, 240),
                 BandWeights = new[] { 15, 23, 22, 24, 12, 3, 1 }
@@ -110,7 +110,7 @@ namespace DredgeFishing
             new ChestDef
             {
                 Kind = "gold", Id = "dredge_chest_gold", Sprite = "chest_gold",
-                Value = 150, Weight = 6,
+                Value = 100, Weight = 50,
                 GuaranteeValue = 400, KeyChance = 0.30f, ToolChance = 0.22f,
                 MaxItemValue = 1000, Theme = Rgb(255, 200, 87),
                 BandWeights = new[] { 8, 14, 18, 24, 22, 13, 1 }
@@ -118,7 +118,7 @@ namespace DredgeFishing
             new ChestDef
             {
                 Kind = "aberrant", Id = "dredge_chest_aberrant", Sprite = "chest_aberrant",
-                Value = 220, Weight = 2, GuaranteeValue = 500, KeyChance = .35f, ToolChance = .15f,
+                Value = 100, Weight = 10, GuaranteeValue = 500, KeyChance = .35f, ToolChance = .15f,
                 MaxItemValue = 1500, Theme = Rgb(199, 110, 248),
                 BandWeights = new[] { 5, 8, 13, 19, 24, 21, 10 }
             }
@@ -223,13 +223,7 @@ namespace DredgeFishing
 
             GameItemElement item = new GameItemElement(def.Id, "Items/itematlas", "unknown");
             item.SetName(def.Name);
-            item.SetSpriteAndShapeFromMod(DredgeFishingMod.ModId, def.Sprite);
-
-            GridShapeBuilder shape = new GridShapeBuilder(W, H);
-            shape.SetData(Mask, W);
-            item.SetShape(shape);
-            try { item.ValidatePartialSprite(); } catch { }
-            try { item.background.image.alphaHitTestMinimumThreshold = 0f; } catch { }
+            ApplyChestAppearance(item, def, true);
 
             // 介绍并进 shortDescription（原版以白色正体渲染）；flavorText 会被画成灰色斜体。
             item.shortDescription = def.Desc + "\n\n" + def.Flavor;
@@ -251,6 +245,7 @@ namespace DredgeFishing
             inv.EnableTag("DF_CHEST_GRID");
             item.SetContentWindow(win);
             LockHelper.InitLockedContainerItem(item, LockId, inv);
+            RestoreValue(item);
             return item;
         }
 
@@ -439,18 +434,47 @@ namespace DredgeFishing
         // ---------- 钓鱼随机 ----------
 
         /// <summary>按权重随机一款宝箱；鱼篓等级越高，银质/鎏金权重越大。</summary>
+        internal static bool IsSilverOrBetter(string kind)
+        {
+            return kind == "silver" || kind == "gold" || kind == "aberrant" || kind == "iron";
+        }
+
+        internal static ChestDef ApplySilverPity(ChestDef candidate, bool due)
+        {
+            return due && (candidate == null || !IsSilverOrBetter(candidate.Kind))
+                ? Find("silver") : candidate;
+        }
+
+        internal static float EquipmentChestBonusPercent(int rodLevel, int basketLevel)
+        {
+            int rod = Math.Max(0, Math.Min(rodLevel, ToolData.Rod.MaxLevel));
+            int basket = Math.Max(0, Math.Min(basketLevel, ToolData.Basket.MaxLevel));
+            return (rod + basket) * 0.2f;
+        }
+
+        internal static float ChestCastChance(float baseChance, int rodLevel, int basketLevel, float compassMul, float lootMul)
+        {
+            return Mathf.Clamp01((baseChance + EquipmentChestBonusPercent(rodLevel, basketLevel) / 100f) * compassMul * lootMul);
+        }
+
+        internal static float EquipmentHighTierBonusPercent(int basketLevel)
+        {
+            return Math.Max(0, Math.Min(basketLevel, ToolData.Basket.MaxLevel)) * 2.5f;
+        }
+
         public static ChestDef PickKind(int basketLevel)
         {
             int total = 0;
+            int level = Math.Max(0, Math.Min(basketLevel, ToolData.Basket.MaxLevel));
             int[] w = new int[All.Length];
             for (int i = 0; i < All.Length; i++)
             {
                 int wi = All[i].Weight;
-                if (basketLevel > 0)
-                {
-                    if (All[i].Kind == "silver") wi += basketLevel;
-                    else if (All[i].Kind == "gold") wi += basketLevel * 2;
-                }
+                // Keep the total at 1000; upgrades shift a modest amount from wood.
+                if (All[i].Kind == "wood") wi -= level * 25;
+                else if (All[i].Kind == "silver") wi += level * 15;
+                else if (All[i].Kind == "gold") wi += level * 8;
+                else if (All[i].Kind == "aberrant") wi += level * 2;
                 if (wi < 1) wi = 1;
                 w[i] = wi;
                 total += wi;
@@ -544,7 +568,8 @@ namespace DredgeFishing
                         // 先按工厂委托归属判断是否为其它 mod 的物品，避免为 2000+ 个第三方物品
                         // 逐个实例化再销毁（新档/读档时会造成几十秒主线程卡顿）。
                         if (IsOtherModFactory(factory)) { otherModSkipped++; skipped++; continue; }
-                        probe = factory();
+                        // Native factories may produce an item with a null ID. Directory.Create stamps the ID.
+                        probe = DirectoryMaster.Create<GameItem>(id);
                         if (probe == null) continue;
                         probed++;
 
@@ -981,6 +1006,12 @@ namespace DredgeFishing
                     var guaranteed=PickGuarantee(def,need);
                     if(guaranteed==null || Drop(grid,def,guaranteed.Id,need))break;
                 }
+            // Reserve an ordinary vanilla reward in every tier when a legal item fits.
+            for(int i=0;i<12 && grid.HasFreeCell();i++)
+            {
+                var vanilla=PickVanilla(def);
+                if(vanilla==null || Drop(grid,def,vanilla.Id))break;
+            }
             if(def.KeyChance>0 && UnityEngine.Random.value<def.KeyChance)Put(grid,def,CreateKey());
             float chance=DredgeFishingMod.Config!=null?DredgeFishingMod.Config.treasureChance:0.005f;
             float ratio=DredgeFishingMod.Config!=null?DredgeFishingMod.Config.chestRelicChanceRatio:0.8f;
@@ -1005,8 +1036,36 @@ namespace DredgeFishing
             if(grid.HasFreeCell())Debug.LogWarning("[DredgeFishing] incomplete chest: "+def.Kind);
         }
 
+        private static PoolEntry PickVanilla(ChestDef def)
+        {
+            if(def==null || _pool==null)return null;
+            int total=0;
+            foreach(var e in _pool)
+                if(e.Value<=def.MaxItemValue && !e.Id.StartsWith("dredge_",StringComparison.Ordinal))
+                    total+=e.Weight;
+            if(total<=0)return null;
+            int roll=UnityEngine.Random.Range(0,total);
+            foreach(var e in _pool)
+            {
+                if(e.Value>def.MaxItemValue || e.Id.StartsWith("dredge_",StringComparison.Ordinal))continue;
+                roll-=e.Weight;
+                if(roll<0)return e;
+            }
+            return null;
+        }
+
         private static bool FillOne(GameGridInventory grid,ChestDef def)
         {
+            // Prefer a randomized vanilla single-cell product for isolated holes.
+            if(singles.Count>0)
+            {
+                int start=UnityEngine.Random.Range(0,singles.Count);
+                for(int i=0;i<singles.Count;i++)
+                {
+                    var entry=singles[(start+i)%singles.Count];
+                    if(entry.Value<=def.MaxItemValue && Drop(grid,def,entry.Id))return true;
+                }
+            }
             var roes=DredgeFishingMod.RoeList;
             if(roes!=null && roes.Count>0)
             {
@@ -1017,8 +1076,6 @@ namespace DredgeFishing
                     if(roe!=null && roe.Value>0 && roe.Value<=def.MaxItemValue && Drop(grid,def,roe.RoeId))return true;
                 }
             }
-            foreach(var entry in singles)
-                if(entry.Value<=def.MaxItemValue && Drop(grid,def,entry.Id))return true;
             return false;
         }
 
@@ -1115,8 +1172,9 @@ namespace DredgeFishing
                         try { MigrateLegacyIronChest(it, def, locked); }
                         catch (Exception ex) { Debug.LogWarning("[DredgeFishing] migrate legacy iron chest failed: " + ex.Message); }
                     }
+                    try { ApplyChestAppearance(it, def, locked); } catch (Exception ex) { Debug.LogWarning("[DredgeFishing] chest shape restore: " + ex.Message); }
                     try { it.ModifyTag(ValueTag, state => { state.Enable().SetLong(def.Value); }); } catch { }
-                    if (!locked) it.unitValue = def.Value;
+                    it.unitValue = def.Value;
                 }
             }
             catch (Exception e)
@@ -1143,28 +1201,95 @@ namespace DredgeFishing
             return false;
         }
 
+        internal static bool IsFixedChestShape(GridShape shape)
+        {
+            if (shape == null || shape.width != W || shape.height != H) return false;
+            for (int y = 0; y < H; y++)
+                for (int x = 0; x < W; x++)
+                    if (shape.GetLocal(x, y) != 1) return false;
+            return true;
+        }
+
+        // Keep the old modified shape's inventory anchor and rotation when repairing a saved bad mask.
+        internal static GridShapeBuilder FixedChestShape(GridShape previous)
+        {
+            var result = previous == null ? new GridShapeBuilder(W, H) :
+                new GridShapeBuilder(previous.minX, previous.minY, W, H, previous.flipped, previous.orientation);
+            result.SetData(Mask, W);
+            return result;
+        }
+
+        internal static void ApplyChestAppearance(GameItem chest, ChestDef def, bool locked)
+        {
+            if (chest == null || def == null) return;
+            string spriteKey = locked ? def.Sprite : def.Sprite + "_u";
+            bool change = !chest.useSpriteFromMod || chest.spriteAtlasPath != DredgeFishingMod.ModId || chest.spritePath != spriteKey;
+            bool repair = !IsFixedChestShape(chest.shape) || !IsFixedChestShape(chest.modifiedShape);
+            chest.useSpriteFromMod = true;
+            if (change) chest.SetSprite(DredgeFishingMod.ModId, spriteKey);
+            if (repair)
+            {
+                // Base shape and positioned shape must be normalized together before ValidateShapeState,
+                // otherwise rotated saved masks can move to the wrong inventory anchor.
+                chest.modifiedShape = FixedChestShape(chest.modifiedShape ?? chest.shape);
+                chest.modifiedXOrigin = chest.modifiedYOrigin = 0;
+                chest.SetShape(FixedChestShape(null));
+            }
+            if (change || repair)
+            {
+                var el = chest as GameItemElement;
+                if (el != null)
+                {
+                    el.ValidatePartialSprite();
+                    if (el.background != null && el.background.image != null)
+                        el.background.image.alphaHitTestMinimumThreshold = 0f;
+                }
+            }
+        }
+
+        public static void RestoreAppearance(GameItem chest)
+        {
+            if (!IsSeaChest(chest)) return;
+            var def = KindOf(chest);
+            if (def != null)
+                ApplyChestAppearance(chest, def, chest.GetTagReadonly("LOCK_STATUS").GetBool());
+        }
+
+        // Vanilla UnlockContainer calls SetSpriteAndShape using a vanilla-atlas path.
+        // Intercept only the exact opened sprite belonging to our five chest definitions.
+        [HarmonyPatch(typeof(GameItem), nameof(GameItem.SetSpriteAndShape))]
+        internal static class SeaChestOpenSpritePatch
+        {
+            private static bool Prefix(GameItem __instance, string spriteAtlasPath, string spritePath, ref GameItem __result)
+            {
+                if (!IsSeaChest(__instance) || spriteAtlasPath != DredgeFishingMod.ModId) return true;
+                var def = KindOf(__instance);
+                if (def == null || (spritePath != def.Sprite + "_u" && !(def.Kind == "silver" && spritePath == "chest_iron_u"))) return true;
+                ApplyChestAppearance(__instance, def, false);
+                __result = __instance;
+                return false;
+            }
+        }
+
+        // Preserve the old iron factory for SaveManager / exact ID lookup. Hide only the
+        // deprecated alias from GameItem catalog enumeration (used by Item Spawner).
+        [HarmonyPatch]
+        internal static class LegacyChestCatalogPatch
+        {
+            private static MethodBase TargetMethod() =>
+                AccessTools.Method(typeof(DirectoryMaster), nameof(DirectoryMaster.GetIdentifierList),
+                    new[] { typeof(string) }, new[] { typeof(GameItem) });
+            private static void Postfix(List<string> __result)
+            {
+                if (__result != null) __result.RemoveAll(id => id == LegacyIronId);
+            }
+        }
+
         private static void MigrateLegacyIronChest(GameItem chest, ChestDef def, bool locked)
         {
             if (chest == null || def == null) return;
             try { chest.ModifyTag(KindTag, state => { state.Enable().SetString(def.Kind); }); } catch { }
-            // 未上锁的旧铁箱原版会显示开启态 _u，上锁的显示闭合态。
-            string spriteKey = locked ? def.Sprite : def.Sprite + "_u";
-            try { chest.SetSpriteAndShapeFromMod(DredgeFishingMod.ModId, spriteKey); } catch { }
-            try
-            {
-                GridShapeBuilder shape = new GridShapeBuilder(W, H);
-                shape.SetData(Mask, W);
-                chest.SetShape(shape);
-            }
-            catch { }
-            try { GameItemElement el = chest as GameItemElement; if (el != null) el.ValidatePartialSprite(); } catch { }
-            try
-            {
-                GameItemElement el = chest as GameItemElement;
-                if (el != null && el.background != null && el.background.image != null)
-                    el.background.image.alphaHitTestMinimumThreshold = 0f;
-            }
-            catch { }
+            ApplyChestAppearance(chest, def, locked);
             try { chest.SetName(def.Name); } catch { try { chest.name = def.Name; } catch { } }
             try
             {

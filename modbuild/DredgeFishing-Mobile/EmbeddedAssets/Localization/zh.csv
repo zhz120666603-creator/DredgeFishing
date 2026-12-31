@@ -2353,3 +2353,6 @@ chest.aberrant.name,畸变海底宝箱
 chest.aberrant.desc,只有这种海底宝箱能开出畸变鱼。使用深海金钥开启。
 chest.aberrant.flavor,钥匙还没插进去，锁孔先眨了一下。
 chest.limit,单件价值上限：{0} 信用点
+tool.effect.chest,宝箱掉率 +{0:0.#}%
+tool.effect.chestTier,开出白银及以上的箱型概率 +{0:0.#}%（已钓到宝箱时）
+gf.chestBonus,宝箱 +{0:0.#}%

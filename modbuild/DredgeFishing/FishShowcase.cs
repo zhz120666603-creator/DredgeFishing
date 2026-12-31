@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -286,16 +286,16 @@ namespace DredgeFishing
                 * (1.0 - Math.Exp(-t * 380.0)) * Math.Exp(-t * decay);
         }
 
-        private static float[] _creakSamples;
+        private static readonly System.Collections.Generic.Dictionary<string,float[]> _creakSamples = new System.Collections.Generic.Dictionary<string,float[]>();
 
         // 内嵌的中世纪木门吱呀音（EmbeddedAssets/Audio/chest_creak.wav）：所有材质宝箱统一使用。
         // 以 16-bit PCM WAV 原始字节内嵌进 DLL，运行时解码成单声道浮点采样，避免外部文件依赖。
-        private static float[] LoadChestCreakSamples()
+        private static float[] LoadChestCreakSamples(string fileName)
         {
-            if (_creakSamples != null) return _creakSamples;
+            if (_creakSamples.TryGetValue(fileName, out var cached)) return cached;
             try
             {
-                byte[] bytes = EmbeddedAssets.LoadAudioBytes("chest_creak.wav");
+                byte[] bytes = EmbeddedAssets.LoadAudioBytes(fileName);
                 if (bytes == null || bytes.Length < 44) return null;
                 if (bytes[0] != (byte)'R' || bytes[1] != (byte)'I' || bytes[2] != (byte)'F' || bytes[3] != (byte)'F') return null;
                 int pos = 12;
@@ -338,24 +338,26 @@ namespace DredgeFishing
                     }
                     mono[i] = sum / channels;
                 }
-                _creakSamples = mono;
+                _creakSamples[fileName] = mono;
+                return mono;
             }
             catch (Exception e)
             {
                 Debug.LogWarning("[DredgeFishing] chest creak wav decode failed: " + e.Message);
-                _creakSamples = null;
+                return null;
             }
-            return _creakSamples;
+
         }
 
         // 开箱音效：v3.11.21 起全部材质统一播放中世纪木门吱呀声（内嵌 WAV）。
         // 仅当内嵌音频缺失时退回旧的程序合成木箱声，保证永远不会静音。
         public static AudioClip ChestOpen(string kind)
         {
-            float[] creak = LoadChestCreakSamples();
+            string k = kind == "stone" || kind == "silver" || kind == "gold" || kind == "aberrant" ? kind : "wood";
+            float[] creak = LoadChestCreakSamples("chest_open_" + k + ".wav") ?? LoadChestCreakSamples("chest_creak.wav");
             if (creak != null && creak.Length > 0)
             {
-                AudioClip clip = AudioClip.Create("Crate Reveal / Chest Creak", creak.Length, 1, SampleRate, false);
+                AudioClip clip = AudioClip.Create("Crate Reveal / " + k, creak.Length, 1, SampleRate, false);
                 clip.SetData(creak, 0);
                 return clip;
             }

@@ -2355,3 +2355,6 @@ chest.aberrant.name,Mutierte Tiefseetruhe
 chest.aberrant.desc,Nur diese Truhe kann mutierte Fische enthalten. Mit dem goldenen Tiefseeschlüssel öffnen.
 chest.aberrant.flavor,"Noch bevor der Schlüssel das Schloss berührte, blinzelte das Schlüsselloch."
 chest.limit,Maximalwert je Gegenstand: {0} Credits
+tool.effect.chest,Truhenchance +{0:0.#}%
+tool.effect.chestTier,Chance auf Silber oder höher +{0:0.#}% (bei Truhenfang)
+gf.chestBonus,Truhe +{0:0.#}%

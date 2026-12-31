@@ -2355,3 +2355,6 @@ chest.aberrant.name,畸変海底宝箱
 chest.aberrant.desc,畸変魚が出る唯一の海底宝箱。深海の金鍵で開く。
 chest.aberrant.flavor,鍵を差す前に、鍵穴がまばたきした。
 chest.limit,1点の価値上限：{0} クレジット
+tool.effect.chest,宝箱獲得率 +{0:0.#}%
+tool.effect.chestTier,銀以上の宝箱の割合 +{0:0.#}%（宝箱獲得時）
+gf.chestBonus,宝箱 +{0:0.#}%
