@@ -80,13 +80,15 @@ namespace DredgeFishing
         }
 
         private static readonly int[] MeatBonus = { 0, 2, 5, 8, 11, 14, 18, 10 };
+        internal const int MaxManualConversion = 500;
         internal static int BaseConversion; // 0 uses species rates, including legacy defaults.
         public static int ConversionPercent(float baseline, int grade)
         {
             grade = Mathf.Clamp(grade, 0, 7);
-            int basis = BaseConversion == 0 ? Mathf.RoundToInt(100f * baseline) : BaseConversion;
+            int manual = Mathf.Clamp(BaseConversion, 0, MaxManualConversion);
+            int basis = manual == 0 ? Mathf.RoundToInt(100f * baseline) : manual;
             int bonus = MeatBonus[grade] + (grade >= 4 ? RarePoints : 0);
-            return Mathf.Clamp(basis + bonus, 1, BaseConversion == 0 ? 95 : 100);
+            return Mathf.Clamp(basis + bonus, 1, manual == 0 ? 95 : MaxManualConversion);
         }
 
         internal static float YieldFactor(float baseline, int grade) =>
@@ -97,8 +99,12 @@ namespace DredgeFishing
 
         internal static int MeatKcal(float feed, float baseline, int grade)
         {
-            int normal = (int)Math.Floor(feed * ConversionPercent(baseline, grade) / 100f);
-            return (int)Math.Min(int.MaxValue, (long)normal * MeatPercent / 100L);
+            // Preserve the two-stage flooring of ordinary conversions, and avoid
+            // overflowing int before multiplying the configured output rate.
+            if (float.IsNaN(feed) || feed <= 0f) return 0;
+            double normal = Math.Floor(feed * ConversionPercent(baseline, grade) / 100f);
+            double output = Math.Floor(normal * Mathf.Clamp(MeatPercent, 25, 200) / 100d);
+            return (int)Math.Min(int.MaxValue, output);
         }
 
         // 品质倍率（8 档）：普通 / 良好 / 精良 / 珍稀 / 稀有 / 棱彩 / 传说 / 畸变

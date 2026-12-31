@@ -14,6 +14,25 @@ namespace DredgeFishing
     ///   2. Finalizer：万一仍有异常，记录一次物品标识和堆栈，并返回一个最简的可显示提示，保证悬停详情不消失。
     /// 只做兜底，不会改变正常物品的提示内容与排版。
     /// </summary>
+    // A durability tag without the matching discovered feature can occur on
+    // old items or with other mods. Vanilla 1.0.2.2 dereferences it unconditionally.
+    // Skip ONLY this optional durability row; the full tooltip, prices and tags survive.
+    [HarmonyPatch(typeof(DurabilityHelper), nameof(DurabilityHelper.CreateIngotTooltip))]
+    internal static class DurabilityTooltipFeatureGuard
+    {
+        [HarmonyPriority(Priority.First)]
+        private static bool Prefix(RichTextBuilder builder, GameItem item)
+        {
+            if (builder == null || item == null) return false;
+            try
+            {
+                return !item.IsTag("DURABILITY_TAG") ||
+                    item.FindItemFeatureByID("DURABILITY_TAG") != null;
+            }
+            catch (NullReferenceException) { return false; }
+        }
+    }
+
     [HarmonyPatch(typeof(GameItemElement), "GetTooltipBasic")]
     internal static class TooltipBasicSafetyPatch
     {

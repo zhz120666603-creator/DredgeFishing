@@ -26,6 +26,7 @@
     <Compile Include="EmbeddedAssets.cs" />
     <Compile Include="Loc.cs" />
     <Compile Include="FishingTools.cs" />
+    <Compile Include="DecorativeAquariums.cs" />
     <Compile Include="FishShowcase.cs" />
     <Compile Include="FishMeats.cs" />
     <Compile Include="FunctionalFish.cs" />

@@ -536,6 +536,18 @@ namespace DredgeFishing
         }
 
         /// <summary>本次银河钓场行程里钓到、仍放在外出渔获袋（afterhourInventory）里的活鱼 / 鱼获。</summary>
+        private static bool IsRecycleEgg(GameItem item)
+        {
+            if (item == null) return false;
+            try
+            {
+                var info=DredgeFishingMod.FindRoeInfo(item.identifier);
+                if (info != null) return !info.IsFry;
+                return TechTankAquaculture.IsRoe(item);
+            }
+            catch { return false; }
+        }
+
         private static List<GameItem> CollectRecycleFish()
         {
             List<GameItem> list = new List<GameItem>();
@@ -553,9 +565,9 @@ namespace DredgeFishing
                     if (it == null) continue;
                     try
                     {
-                        if (!AquacultureHelper.IsFish(it)) continue;
-                        if (AquacultureHelper.IsGroup(it)) continue;
-                        if (it.IsTag("DREDGE_ROE_TAG")) continue;
+                        bool egg=IsRecycleEgg(it);
+                        if (!egg && (!AquacultureHelper.IsFish(it) || AquacultureHelper.IsGroup(it) ||
+                            it.IsTag("DREDGE_ROE_TAG"))) continue;
                         if (it.IsTag("FISH_CARCASS_TAG")) continue;
                         if (it.parentInventory == null) continue;
                         // 双保险：任何在容器/宝箱内部的鱼都不进入现场回收列表。
@@ -753,7 +765,10 @@ namespace DredgeFishing
                 Text name = LocalText(row, "Name", SafeName(fish), -104f, 12f, 360f, 30f, 26, LightGold, TextAnchor.MiddleLeft, true);
                 string meta;
                 float cm = DredgeFishingMod.GetFloatTag(fish, "DREDGE_CM_TAG", 0f);
-                if (cm > 0.05f) meta = Loc.T("gf.recycleMetaCm", Loc.GradeName(grade), cm.ToString("0.0"));
+                if (IsRecycleEgg(fish))
+                    meta = Loc.T(TechTankAquaculture.IsFertilizedRoe(fish) || DredgeFishingMod.IsRoeFertilized(fish)
+                        ? "gf.recycleRoeFert" : "gf.recycleRoeUnfert");
+                else if (cm > 0.05f) meta = Loc.T("gf.recycleMetaCm", Loc.GradeName(grade), cm.ToString("0.0"));
                 else meta = Loc.T("gf.recycleMeta", Loc.GradeName(grade));
                 Text sub = LocalText(row, "Sub", meta, -104f, -14f, 360f, 24f, 20, Muted, TextAnchor.MiddleLeft, false);
                 Text price = LocalText(row, "Price", Loc.T("gf.priceText", RecyclePrice(fish)), 290f, 0f, 200f, 32f, 26, Gold, TextAnchor.MiddleRight, true);
@@ -791,8 +806,12 @@ namespace DredgeFishing
             int count = 0;
             long total = 0L;
             List<GameItem> targets = new List<GameItem>();
+            // Revalidate immediately before selling, so moving a selection into
+            // a protected chest/backpack cannot bypass the existing container boundary.
+            var eligible=new HashSet<GameItem>(CollectRecycleFish());
             for (int i = 0; i < _sellFish.Count; i++)
-                if (_sellFish[i] != null && _sellPicked.Contains(_sellFish[i])) targets.Add(_sellFish[i]);
+                if (_sellFish[i] != null && _sellPicked.Contains(_sellFish[i]) && eligible.Contains(_sellFish[i]))
+                    targets.Add(_sellFish[i]);
             FishAchievements.Trophy bestFish = default;
             int bestPaid = 0;
             long saleIncome = 0;
@@ -801,7 +820,7 @@ namespace DredgeFishing
                 GameItem fish = targets[i];
                 if (fish == null || fish.parentInventory == null) continue;
                 long price = RecyclePrice(fish);
-                var specimen = FishAchievements.Trophy.Capture(fish);
+                var specimen = IsRecycleEgg(fish) ? default(FishAchievements.Trophy) : FishAchievements.Trophy.Capture(fish);
                 try
                 {
                     GeneralHelper.SetItemOwned(fish, false);

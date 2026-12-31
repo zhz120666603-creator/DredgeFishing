@@ -473,7 +473,7 @@ namespace DredgeFishing
                 if (!ours)
                 {
                     GameItem owner = __instance.GetParentItem();
-                    if (owner != null && owner.identifier == FishingTools.BasketId) ours = true;
+                    if (owner != null && (owner.identifier == FishingTools.BasketId || DecorativeAquariums.IsAquariumId(owner.identifier))) ours = true;
                 }
                 if (ours) __instance.DisableTag("RAS_TANK_GRID_TAG");
             }

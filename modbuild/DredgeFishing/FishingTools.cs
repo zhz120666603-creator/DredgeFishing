@@ -77,6 +77,7 @@ namespace DredgeFishing
             if (!dir.Has(RodId)) dir.Add(RodId, () => CreateTool(ToolData.Rod));
             if (!dir.Has(BasketId)) dir.Add(BasketId, () => CreateTool(ToolData.Basket));
             if (!dir.Has(KitId)) dir.Add(KitId, () => CreateAnglerKit(ToolData.Kit));
+            DecorativeAquariums.Register(dir);
         }
 
         public static GameItem CreateTool(ToolData.ToolDef def)
@@ -225,9 +226,11 @@ namespace DredgeFishing
 
         // ---------- 科技鱼箱（10×10 水箱容器） ----------
 
-        private static void BuildTankBox(GameItem item, ToolData.ToolDef def)
+        private static void BuildTankBox(GameItem item, ToolData.ToolDef def) => BuildTankWindow(item, TankCols, Loc.ToolName(def));
+
+        internal static void BuildTankWindow(GameItem item, int capacity, string title)
         {
-            GameGridInventory grid = new GameGridInventory(TankCols, TankRows).SetMachineryStyle();
+            GameGridInventory grid = new GameGridInventory(capacity, capacity).SetMachineryStyle();
             MachineryPanel panel = MachineHelper.Panel(Loc.T("tool.tankPanel"), grid, "tank");
             PixelWindow window = MachineHelper.CreateMachineryWindow(true, panel);
 
@@ -235,7 +238,7 @@ namespace DredgeFishing
             TankView.Attach(grid);
 
             item.SetContentWindow(window);
-            window.SetTitle(Loc.ToolName(def));
+            window.SetTitle(title);
 
             // 背景 Sprite 是运行时对象，不随存档序列化；每次开窗重新贴回。
             // v3.11.62：同时再对一遍容量（万一某条读档路径漏了 onLoaded，也能在开窗时自动补扩到当前等级的尺寸）。
@@ -254,7 +257,7 @@ namespace DredgeFishing
             try { if (item.IsTag("BACKPACK_TAG")) item.DisableTag("BACKPACK_TAG"); } catch { }
             // v3.44.0：科技鱼箱允许从钓鱼佬套装里取出，并可放进其它背包、套装储藏格与储藏箱。
             // 原版 ContainerHelper 只放行带 NESTABLE_DEVICE_TAG 的容器类物品；标成不可出售，避免误卖后找不回来。
-            try { item.EnableTag("NESTABLE_DEVICE_TAG"); } catch { }
+            try { if (item.identifier == BasketId) item.EnableTag("NESTABLE_DEVICE_TAG"); else item.DisableTag("NESTABLE_DEVICE_TAG"); } catch { }
             try { item.EnableTag("NOT_FOR_RESALE"); } catch { }
             try { item.mayInventoryRemoveItemFunc = null; } catch { }
             GameGridInventory grid = inv as GameGridInventory;
@@ -277,7 +280,7 @@ namespace DredgeFishing
             TechTankAquaculture.BindNightCycle(item);
         }
 
-        private static void ReloadTankState(GameItem item)
+        internal static void ReloadTankState(GameItem item)
         {
             try
             {
@@ -622,7 +625,8 @@ namespace DredgeFishing
             GridShape shape = grid.inventoryShape;
             if (shape == null) return;
             int level = GetLevel(item);
-            int size = TankSizeForLevel(level);
+            var aquarium = DecorativeAquariums.Find(item.identifier);
+            int size = aquarium != null ? aquarium.Capacity : TankSizeForLevel(level);
             // 已达标（或存档里本就比公式更大）就什么都不做。
             if (shape.width >= size && shape.height >= size) return;
             int oldW = shape.width, oldH = shape.height;
@@ -1140,6 +1144,8 @@ namespace DredgeFishing
                 if (!hasKit && !FrontHas(front, KitId)) OfferToCounter(KitId, Loc.ToolName(ToolData.Kit));
                 // 深海金钥可重复购买（消耗品，开箱会用掉），不判断是否已拥有。
                 if (!FrontHas(front, SeaChests.KeyId)) OfferToCounter(SeaChests.KeyId, Loc.T("chest.key.name"));
+                foreach (var aquarium in DecorativeAquariums.All)
+                    if (!FrontHas(front, aquarium.Id, sellerOnly: true)) OfferToCounter(aquarium.Id, aquarium.Name);
 
                 Debug.Log("[DredgeFishing] Monday farmer dialogue end done: frontAfter=" + front.childItems.Count);
             }
@@ -1200,11 +1206,11 @@ namespace DredgeFishing
         private static bool CanTake(GameItem bag)
         {
             if (bag == null) return false;
-            if (bag.identifier == FishingTools.BasketId) return false;
+            if (bag.identifier == FishingTools.BasketId || DecorativeAquariums.IsAquariumId(bag.identifier)) return false;
             if (bag.identifier == FishingTools.KitId) return true;
             // Also cover storage pouches inside another backpack without moving their contents.
             return GraphUtils.FindAllChildrenType<GameItem>(bag,
-                child => child != null && child.identifier == FishingTools.BasketId).Count == 0;
+                child => child != null && (child.identifier == FishingTools.BasketId || DecorativeAquariums.IsAquariumId(child.identifier))).Count == 0;
         }
 
         private static void Postfix(string __0, ref List<GameItem> __result)

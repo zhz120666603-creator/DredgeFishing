@@ -112,12 +112,12 @@ namespace DredgeFishing
             string section = Loc.T("balance.title");
             var price = cfg.Define("fishPrice", 100, section, () => Loc.T("balance.price"), 25, 500, () => Loc.T("balance.price.tip")+"\n"+Loc.T("balance.fair"));
             var odds = cfg.Define("highGrade", 5.5f, section, () => Loc.T("balance.odds"), 0f, 100f, () => Loc.T("balance.odds.tip")+"\n"+Loc.T("balance.fair"));
-            var conversion = cfg.Define("fishBaseConversion", 0, section, () => Loc.T("balance.convert"), 0, 100, () => Loc.T("balance.convert.tip")+"\n"+Loc.T("balance.fair"));
+            var conversion = cfg.Define("fishBaseConversion", 0, section, () => Loc.T("balance.convert"), 0, FishPricing.MaxManualConversion, () => Loc.T("balance.convert.tip")+"\n"+Loc.T("balance.fair"));
             var meat = cfg.Define("fishMeat", 100, section, () => Loc.T("balance.meat"), 25, 200, () => Loc.T("balance.meat.tip")+"\n"+Loc.T("balance.fair"));
             var bonus = cfg.Define("rareMeat", 3, section, () => Loc.T("balance.bonus"), 0, 15, () => Loc.T("balance.bonus.tip")+"\n"+Loc.T("balance.fair"));
             FishPricing.PricePercent = price.Value;
-            FishPricing.BaseConversion = conversion.Value;
-            conversion.OnChanged += v => { FishPricing.BaseConversion = v; RefreshOwnedFish(); };
+            FishPricing.BaseConversion = Mathf.Clamp(conversion.Value, 0, FishPricing.MaxManualConversion);
+            conversion.OnChanged += v => { FishPricing.BaseConversion = Mathf.Clamp(v, 0, FishPricing.MaxManualConversion); RefreshOwnedFish(); };
             FishPricing.MeatPercent = meat.Value;
             FishPricing.RarePoints = bonus.Value;
             FishPricing.HighGradeOdds = GradeOdds(odds.Value);
@@ -635,6 +635,7 @@ namespace DredgeFishing
                 if (loaded == null || loaded.Sprites == null || loaded.Sprites.Count == 0)
                     return;
 
+                DecorativeAquariums.EnsureSprites(loaded, grid);
                 int done = 0;
                 foreach (FishRecord f in FishData.All)
                 {
@@ -662,8 +663,8 @@ namespace DredgeFishing
                 // 海底宝箱（6 格宽 × 4 格高，闭合 / 开启 _u 两态）与深海金钥（1 格宽 × 2 格高）。
                 for (int i = 0; i < SeaChests.All.Length; i++)
                 {
-                    if (TryRescaleSprite(loaded, SeaChests.All[i].Sprite, SeaChests.W, grid)) done++;
-                    if (TryRescaleSprite(loaded, SeaChests.All[i].Sprite + "_u", SeaChests.W, grid)) done++;
+                    if (TryRescaleSprite(loaded, SeaChests.All[i].Sprite, SeaChests.W, grid, true)) done++;
+                    if (TryRescaleSprite(loaded, SeaChests.All[i].Sprite + "_u", SeaChests.W, grid, true)) done++;
                 }
                 if (TryRescaleSprite(loaded, SeaChests.KeySprite, 1, grid)) done++;
                 // 特殊藏品：按各自的占格宽度缩放（2~3 格宽，128px/格）。
@@ -696,7 +697,7 @@ namespace DredgeFishing
                 // v3.47 新增物品与开箱图标也须按逻辑占格缩放。
                 foreach (string key in DredgeMaterials.SpriteKeys())
                     if (DredgeMaterials.TryGetFootprint(key, out int width, out _, out _) &&
-                        TryRescaleSprite(loaded, key, width, grid)) done++;
+                        TryRescaleSprite(loaded, key, width, grid, DredgeMaterials.CraftedOf(key) != null)) done++;
 
                 _ppuAppliedGrid = grid;
                 Debug.Log("[DredgeFishing] sprite PPU applied for " + done +
@@ -708,25 +709,43 @@ namespace DredgeFishing
             }
         }
 
-        private static bool TryRescaleSprite(LoadedMod loaded, string key, int cellsWide, int grid)
+        private static bool TryRescaleSprite(LoadedMod loaded, string key, int cellsWide, int grid, bool smoothArt = false)
         {
             if (string.IsNullOrEmpty(key) || cellsWide <= 0) return false;
             if (!loaded.Sprites.TryGetValue(key, out Sprite oldSprite) ||
                 oldSprite == null || oldSprite.texture == null)
                 return false;
 
+            var tex = oldSprite.texture;
+            if (smoothArt)
+            {
+                // These illustrated chests are high-resolution art, not native pixel sprites.
+                // Generate mipmaps once for clean minification, keeping the original pixels/alpha.
+                if (tex.mipmapCount <= 1 && tex.isReadable)
+                {
+                    var filtered = new Texture2D(tex.width, tex.height, TextureFormat.RGBA32, true);
+                    filtered.name = key + "_smooth";
+                    filtered.SetPixels32(tex.GetPixels32());
+                    filtered.wrapMode = TextureWrapMode.Clamp;
+                    filtered.Apply(true, false);
+                    tex = filtered;
+                }
+                tex.filterMode = tex.mipmapCount > 1 ? FilterMode.Trilinear : FilterMode.Bilinear;
+                tex.anisoLevel = 1;
+            }
             float targetPPU = oldSprite.rect.width * 100f / (cellsWide * grid);
             if (targetPPU <= 0f) return false;
-            if (Mathf.Approximately(oldSprite.pixelsPerUnit, targetPPU)) return true;
+            if (tex == oldSprite.texture && Mathf.Approximately(oldSprite.pixelsPerUnit, targetPPU)) return true;
 
             Sprite fresh = Sprite.Create(
-                oldSprite.texture,
+                tex,
                 oldSprite.rect,
                 // Sprite.pivot 返回像素，Create 要求相对矩形的归一化坐标。
                 new Vector2(oldSprite.pivot.x / oldSprite.rect.width, oldSprite.pivot.y / oldSprite.rect.height),
                 targetPPU,
                 0u,
                 SpriteMeshType.FullRect);
+            if (smoothArt) fresh.name = key;
             loaded.Sprites[key] = fresh;
             return true;
         }
@@ -2697,6 +2716,8 @@ namespace DredgeFishing
         {
             w = 1; h = 1; mask = "1";
             if (string.IsNullOrEmpty(spriteKey)) return false;
+            var aquarium = DecorativeAquariums.Find(spriteKey);
+            if (aquarium != null) { w = h = aquarium.Cells; mask = aquarium.Mask; return true; }
             if (DredgeMaterials.TryGetFootprint(spriteKey, out w, out h, out mask)) return true;
             if (spriteKey == FunctionalFish.TubeSprite || spriteKey == DredgeMutagen.MutagenId)
             {

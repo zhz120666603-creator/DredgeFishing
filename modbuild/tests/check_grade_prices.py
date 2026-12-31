@@ -72,7 +72,19 @@ static void Main(){
   if(FishPricing.YieldPercent(baseline,grade)!=2*normal)throw new Exception("scaled");
  }
  FishPricing.BaseConversion=100;
- if(FishPricing.MeatKcal(1000,.48f,6)!=2000)throw new Exception("100 x 200");
+ if(FishPricing.MeatKcal(1000,.48f,6)!=2660)throw new Exception("100 + grade 33 x 200");
+ FishPricing.BaseConversion=500;
+ if(FishPricing.ConversionPercent(.48f,6)!=500||FishPricing.MeatKcal(1000,.48f,6)!=10000)throw new Exception("500 x 200");
+ FishPricing.BaseConversion=499;
+ if(FishPricing.ConversionPercent(.48f,6)!=500)throw new Exception("grade cap");
+ FishPricing.BaseConversion=10000;
+ if(FishPricing.ConversionPercent(.48f,0)!=500)throw new Exception("manual config cap");
+ if(FishPricing.MeatKcal(float.MaxValue,.48f,0)!=int.MaxValue||FishPricing.MeatKcal(float.NaN,.48f,0)!=0||FishPricing.MeatKcal(-5,.48f,0)!=0)throw new Exception("finite guard");
+ for(int basis=1;basis<=500;basis++)for(int g=0;g<8;g++){
+  FishPricing.BaseConversion=basis;
+  int conversion=FishPricing.ConversionPercent(.48f,g);
+  if(conversion<basis||conversion>500)throw new Exception("manual range");
+ }
  FishPricing.BaseConversion=60;FishPricing.MeatPercent=150;
  if(FishPricing.MeatKcal(1000,.76f,0)!=900)throw new Exception("manual rate");
  FishPricing.BaseConversion=1;FishPricing.MeatPercent=25;

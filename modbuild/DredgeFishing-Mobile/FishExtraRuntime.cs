@@ -43,7 +43,7 @@ namespace DredgeFishing
         }
         private static bool HasOverlay()
         {
-            if (ReelGame.Blocks || AltarUI.BlocksGalaxy || ForgeGuide.Visible || AchievementWindow.IsOpen) return true;
+            if (ReelGame.Blocks || AltarUI.BlocksGalaxy || ForgeGuide.Visible || AchievementWindow.IsOpen || TideRoomUI.IsOpen) return true;
             return VisibleBook() != null;
         }
 
@@ -59,9 +59,50 @@ namespace DredgeFishing
             }
         }
 
+        // Native GetBackDown can be inlined in the game's Update; ResolveEscape is
+        // the authoritative dispatcher and must honor the same-frame overlay claim.
+        [HarmonyLib.HarmonyPatch(typeof(StoreUIManager), nameof(StoreUIManager.ResolveEscape))]
+        internal static class NativeEscapeDispatchPatch
+        {
+            private static bool Prefix(ref bool __result)
+            {
+                if (BackConsumed || (Input.GetKeyDown(KeyCode.Escape) && HasOverlay()))
+                {
+                    __result = true;
+                    return false;
+                }
+                var calendar = AdvCalendarUIManager.Instance;
+                if (calendar != null && calendar.UIPanel != null && calendar.UIPanel.activeInHierarchy)
+                {
+                    ConsumeBack();
+                    calendar.CloseUI();
+                    __result = true;
+                    return false;
+                }
+                return true;
+            }
+        }
+
+        // Also defend the actual menu opener against paths that bypass the dispatcher.
+        [HarmonyLib.HarmonyPatch(typeof(EscapeUIManager), nameof(EscapeUIManager.OpenEscapeMenu))]
+        internal static class NativeEscapeMenuPatch
+        {
+            private static bool Prefix()
+            {
+                if (!Input.GetKeyDown(KeyCode.Escape)) return true;
+                if (BackConsumed || HasOverlay()) return false;
+                var calendar = AdvCalendarUIManager.Instance;
+                if (calendar == null || calendar.UIPanel == null || !calendar.UIPanel.activeInHierarchy)
+                    return true;
+                ConsumeBack();
+                calendar.CloseUI();
+                return false;
+            }
+        }
+
         private static void BookInput()
         {
-            if (ReelGame.Blocks || AltarUI.BlocksGalaxy || BackConsumed) return;
+            if (ReelGame.Blocks || AltarUI.BlocksGalaxy || BackConsumed || TideRoomUI.IsOpen) return;
             bool esc = Input.GetKeyDown(KeyCode.Escape);
             float wheel = Input.mouseScrollDelta.y;
             if (!esc && Mathf.Abs(wheel) < .01f) return;

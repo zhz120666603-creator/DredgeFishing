@@ -1006,23 +1006,23 @@ gf.basketTitle,鱼箱 Lv.{0}
 gf.basketSub,稀有/畸变 +{0}%
 gf.returnButton,返回
 gf.recycleButton,现场回收
-gf.recycleButtonN,现场回收（{0} 条）
-gf.recycleSummary,本次渔获：{0} 条 · 现场回收可得 {1} 信用点
-gf.recycleSummaryEmpty,本次渔获：0 条 · 现场回收可得 0 信用点
+gf.recycleButtonN,现场回收（{0} 件）
+gf.recycleSummary,本次渔获：{0} 件 · 现场回收可得 {1} 信用点
+gf.recycleSummaryEmpty,本次渔获：0 件 · 现场回收可得 0 信用点
 gf.recycleTitle,现场回收
-gf.recycleHint,把本次钓到的鱼按标价 8 折现场回收（少 20%），信用点立即到账；带回当铺出售才是正常标价
-gf.recycleStatus,已选 {0} 条 · {1} 信用点
+gf.recycleHint,把本次钓到的鱼和鱼卵按原价 8 折现场回收（少 20%），信用点即时入账；带回当铺可按全价出售
+gf.recycleStatus,已选 {0} 件 · {1} 信用点
 gf.recycleMeta,{0} 品质
 gf.recycleMetaCm,{0} 品质 · 体长 {1} cm
 gf.priceText,{0} 信用点
 gf.recycleEmpty,本次还没有可回收的渔获
 gf.recycleNone,本次还没有可回收的渔获
-gf.recycleNoneSelected,请先勾选要回收的鱼
+gf.recycleNoneSelected,请先勾选要回收的渔获
 gf.recycleSelectAll,全选
 gf.recycleUnselectAll,取消全选
-gf.recycleSell,回收 {0} 条（{1} 信用点）
+gf.recycleSell,回收 {0} 件（{1} 信用点）
 gf.recycleSellNone,回收选中
-gf.recycleToast,已回收 {0} 条鱼，获得 {1} 信用点
+gf.recycleToast,已回收 {0} 件渔获，获得 {1} 信用点
 altar.bless.8.name,双尾之赐
 altar.bless.8.desc,下一次钓到鱼时，额外多获得一条同种同品阶的鱼。
 altar.bless.9.name,净海之约
@@ -1340,7 +1340,7 @@ tank.status.manage,管理模式\n可拖放鱼、鱼卵、鱼苗与鱼食
 tank.putDown,请先放下手中物品
 tank.empty,暂无鱼
 tank.total,数量合计 {0}
-tank.hint.aqua,点「喂食」投零食（每条鱼每天最多 2 次，过夜仍需喂食器/饲料/肉）\n同种 3~5 条会嬉戏 · 草食领地会围攻单只入侵者\n缸底有时长出水草，会被鱼一点点啃食
+tank.hint.aqua,点「喂食」投零食（每条鱼每天最多 2 次，过夜仍需喂食器/饲料/肉）
 tank.gradeUp,品阶进阶！{0}
 tank.float.grow,体长 +{0}cm
 tank.float.dead,被围攻倒下了…
@@ -2348,7 +2348,7 @@ ach.reward.space,请在店内前台或后仓留出 6×4 空位，奖励会保留
 ach.reward.wait,请在当铺内领取。
 ach.reward.got,已领取：{0}
 balance.convert,基础转化率（0 自动）
-balance.convert.tip,0 沿用物种差异，含品质奖励最高 95%。手动设 1%～100% 替代物种基础值，含品质奖励最高 100%。
+balance.convert.tip,0 = 自动采用各物种基础转化率，含品质奖励最高95%。手动1%～500%直接替代基础值（不是额外加成），含品质奖励最高500%。鱼肉产量倍率另外相乘。
 chest.aberrant.name,畸变海底宝箱
 chest.aberrant.desc,只有这种海底宝箱能开出畸变鱼。使用深海金钥开启。
 chest.aberrant.flavor,钥匙还没插进去，锁孔先眨了一下。
@@ -2356,3 +2356,13 @@ chest.limit,单件价值上限：{0} 信用点
 tool.effect.chest,宝箱掉率 +{0:0.#}%
 tool.effect.chestTier,开出白银及以上的箱型概率 +{0:0.#}%（已钓到宝箱时）
 gf.chestBonus,宝箱 +{0:0.#}%
+aquarium.coral.name,珊瑚玻璃鱼缸
+aquarium.mechanical.name,机械生态鱼缸
+aquarium.jade.name,翡翠宫廷鱼缸
+aquarium.desc,固定养殖容量 {0}×{1} 格。打开可切换生态观赏与格子管理，水草、气泡与缸内鱼类动态展示。仅店内使用，不提供钓鱼装备加成。
+room.mirror,墙镜
+room.mirror.hint,查看自己的理智、今日抛竿与赐福。
+room.mirror.status,暗涌状态
+room.mirror.rules,理智机制
+gf.recycleRoeFert,受精鱼卵
+gf.recycleRoeUnfert,未受精鱼卵

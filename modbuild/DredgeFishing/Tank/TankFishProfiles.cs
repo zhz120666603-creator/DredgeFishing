@@ -75,6 +75,14 @@ namespace DredgeFishing
             "lancetfish", "lancetfish_ab_1",
         };
 
+        public static bool IsCrab(string idOrKey)
+        {
+            string key = Normalize(idOrKey);
+            int ab = key.IndexOf("_ab_", StringComparison.Ordinal);
+            if (ab > 0) key = key.Substring(0, ab);
+            return key == "crab" || key.EndsWith("_crab", StringComparison.Ordinal);
+        }
+
         public static bool IsSnake(string idOrKey)
         {
             return SnakeIds.Contains(Normalize(idOrKey));

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using DredgeFishing.Tank;
 using DredgeFishing.Tank.Core;
@@ -20,7 +20,7 @@ namespace DredgeFishing
         // v3.12 新展廊背景：严格正面平视的一点透视展厅（2048×1152，无柜门玻璃）
         // 鱼缸外壳与可游泳水域（设计坐标，按新背景逐像素测点）
         private const float TankX0 = 790f, TankY0 = 145f, TankW = 406f, TankH = 795f;
-        private const float WaterX0 = 835f, WaterY0 = 272f, WaterX1 = 1155f, WaterY1 = 770f;
+        private const float WaterX0 = 835f, WaterY0 = 272f, WaterX1 = 1155f, WaterY1 = 840f;
 
         public static bool IsOpen { get; private set; }
         private static TideRoomUI _instance;
@@ -102,7 +102,7 @@ namespace DredgeFishing
             public float BaseAlpha = 1f;
             public float RestT = -1f;   // <0 表示仍在下沉；>=0 表示已沉底并开始计时消失
             public float RestMax = 14f;
-            public float RestY = 34f;
+            public float RestY = 21f;
             public float Tilt;          // v3.11.42 薄片自身姿态角（下沉时轻摆、沉底后躺稳）
             public bool Gone;
         }
@@ -327,6 +327,7 @@ namespace DredgeFishing
 
             // v3.11.29 观景窗动态星空：叠在房间背景之上、其余 UI 之下（含闪烁星 / 飞船 / 流星 / 宇航员彩蛋）
             TideSpaceWindow.Create(_roomRoot);
+            BuildWallMirror(); // wall layer, behind every collectible and its hit area
 
             _waterW = WaterX1 - WaterX0;
             _waterH = WaterY1 - WaterY0;
@@ -903,7 +904,7 @@ namespace DredgeFishing
                 b.FallSpeed = UnityEngine.Random.Range(24f, 42f);
                 b.WobbleAmp = UnityEngine.Random.Range(3f, 8f);
                 b.Phase = UnityEngine.Random.Range(0f, 6.283f);
-                b.RestY = UnityEngine.Random.Range(32f, 48f);     // 缸底沙石上方
+                b.RestY = FoodRestY(b.Size, UnityEngine.Random.value);     // 缸底沙石上方
                 b.RestMax = UnityEngine.Random.Range(12f, 18f);   // 沉底后 12~18 秒慢慢消失
                 b.BaseAlpha = 1f;
                 rt.anchoredPosition = new Vector2(b.X - halfW, b.Y - halfH);
@@ -912,6 +913,11 @@ namespace DredgeFishing
 
             if (!anyHungry) ShowToast(Loc.T("room.feed.full"));
             else ShowToast(Loc.T("room.feed.done"));
+        }
+
+        internal static float FoodRestY(float size, float sample)
+        {
+            return Mathf.Max(size * 0.5f + 4f, Mathf.Lerp(15f, 27f, Mathf.Clamp01(sample)));
         }
 
         private void RemoveFood(FoodBit b)
@@ -949,9 +955,10 @@ namespace DredgeFishing
                         b.Y = b.RestY;
                         b.RestT = 0f;
                         b.VX = 0f;
+                        sway = 0f;
                     }
                     b.Rt.anchoredPosition = new Vector2(b.X + sway * 0.35f - halfW, b.Y - halfH);
-                    b.Rt.localRotation = Quaternion.Euler(0f, 0f, b.Tilt + Mathf.Sin(now * 1.9f + b.Phase) * 28f);
+                    b.Rt.localRotation = Quaternion.Euler(0f, 0f, b.Tilt + (b.RestT < 0f ? Mathf.Sin(now * 1.9f + b.Phase) * 28f : 0f));
                 }
                 else
                 {
@@ -1234,6 +1241,7 @@ namespace DredgeFishing
                 fg.Swimming = true;
                 fg.Family = 0;
                 fg.ElongatedEel = snakeFish;
+                fg.RigidBody = TankFishProfiles.IsCrab(fishKey) || TankFishProfiles.IsCrab(e.id);
                 fg.raycastTarget = false;
                 fg.color = new Color(0.98f, 1f, 1f, 0.98f);
 
@@ -1573,7 +1581,9 @@ namespace DredgeFishing
 
                 if (Input.GetKeyDown(KeyCode.Escape))
                 {
-                    if (_confirmRoot != null) CloseRetrieveConfirm();
+                    FishExtraRuntime.ConsumeBack();
+                    if (_mirrorOpen) CloseFishModal();
+                    else if (_confirmRoot != null) CloseRetrieveConfirm();
                     else if (_modalOpen)
                     {
                         if (_relicChestOpen) CloseRelicChestModal();
@@ -1586,14 +1596,20 @@ namespace DredgeFishing
 
                 if (_confirmRoot != null)
                 {
+                    SetMirrorHover(false);
                     UpdateRetrieveConfirm(mouse, down);
                     return;
                 }
 
                 if (_modalOpen)
                 {
+                    SetMirrorHover(false);
                     if (_relicChestOpen) UpdateRelicChestModal(mouse, down);
-                    else UpdateModal(mouse, down);
+                    else
+                    {
+                        if (_mirrorOpen && now >= _mirrorRefreshAt) RefreshMirrorPanel();
+                        UpdateModal(mouse, down);
+                    }
                     return;
                 }
 
@@ -1603,6 +1619,7 @@ namespace DredgeFishing
                      (RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)_spiritFishRt.parent,mouse,null,out Vector2 hit)
                       && Mathf.Abs(hit.x-_spiritFishRt.anchoredPosition.x) <= 68f && Mathf.Abs(hit.y-_spiritFishRt.anchoredPosition.y) <= 48f)))
                 {
+                    SetMirrorHover(false);
                     UpdateRoomHoverClear();
                     if (down)
                     {
@@ -1641,7 +1658,7 @@ namespace DredgeFishing
                 }
 
                 // 正在长按拖动 / 拖角缩放：先处理它并拦截本帧的其它输入
-                if (HandleRelicDragOrResize(mouse, held, up, now)) return;
+                if (HandleRelicDragOrResize(mouse, held, up, now)) { SetMirrorHover(false); return; }
 
                 // 已摆放遗物 / 鱼缸悬停检测（重叠时优先最上层的遗物）
                 SlotView hoverRelic = FindPlacedRelicAt(mouse);
@@ -1651,7 +1668,16 @@ namespace DredgeFishing
                 int handleHover;
                 bool flipHover;
                 bool overRelicControl = UpdateRelicFrameHover(mouse, out handleHover, out flipHover);
-                if (!overRelicControl) UpdateRoomHover(hoverSlot, tankHover && hoverSlot < 0, mouse, now);
+                bool mirrorHover = !overRelicControl && hoverRelic == null && MirrorContains(mouse);
+                SetMirrorHover(mirrorHover);
+                if (mirrorHover)
+                {
+                    if (_slotHl != null && _slotHl.gameObject.activeSelf) _slotHl.gameObject.SetActive(false);
+                    LayoutTooltip(Loc.T("room.mirror"), Loc.T("room.mirror.hint"), false);
+                    if (_tooltipRoot != null) _tooltipRoot.gameObject.SetActive(true);
+                    PositionTooltip(mouse, now);
+                }
+                else if (!overRelicControl) UpdateRoomHover(hoverSlot, tankHover && hoverSlot < 0, mouse, now);
                 else UpdateRoomHoverClear();
 
                 if (down)
@@ -1688,6 +1714,13 @@ namespace DredgeFishing
                     if (hoverRelic != null)
                     {
                         BeginRelicPress(hoverRelic, mouse, now);
+                        return;
+                    }
+                    if (mirrorHover)
+                    {
+                        ClearRelicSelection();
+                        PlayClick();
+                        OpenMirrorModal();
                         return;
                     }
                     if (tankHover)
@@ -1976,6 +2009,7 @@ namespace DredgeFishing
 
         private void CloseFishModal()
         {
+            _mirrorOpen = false;
             _modalOpen = false;
             _modalButtons.Clear();
             if (_modalRoot != null)
@@ -1986,6 +2020,213 @@ namespace DredgeFishing
             _modalPanel = null;
             _fishDirty = true;
             RefreshStatus();
+        }
+
+        // A fixed wall prop on the frontal steel panel below the right display shelf.
+        // Same old room textures and UI primitives; no portrait, no generated artwork,
+        // no collectible slot, no persistent layout entry.
+        private RectTransform _mirrorHit;
+        private CabinetMirrorGraphic _mirrorGlow;
+        private bool _mirrorOpen;
+        private float _mirrorRefreshAt;
+        private int _mirrorBlessPage;
+        private readonly List<BlessEntry> _mirrorBlessings = new List<BlessEntry>();
+        private Text _mirrorSummary, _mirrorValue, _mirrorStage, _mirrorPageLabel;
+        private Image _mirrorFill;
+        private readonly Text[] _mirrorBlessNames = new Text[2], _mirrorBlessEffects = new Text[2];
+        private readonly Image[] _mirrorBlessRows = new Image[2];
+        private HitButton _mirrorPrev, _mirrorNext;
+        private static readonly Color[] MirrorStageColors={new Color(.46f,.87f,.78f,1),new Color(.94f,.75f,.39f,1),
+            new Color(.98f,.58f,.31f,1),new Color(.95f,.38f,.36f,1),new Color(.95f,.22f,.40f,1)};
+        private static readonly Color MirrorGold = new Color(.97f,.83f,.57f,1f);
+        private static readonly Color MirrorText = new Color(.86f,.92f,.94f,1f);
+
+        private void BuildWallMirror()
+        {
+            // Fixed long mirror on the LEFT cabinet side. Each corner is authored
+            // in the original 2048x1152 cabinet plane, not a rotated screen panel.
+            _mirrorHit=Node(_roomRoot,"CabinetMirror",CabinetMirrorGraphic.CenterX,
+                CabinetMirrorGraphic.CenterY,146,792);
+            AddMirrorLayer("BronzeUnderframe",CabinetMirrorGraphic.Layer.Frame,null);
+            AddMirrorLayer("AuthenticWeatheredBrass",CabinetMirrorGraphic.Layer.Metal,_spRoomBg);
+            AddMirrorLayer("ReflectedCabin",CabinetMirrorGraphic.Layer.Glass,_spRoomBg);
+            AddMirrorLayer("GlassBevel",CabinetMirrorGraphic.Layer.Sheens,null);
+            _mirrorGlow=AddMirrorLayer("WhiteHoverOutline",CabinetMirrorGraphic.Layer.Outline,null);
+            _mirrorGlow.enabled=false;
+        }
+
+        private CabinetMirrorGraphic AddMirrorLayer(string name,CabinetMirrorGraphic.Layer layer,Sprite source)
+        {
+            var rt=Node(_mirrorHit,name,DesignW*.5f,DesignH*.5f,146,792);
+            var graphic=rt.gameObject.AddComponent<CabinetMirrorGraphic>();
+            graphic.raycastTarget=false;
+            graphic.Bind(layer,source);
+            return graphic;
+        }
+
+        private bool MirrorContains(Vector2 screen)
+        {
+            return _mirrorHit != null &&
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(_mirrorHit,screen,null,out Vector2 p) &&
+                CabinetMirrorGraphic.Contains(p);
+        }
+
+        private void SetMirrorHover(bool hover)
+        {
+            if (_mirrorGlow != null && _mirrorGlow.enabled != hover) _mirrorGlow.enabled=hover;
+        }
+
+        private Text MirrorLabel(string name, string value, float x, float y, float w, float h,
+            int size, Color color, bool bold, TextAnchor align = TextAnchor.MiddleCenter)
+        {
+            var t = MakeText(_modalPanel, name, value, x,y,w,h,size,color,align,bold);
+            MakeBestFit(t, Math.Max(16,size-9), size);
+            return t;
+        }
+
+        private Image MirrorBand(string name,float x,float y,float w,float h,Sprite sprite)
+        {
+            var img = MakeImage(_modalPanel,name,x,y,w,h,sprite,Color.white);
+            img.type = Image.Type.Sliced;
+            return img;
+        }
+
+        private HitButton MirrorButton(string name,string label,float x,float y,float w,float h,Action click)
+        {
+            var bg = MirrorBand(name,x,y,w,h,_spBtn);
+            var text = MakeText(bg.transform,"Label",label,0,0,w-10,h-8,28,MirrorGold,TextAnchor.MiddleCenter,true,true);
+            MakeBestFit(text,18,28);
+            return AddHitButton(bg.rectTransform,bg,_spBtn,_spBtnHover,text,click);
+        }
+
+        private void OpenMirrorModal()
+        {
+            if (_modalOpen || _confirmRoot != null) return;
+            _mirrorOpen = _modalOpen = true;
+            SetMirrorHover(false);
+            _mirrorBlessPage = 0;
+            _modalButtons.Clear();
+            UpdateRoomHoverClear();
+            _modalRoot = Node(_roomRoot,"MirrorStatusModal",1024,576,DesignW,DesignH);
+            var dim = MakeImage(_modalRoot,"Dim",1024,576,DesignW,DesignH,null,new Color(0,0,0,.68f));
+            dim.raycastTarget=true;
+            _modalPanel = Node(_modalRoot,"Panel",1024,576,1460,900);
+            var panel = _modalPanel.gameObject.AddComponent<Image>();
+            panel.sprite=_spPanelDark; panel.type=Image.Type.Sliced; panel.raycastTarget=false;
+            MirrorLabel("Header",Loc.T("room.mirror.status"),1024,181,1200,70,44,MirrorGold,true);
+            MirrorButton("Close","X",1691,181,58,56,()=>{PlayClick();CloseFishModal();});
+            MirrorBand("SummaryBand",1024,250,1320,64,_spRow);
+            _mirrorSummary=MirrorLabel("Today","",1024,250,1270,48,28,MirrorText,true);
+
+            MirrorBand("SanityCard",1024,387,1320,196,_spPanel);
+            var medal = MakeImage(_modalPanel,"SanitySeal",458,375,134,134,
+                DredgeFishingMod.LoadUiSprite("status_sanity_medallion.png"),Color.white);
+            medal.preserveAspect=true;
+            MirrorLabel("SanityTitle",Loc.T("sanity.tab.title"),700,321,240,45,30,MirrorGold,true,TextAnchor.MiddleLeft);
+            _mirrorStage=MirrorLabel("State","",1000,321,320,48,28,MirrorText,true,TextAnchor.MiddleLeft);
+            _mirrorValue=MirrorLabel("Value","",1514,321,258,55,40,MirrorText,true,TextAnchor.MiddleRight);
+            MakeImage(_modalPanel,"Track",1100,385,1030,34,
+                DredgeFishingMod.LoadUiSprite("status_sanity_track.png"),Color.white);
+            _mirrorFill=MakeImage(_modalPanel,"Fill",1100,385,1016,22,
+                DredgeFishingMod.LoadUiSprite("status_sanity_fill.png"),Color.white);
+            _mirrorFill.type=Image.Type.Filled;
+            _mirrorFill.fillMethod=Image.FillMethod.Horizontal;
+            _mirrorFill.fillOrigin=(int)Image.OriginHorizontal.Left;
+            int[] ticks={SanitySystem.T_Mad,SanitySystem.T_Deep,SanitySystem.T_Distort,SanitySystem.T_Unease};
+            foreach(int v in ticks)
+            {
+                float x=1100-508+1016f*v/SanitySystem.MaxSanity;
+                MakeImage(_modalPanel,"Tick",x,385,2,20,null,MirrorGold);
+                MirrorLabel("TickLabel",v.ToString(),x,416,68,33,21,MirrorGold,false);
+            }
+            MirrorLabel("SanityHint",Loc.T("sanity.tab.hint"),1100,454,1040,38,23,MirrorText,false,TextAnchor.MiddleLeft);
+
+            // Two balanced panes. The rules are deliberately structured: quiet
+            // colored motif, distinct heading and divider, then full original text.
+            MirrorBand("RulesPanel",681,760,674,468,_spPanel);
+            MirrorLabel("RulesHeader",Loc.T("room.mirror.rules"),681,555,610,46,32,MirrorGold,true);
+            string[] help={"sanity.gain","sanity.loss","sanity.effect"};
+            string[] symbols={"+","-","!"};
+            Color[] accents={new Color(.43f,.85f,.73f,1f),new Color(.99f,.76f,.40f,1f),new Color(.96f,.55f,.46f,1f)};
+            for(int i=0;i<help.Length;i++)
+            {
+                // Last card has the longest explanatory text and gets extra height.
+                float top=582+129*i;
+                BuildMirrorRuleCard(i,top,i==2?140:122,help[i],symbols[i],accents[i]);
+            }
+            MirrorBand("BlessingsPanel",1370,760,632,468,_spPanel);
+            MirrorLabel("BlessingHeader",Loc.T("altar.blessTitle"),1370,558,590,50,32,MirrorGold,true);
+            for(int i=0;i<2;i++)
+            {
+                float y=662+i*132;
+                _mirrorBlessRows[i]=MirrorBand("Blessing"+i,1370,y,586,122,_spRow);
+                _mirrorBlessNames[i]=MirrorLabel("BlessingName"+i,"",1370,y-29,548,48,27,MirrorGold,true,TextAnchor.MiddleLeft);
+                _mirrorBlessEffects[i]=MirrorLabel("BlessingEffect"+i,"",1370,y+27,548,62,23,MirrorText,false,TextAnchor.UpperLeft);
+            }
+            _mirrorPrev=MirrorButton("Previous","<",1125,951,84,50,()=>{PlayClick();_mirrorBlessPage--;RefreshMirrorPanel();});
+            _mirrorNext=MirrorButton("Next",">",1615,951,84,50,()=>{PlayClick();_mirrorBlessPage++;RefreshMirrorPanel();});
+            _mirrorPageLabel=MirrorLabel("Page","",1370,951,300,44,23,MirrorText,true);
+            RefreshMirrorPanel();
+        }
+
+        private void BuildMirrorRuleCard(int index,float top,float height,string key,string symbol,Color accent)
+        {
+            float y=top+height*.5f, bodyH=height-47f;
+            MirrorBand("RuleCard"+index,681,y,630,height,_spRow);
+            // Small colored stripe and symbol establish each section without any new art.
+            MakeImage(_modalPanel,"RuleAccent"+index,372,y,5,height-24f,null,
+                new Color(accent.r,accent.g,accent.b,.80f));
+            var badge=MirrorBand("RuleBadge"+index,400,top+20,39,34,_spBtn);
+            badge.color=new Color(accent.r,accent.g,accent.b,.85f);
+            MirrorLabel("RuleSymbol"+index,symbol,400,top+20,33,34,25,accent,true);
+            MirrorLabel("RuleTitle"+index,Loc.T(key),700,top+20,530,32,27,accent,true,TextAnchor.MiddleLeft);
+            MakeImage(_modalPanel,"RuleDivider"+index,681,top+39,584,1.5f,null,
+                new Color(accent.r,accent.g,accent.b,.30f));
+            var body=MirrorLabel("RuleBody"+index,Loc.T(key+".body"),686,top+43+bodyH*.5f,592,bodyH,24,
+                MirrorText,false,TextAnchor.UpperLeft);
+            body.lineSpacing=1.06f;
+            // Avoid scrollbar/scroll conflicts; font size may fit long localizations,
+            // never remove the rule or alter actual values.
+            body.resizeTextMinSize=15;
+        }
+
+        private void RefreshMirrorPanel()
+        {
+            if (!_mirrorOpen || _mirrorSummary == null) return;
+            _mirrorRefreshAt=Time.unscaledTime+.25f;
+            int value=Mathf.Clamp(SanitySystem.Value,0,SanitySystem.MaxSanity);
+            _mirrorSummary.text=StatusSanityBar.TodaySummary();
+            _mirrorValue.text=value+" / "+SanitySystem.MaxSanity;
+            _mirrorStage.text=Loc.T(StatusSanityBar.StateKey(value));
+            var tint=MirrorStageColors[StatusSanityBar.StateIndex(value)];
+            _mirrorValue.color=_mirrorStage.color=tint;
+            _mirrorFill.fillAmount=Mathf.Clamp01(value/(float)SanitySystem.MaxSanity);
+            StatusSanityBar.FillActiveBlessings(_mirrorBlessings);
+            int pages=Math.Max(1,(_mirrorBlessings.Count+1)/2);
+            _mirrorBlessPage=(_mirrorBlessPage%pages+pages)%pages;
+            _mirrorPageLabel.text=(_mirrorBlessPage+1)+" / "+pages;
+            _mirrorPrev.Enabled=_mirrorNext.Enabled=pages>1;
+            _mirrorPrev.Bg.color=_mirrorNext.Bg.color=pages>1?Color.white:new Color(.55f,.55f,.55f,.8f);
+            for(int i=0;i<2;i++)
+            {
+                int pos=_mirrorBlessPage*2+i;
+                bool show=pos<_mirrorBlessings.Count || (i==0 && _mirrorBlessings.Count==0);
+                _mirrorBlessRows[i].gameObject.SetActive(show);
+                _mirrorBlessNames[i].gameObject.SetActive(show);
+                _mirrorBlessEffects[i].gameObject.SetActive(show);
+                if(!show)continue;
+                if(pos<_mirrorBlessings.Count)
+                {
+                    var b=_mirrorBlessings[pos];
+                    _mirrorBlessNames[i].text=AltarSystem.BlessingName(b.id)+"  |  "+Loc.T("altar.blessingLeft",b.left);
+                    _mirrorBlessEffects[i].text=AltarSystem.BlessingDesc(b.id);
+                }
+                else
+                {
+                    _mirrorBlessNames[i].text=Loc.T("altar.blessingNone");
+                    _mirrorBlessEffects[i].text=Loc.T("altar.blessingNeed",AltarSystem.BlessingThreshold);
+                }
+            }
         }
 
         private void BuildFishModal()
@@ -2312,4 +2553,193 @@ namespace DredgeFishing
             return string.Join(" · ", parts.ToArray());
         }
     }
+
+    // Canvas mesh, not a generated bitmap. All geometry follows the cabinet side's
+    // trapezoidal perspective; the glass samples the existing room artwork.
+    internal sealed class CabinetMirrorGraphic : MaskableGraphic
+    {
+        internal enum Layer { Frame, Metal, Glass, Sheens, Outline }
+        internal const float CenterX=202f, CenterY=582f;
+        // Measured against the ORIGINAL wooden inset, not the front brass column:
+        // side panel corners approx (154,198),(243,180),(244,984),(155,967).
+        // Its near edge is taller: top rises right; bottom FALLS right. Inset
+        // the mirror on all four sides and leave the brass fasteners visible.
+        private static readonly Vector2 TL=new Vector2(166,235);
+        private static readonly Vector2 TR=new Vector2(236,222);
+        private static readonly Vector2 BR=new Vector2(238,941);
+        private static readonly Vector2 BL=new Vector2(167,925);
+        private Layer layer;
+        private Sprite source;
+        public override Texture mainTexture => source != null ? source.texture : s_WhiteTexture;
+
+        internal void Bind(Layer value,Sprite texture)
+        {
+            layer=value; source=texture;
+            SetVerticesDirty(); SetMaterialDirty();
+        }
+
+        internal static Vector2 Point(float u,float v)
+        {
+            Vector2 a=TL+(TR-TL)*u, b=BL+(BR-BL)*u;
+            Vector2 p=a+(b-a)*v;
+            return new Vector2(p.x-CenterX,CenterY-p.y);
+        }
+
+        internal static bool Contains(Vector2 p)
+        {
+            Vector2 a=Point(0,0), b=Point(1,0), c=Point(1,1), d=Point(0,1);
+            return Cross(a,b,p)<=.01f && Cross(b,c,p)<=.01f &&
+                Cross(c,d,p)<=.01f && Cross(d,a,p)<=.01f;
+        }
+        private static float Cross(Vector2 a,Vector2 b,Vector2 p)
+            => (b.x-a.x)*(p.y-a.y)-(b.y-a.y)*(p.x-a.x);
+
+        private static Color32 C(int r,int g,int b,int a=255)
+            => new Color32((byte)r,(byte)g,(byte)b,(byte)a);
+
+        private static void Quad(VertexHelper vh,Vector2 a,Vector2 b,Vector2 c,Vector2 d,
+            Color32 ca,Color32 cb,Color32 cc,Color32 cd,Vector2 ua,Vector2 ub,Vector2 uc,Vector2 ud)
+        {
+            int n=vh.currentVertCount;
+            vh.AddVert(a,ca,ua); vh.AddVert(b,cb,ub); vh.AddVert(c,cc,uc); vh.AddVert(d,cd,ud);
+            vh.AddTriangle(n,n+1,n+2); vh.AddTriangle(n,n+2,n+3);
+        }
+        private static void Solid(VertexHelper vh,Vector2 a,Vector2 b,Vector2 c,Vector2 d,Color32 color)
+            => Quad(vh,a,b,c,d,color,color,color,color,Vector2.zero,Vector2.zero,Vector2.zero,Vector2.zero);
+
+        private static void Surface(VertexHelper vh,float u,float v,float U,float V,Color32 top,Color32 bottom)
+            => Quad(vh,Point(u,v),Point(U,v),Point(U,V),Point(u,V),top,top,bottom,bottom,
+                Vector2.zero,Vector2.zero,Vector2.zero,Vector2.zero);
+
+        private static void Ring(VertexHelper vh,float outerU,float outerV,float innerU,float innerV,
+            Color32 top,Color32 right,Color32 bottom,Color32 left)
+        {
+            Vector2 a=Point(outerU,outerV), b=Point(1-outerU,outerV),
+                c=Point(1-outerU,1-outerV), d=Point(outerU,1-outerV);
+            Vector2 e=Point(innerU,innerV), f=Point(1-innerU,innerV),
+                g=Point(1-innerU,1-innerV), h=Point(innerU,1-innerV);
+            Solid(vh,a,b,f,e,top); Solid(vh,b,c,g,f,right);
+            Solid(vh,c,d,h,g,bottom); Solid(vh,d,a,e,h,left);
+        }
+        private static void Ring(VertexHelper vh,float u,float v,float U,float V,Color32 c)
+            => Ring(vh,u,v,U,V,c,c,c,c);
+
+        private Vector2 UV(float x,float y)
+        {
+            if(source==null || source.texture==null)return Vector2.zero;
+            Rect r=source.rect;
+            return new Vector2((r.x+r.width*x/2048f)/source.texture.width,
+                (r.y+r.height*(1-y/1152f))/source.texture.height);
+        }
+
+        // Use four actual metal samples from the cabinet's own brass rails.
+        // Unlike a flat-colored strip this preserves the original painted grain,
+        // mottling, wear, and hand-drawn metallic glints on the frame.
+        private void TexturedFace(VertexHelper vh,Vector2 a,Vector2 b,Vector2 c,Vector2 d,
+            Color32 tint,Vector2 ta,Vector2 tb,Vector2 tc,Vector2 td)
+            => Quad(vh,a,b,c,d,tint,tint,tint,tint,UV(ta.x,ta.y),UV(tb.x,tb.y),UV(tc.x,tc.y),UV(td.x,td.y));
+
+        // Small L-shaped caps, like the cabinet's metal corner hardware.
+        private static void CornerCap(VertexHelper vh,float u,float v,float du,float dv)
+        {
+            Vector2 Q(float x,float y)=>Point(u+du*x,v+dv*y);
+            Solid(vh,Q(.008f,.002f),Q(.196f,.002f),Q(.176f,.012f),Q(.008f,.012f),C(127,89,44,255));
+            Solid(vh,Q(.008f,.012f),Q(.111f,.012f),Q(.111f,.034f),Q(.008f,.030f),C(142,102,51,255));
+            Solid(vh,Q(.008f,.002f),Q(.196f,.002f),Q(.181f,.0048f),Q(.008f,.0048f),C(239,196,117,220));
+            Solid(vh,Q(.008f,.0048f),Q(.031f,.0048f),Q(.031f,.030f),Q(.008f,.030f),C(221,175,95,200));
+            Solid(vh,Q(.105f,.012f),Q(.122f,.011f),Q(.122f,.034f),Q(.105f,.034f),C(73,46,23,230));
+        }
+
+        // The mirror is mounted on the unlit OUTSIDE of the cabinet. Its glass
+        // remains cool and dim; the upper/right metal catches only bounced
+        // warm light from the recessed shelf. The selection outline is UI, not a lamp.
+        internal static Color32 ShadowLighting(Vector2 p,Color32 c,bool glass)
+        {
+            float right=Math.Max(0f,Math.Min(1f,(p.x+36f)/72f));
+            float upper=Math.Max(0f,Math.Min(1f,(p.y+360f)/720f));
+            float level=glass ? .72f+.08f*right+.06f*upper
+                              : .49f+.15f*right+.12f*upper;
+            float green=glass?1f:.965f, blue=glass?1f:.92f-.035f*right;
+            return new Color32((byte)(c.r*level+.5f),(byte)(c.g*level*green+.5f),
+                (byte)(c.b*level*blue+.5f),c.a);
+        }
+
+        private void ApplyShadowLighting(VertexHelper vh)
+        {
+            if(layer==Layer.Outline)return;
+            UIVertex vertex=UIVertex.simpleVert;
+            for(int i=0;i<vh.currentVertCount;i++)
+            {
+                vh.PopulateUIVertex(ref vertex,i);
+                vertex.color=ShadowLighting(new Vector2(vertex.position.x,vertex.position.y),vertex.color,layer==Layer.Glass);
+                vh.SetUIVertex(vertex,i);
+            }
+        }
+
+        protected override void OnPopulateMesh(VertexHelper vh)
+        {
+            vh.Clear();
+            switch(layer)
+            {
+                case Layer.Frame:
+                    Vector2 offset=new Vector2(-3,-5);
+                    Solid(vh,Point(-.01f,-.002f)+offset,Point(1.01f,-.002f)+offset,
+                        Point(1.01f,1.002f)+offset,Point(-.01f,1.002f)+offset,C(0,0,0,104));
+                    Surface(vh,0,0,1,1,C(38,30,22),C(25,22,20));
+                    // Moulded underframe, deep bronze outer lip and darker inset.
+                    Ring(vh,0,0,.029f,.0035f,C(137,103,59),C(69,50,30),C(40,29,19),C(106,75,39));
+                    Ring(vh,.029f,.0035f,.122f,.019f,C(88,58,30),C(86,55,30),C(65,43,25),C(99,70,42));
+                    Ring(vh,.122f,.019f,.150f,.022f,C(72,49,27),C(148,114,65),C(137,102,57),C(64,42,25));
+                    break;
+                case Layer.Metal:
+                    // Textured moulding: top/bottom sample the real slanted base/cap,
+                    // vertical rails use the uninterrupted near-upright metal strip.
+                    TexturedFace(vh,Point(.029f,.0035f),Point(.971f,.0035f),Point(.878f,.019f),Point(.122f,.019f),
+                        C(255,235,197),new Vector2(157,154),new Vector2(237,137),new Vector2(237,155),new Vector2(157,172));
+                    TexturedFace(vh,Point(.971f,.0035f),Point(.971f,.9965f),Point(.878f,.981f),Point(.878f,.019f),
+                        C(255,235,203),new Vector2(275,230),new Vector2(275,930),new Vector2(265,930),new Vector2(265,230));
+                    TexturedFace(vh,Point(.971f,.9965f),Point(.029f,.9965f),Point(.122f,.981f),Point(.878f,.981f),
+                        C(223,197,156),new Vector2(237,1010),new Vector2(165,993),new Vector2(165,980),new Vector2(237,995));
+                    TexturedFace(vh,Point(.029f,.9965f),Point(.029f,.0035f),Point(.122f,.019f),Point(.122f,.981f),
+                        C(246,232,203),new Vector2(264,930),new Vector2(264,230),new Vector2(273,230),new Vector2(273,930));
+                    break;
+                case Layer.Glass:
+                    // Reverse the cabin's own dim steel wall in the tall glass.
+                    // UV crop is from existing room_bg, no synthesized portrait or new asset.
+                    Quad(vh,Point(.149f,.022f),Point(.851f,.022f),Point(.851f,.978f),Point(.149f,.978f),
+                        C(200,212,217),C(190,204,209),C(156,177,181),C(170,190,194),
+                        UV(131,175),UV(24,175),UV(24,925),UV(131,925));
+                    break;
+                case Layer.Sheens:
+                    Surface(vh,.150f,.023f,.850f,.977f,C(156,189,196,23),C(77,117,127,29));
+                    // A narrow, softened silver edge and reflected aquarium light, no hard screen stripes.
+                    Quad(vh,Point(.153f,.024f),Point(.28f,.024f),Point(.25f,.976f),Point(.153f,.976f),
+                        C(211,233,234,65),C(187,220,224,0),C(124,164,173,0),C(160,199,203,31),
+                        Vector2.zero,Vector2.zero,Vector2.zero,Vector2.zero);
+                    // The thin raised bead catches brass light; inside a restrained silver glass bevel.
+                    Ring(vh,.035f,.004f,.048f,.0057f,C(221,178,109,185),C(153,111,61,145),C(70,48,26,150),C(215,174,103,150));
+                    Ring(vh,.113f,.018f,.127f,.0198f,C(93,61,31,180),C(191,145,79,168),C(187,140,79,170),C(81,54,27,165));
+                    Ring(vh,.149f,.021f,.168f,.024f,C(217,217,197,173),C(117,146,148,140),C(78,101,105,130),C(170,198,196,140));
+                    CornerCap(vh,0,0,1,1); CornerCap(vh,1,0,-1,1);
+                    CornerCap(vh,0,1,1,-1); CornerCap(vh,1,1,-1,-1);
+                    // Raised antique corner studs with rim, shadow and warm catchlight.
+                    foreach(float u in new[]{.073f,.927f})
+                    foreach(float v in new[]{.012f,.988f})
+                    {
+                        Solid(vh,Point(u-.036f,v),Point(u,v-.004f),Point(u+.036f,v),Point(u,v+.004f),C(72,51,31,240));
+                        Solid(vh,Point(u-.025f,v-.0005f),Point(u,v-.003f),Point(u+.025f,v-.0005f),Point(u,v+.002f),C(158,115,57,255));
+                        Solid(vh,Point(u-.011f,v-.001f),Point(u,v-.002f),Point(u+.011f,v-.001f),Point(u,v+.0002f),C(231,193,123,224));
+                    }
+                    break;
+                case Layer.Outline:
+                    // Feathered white exterior ring, core just outside frame, invisible when not hovered.
+                    Ring(vh,-.067f,-.008f,-.045f,-.005f,C(255,255,255,22));
+                    Ring(vh,-.045f,-.005f,-.023f,-.003f,C(255,255,255,65));
+                    Ring(vh,-.023f,-.003f,0,0,C(255,255,255,244));
+                    break;
+            }
+            ApplyShadowLighting(vh);
+        }
+    }
+
 }

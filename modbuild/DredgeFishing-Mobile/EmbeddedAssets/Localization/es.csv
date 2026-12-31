@@ -1009,22 +1009,22 @@ gf.basketSub,Raros/Anómalos +{0}%
 gf.returnButton,Volver
 gf.recycleButton,Vender pesca
 gf.recycleButtonN,Vender pesca ({0})
-gf.recycleSummary,Pesca de esta salida: {0} peces · recompra {1} créditos
-gf.recycleSummaryEmpty,Pesca de esta salida: 0 peces · recompra 0 créditos
+gf.recycleSummary,Pesca de esta salida: {0} capturas · recompra {1} créditos
+gf.recycleSummaryEmpty,Pesca de esta salida: 0 capturas · recompra 0 créditos
 gf.recycleTitle,Recompra en el sitio
-gf.recycleHint,Vende en el sitio los peces de esta salida al 80% de su precio (20% menos); los créditos se ingresan al instante. En la casa de empeños obtienes el precio completo
+gf.recycleHint,Vende los peces y las huevas de esta salida al 80% de su precio (20% menos); créditos al instante. En la casa de empeños obtienes el precio completo
 gf.recycleStatus,Seleccionados: {0} · {1} créditos
 gf.recycleMeta,Calidad: {0}
 gf.recycleMetaCm,Calidad: {0} · {1} cm
 gf.priceText,{0} créditos
 gf.recycleEmpty,Aún no hay pesca que vender
 gf.recycleNone,Aún no hay pesca que vender
-gf.recycleNoneSelected,Marca primero los peces que quieras vender
+gf.recycleNoneSelected,Marca primero las capturas que quieras vender
 gf.recycleSelectAll,Todo
 gf.recycleUnselectAll,Quitar todo
 gf.recycleSell,Vender {0} ({1} créditos)
 gf.recycleSellNone,Vender selección
-gf.recycleToast,{0} peces vendidos por {1} créditos
+gf.recycleToast,{0} capturas vendidas por {1} créditos
 altar.bless.8.name,Don de la Doble Cola
 altar.bless.8.desc,Tu próxima captura de pez añade además un pez de la misma especie y calidad.
 altar.bless.9.name,Pacto de Aguas Claras
@@ -1342,7 +1342,7 @@ tank.status.manage,Modo gestión\nMueve peces, huevos, alevines y comida
 tank.putDown,Primero suelta el objeto que llevas en la mano
 tank.empty,Sin peces
 tank.total,Total {0}
-tank.hint.aqua,Pulsa «Alimentar» para dar aperitivos (máx. 2 por pez/día; de noche sigue necesitando comedero/pienso/carne)\nGrupos de 3-5 juegan juntos · Territorios herbívoros atacan a intrusos solitarios\nA veces crece alga en el fondo y se va comiendo poco a poco
+tank.hint.aqua,Pulsa «Alimentar» para dar aperitivos (máx. 2 por pez/día; de noche sigue necesitando comedero/pienso/carne)
 tank.gradeUp,¡Sube de calidad! {0}
 tank.float.grow,+{0} cm
 tank.float.dead,Abatido por el grupo...
@@ -2350,7 +2350,7 @@ ach.reward.space,Libera 6×4 casillas en la tienda o almacén. Premio reservado.
 ach.reward.wait,Recógelo en la tienda.
 ach.reward.got,Recibido: {0}
 balance.convert,Conversión base (0 auto)
-balance.convert.tip,"0 según especie, hasta 95% con calidad. De 1 a 100% sustituye la base, hasta 100% con bonificaciones."
+balance.convert.tip,"0 = tasa base automática por especie, hasta 95% con calidad. De 1 a 500% sustituye la base (no es una bonificación adicional), hasta 500% con bonificaciones. El multiplicador de carne se aplica aparte."
 chest.aberrant.name,Cofre abisal aberrante
 chest.aberrant.desc,Solo este cofre puede contener peces aberrantes. Requiere la llave dorada abisal.
 chest.aberrant.flavor,"Antes de introducir la llave, el ojo de la cerradura parpadeó."
@@ -2358,3 +2358,13 @@ chest.limit,Valor máximo por objeto: {0} créditos
 tool.effect.chest,Probabilidad de cofre +{0:0.#}%
 tool.effect.chestTier,Probabilidad de plata o superior +{0:0.#}% (al pescar un cofre)
 gf.chestBonus,Cofre +{0:0.#}%
+aquarium.coral.name,Acuario de vidrio coralino
+aquarium.mechanical.name,Acuario ecológico mecánico
+aquarium.jade.name,Acuario del palacio de jade
+aquarium.desc,"Hábitat fijo de {0}×{1} casillas. Alterna entre ecosistema vivo y gestión de cuadrícula, con plantas, burbujas y peces animados. Solo para la tienda; sin bonificación de pesca."
+room.mirror,Espejo de pared
+room.mirror.hint,Consulta tu cordura, los lances de hoy y las bendiciones.
+room.mirror.status,Estado de la corriente oscura
+room.mirror.rules,Guía de cordura
+gf.recycleRoeFert,Huevas fecundadas
+gf.recycleRoeUnfert,Huevas sin fecundar

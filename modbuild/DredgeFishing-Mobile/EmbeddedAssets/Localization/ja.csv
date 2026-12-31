@@ -1008,23 +1008,23 @@ gf.basketTitle,魚箱 Lv.{0}
 gf.basketSub,レア/変異 +{0}%
 gf.returnButton,戻る
 gf.recycleButton,その場で買い取り
-gf.recycleButtonN,その場で買い取り（{0}匹）
-gf.recycleSummary,今回の漁獲：{0}匹 · 買い取り額 {1} クレジット
-gf.recycleSummaryEmpty,今回の漁獲：0匹 · 買い取り額 0 クレジット
+gf.recycleButtonN,その場で買い取り（{0}個）
+gf.recycleSummary,今回の釣果：{0}個 · 買い取り額 {1} クレジット
+gf.recycleSummaryEmpty,今回の釣果：0個 · 買い取り額 0 クレジット
 gf.recycleTitle,その場で買い取り
-gf.recycleHint,今回釣った魚を表示価格の80%でその場買い取り（20%減）。クレジットは即時入金。質屋に持ち帰れば満額で売却できます
-gf.recycleStatus,選択中 {0}匹 · {1} クレジット
+gf.recycleHint,今回釣った魚と魚卵を表示価格の80%でその場で買い取り（20%減額）。クレジットは即時入金。質屋に持ち帰れば定価で売却できます
+gf.recycleStatus,選択：{0}個 · {1} クレジット
 gf.recycleMeta,品質：{0}
 gf.recycleMetaCm,品質：{0} · 全長 {1} cm
 gf.priceText,{0} クレジット
 gf.recycleEmpty,まだ買い取れる漁獲がありません
 gf.recycleNone,まだ買い取れる漁獲がありません
-gf.recycleNoneSelected,先に買い取る魚を選んでください
+gf.recycleNoneSelected,先に売却する釣果を選んでください
 gf.recycleSelectAll,すべて選択
 gf.recycleUnselectAll,選択解除
-gf.recycleSell,{0}匹買い取り（{1} クレジット）
+gf.recycleSell,{0}個買い取り（{1} クレジット）
 gf.recycleSellNone,選択を買い取り
-gf.recycleToast,{0}匹を買い取り、{1} クレジット獲得
+gf.recycleToast,{0}個を買い取り、{1} クレジット獲得
 altar.bless.8.name,双尾の賜物
 altar.bless.8.desc,次の魚の釣果で、同じ種類・同じ品質の魚をもう1匹追加で獲得します。
 altar.bless.9.name,澄海の盟約
@@ -1342,7 +1342,7 @@ tank.status.manage,管理モード\n魚・卵・稚魚・餌をドラッグで�
 tank.putDown,手に持った物を先に置いてください
 tank.empty,魚はいません
 tank.total,合計 {0}
-tank.hint.aqua,「餌やり」でおやつ（1魚1日最大2回、夜は依然として給餌器/飼料/肉が必要）\n同種3～5匹で遊ぶ · 草食の縄張りは単独の侵入者を囲む\n底に時々生える海藻は少しずつ食べられる
+tank.hint.aqua,「餌やり」でおやつ（1魚1日最大2回、夜は依然として給餌器/飼料/肉が必要）
 tank.gradeUp,品質アップ！{0}
 tank.float.grow,全長 +{0}cm
 tank.float.dead,群れにやられた…
@@ -2350,7 +2350,7 @@ ach.reward.space,店内か倉庫に6×4の空きを確保。報酬は保留。
 ach.reward.wait,店内で受け取れます。
 ach.reward.got,獲得：{0}
 balance.convert,基本変換率（0 自動）
-balance.convert.tip,0は魚種別で品質加算後最大95%。1～100%は指定値に品質を加え最大100%。
+balance.convert.tip,0は魚種ごとの基礎変換率を自動使用し、品質加算後は最大95%。1～500%は基礎値を直接置換（追加ボーナスではない）し、品質加算後は最大500%。肉の産出倍率は別途乗算。
 chest.aberrant.name,畸変海底宝箱
 chest.aberrant.desc,畸変魚が出る唯一の海底宝箱。深海の金鍵で開く。
 chest.aberrant.flavor,鍵を差す前に、鍵穴がまばたきした。
@@ -2358,3 +2358,13 @@ chest.limit,1点の価値上限：{0} クレジット
 tool.effect.chest,宝箱獲得率 +{0:0.#}%
 tool.effect.chestTier,銀以上の宝箱の割合 +{0:0.#}%（宝箱獲得時）
 gf.chestBonus,宝箱 +{0:0.#}%
+aquarium.coral.name,珊瑚ガラス水槽
+aquarium.mechanical.name,機械式生態水槽
+aquarium.jade.name,翡翠の宮殿水槽
+aquarium.desc,固定養殖容量 {0}×{1} マス。生態観賞とグリッド管理を切り替え、水草・気泡・魚が動きます。店舗専用で釣り装備ボーナスはありません。
+room.mirror,壁掛け鏡
+room.mirror.hint,理性、今日の釣り回数と祝福を確認する。
+room.mirror.status,暗流状態
+room.mirror.rules,理性の仕組み
+gf.recycleRoeFert,受精卵
+gf.recycleRoeUnfert,未受精卵

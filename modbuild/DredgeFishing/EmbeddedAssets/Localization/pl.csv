@@ -1009,22 +1009,22 @@ gf.basketSub,Rzadkie/Abnorm. +{0}%
 gf.returnButton,Powrót
 gf.recycleButton,Sprzedaj połów
 gf.recycleButtonN,Sprzedaj połów ({0})
-gf.recycleSummary,Połów z tej wyprawy: {0} ryb · skup {1} kredytów
-gf.recycleSummaryEmpty,Połów z tej wyprawy: 0 ryb · skup 0 kredytów
+gf.recycleSummary,Połów z tej wyprawy: {0} szt. · skup {1} kredytów
+gf.recycleSummaryEmpty,Połów z tej wyprawy: 0 szt. · skup 0 kredytów
 gf.recycleTitle,Skup na miejscu
-gf.recycleHint,Sprzedaj ryby z tej wyprawy na miejscu za 80% ceny katalogowej (o 20% mniej) — kredyty od razu na koncie; w lombardzie otrzymasz pełną cenę
+gf.recycleHint,Sprzedaj ryby i ikrę z tej wyprawy na miejscu za 80% ceny katalogowej (o 20% mniej); kredyty od razu na koncie. W lombardzie otrzymasz pełną cenę
 gf.recycleStatus,Wybrano: {0} · {1} kredytów
 gf.recycleMeta,Jakość: {0}
 gf.recycleMetaCm,Jakość: {0} · {1} cm
 gf.priceText,{0} kredytów
 gf.recycleEmpty,Nie ma jeszcze połowu do sprzedaży
 gf.recycleNone,Nie ma jeszcze połowu do sprzedaży
-gf.recycleNoneSelected,Najpierw zaznacz ryby do sprzedaży
+gf.recycleNoneSelected,Najpierw zaznacz połów do sprzedaży
 gf.recycleSelectAll,Wszystkie
 gf.recycleUnselectAll,Odznacz
 gf.recycleSell,Sprzedaj {0} ({1} kredytów)
 gf.recycleSellNone,Sprzedaj wybrane
-gf.recycleToast,Sprzedano ryby: {0} za {1} kredytów
+gf.recycleToast,Sprzedano: {0} szt. za {1} kredytów
 altar.bless.8.name,Dar Podwójnego Ogona
 altar.bless.8.desc,Twój następny połów ryby daje dodatkowo drugą rybę tego samego gatunku i jakości.
 altar.bless.9.name,Przymierze Czystych Wód
@@ -1342,7 +1342,7 @@ tank.status.manage,Tryb zarządzania\nPrzeciągaj ryby, ikrę, narybek i pokarm
 tank.putDown,Najpierw odłóż przedmiot z ręki
 tank.empty,Brak ryb
 tank.total,Razem {0}
-tank.hint.aqua,„Karm” daje przekąski (maks. 2 na rybę dziennie; nocą nadal potrzebny podajnik/pasza/mięso)\nGrupy 3-5 bawią się razem · Terytoria roślinożerców atakują samotnych intruzów\nNa dnie czasem rośnie wodorost, który jest powoli zjadany
+tank.hint.aqua,„Karm” daje przekąski (maks. 2 na rybę dziennie; nocą nadal potrzebny podajnik/pasza/mięso)
 tank.gradeUp,Awans jakości! {0}
 tank.float.grow,+{0} cm
 tank.float.dead,Zgubiony przez stado...
@@ -2350,7 +2350,7 @@ ach.reward.space,Zwolnij 6×4 pola w sklepie lub magazynie. Nagroda czeka.
 ach.reward.wait,Odbierz w sklepie.
 ach.reward.got,Otrzymano: {0}
 balance.convert,Konwersja bazowa (0 auto)
-balance.convert.tip,"0 według gatunku, z premią do 95%. 1–100% zastępuje bazę, z premią do 100%."
+balance.convert.tip,"0 = automatyczna baza zależna od gatunku, z premią do 95%. 1–500% zastępuje bazę (nie jest dodatkową premią), z premiami maks. 500%. Mnożnik uzysku mięsa stosuje się osobno."
 chest.aberrant.name,Wypaczona skrzynia głębin
 chest.aberrant.desc,Tylko ta skrzynia może zawierać zmutowane ryby. Wymaga złotego klucza głębin.
 chest.aberrant.flavor,"Dziurka od klucza mrugnęła, zanim dotknął jej klucz."
@@ -2358,3 +2358,13 @@ chest.limit,Limit wartości przedmiotu: {0} kredytów
 tool.effect.chest,Szansa na skrzynię +{0:0.#}%
 tool.effect.chestTier,Szansa na srebrną lub lepszą skrzynię +{0:0.#}% (po złowieniu skrzyni)
 gf.chestBonus,Skrzynia +{0:0.#}%
+aquarium.coral.name,Szklane akwarium koralowe
+aquarium.mechanical.name,Mechaniczne akwarium ekologiczne
+aquarium.jade.name,Akwarium jadeitowego pałacu
+aquarium.desc,"Stały zbiornik: {0}×{1} pól. Przełączaj żywy ekosystem i zarządzanie siatką, z animowanymi roślinami, bąbelkami i rybami. Tylko w sklepie, bez premii do wędkowania."
+room.mirror,Lustro ścienne
+room.mirror.hint,Sprawdź poczytalność, dzisiejsze zarzucenia i błogosławieństwa.
+room.mirror.status,Stan mrocznego nurtu
+room.mirror.rules,Zasady poczytalności
+gf.recycleRoeFert,Zapłodniona ikra
+gf.recycleRoeUnfert,Niezapłodniona ikra

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Runtime.CompilerServices;
 using DredgeFishing.Tank.Core;
 using UnityEngine;
@@ -187,6 +187,7 @@ internal sealed class FishActor
         graphic = body.GetComponent<FishGraphic>();
         graphic.raycastTarget = false;
         graphic.Family = family;
+        graphic.RigidBody = TankFishProfiles.IsCrab(item.identifier);
         graphic.SourceHeadFacesRight = false;
         graphic.Source = source;
 

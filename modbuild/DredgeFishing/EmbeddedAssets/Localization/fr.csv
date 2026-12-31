@@ -1009,22 +1009,22 @@ gf.basketSub,Rares/Abérrants +{0}%
 gf.returnButton,Retour
 gf.recycleButton,Vendre la pêche
 gf.recycleButtonN,Vendre la pêche ({0})
-gf.recycleSummary,Pêche de cette sortie : {0} poissons · rachat {1} crédits
-gf.recycleSummaryEmpty,Pêche de cette sortie : 0 poissons · rachat 0 crédits
+gf.recycleSummary,Pêche de cette sortie : {0} prises · rachat {1} crédits
+gf.recycleSummaryEmpty,Pêche de cette sortie : 0 prises · rachat 0 crédits
 gf.recycleTitle,Rachat sur place
-gf.recycleHint,Vendez sur place les poissons de cette sortie à 80 % de leur prix (20 % en moins) ; crédits versés immédiatement. De retour au mont-de-piété, vous obtenez le prix complet
+gf.recycleHint,Vendez les poissons et les œufs de cette sortie sur place à 80 % de leur prix (20 % en moins) ; crédits immédiatement versés. Au mont-de-piété vous obtenez le prix complet
 gf.recycleStatus,Sélectionnés : {0} · {1} crédits
 gf.recycleMeta,Qualité : {0}
 gf.recycleMetaCm,Qualité : {0} · {1} cm
 gf.priceText,{0} crédits
 gf.recycleEmpty,Aucune prise à vendre pour l'instant
 gf.recycleNone,Aucune prise à vendre pour l'instant
-gf.recycleNoneSelected,Cochez d'abord les poissons à vendre
+gf.recycleNoneSelected,Cochez d’abord les prises à vendre
 gf.recycleSelectAll,Tout
 gf.recycleUnselectAll,Tout désélectionner
 gf.recycleSell,Vendre {0} ({1} crédits)
 gf.recycleSellNone,Vendre la sélection
-gf.recycleToast,{0} poissons vendus pour {1} crédits
+gf.recycleToast,{0} prises vendues pour {1} crédits
 altar.bless.8.name,Don de la Double Queue
 altar.bless.8.desc,Votre prochaine prise de poisson rapporte en plus un poisson de la même espèce et du même grade.
 altar.bless.9.name,Pacte des Eaux Claires
@@ -1342,7 +1342,7 @@ tank.status.manage,Mode gestion\nDéplacez poissons, œufs, alevins et nourritur
 tank.putDown,Posez d'abord l'objet dans votre main
 tank.empty,Aucun poisson
 tank.total,Total {0}
-tank.hint.aqua,« Nourrir » donne des friandises (max 2 par poisson/jour ; la nuit il faut toujours distributeur/nourriture/viande)\nLes groupes de 3-5 jouent ensemble · Les territoires herbivores attaquent les intrus solitaires\nDes algues poussent parfois au fond et sont broutées petit à petit
+tank.hint.aqua,« Nourrir » donne des friandises (max 2 par poisson/jour ; la nuit il faut toujours distributeur/nourriture/viande)
 tank.gradeUp,Qualité supérieure ! {0}
 tank.float.grow,+{0} cm
 tank.float.dead,Abattu par le banc...
@@ -2350,7 +2350,7 @@ ach.reward.space,Libérez 6×4 cases en boutique ou en réserve. Gain conservé.
 ach.reward.wait,À retirer en boutique.
 ach.reward.got,Reçu : {0}
 balance.convert,Conversion de base (0 auto)
-balance.convert.tip,"0 selon l’espèce, bonus inclus jusqu’à 95 %. De 1 à 100 %, base personnalisée plafonnée à 100 % avec bonus."
+balance.convert.tip,"0 = taux de base automatique selon l’espèce, jusqu’à 95 % avec les bonus de qualité. De 1 à 500 %, remplace la base (et ne s’y ajoute pas), plafond de 500 % avec les bonus. Le multiplicateur de viande s’applique séparément."
 chest.aberrant.name,Coffre abyssal aberrant
 chest.aberrant.desc,Seul ce coffre peut contenir des poissons aberrants. Ouvrez-le avec la clé dorée des abysses.
 chest.aberrant.flavor,"Avant même que la clé entre, la serrure cligna des yeux."
@@ -2358,3 +2358,13 @@ chest.limit,Valeur par objet : {0} crédits maximum
 tool.effect.chest,Chance de coffre +{0:0.#}%
 tool.effect.chestTier,Chance de coffre argent ou supérieur +{0:0.#}% (si coffre pêché)
 gf.chestBonus,Coffre +{0:0.#}%
+aquarium.coral.name,Aquarium de verre corallien
+aquarium.mechanical.name,Aquarium écologique mécanique
+aquarium.jade.name,Aquarium du palais de jade
+aquarium.desc,"Habitat fixe de {0}×{1} cases. Alternez entre écosystème vivant et gestion de grille, avec plantes, bulles et poissons animés. Réservé à la boutique, sans bonus de pêche."
+room.mirror,Miroir mural
+room.mirror.hint,Consultez votre santé mentale, les lancers du jour et les bénédictions.
+room.mirror.status,État du courant obscur
+room.mirror.rules,Guide de santé mentale
+gf.recycleRoeFert,Œufs fécondés
+gf.recycleRoeUnfert,Œufs non fécondés

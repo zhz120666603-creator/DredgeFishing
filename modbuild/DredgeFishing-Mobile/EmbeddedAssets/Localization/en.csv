@@ -1007,22 +1007,22 @@ gf.basketSub,Rare/Aberrant +{0}%
 gf.returnButton,Back
 gf.recycleButton,Sell catch
 gf.recycleButtonN,Sell catch ({0})
-gf.recycleSummary,Catch this trip: {0} fish · buyback value {1} credits
-gf.recycleSummaryEmpty,Catch this trip: 0 fish · buyback value 0 credits
+gf.recycleSummary,Catch this trip: {0} items · buyback value {1} credits
+gf.recycleSummaryEmpty,Catch this trip: 0 items · buyback value 0 credits
 gf.recycleTitle,On-site buyback
-gf.recycleHint,Sell the fish caught on this trip on-site for 80% of listed value (20% less); credits are paid instantly. Bring them back to the pawnshop for full price
+gf.recycleHint,Sell fish and roe caught this trip on-site for 80% of listed value (20% less); credits are paid instantly. Bring them back to the pawnshop for full price
 gf.recycleStatus,Selected {0} · {1} credits
 gf.recycleMeta,{0} grade
 gf.recycleMetaCm,{0} grade · {1} cm
 gf.priceText,{0} credits
 gf.recycleEmpty,No catch to sell yet
 gf.recycleNone,No catch to sell yet
-gf.recycleNoneSelected,Tick the fish you want to sell first
+gf.recycleNoneSelected,Tick the catch you want to sell first
 gf.recycleSelectAll,Select all
 gf.recycleUnselectAll,Clear all
 gf.recycleSell,Sell {0} ({1} credits)
 gf.recycleSellNone,Sell selected
-gf.recycleToast,Sold {0} fish for {1} credits
+gf.recycleToast,Sold {0} catches for {1} credits
 altar.bless.8.name,Twin-Tail Gift
 altar.bless.8.desc,Your next fish catch also yields a second fish of the same species and grade.
 altar.bless.9.name,Covenant of Clear Waters
@@ -1340,7 +1340,7 @@ tank.status.manage,Manage mode\nDrag fish, eggs, fry & food in or out
 tank.putDown,Put down the item in your hand first
 tank.empty,No fish
 tank.total,Total {0}
-tank.hint.aqua,Click Feed for snacks (max 2 per fish per day; overnight still needs dispenser/feed/meat)\nSchools of 3-5 play together · Herbivore territories swarm lone intruders\nSeaweed sometimes sprouts on the floor and is slowly nibbled away
+tank.hint.aqua,Click Feed for snacks (max 2 per fish per day; overnight still needs dispenser/feed/meat)
 tank.gradeUp,Grade up! {0}
 tank.float.grow,+{0} cm
 tank.float.dead,Killed by the school...
@@ -2348,7 +2348,7 @@ ach.reward.space,Free a 6×4 space in the shop or back room. Reward kept.
 ach.reward.wait,Claim at the shop.
 ach.reward.got,Received: {0}
 balance.convert,Base conversion (0 auto)
-balance.convert.tip,"0 uses species rates with a 95% cap after grade bonuses. Set 1–100% to replace the base rate, capped at 100% with bonuses."
+balance.convert.tip,"0 = automatic species base rate, capped at 95% with grade bonuses. Set 1–500% to replace the base rate (not add to it), capped at 500% with bonuses. The meat output multiplier is applied separately."
 chest.aberrant.name,Aberrant seabed chest
 chest.aberrant.desc,The only seabed chest that can contain aberrant fish. Requires an Abyssal Golden Key.
 chest.aberrant.flavor,"Before the key touched the lock, the keyhole blinked."
@@ -2356,3 +2356,13 @@ chest.limit,Item value limit: {0} credits
 tool.effect.chest,Chest drop chance +{0:0.#}%
 tool.effect.chestTier,Silver-or-better chest tier chance +{0:0.#}% (when catching a chest)
 gf.chestBonus,Chest +{0:0.#}%
+aquarium.coral.name,Coral Glass Aquarium
+aquarium.mechanical.name,Mechanical Ecosystem Tank
+aquarium.jade.name,Jade Palace Aquarium
+aquarium.desc,"Fixed habitat: {0}×{1} cells. Open to switch between a living ecosystem and grid management, with animated plants, bubbles and actual resident fish. For the shop only; no fishing equipment bonus."
+room.mirror,Wall mirror
+room.mirror.hint,View your sanity, today's casts and blessings.
+room.mirror.status,Deep Tide Status
+room.mirror.rules,Sanity Guide
+gf.recycleRoeFert,Fertilized roe
+gf.recycleRoeUnfert,Unfertilized roe

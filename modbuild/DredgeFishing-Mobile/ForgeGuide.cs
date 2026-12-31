@@ -77,6 +77,7 @@ namespace DredgeFishing
         public static void Close()
         {
             if(live==null)return;
+            if(Input.GetKeyDown(KeyCode.Escape)) FishExtraRuntime.ConsumeBack();
             var go=live.gameObject; live=null;
             go.SetActive(false); Destroy(go);
         }

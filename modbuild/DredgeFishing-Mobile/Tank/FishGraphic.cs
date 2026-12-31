@@ -1,4 +1,4 @@
-﻿using DredgeFishing.Tank.Core;
+using DredgeFishing.Tank.Core;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,6 +10,7 @@ public sealed class FishGraphic : MaskableGraphic
 
     internal int Family;
     internal bool Swimming;
+    internal bool RigidBody;
     internal bool SourceHeadFacesRight;
     internal bool ElongatedEel;
     internal float Phase;
@@ -88,7 +89,7 @@ public sealed class FishGraphic : MaskableGraphic
         Rect rect = rectTransform.rect;
         double x = 0.0;
         double y = 0.0;
-        if (Swimming)
+        if (Swimming && !RigidBody)
         {
             if (ElongatedEel)
             {

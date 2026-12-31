@@ -1009,22 +1009,22 @@ gf.basketSub,Selten/Abartig +{0}%
 gf.returnButton,Zurück
 gf.recycleButton,Fang verkaufen
 gf.recycleButtonN,Fang verkaufen ({0})
-gf.recycleSummary,Fang dieser Tour: {0} Fische · Rückkaufwert {1} Credits
-gf.recycleSummaryEmpty,Fang dieser Tour: 0 Fische · Rückkaufwert 0 Credits
+gf.recycleSummary,Fang dieser Tour: {0} Stück · Rückkaufwert {1} Credits
+gf.recycleSummaryEmpty,Fang dieser Tour: 0 Stück · Rückkaufwert 0 Credits
 gf.recycleTitle,Rückkauf vor Ort
-gf.recycleHint,Verkaufe die in dieser Tour gefangenen Fische vor Ort für 80% des Listenwerts (20% weniger) – Credits sofort gutgeschrieben; im Pfandhaus gibt es den vollen Preis
+gf.recycleHint,Verkaufe Fisch und Rogen dieser Tour vor Ort für 80% des Listenwerts (20% weniger); Credits sofort gutgeschrieben. Im Pfandhaus gibt es den vollen Preis
 gf.recycleStatus,Gewählt: {0} · {1} Credits
 gf.recycleMeta,Qualität: {0}
 gf.recycleMetaCm,Qualität: {0} · {1} cm
 gf.priceText,{0} Credits
 gf.recycleEmpty,Noch kein Fang zum Verkaufen
 gf.recycleNone,Noch kein Fang zum Verkaufen
-gf.recycleNoneSelected,Markiere zuerst die Fische zum Verkauf
+gf.recycleNoneSelected,Markiere zuerst den Fang zum Verkauf
 gf.recycleSelectAll,Alle
 gf.recycleUnselectAll,Auswahl leeren
 gf.recycleSell,{0} verkaufen ({1} Credits)
 gf.recycleSellNone,Auswahl verkaufen
-gf.recycleToast,{0} Fische für {1} Credits verkauft
+gf.recycleToast,{0} Stück für {1} Credits verkauft
 altar.bless.8.name,Gabe des Doppelschweifs
 altar.bless.8.desc,Dein nächster Fischfang bringt zusätzlich einen Fisch derselben Art und Qualitätsstufe.
 altar.bless.9.name,Bund des klaren Wassers
@@ -1342,7 +1342,7 @@ tank.status.manage,Verwaltung\nFische, Eier, Brut & Futter ein-/auslagern
 tank.putDown,Lege zuerst den Gegenstand in der Hand ab
 tank.empty,Keine Fische
 tank.total,Gesamt {0}
-tank.hint.aqua,„Füttern“ gibt Snacks (max. 2 pro Fisch/Tag; nachts weiter Futterautomat/Futter/Fleisch)\nGruppen von 3-5 spielen · Pflanzenfresser-Reviere greifen Einzelgäste an\nAm Boden wächst manchmal Seegras, das langsam abgeweidet wird
+tank.hint.aqua,„Füttern“ gibt Snacks (max. 2 pro Fisch/Tag; nachts weiter Futterautomat/Futter/Fleisch)
 tank.gradeUp,Stufe aufgestiegen! {0}
 tank.float.grow,+{0} cm
 tank.float.dead,Vom Schwarm erlegt...
@@ -2350,7 +2350,7 @@ ach.reward.space,6×4 Plätze im Laden oder Lager freimachen. Belohnung bleibt.
 ach.reward.wait,Im Laden abholen.
 ach.reward.got,Erhalten: {0}
 balance.convert,Grundumsatz (0 auto)
-balance.convert.tip,"0 je nach Art, mit Qualitätsbonus bis 95 %. 1–100 % ersetzt die Basis, mit Bonus bis 100 %."
+balance.convert.tip,"0 = artspezifischer Grundwert, mit Qualitätsbonus maximal 95 %. 1–500 % ersetzen den Grundwert (kein Zusatzbonus), mit Bonus maximal 500 %. Der Fleischertragsmultiplikator wird separat angewendet."
 chest.aberrant.name,Mutierte Tiefseetruhe
 chest.aberrant.desc,Nur diese Truhe kann mutierte Fische enthalten. Mit dem goldenen Tiefseeschlüssel öffnen.
 chest.aberrant.flavor,"Noch bevor der Schlüssel das Schloss berührte, blinzelte das Schlüsselloch."
@@ -2358,3 +2358,13 @@ chest.limit,Maximalwert je Gegenstand: {0} Credits
 tool.effect.chest,Truhenchance +{0:0.#}%
 tool.effect.chestTier,Chance auf Silber oder höher +{0:0.#}% (bei Truhenfang)
 gf.chestBonus,Truhe +{0:0.#}%
+aquarium.coral.name,Korallen-Glasaquarium
+aquarium.mechanical.name,Mechanisches Ökosystembecken
+aquarium.jade.name,Jadepalast-Aquarium
+aquarium.desc,"Festes Habitat: {0}×{1} Felder. Zwischen lebendigem Ökosystem und Rasterverwaltung wechseln; bewegte Pflanzen, Blasen und echte Bewohner. Nur für den Laden; kein Angelbonus."
+room.mirror,Wandspiegel
+room.mirror.hint,Zeigt Verstand, heutige Würfe und Segnungen.
+room.mirror.status,Status der Tiefenströmung
+room.mirror.rules,Verstand: Regeln
+gf.recycleRoeFert,Befruchteter Rogen
+gf.recycleRoeUnfert,Unbefruchteter Rogen

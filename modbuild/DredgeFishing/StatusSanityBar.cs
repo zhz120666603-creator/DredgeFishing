@@ -21,6 +21,37 @@ namespace DredgeFishing
         private const string PageId = "DredgeSanityPage";
         private const string TabId = "DredgeSanityTab";
 
+        internal static string TodaySummary()
+        {
+            int casts = StoreStation.Instance != null && TideRoomState.SanityFishDay == StoreStation.Instance.dayCounter
+                ? TideRoomState.SanityFishCount : 0;
+            return Loc.T("sanity.today", casts, Math.Max(0, SanitySystem.CastFreeLimit - casts),
+                SanitySystem.AberrationMul.ToString("0.#"));
+        }
+
+        internal static int StateIndex(int val) => val >= SanitySystem.T_Unease ? 0
+            : val >= SanitySystem.T_Distort ? 1 : val >= SanitySystem.T_Deep ? 2
+            : val >= SanitySystem.T_Mad ? 3 : 4;
+
+        internal static string StateKey(int val)
+        {
+            switch (StateIndex(val))
+            {
+                case 0: return "sanity.tab.lucid";
+                case 1: return "sanity.tab.unease";
+                case 2: return "sanity.tab.distort";
+                case 3: return "sanity.tab.deep";
+                default: return "sanity.tab.mad";
+            }
+        }
+
+        internal static void FillActiveBlessings(System.Collections.Generic.List<BlessEntry> active)
+        {
+            active.Clear();
+            foreach (var entry in TideRoomState.Blessings)
+                if (entry != null && entry.id > 0 && entry.left > 0) active.Add(entry);
+        }
+
         internal static void Hide(AdvCalendarUIManager mgr)
         {
             if (mgr.statusSection == null || mgr.statusButton == null) return;
@@ -43,14 +74,19 @@ namespace DredgeFishing
 
         internal static void Ensure(AdvCalendarUIManager mgr)
         {
-            if (mgr.statusSection == null || mgr.statusButton == null) return;
+            if (mgr.statusSection == null || mgr.statusButton == null || mgr.calendarButton == null) return;
             var src = (RectTransform)mgr.statusButton.transform;
+            var calendar = (RectTransform)mgr.calendarButton.transform;
             var host = (RectTransform)mgr.statusSection.transform;
             var existing = src.parent.Find(TabId);
             if (existing != null)
             {
                 existing.GetComponentInChildren<TextMeshProUGUI>(true).text = Loc.T("sanity.page");
-                PositionTab(src, (RectTransform)existing);
+                var existingPage = host.parent.Find(PageId);
+                if (existingPage != null)
+                    foreach (var label in existingPage.GetComponentsInChildren<TextMeshProUGUI>(true))
+                        SetCalendarFont(label, (label.fontStyle & FontStyles.Bold) != 0, null);
+                BindTab(calendar, (RectTransform)existing);
                 return;
             }
 
@@ -64,7 +100,7 @@ namespace DredgeFishing
             page.sizeDelta = host.sizeDelta;
             page.anchoredPosition = host.anchoredPosition;
             page.localScale = host.localScale;
-            var style = mgr.totalWealthTMP ?? mgr.currentCreditTMP;
+            var style = src.GetComponentInChildren<TextMeshProUGUI>(true);
             var ink = new Color32(74, 55, 47, 255);
             var red = new Color32(140, 46, 37, 255);
             var top = FishExtraUi.Rect("SanityOverview", page);
@@ -164,15 +200,10 @@ namespace DredgeFishing
             button.onClick.AddListener(() => {
                 mgr.OnAnySectionButtonClicked();
                 tab.color = mgr.selectedColor;
-                int casts = StoreStation.Instance != null && TideRoomState.SanityFishDay == StoreStation.Instance.dayCounter
-                    ? TideRoomState.SanityFishCount : 0;
                 shortcut.gameObject.SetActive(TideRoomEntry.CanEnterFromCalendar());
-                summary.text = Loc.T("sanity.today", casts, Math.Max(0, SanitySystem.CastFreeLimit - casts),
-                    SanitySystem.AberrationMul.ToString("0.#"));
+                summary.text = TodaySummary();
                 foreach (var label in labels) label.text = Loc.T(label.gameObject.name);
-                active.Clear();
-                foreach (var entry in TideRoomState.Blessings)
-                    if (entry != null && entry.id > 0 && entry.left > 0) active.Add(entry);
+                FillActiveBlessings(active);
                 index = 0;
                 render();
                 gifts.gameObject.SetActive(true);
@@ -180,7 +211,7 @@ namespace DredgeFishing
                 help.gameObject.SetActive(false);
                 page.gameObject.SetActive(true);
             });
-            PositionTab(src, tab.rectTransform);
+            BindTab(calendar, tab.rectTransform);
         }
 
         private static Button PageButton(Transform parent, float x, string sign, TextMeshProUGUI style)
@@ -194,22 +225,32 @@ namespace DredgeFishing
             return button;
         }
 
-        private static void PositionTab(RectTransform src, RectTransform tab)
+        private static void BindTab(RectTransform calendar, RectTransform tab)
         {
-            // Layout groups can reposition the original buttons when the calendar opens.
-            if (src.parent.GetComponent<LayoutGroup>() != null)
-                LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)src.parent);
-            float w = src.rect.width, h = src.rect.height;
-            tab.localScale = src.localScale;
-            tab.pivot = new Vector2(0, .5f);
-            tab.sizeDelta = new Vector2(w * .91f, h);
-            tab.position = src.TransformPoint(new Vector3(src.rect.xMax + 5f, src.rect.center.y, 0));
+            var anchor = tab.GetComponent<SanityTabAnchor>();
+            if (anchor == null) anchor = tab.gameObject.AddComponent<SanityTabAnchor>();
+            anchor.Bind(calendar, tab);
+        }
+
+        // Follow only our own tab, leaving vanilla and other mods' layouts untouched.
+        internal static void PositionTab(RectTransform calendar, RectTransform tab)
+        {
+            if (calendar == null || tab == null) return;
+            float w = calendar.rect.width, h = calendar.rect.height;
+            if (w <= 0 || h <= 0) return;
+            var size = new Vector2(w * .72f, h);
+            var pivot = new Vector2(1, .5f);
+            var position = calendar.TransformPoint(new Vector3(calendar.rect.xMin - w * .045f,
+                calendar.rect.center.y, 0));
+            if (tab.localScale != calendar.localScale) tab.localScale = calendar.localScale;
+            if (tab.pivot != pivot) tab.pivot = pivot;
+            if (tab.sizeDelta != size) tab.sizeDelta = size;
+            if (tab.position != position) tab.position = position;
         }
 
         private static void Build(AdvCalendarUIManager mgr, Transform host)
         {
-            TextMeshProUGUI style = mgr.totalWealthTMP != null ? mgr.totalWealthTMP : mgr.currentCreditTMP;
-            if (style == null) style = mgr.statusSection.GetComponentInChildren<TextMeshProUGUI>(true);
+            TextMeshProUGUI style = mgr.statusButton.GetComponentInChildren<TextMeshProUGUI>(true);
 
             RectTransform card = FishExtraUi.Rect("DredgeSanityCard", host);
             card.anchorMin = card.anchorMax = new Vector2(0.5f, 0.5f);
@@ -320,6 +361,31 @@ namespace DredgeFishing
             Debug.Log("[DredgeFishing] sanity page created");
         }
 
+        // The vanilla wealth counters use a Latin/number-only atlas. Select the
+        // game's language-bearing font and its own material, not the counter material.
+        private static void SetCalendarFont(TextMeshProUGUI target, bool bold, TextMeshProUGUI fallback)
+        {
+            if (target == null) return;
+            TMP_FontAsset font = null;
+            var loader = FontLoader.Instance;
+            if (loader != null)
+            {
+                switch (Loc.CurrentLanguage)
+                {
+                    case "zh": font = loader.simplifiedChineseFont; break;
+                    case "ja": font = loader.japaneseFont; break;
+                    case "ko": font = loader.koreanFont; break;
+                    default: font = bold ? loader.notoSans_Bold : loader.notoSans_Normal; break;
+                }
+            }
+            if (font == null) font = fallback != null ? fallback.font : null;
+            if (font == null) font = FishExtraUi.ResolveFont(bold);
+            if (font == null) return;
+            if (target.font != font) target.font = font;
+            if (font.material != null && target.fontSharedMaterial != font.material)
+                target.fontSharedMaterial = font.material;
+        }
+
         internal static TextMeshProUGUI MakeTmp(string name, Transform parent, string text, float size, Color color,
             bool bold, TextAlignmentOptions align, TextMeshProUGUI style)
         {
@@ -327,18 +393,7 @@ namespace DredgeFishing
             RectTransform rt = (RectTransform)go.transform;
             rt.SetParent(parent, false);
             TextMeshProUGUI t = go.GetComponent<TextMeshProUGUI>();
-            bool styled = false;
-            if (style != null && style.font != null)
-            {
-                try
-                {
-                    t.font = style.font;
-                    if (style.fontSharedMaterial != null) t.fontSharedMaterial = style.fontSharedMaterial;
-                    styled = true;
-                }
-                catch { styled = false; }
-            }
-            if (!styled) t.font = FishExtraUi.ResolveFont(bold);
+            SetCalendarFont(t, bold, style);
             t.fontSize = size;
             t.color = color;
             t.fontStyle = bold ? FontStyles.Bold : FontStyles.Normal;
@@ -351,6 +406,18 @@ namespace DredgeFishing
             t.text = text ?? "";
             return t;
         }
+    }
+
+    internal sealed class SanityTabAnchor : MonoBehaviour
+    {
+        private RectTransform calendar, tab;
+        internal void Bind(RectTransform source, RectTransform ownTab)
+        {
+            calendar = source;
+            tab = ownTab;
+            StatusSanityBar.PositionTab(calendar, tab);
+        }
+        private void LateUpdate() => StatusSanityBar.PositionTab(calendar, tab);
     }
 
     /// <summary>状态页理智条视图：每次打开/每帧刷新数值、颜色、胶囊宽度与低理智脉动。</summary>
@@ -416,10 +483,7 @@ namespace DredgeFishing
             {
                 if (_card == null || _fill == null) return;
                 int val = Mathf.Clamp(SanitySystem.Value, 0, SanitySystem.MaxSanity);
-                int state = val >= SanitySystem.T_Unease ? 0
-                    : val >= SanitySystem.T_Distort ? 1
-                    : val >= SanitySystem.T_Deep ? 2
-                    : val >= SanitySystem.T_Mad ? 3 : 4;
+                int state = StatusSanityBar.StateIndex(val);
 
                 string titleKey = "sanity.tab.title";
                 string hintKey = "sanity.tab.hint";
@@ -434,7 +498,7 @@ namespace DredgeFishing
                     _lastHintKey = hintKey;
                 }
 
-                string sk = StateKeys[state];
+                string sk = StatusSanityBar.StateKey(val);
                 if (_pillText != null && _lastStateKey != sk)
                 {
                     _pillText.text = Loc.T(sk);
