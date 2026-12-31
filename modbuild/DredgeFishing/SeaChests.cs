@@ -9,23 +9,20 @@ namespace DredgeFishing
     /// <summary>海底宝箱定义：木质 / 石质 / 银质 / 鎏金四款，占格 6×4、内仓 7×5（与原版补给箱一致）。</summary>
     public sealed class ChestDef
     {
-        public string Kind;         // wood / stone / silver / gold
+        public string Kind;         // wood / stone / silver / gold / aberrant
         public string Id;           // dredge_chest_wood ...
         public string Sprite;       // 贴图 key（Textures/Items/chest_<kind>.png），开启态为 <Sprite>_u
         public long Value;          // 箱子本身价值（解锁后恢复，避免被 LockHelper 重置为 15）
-        public int MinItems;
-        public int MaxItems;
         public int Weight;          // 钓鱼出箱权重
         public long GuaranteeValue; // 至少一件价值 >= 此值（0 = 无保底；对应保底品级）
         public float KeyChance;     // 箱内附带「深海金钥」的概率
         public float ToolChance;    // 每件槽位先掷「原版工具」的概率（工具同样受单件价值上限约束）
-        public float HypertechChance; // 每件槽位掷「超科技溢出」的概率（仅金宝箱非 0；每箱最多 1 件）
-        public long MaxItemValue;   // 单件物品价值上限（class 内普通掉落严格不超过；仅超科技溢出例外）
-        public int[] BandWeights;   // 7 档价值区间抽中权重：1-29 / 30-59 / 60-99 / 100-249 / 250-499 / 500-999 / 1000-2000
+        public long MaxItemValue;   // 单件物品价值上限（class 内普通掉落严格不超过）
+        public int[] BandWeights;   // 7 档价值区间抽中权重：1-29 / 30-59 / 60-99 / 100-249 / 250-499 / 500-999 / 1000-1500
         public Color Theme;         // 开箱界面主题色
 
         public string Name { get { return Loc.T("chest." + Kind + ".name"); } }
-        public string Desc { get { return Loc.T("chest." + Kind + ".desc"); } }
+        public string Desc { get { return Loc.T("chest." + Kind + ".desc")+"\n"+Loc.T("chest.limit", MaxItemValue); } }
         public string Flavor { get { return Loc.T("chest." + Kind + ".flavor"); } }
     }
 
@@ -47,6 +44,28 @@ namespace DredgeFishing
         public const string KindTag = "DREDGE_SEA_CHEST_KIND";
         public const string ValueTag = "DREDGE_SEA_CHEST_VALUE";
         // v3.45.2：标记该宝箱的箱内物品已经结算过（在玩家真正解锁时一次性随机生成）。
+        private const string LootSeedTag = "DREDGE_SEA_LOOT_SEED";
+        private static int LootSeed(GameItem chest, ChestDef def)
+        {
+            int saved = DredgeFishingMod.GetIntTag(chest, LootSeedTag, 0);
+            if (saved != 0) return saved;
+            int seed = StableLootSeed(PlayerStore.Instance.runID, def.Id, chest.GetUniqueID());
+            chest.ModifyTag(LootSeedTag, t => { t.Enable().SetInt(seed); });
+            return seed;
+        }
+
+        internal static int StableLootSeed(string run, string kind, int id)
+        {
+            unchecked
+            {
+                uint h = 2166136261u;
+                foreach (char c in (run ?? "") + "|" + kind) h = (h ^ c) * 16777619u;
+                h = (h ^ (uint)id) * 16777619u;
+                h ^= h >> 16;
+                return h == 0 ? 1 : (int)h;
+            }
+        }
+
         public const string GeneratedTag = "DREDGE_SEA_CHEST_CONTENTS_READY";
 
         public const int W = 6;
@@ -67,34 +86,41 @@ namespace DredgeFishing
             new ChestDef
             {
                 Kind = "wood", Id = "dredge_chest_wood", Sprite = "chest_wood",
-                Value = 20, MinItems = 3, MaxItems = 4, Weight = 50,
-                GuaranteeValue = 0, KeyChance = 0.10f, ToolChance = 0.15f, HypertechChance = 0f,
+                Value = 20, Weight = 48,
+                GuaranteeValue = 0, KeyChance = 0.10f, ToolChance = 0.15f,
                 MaxItemValue = 100, Theme = Rgb(224, 164, 90),
                 BandWeights = new[] { 50, 32, 15, 3, 0, 0, 0 }
             },
             new ChestDef
             {
                 Kind = "stone", Id = "dredge_chest_stone", Sprite = "chest_stone",
-                Value = 50, MinItems = 4, MaxItems = 5, Weight = 28,
-                GuaranteeValue = 60, KeyChance = 0.12f, ToolChance = 0.18f, HypertechChance = 0f,
-                MaxItemValue = 500, Theme = Rgb(127, 212, 204),
+                Value = 50, Weight = 28,
+                GuaranteeValue = 60, KeyChance = 0.12f, ToolChance = 0.18f,
+                MaxItemValue = 250, Theme = Rgb(127, 212, 204),
                 BandWeights = new[] { 28, 30, 20, 14, 8, 0, 0 }
             },
             new ChestDef
             {
                 Kind = "silver", Id = "dredge_chest_silver", Sprite = "chest_silver",
-                Value = 100, MinItems = 5, MaxItems = 6, Weight = 16,
-                GuaranteeValue = 160, KeyChance = 0.16f, ToolChance = 0.20f, HypertechChance = 0f,
-                MaxItemValue = 1000, Theme = Rgb(196, 216, 240),
+                Value = 100, Weight = 16,
+                GuaranteeValue = 160, KeyChance = 0.16f, ToolChance = 0.20f,
+                MaxItemValue = 500, Theme = Rgb(196, 216, 240),
                 BandWeights = new[] { 15, 23, 22, 24, 12, 3, 1 }
             },
             new ChestDef
             {
                 Kind = "gold", Id = "dredge_chest_gold", Sprite = "chest_gold",
-                Value = 150, MinItems = 6, MaxItems = 7, Weight = 6,
-                GuaranteeValue = 400, KeyChance = 0.30f, ToolChance = 0.22f, HypertechChance = 0.005f,
-                MaxItemValue = 2000, Theme = Rgb(255, 200, 87),
-                BandWeights = new[] { 8, 14, 18, 24, 22, 9, 5 }
+                Value = 150, Weight = 6,
+                GuaranteeValue = 400, KeyChance = 0.30f, ToolChance = 0.22f,
+                MaxItemValue = 1000, Theme = Rgb(255, 200, 87),
+                BandWeights = new[] { 8, 14, 18, 24, 22, 13, 1 }
+            },
+            new ChestDef
+            {
+                Kind = "aberrant", Id = "dredge_chest_aberrant", Sprite = "chest_aberrant",
+                Value = 220, Weight = 2, GuaranteeValue = 500, KeyChance = .35f, ToolChance = .15f,
+                MaxItemValue = 1500, Theme = Rgb(199, 110, 248),
+                BandWeights = new[] { 5, 8, 13, 19, 24, 21, 10 }
             }
         };
 
@@ -222,6 +248,7 @@ namespace DredgeFishing
             var created = DirectoryUtils.CreateInventoryWindow(InnerW, InnerH);
             PixelWindow win = created.Item1;
             GameInventory inv = created.Item2;
+            inv.EnableTag("DF_CHEST_GRID");
             item.SetContentWindow(win);
             LockHelper.InitLockedContainerItem(item, LockId, inv);
             return item;
@@ -239,6 +266,7 @@ namespace DredgeFishing
             try
             {
                 chest = CreateChestEmpty(def);
+                if (PlayerStore.HasInstance) LootSeed(chest, def);
                 LockHelper.LockUpContainer(chest);
                 return chest;
             }
@@ -287,12 +315,18 @@ namespace DredgeFishing
                 Func<GameItem, GameInventory, bool> oldMay = inner != null ? inner.mayInventoryAddItemFunc : null;
                 if (inner != null)
                     inner.mayInventoryAddItemFunc = (it, inv) => it != null && GeneralHelper.IsItemOwned(it);
-                try { FillChest(chest, def); }
+                var prior = UnityEngine.Random.state;
+                try
+                {
+                    UnityEngine.Random.InitState(LootSeed(chest, def));
+                    chest.EnableTag(GeneratedTag);
+                    FillChest(chest, def);
+                }
                 finally
                 {
+                    UnityEngine.Random.state = prior;
                     if (inner != null) inner.mayInventoryAddItemFunc = oldMay;
                 }
-                chest.EnableTag(GeneratedTag);
                 int placed = inner != null && inner.childItems != null ? inner.childItems.Count : 0;
                 if (placed > 0) FishAchievements.CountSeaChest();
                 Debug.Log("[DredgeFishing] sea chest contents generated on open: " + def.Kind + ", items=" + placed);
@@ -312,6 +346,7 @@ namespace DredgeFishing
             if (chest == null || !IsSeaChest(chest)) return;
             try
             {
+                if (chest.IsTag(GeneratedTag)) return;
                 bool locked = false;
                 try { locked = LockHelper.IsCurrentlyLocked(chest); } catch { locked = false; }
                 if (!locked)
@@ -337,7 +372,7 @@ namespace DredgeFishing
                     cleared = true;
                     Debug.Log("[DredgeFishing] cleared prefilled contents from locked chest: " + old.Count + " item(s)");
                 }
-                chest.DisableTag(GeneratedTag);
+
                 if (cleared)
                 {
                     try { LockHelper.LockUpContainer(chest); } catch { }
@@ -431,24 +466,11 @@ namespace DredgeFishing
         }
 
         // ---------- 箱内物品池：只收原版物品与本 mod 的鱼 / 鱼卵，排除其它 mod ----------
-        // v3.39.0 起按「价值」分层（7 档），工具与超科技物品各自独立成池，不再混在普通池里：
-        //   · 普通池：所有非工具、非超科技物品，价值 1 - 2000，按 7 档价值区间加权抽取；
-        //   · 工具池：原版 TOOL 类物品（价值 <= 2000），各宝箱每件槽位独立概率触发（受单件价值上限过滤）；
-        //   · 超科技池：仅金宝箱以极小概率触发（每箱最多 1 件，允许突破 2000 上限）。
-
+        // 普通物品与工具分池，禁止超科技。最终实例还需逐件复核。
         private const int BandCount = 7;
-        private const long MaxPoolValue = 2000L; // 金宝箱单件上限，高于此价值的物品只走超科技池
+        private const long MaxPoolValue = 1500L;
         private static readonly long[] BandMin = { 1L, 30L, 60L, 100L, 250L, 500L, 1000L };
-        private static readonly long[] BandMax = { 29L, 59L, 99L, 249L, 499L, 999L, 2000L };
-
-        // 超科技溢出池：原版全部超科技 / 尖端相关物品（超科技走私商库存那 7 件里，hypertech_bay 是机器、形状进不了内仓，
-        // 不放进来；其余 6 件全部纳入，含常被漏掉的「无限制神经核心模组」），权重仅相对彼此。
-        private static readonly string[] HypertechIds =
-        {
-            "hypertech_electronic", "energy_credit_hyp", "mind_reprogrammer",
-            "turbo_booster_hypertech", "module_programmer_hypertech", "system_uncapped_neural_core"
-        };
-        private static readonly int[] HypertechWeights = { 5, 5, 2, 1, 1, 1 };
+        private static readonly long[] BandMax = { 29L, 59L, 99L, 249L, 499L, 999L, 1500L };
 
         private sealed class PoolEntry
         {
@@ -458,6 +480,7 @@ namespace DredgeFishing
             public int Band;
         }
 
+        private static readonly List<PoolEntry> singles=new List<PoolEntry>();
         private static List<PoolEntry> _pool;
         private static int _poolTotalWeight;
         private static bool _poolBuilt;
@@ -465,9 +488,6 @@ namespace DredgeFishing
         private static readonly int[] _poolBandWeight = new int[BandCount];
         private static readonly List<PoolEntry> _toolPool = new List<PoolEntry>();
         private static int _toolTotalWeight;
-        private static readonly List<PoolEntry> _hypertechPool = new List<PoolEntry>();
-        private static int _hypertechTotalWeight;
-
         private static List<PoolEntry>[] CreateBandLists()
         {
             var lists = new List<PoolEntry>[BandCount];
@@ -498,12 +518,11 @@ namespace DredgeFishing
                 _poolByBand[b].Clear();
                 _poolBandWeight[b] = 0;
             }
+            singles.Clear();
             _toolPool.Clear();
             _toolTotalWeight = 0;
-            _hypertechPool.Clear();
-            _hypertechTotalWeight = 0;
 
-            int probed = 0, skipped = 0, otherModSkipped = 0, modAdded = 0, toolAdded = 0, hyperAdded = 0;
+            int probed = 0, skipped = 0, otherModSkipped = 0, modAdded = 0, toolAdded = 0;
             HashSet<string> seen = new HashSet<string>();
             try
             {
@@ -532,8 +551,8 @@ namespace DredgeFishing
                         // 其它第三方 mod 注册进目录的物品不进池
                         if (IsOtherModItem(probe, factory)) { otherModSkipped++; skipped++; continue; }
 
-                        // 超科技 / 尖端物品不进普通池与工具池，后面按白名单单独探测进超科技溢出池
-                        if (IsHypertechItem(probe)) { skipped++; continue; }
+                        // 超科技 / 尖端物品不进普通池与工具池
+
 
                         if (!IsPoolCandidate(probe)) { skipped++; continue; }
 
@@ -547,7 +566,7 @@ namespace DredgeFishing
                             continue;
                         }
 
-                        AddPoolEntry(id, probe.unitValue);
+                        if(AddPoolEntry(id, probe.unitValue) && probe.shape.width==1 && probe.shape.height==1) singles.Add(_pool[_pool.Count-1]);
                     }
                     catch { skipped++; }
                     finally
@@ -564,7 +583,7 @@ namespace DredgeFishing
                 Debug.LogWarning("[DredgeFishing] build chest pool failed: " + e.Message);
             }
 
-            // v3.1：本 mod 的鱼（含畸变变种）与鱼卵 / 幼体也进宝箱池。
+            // v3.1：本 mod 的基础鱼（畸变在选中后独立判定）与鱼卵 / 幼体也进宝箱池。
             // 它们的 id 以 dredge_ 开头，会被 IsExcludedId 整段挡在通用循环外，这里按数据表直接补进池里
             // （全部鱼占格 ≤ 6×3，鱼卵 / 幼体恒 1×1，都放得进 7×5 内仓；肉、工具、图鉴、宝箱、钥匙仍不进池）。
             try
@@ -574,7 +593,7 @@ namespace DredgeFishing
                     FishRecord f = FishData.All[i];
                     if (f == null || string.IsNullOrEmpty(f.Id)) continue;
                     // v3.22.0：人工畸变体（dredge_*_mut_N）只能通过畸变药剂处理受精卵孵化获得，不进入宝箱池。
-                    if (f.Id.IndexOf("_mut_", StringComparison.Ordinal) >= 0) continue;
+                    if (f.Aberration || FishPricing.IsArtificialFish(f)) continue;
                     if (f.W <= 0 || f.H <= 0 || f.W > InnerW || f.H > InnerH) continue;
                     if (!seen.Add(f.Id)) continue;
                     AddPoolEntry(f.Id, f.Value);
@@ -595,36 +614,6 @@ namespace DredgeFishing
                 Debug.LogWarning("[DredgeFishing] add mod fish to chest pool failed: " + e.Message);
             }
 
-            // 超科技溢出池：按白名单探测原版超科技物品（即使它们带 contentWindow / IMPORTANT / 形状特殊，
-            // 只要形状放得进 7×5 内仓就纳入；运行时若仍放置失败会安全回退到普通掉落）。
-            for (int i = 0; i < HypertechIds.Length; i++)
-            {
-                string hid = HypertechIds[i];
-                GameItem probe = null;
-                try
-                {
-                    Func<GameItem> factory = DirectoryMaster.GetFactory<GameItem>(hid);
-                    if (factory == null) continue;
-                    if (IsOtherModFactory(factory)) continue;
-                    probe = factory();
-                    if (probe == null) continue;
-                    if (IsOtherModItem(probe, factory)) continue;
-                    long v = probe.unitValue;
-                    if (v <= 0) continue;
-                    GridShape sh = probe.shape;
-                    if (sh == null || sh.width <= 0 || sh.height <= 0 || sh.width > InnerW || sh.height > InnerH) continue;
-                    if (AddHypertechEntry(hid, v, HypertechWeights[i])) hyperAdded++;
-                }
-                catch { }
-                finally
-                {
-                    if (probe != null)
-                    {
-                        try { probe.Destroy(); } catch { }
-                    }
-                }
-            }
-
             string bandLog = "";
             for (int b = 0; b < BandCount; b++)
                 bandLog += (b > 0 ? "/" : "") + _poolByBand[b].Count;
@@ -633,7 +622,7 @@ namespace DredgeFishing
                       " items (vanilla probed " + probed + ", skipped " + skipped +
                       ", other mod excluded " + otherModSkipped +
                       ", mod fish/roe " + modAdded + ", bands " + bandLog +
-                      ", tools " + _toolPool.Count + ", hypertech " + _hypertechPool.Count +
+                      ", tools " + _toolPool.Count +
                       ", " + sw.ElapsedMilliseconds + " ms)");
         }
 
@@ -681,15 +670,6 @@ namespace DredgeFishing
             PoolEntry e = new PoolEntry { Id = id, Value = value, Weight = WeightFor(value), Band = band };
             _toolPool.Add(e);
             _toolTotalWeight += e.Weight;
-            return true;
-        }
-
-        private static bool AddHypertechEntry(string id, long value, int weight)
-        {
-            if (weight <= 0) return false;
-            PoolEntry e = new PoolEntry { Id = id, Value = value, Weight = weight, Band = BandCount - 1 };
-            _hypertechPool.Add(e);
-            _hypertechTotalWeight += weight;
             return true;
         }
 
@@ -757,21 +737,24 @@ namespace DredgeFishing
             return false;
         }
 
+        private static bool Forbidden(GameItem it)
+        {
+            if (it==null || string.IsNullOrEmpty(it.identifier) || it.contentWindow!=null || IsHypertechItem(it)) return true;
+            string id=it.identifier;
+            if (id.IndexOf("backpack",StringComparison.OrdinalIgnoreCase)>=0 ||
+                id.IndexOf("storage",StringComparison.OrdinalIgnoreCase)>=0) return true;
+            if (it.IsGameItemType("MACHINE") || it.IsGameItemType("STANDARD_MACHINE_TAG") ||
+                it.IsGameItemType("BACKPACK") || it.IsGameItemType("STORAGE") || it.IsGameItemType("HYPERTECH")) return true;
+            return it.IsTag("STANDARD_MACHINE_TAG") || it.IsTag("MACHINE_TAG") || it.IsTag("BACKPACK_TAG") ||
+                it.IsTag("CONTAINER_TAG") || it.IsTag("LOCKED_CONTAINER_TAG") || it.IsTag("STORAGE") ||
+                it.IsTag("STORAGE_COORDINATOR_TAG") || it.IsTag("STORAGE_EXPANSION_KIT_TAG") ||
+                it.IsTag("STORAGE_EXPANSION_TABS_INT") || it.IsTag("POUCH_TAG") || it.IsTag("CAGE_TAG") ||
+                it.IsTag("PRE_CONTAINER_TAG") || it.IsTag("HYPERTECH_TAG");
+        }
+
         private static bool IsPoolCandidate(GameItem it)
         {
-            if (it == null) return false;
-
-            // 机器（含家具类机器）
-            if (it.IsGameItemType("MACHINE") || it.IsGameItemType("STANDARD_MACHINE_TAG")) return false;
-            if (it.IsTag("STANDARD_MACHINE_TAG") || it.IsTag("MACHINE_TAG")) return false;
-
-            // 背包、容器、收纳类
-            if (it.IsTag("BACKPACK_TAG") || it.IsTag("CONTAINER_TAG") || it.IsTag("LOCKED_CONTAINER_TAG")) return false;
-            if (it.IsTag("STORAGE") || it.IsTag("POUCH_TAG") || it.IsTag("CAGE_TAG")) return false;
-            // PRE_CONTAINER_TAG：红魔鬼啤酒箱等「预置容器」（能装东西、不是普通商品）；带 contentWindow 的物品
-            // （背包 / 箱子 / 种子袋 / 带电池仓的器具等）也不能作为宝箱里的随机战利品。
-            if (it.IsTag("PRE_CONTAINER_TAG")) return false;
-            try { if (it.contentWindow != null) return false; } catch { }
+            if (Forbidden(it)) return false;
             // 任务 / 剧情 / 功能类物品：垃圾袋、钥匙卡、许可证、装置等，都不是可交易商品。
             if (it.IsTag("IMPORTANT_TAG") || it.IsTag("NOT_FOR_RESALE") || it.IsTag("ITEM_HIDDEN_TAG")) return false;
             // 没有售价（0 信用点）的物品本来就不能卖，也不能进宝箱。
@@ -902,19 +885,6 @@ namespace DredgeFishing
             return null;
         }
 
-        /// <summary>超科技溢出池：仅金宝箱会调用，允许超过金宝箱 2000 的单件价值上限。</summary>
-        private static PoolEntry PickHypertech()
-        {
-            if (_hypertechPool.Count == 0 || _hypertechTotalWeight <= 0) return null;
-            int roll = UnityEngine.Random.Range(0, _hypertechTotalWeight);
-            for (int i = 0; i < _hypertechPool.Count; i++)
-            {
-                roll -= _hypertechPool[i].Weight;
-                if (roll < 0) return _hypertechPool[i];
-            }
-            return null;
-        }
-
         /// <summary>保底：在 [minValue, MaxItemValue] 范围内按次级权重抽一件。</summary>
         private static PoolEntry PickGuarantee(ChestDef def, long minValue)
         {
@@ -937,140 +907,119 @@ namespace DredgeFishing
             return null;
         }
 
-        private static bool TryPlace(GameItem chest, GameItem item)
+        // All paths, including guarantees, keys and relics, share the final instance checks.
+        private static bool Allowed(ChestDef def,GameItem item,long floor)
         {
-            if (chest == null || item == null) return false;
+            if (Forbidden(item) || item.unitCount<1 || item.unitValue<floor ||
+                item.unitValue>def.MaxItemValue/item.unitCount || item.GetValue()>def.MaxItemValue) return false;
+            var fish=DredgeFishingMod.FindFishRecord(item.identifier);
+            if (fish!=null && (FishPricing.IsArtificialFish(fish) ||
+                (fish.Aberration && def.Kind!="aberrant"))) return false;
+            return true;
+        }
+
+        private static bool Put(GameGridInventory grid,ChestDef def,GameItem item,long floor=1)
+        {
+            if (item==null) return false;
             try
             {
-                int leftover = GraphUtils.TryAcceptAll(chest, item);
-                if (leftover > 0 || item.parentInventory == null)
+                if (!Allowed(def,item,floor)) return false;
+                // Explicit empty positions prevent stacking, nested storage and cap violations.
+                int count=item.unitCount;
+                var shape=new GridShapeBuilder(item.modifiedShape);
+                int rotations=shape.width==1 && shape.height==1 ? 1 : 4;
+                for(int turn=0;turn<rotations;turn++)
+                for(int y=0;y<InnerH;y++)
+                for(int x=0;x<InnerW;x++)
                 {
-                    try { item.Destroy(); } catch { }
+                    shape.SetTransform(x,y,false,4-turn);
+                    var slot=grid.TryInventorySlot(item,count,shape);
+                    if(slot==null || slot.numTransfer<count || !slot.IsValid()) continue;
+                    if(slot.TryAcceptOnce(count)==count && item.parentInventory==grid)return true;
                     return false;
                 }
-                return true;
             }
-            catch (Exception e)
+            catch(Exception e){Debug.LogWarning("[DredgeFishing] chest placement: "+e.Message);}
+            finally { if(item.parentInventory==null)try{item.Destroy();}catch{} }
+            return false;
+        }
+
+        private static bool Drop(GameGridInventory grid,ChestDef def,string id,long floor=1)
+        {
+            if(string.IsNullOrEmpty(id))return false;
+            GameItem item=null;
+            try
             {
-                Debug.LogWarning("[DredgeFishing] place chest item failed: " + e.Message);
-                try { item.Destroy(); } catch { }
-                return false;
+                item=DirectoryMaster.Item(id,true);
+                if(item==null)return false;
+                DredgeFishingMod.FinalizeLootFish(item);
             }
+            catch { if(item!=null)try{item.Destroy();}catch{} return false; }
+            return Put(grid,def,item,floor);
         }
 
         private static void FillChest(GameItem chest, ChestDef def)
         {
             EnsurePool();
-            if (_pool == null || _pool.Count == 0) return;
-
-            // 潮汐收藏室：沉没礼拜堂十字架（开箱额外 +1 件，且每箱至少一件价值 ≥60）；
-            // 沉船罗盘（3% 概率让单件直接从 250+ 价值档抽取）。
-            bool cross = TideRoomState.IsActive("cross");
-            bool compass = TideRoomState.IsActive("compass");
-
-            int count = UnityEngine.Random.Range(def.MinItems, def.MaxItems + 1);
-            if (cross) count += 1;
-            int placed = 0;
-            bool hyperPlaced = false;
-
-            // v3.9.5：小概率直接开出「特殊藏品（深空遗珍）」，每箱最多 1 件、优先占位。
-            // 概率 = 直接钓到遗物的概率 treasureChance × chestRelicChanceRatio（默认 0.8，略低于直接钓到）。
-            // v3.39.0：藏品同样受该宝箱单件价值上限约束（例如木箱 100 上限不会出任何遗珍）。
-            if (count > 0)
+            var grid=GetInnerInventory(chest) as GameGridInventory;
+            if(grid==null)return;
+            bool cross=TideRoomState.IsActive("cross"), compass=TideRoomState.IsActive("compass");
+            // Aberrant chests get first pick of a natural variant. Even this slot must obey the cap.
+            if(def.Kind=="aberrant")
             {
-                float baseChance = DredgeFishingMod.Config != null ? DredgeFishingMod.Config.treasureChance : 0.005f;
-                float ratio = DredgeFishingMod.Config != null ? DredgeFishingMod.Config.chestRelicChanceRatio : 0.8f;
-                float relicChance = Mathf.Clamp01(baseChance * ratio);
-                if (relicChance > 0f && UnityEngine.Random.value < relicChance)
+                var variants=new List<FishRecord>();
+                foreach(var fish in FishData.All)
+                    if(fish!=null && fish.Aberration && !FishPricing.IsArtificialFish(fish) &&
+                       fish.W<=InnerW && fish.H<=InnerH && fish.Value<=def.MaxItemValue)variants.Add(fish);
+                for(int i=0;i<12 && variants.Count>0;i++)
+                    if(Drop(grid,def,variants[UnityEngine.Random.Range(0,variants.Count)].Id))break;
+            }
+            long need=Math.Max(def.GuaranteeValue,cross?60L:0L);
+            if(need>0)
+                for(int i=0;i<10;i++)
                 {
-                    TreasureDef relicKind = null;
-                    try { relicKind = SpecialTreasures.PickKindAtMost(def.MaxItemValue); } catch { relicKind = null; }
-                    if (relicKind != null)
-                    {
-                        GameItem relic = null;
-                        try { relic = SpecialTreasures.Create(relicKind); } catch { relic = null; }
-                        if (relic != null && TryPlace(chest, relic)) placed++;
-                    }
+                    var guaranteed=PickGuarantee(def,need);
+                    if(guaranteed==null || Drop(grid,def,guaranteed.Id,need))break;
+                }
+            if(def.KeyChance>0 && UnityEngine.Random.value<def.KeyChance)Put(grid,def,CreateKey());
+            float chance=DredgeFishingMod.Config!=null?DredgeFishingMod.Config.treasureChance:0.005f;
+            float ratio=DredgeFishingMod.Config!=null?DredgeFishingMod.Config.chestRelicChanceRatio:0.8f;
+            if(UnityEngine.Random.value<Mathf.Clamp01(chance*ratio))
+            {
+                var relic=SpecialTreasures.PickKindAtMost(def.MaxItemValue);
+                if(relic!=null)Put(grid,def,SpecialTreasures.Create(relic));
+            }
+            // Cross adds a small reward before the main draw.
+            if(cross && grid.HasFreeCell()) FillOne(grid,def);
+            int misses=0;
+            for(int i=0;i<InnerW*InnerH*2 && misses<7 && grid.HasFreeCell();i++)
+            {
+                PoolEntry e=UnityEngine.Random.value<def.ToolChance ? PickTool(def) : null;
+                if(e==null)e=PickNormal(def,compass && UnityEngine.Random.value<.03f ? 4 : 0);
+                if(e==null)break;
+                if(Drop(grid,def,e.Id))misses=0;else misses++;
+            }
+            // Fill isolated holes using 1x1 stock. Bounded even when other mods reject inventory writes.
+            for(int i=0;i<InnerW*InnerH && grid.HasFreeCell();i++)
+                if(!FillOne(grid,def))break;
+            if(grid.HasFreeCell())Debug.LogWarning("[DredgeFishing] incomplete chest: "+def.Kind);
+        }
+
+        private static bool FillOne(GameGridInventory grid,ChestDef def)
+        {
+            var roes=DredgeFishingMod.RoeList;
+            if(roes!=null && roes.Count>0)
+            {
+                int start=UnityEngine.Random.Range(0,roes.Count);
+                for(int j=0;j<roes.Count;j++)
+                {
+                    var roe=roes[(start+j)%roes.Count];
+                    if(roe!=null && roe.Value>0 && roe.Value<=def.MaxItemValue && Drop(grid,def,roe.RoeId))return true;
                 }
             }
-
-            // 保底一件价值 >= GuaranteeValue 的普通物品；十字架生效时最少保底 60。
-            // 范围严格夹在 [need, def.MaxItemValue] 内，绝不会突破单件价值上限。
-            long need = def.GuaranteeValue;
-            if (cross && need < 60L) need = 60L;
-            if (need > def.MaxItemValue) need = def.MaxItemValue;
-            if (need > 0L && placed < count)
-            {
-                PoolEntry g = PickGuarantee(def, need);
-                if (g != null)
-                {
-                    GameItem it = null;
-                    try { it = DirectoryMaster.Item(g.Id, true); } catch { it = null; }
-                    // v3.11.39：开出的鱼补掷品级/体长/体型/售价，悬停可见「品质」
-                    if (it != null) { try { DredgeFishingMod.FinalizeLootFish(it); } catch { } }
-                    if (it != null && TryPlace(chest, it)) placed++;
-                }
-            }
-
-            int attempts = 0;
-            int maxAttempts = count * 5 + 12;
-            while (placed < count && attempts < maxAttempts)
-            {
-                attempts++;
-
-                // 1) 超科技溢出（仅金宝箱，每槽位独立 0.5% 掷骰、每箱最多 1 件）
-                if (!hyperPlaced && def.HypertechChance > 0f && _hypertechPool.Count > 0 &&
-                    UnityEngine.Random.value < def.HypertechChance)
-                {
-                    PoolEntry h = PickHypertech();
-                    if (h != null)
-                    {
-                        GameItem hi = null;
-                        try { hi = DirectoryMaster.Item(h.Id, true); } catch { hi = null; }
-                        if (hi != null && TryPlace(chest, hi))
-                        {
-                            placed++;
-                            hyperPlaced = true;
-                            Debug.Log("[DredgeFishing] gold chest hypertech overflow: " + h.Id + " (value " + h.Value + ")");
-                            continue;
-                        }
-                    }
-                }
-
-                // 2) 原版工具（每槽位独立概率；只从 <= 单件价值上限的工具里抽）
-                if (_toolPool.Count > 0 && def.ToolChance > 0f && UnityEngine.Random.value < def.ToolChance)
-                {
-                    PoolEntry te = PickTool(def);
-                    if (te != null)
-                    {
-                        GameItem ti = null;
-                        try { ti = DirectoryMaster.Item(te.Id, true); } catch { ti = null; }
-                        if (ti != null && TryPlace(chest, ti))
-                        {
-                            placed++;
-                            continue;
-                        }
-                    }
-                }
-
-                // 3) 普通掉落：按价值档权重抽取（严格 <= 单件价值上限）
-                int minBand = 0;
-                if (compass && UnityEngine.Random.value < 0.03f) minBand = 4; // 250+ 价值档
-                PoolEntry e = PickNormal(def, minBand);
-                if (e == null) break;
-                GameItem it = null;
-                try { it = DirectoryMaster.Item(e.Id, true); } catch { it = null; }
-                if (it == null) continue;
-                try { DredgeFishingMod.FinalizeLootFish(it); } catch { }
-                if (TryPlace(chest, it)) placed++;
-            }
-
-            // 箱内小概率附带一把金钥匙，避免玩家开了箱子却没有钥匙开下一只。
-            if (def.KeyChance > 0f && UnityEngine.Random.value < def.KeyChance)
-            {
-                GameItem key = CreateKey();
-                if (key != null) TryPlace(chest, key);
-            }
+            foreach(var entry in singles)
+                if(entry.Value<=def.MaxItemValue && Drop(grid,def,entry.Id))return true;
+            return false;
         }
 
         // ---------- 开箱结算 ----------
@@ -1154,6 +1103,7 @@ namespace DredgeFishing
                     // v3.45.2：旧版本会在钓鱼时就把箱内物品装进上锁宝箱；读档后清掉这些预装内容，
                     // 让尚未开启的宝箱改为在玩家解锁那一刻才随机生成（已打开的箱子不受影响）。
                     ClearLockedChestPrefilledContents(it);
+                    if (!it.IsTag(GeneratedTag) && KindOf(it) != null) LootSeed(it, KindOf(it));
                     ChestDef def = KindOf(it);
                     if (def == null || def.Value <= 0L) continue;
                     bool locked = false;

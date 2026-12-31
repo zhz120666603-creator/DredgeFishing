@@ -34,11 +34,6 @@ namespace DredgeFishing
             return new RecipeReq { Id = id, Count = count };
         }
 
-        private static RecipeReq Any(string family, int minTier, int maxTier, int count)
-        {
-            return new RecipeReq { Family = family, MinTier = minTier, MaxTier = maxTier, Count = count };
-        }
-
         private static RecipeReq Purpose(string group)
         {
             return new RecipeReq { UseGroup = group, Count = 1 };
@@ -48,47 +43,7 @@ namespace DredgeFishing
         {
             Dictionary<string, Recipe[]> map = new Dictionary<string, Recipe[]>(StringComparer.Ordinal);
 
-            map[DredgeMaterials.ArmoryMachineId] = new[]
-            {
-                new Recipe { ProductId = "dredge_craft_jaw_pistol", Reqs = new[] {
-                    Spec("dredge_mat_ex_primal_jawbone", 1), Spec("dredge_mat_ex_gaze_hammerbone", 1),
-                    Spec("dredge_mat_jaw_4", 2), Spec("dredge_mat_shell_4", 1) } },
-                new Recipe { ProductId = "dredge_craft_gaze_lamp", Reqs = new[] {
-                    Spec("dredge_mat_ex_myriad_eyecluster", 1), Spec("dredge_mat_eye_4", 2),
-                    Spec("dredge_mat_eye_3", 3), Spec("dredge_mat_scale_3", 2) } },
-                new Recipe { ProductId = "dredge_craft_acid_sprayer", Reqs = new[] {
-                    Spec("dredge_mat_ex_amorphous_embryo", 1), Spec("dredge_mat_ex_flayed_plate", 1),
-                    Spec("dredge_mat_gland_4", 2), Spec("dredge_mat_gland_3", 3), Spec("dredge_mat_shell_3", 2) } },
-                new Recipe { ProductId = "dredge_craft_fin_chakram", Reqs = new[] {
-                    Spec("dredge_mat_ex_crown_finray", 1), Spec("dredge_mat_ex_shaper_notochord", 1),
-                    Spec("dredge_mat_fin_4", 2), Spec("dredge_mat_fin_3", 3), Spec("dredge_mat_tendril_2", 3) } },
-                new Recipe { ProductId = "dredge_craft_bone_saw", Reqs = new[] {
-                    Spec("dredge_mat_ex_marrow_crown", 1), Spec("dredge_mat_ex_splitjaw_ring", 1),
-                    Spec("dredge_mat_jaw_4", 2), Spec("dredge_mat_jaw_3", 2), Spec("dredge_mat_jaw_1", 4) } },
-                new Recipe { ProductId = "dredge_craft_tendril_lockpick", Reqs = new[] {
-                    Spec("dredge_mat_ex_frost_tendril", 1), Spec("dredge_mat_tendril_4", 2),
-                    Spec("dredge_mat_tendril_3", 3), Spec("dredge_mat_eye_2", 2) } }
-            };
-
-            map[DredgeMaterials.CurioMachineId] = new[]
-            {
-                new Recipe { ProductId = "dredge_craft_rainbow_inlay", Reqs = new[] { Any("scale", 2, 4, 3), Any("shell", 1, 4, 2) } },
-                new Recipe { ProductId = "dredge_craft_gland_bottle", Reqs = new[] { Any("gland", 2, 4, 2), Any("fin", 2, 4, 2) } },
-                new Recipe { ProductId = "dredge_craft_tentacle_specimen", Reqs = new[] { Any("tendril", 2, 4, 2), Any("fossil", 2, 4, 2) } },
-                new Recipe { ProductId = "dredge_craft_bone_windchime", Reqs = new[] { Any("jaw", 2, 4, 3), Any("fin", 2, 4, 2) } },
-                new Recipe { ProductId = "dredge_craft_multieye_orb", Reqs = new[] { Any("eye", 2, 4, 2), Any("spine", 2, 4, 2) } },
-                new Recipe { ProductId = DredgeMaterials.SleeperShieldId, Reqs = new[] {
-                    Spec("dredge_mat_ex_sleeper_shieldscale", 1), Spec("dredge_mat_scale_4", 2), Spec("dredge_mat_fossil_4", 1) } },
-                new Recipe { ProductId = DredgeMaterials.AbyssCrownId, Reqs = new[] {
-                    Spec("dredge_mat_ex_abyss_crownspine", 1), Spec("dredge_mat_eye_4", 1),
-                    Spec("dredge_mat_gland_4", 1), Spec("dredge_mat_fossil_4", 1) } }
-            };
-
-            map[DredgeMaterials.BoxPressMachineId] = new[]
-            {
-                new Recipe { ProductId = DredgeMaterials.OldSealedBoxId, SharedMixFamilies = true, MixCount = 8 }
-            };
-            map[DredgeMaterials.CurioMachineId] = map[DredgeMaterials.CurioMachineId].Concat(new Recipe[] {
+            map[DredgeMaterials.CurioMachineId] = new Recipe[] {
                 new Recipe { ProductId = "dredge_craft_v2_kaleidoscope", Reworked = true, Reqs = new[] { Purpose("observe"), Purpose("membrane") } },
                 new Recipe { ProductId = "dredge_craft_v2_paper_cutter", Reworked = true, Reqs = new[] { Purpose("cut"), Purpose("support") } },
                 new Recipe { ProductId = "dredge_craft_v2_line_reel", Reworked = true, Reqs = new[] { Purpose("traction"), Purpose("drive") } },
@@ -99,16 +54,16 @@ namespace DredgeFishing
                 new Recipe { ProductId = "dredge_craft_v2_rain_bag", Reworked = true, Reqs = new[] { Purpose("adhesive"), Purpose("membrane") } },
                 new Recipe { ProductId = "dredge_craft_v2_sleeper_shield", Reworked = true, Reqs = new[] { Spec("dredge_mat_spec_sleeper_shark_ab_1", 1), Spec("dredge_mat_spec_sunfish_ab_1", 1), Spec("dredge_mat_spec_coelacanth_ab_1", 1) } },
                 new Recipe { ProductId = "dredge_craft_v2_abyss_crown", Reworked = true, Reqs = new[] { Spec("dredge_mat_spec_crown_of_thorns_ab_1", 1), Spec("dredge_mat_spec_eel_mut_3", 1), Spec("dredge_mat_spec_stargazer_ab_1", 1) } },
-            }).ToArray();
-            map[DredgeMaterials.ArmoryMachineId] = map[DredgeMaterials.ArmoryMachineId].Concat(new Recipe[] {
+            };
+            map[DredgeMaterials.ArmoryMachineId] = new Recipe[] {
                 new Recipe { ProductId = "dredge_craft_v2_octomouth_bow", Reworked = true, Reqs = new[] { Spec("dredge_mat_spec_glowing_octopus_ab_1", 1), Spec("dredge_mat_spec_blue_crab_ab_1", 1), Spec("dredge_mat_spec_sawfish_ab_1", 1) } },
                 new Recipe { ProductId = "dredge_craft_v2_frost_sprayer", Reworked = true, Reqs = new[] { Spec("dredge_mat_spec_colossal_squid_ab_1", 1), Spec("dredge_mat_spec_barracuda_ab_2", 1), Spec("dredge_mat_spec_rattail_ab_1", 1) } },
                 new Recipe { ProductId = "dredge_craft_v2_resonant_saw", Reworked = true, Reqs = new[] { Spec("dredge_mat_spec_conger_eel_ab_1", 1), Spec("dredge_mat_spec_eel_mut_2", 1), Spec("dredge_mat_spec_king_crab_ab_1", 1) } },
                 new Recipe { ProductId = "dredge_craft_v2_twin_spear", Reworked = true, Reqs = new[] { Spec("dredge_mat_spec_tilapia_mut_2", 1), Spec("dredge_mat_spec_black_grouper_ab_2", 1), Spec("dredge_mat_spec_blackfin_tuna_ab_1", 1) } },
                 new Recipe { ProductId = "dredge_craft_v2_living_lockpick", Reworked = true, Reqs = new[] { Spec("dredge_mat_spec_blue_crab_ab_1", 1), Spec("dredge_mat_spec_scarlet_prawn_ab_1", 1), Spec("dredge_mat_spec_volcano_snail_ab_1", 1) } },
                 new Recipe { ProductId = "dredge_craft_v2_eye_probe", Reworked = true, Reqs = new[] { Spec("dredge_mat_spec_tilapia_mut_3", 1), Spec("dredge_mat_spec_black_sea_bass_ab_1", 1), Spec("dredge_mat_spec_icefish_ab_3", 1) } },
-            }).ToArray();
-            map[DredgeMaterials.BoxPressMachineId] = map[DredgeMaterials.BoxPressMachineId].Concat(new[] { new Recipe { ProductId = DredgeMaterials.OldSealedBoxId, Reworked = true, ReworkedMix = true, SharedMixFamilies = true, MixCount = 8 } }).ToArray();
+            };
+            map[DredgeMaterials.BoxPressMachineId] = new[] { new Recipe { ProductId = DredgeMaterials.OldSealedBoxId, Reworked = true, ReworkedMix = true, SharedMixFamilies = true, MixCount = 8 } };
             return map;
         }
 
@@ -309,10 +264,10 @@ namespace DredgeFishing
             catch { }
         }
 
-        private static List<GameSlotInventory> StockSlots(GameItem machine)
+        private static List<GameGridInventory> StockSlots(GameItem machine)
         {
-            var all = GraphUtils.FindChildrenType<GameSlotInventory>(machine);
-            return all == null ? new List<GameSlotInventory>() :
+            var all = GraphUtils.FindChildrenType<GameGridInventory>(machine);
+            return all == null ? new List<GameGridInventory>() :
                 all.Where(slot => slot != null && slot.IsTag(StockTag)).ToList();
         }
 
@@ -320,22 +275,48 @@ namespace DredgeFishing
         private static void EnsureStockSlots(GameItem machine)
         {
             if (machine.identifier != DredgeMaterials.BoxPressMachineId) return;
+            machine.EnableTag(GridVersion);
             var row = machine.contentWindow?.childElement as MachineryPanelRow;
             if (row == null || row.GetPanel(StockRole) != null || StockSlots(machine).Count > 0) return;
-            MachineryTabs tabs = new MachineryTabs();
-            for (int i = 0; i < 8; i++)
+            var grid = new GameGridInventory(16, 8).SetMachineryStyle();
+            grid.EnableTag(StockTag);
+            row.Add(MachineHelper.Panel(Loc.T("machine.rework.stock"), grid, StockRole));
+        }
+
+        private const string GridVersion = "DREDGE_STOCK_GRID_V1";
+
+        // SaveManager breadth-first order: PixelWindow 0, MachineryPanelRow 1, input 2, output 3, old stock 4..11.
+        [HarmonyPatch(typeof(SaveManager), "DecodeNodesInternal")]
+        internal static class StockMigration
+        {
+            private static void Prefix(List<SaveItemNode> __0)
             {
-                var slot = new GameSlotInventory(4, 4).SetMachineryStyle();
-                slot.EnableTag(StockTag);
-                tabs.AddTab((i + 1).ToString(), MachineHelper.WrapInIntake(slot));
+                if (__0 == null) return;
+                foreach (var machine in __0)
+                {
+                    if (machine?.identifier != DredgeMaterials.BoxPressMachineId || machine.itemState == null ||
+                        machine.itemState.IsTag(GridVersion)) continue;
+                    for (int i = 0; i < Math.Min(machine.childItems.Count, machine.childItemInventoryNode.Count); i++)
+                    {
+                        int slot = machine.childItemInventoryNode[i] - 4;
+                        if (slot < 0 || slot >= 8) continue;
+                        var item = __0.Find(n => n != null && n.uuid == machine.childItems[i]);
+                        if (item == null) continue;
+                        int x = 4 * (slot % 4), y = 4 * (slot / 4);
+                        item.itemShape?.SetPosition(x, y);
+                        item.itemModifiedShape?.SetPosition(x, y);
+                        machine.childItemInventoryNode[i] = 4;
+                    }
+                    machine.itemState.EnableTag(GridVersion);
+                }
             }
-            row.Add(MachineHelper.Panel(Loc.T("machine.rework.stock"), tabs, StockRole, false));
         }
 
         private static string Selection(GameItem machine)
         {
-            try { return machine.IsTag(SelectionTag) ? machine.GetTagReadonly(SelectionTag).GetString() : ""; }
-            catch { return ""; }
+            string id = machine.IsTag(SelectionTag) ? machine.GetTagReadonly(SelectionTag).GetString() : "";
+            var recipes = _recipes[machine.identifier];
+            return recipes.Any(r => r.ProductId == id) ? id : recipes[0].ProductId;
         }
 
         private static void CycleSelection(GameItem machine, MachineryButton button)
@@ -343,9 +324,9 @@ namespace DredgeFishing
             var list = _recipes[machine.identifier].Where(r => r.Reworked).ToList();
             string selected = Selection(machine);
             int at = list.FindIndex(r => r.ProductId == selected) + 1;
-            string next = at < list.Count ? list[at].ProductId : "";
+            string next = list[at % list.Count].ProductId;
             machine.ModifyTag(SelectionTag, t => { t.Enable().SetString(next); });
-            button.SetText(string.IsNullOrEmpty(next) ? Loc.T("machine.rework.legacy") : ProductName(next));
+            button.SetText(ProductName(next));
             button.SetDescription(Loc.T("machine.rework.selectHint") + "\n" + SelectedRequirements(machine));
             RefreshStatus(machine);
         }
@@ -358,10 +339,15 @@ namespace DredgeFishing
             var button = stack.elements.OfType<MachineryButton>().FirstOrDefault();
             if (button == null) { button = new MachineryButton("", null, 110, 20); stack.Add(button); }
             string selected = Selection(machine);
-            button.SetText(string.IsNullOrEmpty(selected) ? Loc.T("machine.rework.legacy") : ProductName(selected));
+            button.SetText(ProductName(selected));
             button.SetDescription(Loc.T("machine.rework.selectHint") + "\n" + SelectedRequirements(machine));
             var captured = button;
-            button.SetCallback(() => CycleSelection(machine, captured));
+            if (_recipes[machine.identifier].Length == 1)
+            {
+                button.SetDescription(SelectedRequirements(machine));
+                button.SetCallback(null);
+            }
+            else button.SetCallback(() => CycleSelection(machine, captured));
             if (machine.identifier == DredgeMaterials.BoxPressMachineId)
             {
                 var withdraw = stack.elements.OfType<MachineryButton>().Skip(1).FirstOrDefault();
@@ -585,7 +571,7 @@ namespace DredgeFishing
             if (grid != null && grid.childItems != null)
                 list.AddRange(grid.childItems.Where(EligibleMaterial));
             foreach (var slot in StockSlots(machine))
-                if (EligibleMaterial(slot.childItem)) list.Add(slot.childItem);
+                if (slot.childItems != null) list.AddRange(slot.childItems.Where(EligibleMaterial));
             return list;
         }
 

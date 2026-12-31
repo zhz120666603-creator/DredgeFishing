@@ -34,7 +34,7 @@ namespace DredgeFishing
             return 0;
         }
 
-        public static int StageNow { get { return StageOf(TideRoomState.CultBought); } }
+        public static int StageNow { get { return DredgeNpcs.VisitStage(1, TideRoomState.CultBought); } }
 
         /// <summary>当前是否已进入任一畸变阶段（累计收购畸变鱼 ≥ MutateLightAt）。</summary>
         public static bool IsMutatedNow { get { return StageNow > 0; } }
@@ -104,9 +104,9 @@ namespace DredgeFishing
                 c.identifier = ClientId;
                 int stage = StageNow;
                 string nameKey = stage >= 3 ? "npc.cultistMut" : (stage == 2 ? "npc.cultistMedium" : (stage == 1 ? "npc.cultistLight" : "npc.cultist"));
-                string spriteKey = stage >= 3 ? NpcSprites.CultistMut : (stage == 2 ? NpcSprites.CultistMedium : (stage == 1 ? NpcSprites.CultistLight : NpcSprites.Cultist));
                 c.displayName = Loc.T(nameKey);
-                c.spriteName = spriteKey;
+                c.spriteName = NpcSprites.Cultist;
+                if (stage > 0) c.AddTag("df_visit_" + stage);
                 StoreClientFactionSetup.InitLowerLevelCitizen(c);
 
                 c.clientIntent = StoreClient.ClientIntent.BUY;
@@ -147,7 +147,6 @@ namespace DredgeFishing
                 c.willAcceptItem = item => IsAberrantFish(item) || DredgeMaterials.IsMaterial(item);
 
                 // v3.46：每卖给邪教分子一条畸变鱼，累计计数 +1；跨过阈值后他下次来就换成更畸形的外观。
-                c.onItemBought = (item, cost) => OnCultistBought(item);
 
                 try
                 {
@@ -201,32 +200,7 @@ namespace DredgeFishing
             return d;
         }
 
-        private static void OnCultistBought(GameItem item)
-        {
-            try
-            {
-                if (item == null || !IsAberrantFish(item)) return;
-                int before = TideRoomState.CultBought;
-                TideRoomState.AddCultBought(1);
-                int after = TideRoomState.CultBought;
-                int beforeStage = StageOf(before);
-                int afterStage = StageOf(after);
-                if (beforeStage < 1 && afterStage >= 1)
-                {
-                    try { StoreUIManager.Instance.Notify(Loc.T("npc.cultistBecomeLight")); } catch { }
-                }
-                else if (beforeStage < 2 && afterStage >= 2)
-                {
-                    try { StoreUIManager.Instance.Notify(Loc.T("npc.cultistBecomeMedium")); } catch { }
-                }
-                else if (beforeStage < 3 && afterStage >= 3)
-                {
-                    try { StoreUIManager.Instance.Notify(Loc.T("npc.cultistMutating")); } catch { }
-                }
-                Debug.Log("[DredgeFishing] cultist bought aberrant fish: " + before + " -> " + after);
-            }
-            catch (Exception e) { Debug.LogWarning("[DredgeFishing] cult bought hook failed: " + e.Message); }
-        }
+
     }
 
     /// <summary>议价界面「兴趣」标签：把我们的畸变鱼收购标签显示成「畸变鱼货」。</summary>

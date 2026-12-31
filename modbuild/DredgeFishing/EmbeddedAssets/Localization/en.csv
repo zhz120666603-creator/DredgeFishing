@@ -162,7 +162,7 @@ treasure.pipe.name,The Watchman's Pipe
 treasure.pipe.desc,Place it in its fixed slot in the Tidal Collection Room to activate: Big-fish check and rare/aberration check each +3 percentage points. It can also be sold, or displayed in the Display Case to raise Store Attractiveness.
 treasure.pipe.flavor,The pipe of the old lighthouse's last watchman. Engraved under the bowl: “For whoever keeps the next watch.” The lighthouse went dark seventeen years ago — yet half a bowl of tobacco is still unsmoked.
 treasure.helmet.name,Abyssal Diving Helmet
-treasure.helmet.desc,Place it in its fixed slot in the Tidal Collection Room to activate: Cast cost -2 credits. It can also be sold, or displayed in the Display Case to raise Store Attractiveness.
+treasure.helmet.desc,Place it in its fixed slot in the Tidal Collection Room to activate: Cast cost -10 credits. It can also be sold, or displayed in the Display Case to raise Store Attractiveness.
 treasure.helmet.flavor,Diving helmet No. 13 of ZhongHua Shipbuilding's deep-salvage division. A line is scratched into its lining with a dive knife: “Stop going down.” Diver No. 13's name was burned off with a welding torch.
 treasure.conch.name,Siren's Conch
 treasure.conch.desc,Place it in its fixed slot in the Tidal Collection Room to activate: Egg aberration hatch chance +2 percentage points; aberration fish sell for +5%. It can also be sold, or displayed in the Display Case to raise Store Attractiveness.
@@ -218,7 +218,7 @@ room.effect.compass,Chest and key drop rates +20%; 3% chance for each chest item
 room.effect.bell,The first cast each day is free and never hooks junk
 room.effect.lantern,Newly caught fish have a 12% chance to gain +1 grade
 room.effect.pipe,Big-fish check and rare/aberration check each +3 percentage points
-room.effect.helmet,Cast cost -2 credits
+room.effect.helmet,Cast cost -10 credits
 room.effect.conch,Egg aberration hatch chance +2 percentage points; aberration fish sell for +5%
 room.effect.emblem,Newly caught fish sell for +5%
 room.effect.cylinders,20% chance to cast for free
@@ -861,11 +861,11 @@ ach.tab.side.ach.tip,Achievements
 ach.tab.side.lb,Leaderboard
 ach.tab.side.lb.tip,Leaderboard
 lb.window.title,Leaderboard
-lb.window.subtitle,Deep-Space Anglers · Steam Global Leaderboards
+lb.window.subtitle,15-day season · Resets {0} 00:00 UTC+8
 lb.window.refresh,Refresh
 lb.window.prev,Previous
 lb.window.next,Next
-lb.board.casts,Total Casts
+lb.board.casts,Casts
 lb.board.catches,Total Catches
 lb.board.rare,Rare Catches
 lb.board.maxsize,Largest Catch
@@ -932,7 +932,7 @@ ach.m_ab_10.desc,Discover 10 aberrant variants in the codex.
 ach.m_ab_50.title,Anomaly Tracker
 ach.m_ab_50.desc,Discover 50 aberrant variants in the codex.
 ach.m_ab_127.title,Abyssal Catalog
-ach.m_ab_127.desc,Complete all 127 aberrant variants in the codex.
+ach.m_ab_127.desc,Log 127 aberrant variants.
 ach.m_grade_excellent.title,Finely Made
 ach.m_grade_excellent.desc,Catch a fish of Excellent quality for the first time.
 ach.m_grade_rare.title,Rare Find
@@ -1183,8 +1183,8 @@ extractor.status.waitingCount,Input: {0} aberrant fish. 1 fish is consumed per n
 extractor.status.readyCount,Output: {0} mutagen vial(s), ready to collect.
 merchant.name,Abyssal Relic Peddler
 merchant.node.title,Abyssal Relic Peddler
-merchant.node.subtitle,Wild Network · Mystery Merchant
-merchant.node.desc,Once unlocked, the Abyssal Relic Peddler's number appears in the pawnshop phone book. He sells mutagen vials and mutation extractors, and brings artificially mutated tilapia and eel roe; call him and he visits the next day.
+merchant.node.subtitle,Abyssal Relic Peddler
+merchant.node.desc,"Adds the peddler to your pawnshop phone book. Call to book a visit for the next day. He sells mutagen, fertilized eggs, an extractor and three crafting machines. His first delivery includes a free crafting guide."
 merchant.node.bought,Unlocked · In phone book
 merchant.unlocked,You reached the Abyssal Relic Peddler — his number is now in the phone book.
 merchant.line1,Hm… someone finally followed Wild's wires to me. Look around; none of this should exist in water.
@@ -1563,7 +1563,7 @@ machine.status.clear,Make room for {0}
 guide.open,Workshop Manual
 spirit.received,Spirit fish collected
 altar.tableSpace,Free a 2×1 space on the upper counter. Remaining fish kept.
-forgebook.name,Abyssal Merchant’s Workshop Manual
+forgebook.name,Workshop Manual
 forgebook.desc,"Double-click for machines, materials and recipes."
 forgebook.story,The pages are dry. Even the seaweed pressed between them is dry.
 forgebook.received,The merchant gave you a workshop manual. Double-click it in your inventory.
@@ -2033,9 +2033,8 @@ item.dredge_craft_v2_living_lockpick.spentName,Living Tentacle Lockpick (0)
 item.dredge_craft_v2_living_lockpick.spentDesc,Its tendrils are dormant. No uses remain.
 item.dredge_craft_v2_eye_probe.name,Hundred-Eye Probe
 item.dredge_craft_v2_eye_probe.flavor,"On the final reading, every eye turned toward the shore."
-machine.rework.legacy,Legacy recipes · Auto
 machine.rework.selectHint,Choose a product (click to cycle)
-machine.rework.stock,Eight reserve slots
+machine.rework.stock,Material storage
 machine.use.observe,Optics
 machine.use.cut,Cutting
 machine.use.membrane,Membrane
@@ -2059,7 +2058,7 @@ machine.rework.withdrawHint,Return removable input and stock materials to your b
 machine.rework.withdrawResult,Returned {0} materials.
 
 # V3.47.8 guide and dismantling localization
-guide.title,Abyssal Merchant’s Workshop Manual
+guide.title,Workshop Manual
 guide.catalog,Aberrant Material Catalogue
 guide.catalog.short,Materials
 guide.close,Close
@@ -2274,14 +2273,83 @@ guide.appearance.dredge_eel_mut_1,"Grey hardened nodules form a coarse rasp, sli
 guide.appearance.dredge_eel_mut_2,A purple lower jaw stretches into a moving tooth chain that reaches behind the gills.
 guide.appearance.dredge_eel_mut_3,"Long stark-white spines burst from a blue-black skull, arching into a hollow bone crown."
 
-lb.board.sales,Fish sales
-lb.board.bestSale,Top single sale
+lb.board.sales,Legendary catch
+lb.board.bestSale,Longest rearing
 lb.fish,Fish · Grade · Length
 lb.rareFish,Best catch · Grade · Length
 lb.singleFish,Fish · Grade · Length · Weight
 lb.catchCount,Rare catches
 lb.deal,Sale price
-info.meatRate,Meat yield: 
+info.meatRate,Conversion × output: 
 lb.board.sacrifice,Fish sacrificed
 lb.board.chests,Sunken chests
 lb.boxCount,Chests opened
+
+gf.reelTitle,Teeming waters
+gf.reelHint,Pull in the green zone
+gf.reelZone,Galaxy
+gf.reelPull,Pull
+gf.reelHit,Reeled in
+gf.reelMiss,Line slipped
+gf.reelStart,Start fishing
+
+gf.lineLow,Line: Low
+gf.lineMid,Line: Medium
+gf.lineHigh,Line: High
+gf.coast,Coastal
+
+gf.trophy,Trophy
+lb.board.trophies,Trophy catches
+balance.title,Fish & farming · Rankings use defaults
+balance.price,Whole fish price
+balance.price.tip,100% keeps base prices. Only whole mod fish are affected.
+balance.odds,Epic or higher chance
+balance.odds.tip,"Combined base chance of Epic, Prismatic and Legendary on catch or hatch. Aberrations and blessings are separate."
+balance.meat,Meat output
+balance.meat.tip,"100% normal, 200% double. Scales meat calories after conversion and before cutting."
+balance.bonus,Extra premium yield
+balance.bonus.tip,"Extra percentage points for Epic, Prismatic, Legendary and aberrant fish. Set to 0 to disable."
+sanity.page,Undercurrent
+sanity.today,Casts today: {0}   ·   Casts without sanity loss: {1}   ·   Aberration weight ×{2}
+sanity.gain,Recovery
+sanity.gain.body,"Gain 2 sanity at the start of each day. Immunivax restores 70, up to 100. Anyone below 100 sanity can use Immunivax. Its original treatment still works."
+sanity.loss,Sanity loss
+sanity.loss.body,"From cast 16 each day, lose 1 per cast. Free casts count too. Drinking mutagen costs 25. Some drugs and rubbing alcohol cost 5–20."
+sanity.effect,Low sanity
+sanity.effect.body,"Below 60/40/25/10, aberration weights rise to ×1.5/2.5/4/6. Vision darkens below 25. Start a day below 10 and Security sends you to rehab. Skip a day and gain 45 sanity, to at least 50."
+fish.dredge_hammerhead_shark_ab_2.name,Riftlight Shark
+fish.dredge_hammerhead_shark_ab_2.desc,"Cyan light leaks through its bones. Every eye shuts as its tendrils reach over the gunwale."
+showcase.length,Length
+showcase.weight,Weight
+lb.days,{0} days
+balance.fair,Fair play: rankings use defaults. Your settings determine actual credits. Grade odds do not affect trophy chances.
+ach.m_medals_1.title,First glint
+ach.m_medals_1.desc,Catch 1 trophy fish. Repeats count.
+ach.m_medals_10.title,Light chaser
+ach.m_medals_10.desc,Catch 10 trophy fish. Repeats count.
+ach.m_medals_50.title,Starlit hold
+ach.m_medals_50.desc,Catch 50 trophy fish. Repeats count.
+ach.m_openings_1.title,First lock
+ach.m_openings_1.desc,Open 1 sea chests.
+ach.m_openings_10.title,Wreck diver
+ach.m_openings_10.desc,Open 10 sea chests.
+ach.m_openings_50.title,Abyssal treasurer
+ach.m_openings_50.desc,Open 50 sea chests.
+ach.m_rearing_3.title,Three nights
+ach.m_rearing_3.desc,Keep a caught fish alive for 3 nights. Checked in the tank.
+ach.m_rearing_10.title,Ten-night vigil
+ach.m_rearing_10.desc,Keep a caught fish alive for 10 nights. Checked in the tank.
+ach.m_rearing_30.title,A month of tides
+ach.m_rearing_30.desc,Keep a caught fish alive for 30 nights. Checked in the tank.
+ach.reward.next,Random chest  {0}/{1} pts · No cost
+ach.reward.claim,Claim random chest · {0} pts
+ach.reward.done,All chests claimed
+ach.reward.space,Free a 6×4 space in the shop or back room. Reward kept.
+ach.reward.wait,Claim at the shop.
+ach.reward.got,Received: {0}
+balance.convert,Base conversion (0 auto)
+balance.convert.tip,"0 uses species rates with a 95% cap after grade bonuses. Set 1–100% to replace the base rate, capped at 100% with bonuses."
+chest.aberrant.name,Aberrant seabed chest
+chest.aberrant.desc,The only seabed chest that can contain aberrant fish. Requires an Abyssal Golden Key.
+chest.aberrant.flavor,"Before the key touched the lock, the keyhole blinked."
+chest.limit,Item value limit: {0} credits

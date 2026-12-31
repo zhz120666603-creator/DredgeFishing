@@ -143,43 +143,78 @@ namespace DredgeFishing
             if (_cachedMajor != null) map.majorWoundChanceTMP = _cachedMajor;
 
             // 按钮兜底：确保可点击，丢失监听时补上原版行为。
-            Button[] buttons = panel.GetComponentsInChildren<Button>(true);
-            if (buttons != null)
+            // Only the two serialized native controls may receive a fallback.
+            // The 1.0.2.2 scene paths are _ULScavenging/Panel/{ScavButton,ReturnButton}.
+            // Never enumerate, enable, or attach handlers to third-party controls.
+            Transform nativePanel = panel.transform;
+            if (nativePanel.name == "_ULScavenging") nativePanel = nativePanel.Find("Panel");
+            if (nativePanel == null || nativePanel.name != "Panel" ||
+                nativePanel.parent == null || nativePanel.parent.name != "_ULScavenging") return;
+            EnsureNativeButton(nativePanel.Find("ScavButton"), nameof(MapUIManager.ScavengeButtonClick), InvokeScavenge);
+            EnsureNativeButton(nativePanel.Find("ReturnButton"), nameof(MapUIManager.LeaveScavenging), InvokeLeave);
+        }
+
+        // A UnityEvent's public persistent count cannot see runtime listeners.
+        // Read the installed Unity version's runtime list, and fail closed if unavailable.
+        private static readonly System.Reflection.FieldInfo CallsField =
+            typeof(UnityEngine.Events.UnityEventBase).GetField("m_Calls", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+        private static readonly System.Reflection.FieldInfo RuntimeCallsField =
+            AccessTools.Field("UnityEngine.Events.InvokableCallList:m_RuntimeCalls");
+
+        private sealed class FallbackBinding
+        {
+            internal UnityEngine.Events.UnityAction Action;
+        }
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Button.ButtonClickedEvent, FallbackBinding>
+            Fallbacks = new System.Runtime.CompilerServices.ConditionalWeakTable<Button.ButtonClickedEvent, FallbackBinding>();
+
+        private static void EnsureNativeButton(Transform control, string expectedMethod, UnityEngine.Events.UnityAction action)
+        {
+            if (control == null) return;
+            Button button = control.GetComponent<Button>();
+            if (button == null || button.onClick == null) return;
+            var click = button.onClick;
+            try
             {
-                for (int i = 0; i < buttons.Length; i++)
+                // Preserve any existing valid persistent listener, explicit Off state,
+                // or unknown serialized handler even if its target is currently missing.
+                bool preserve = false;
+                for (int i = 0; i < click.GetPersistentEventCount(); i++)
                 {
-                    Button b = buttons[i];
-                    if (b == null) continue;
-                    try
-                    {
-                        b.interactable = true;
-                        if (b.targetGraphic != null) b.targetGraphic.raycastTarget = true;
-                        CanvasGroup bcg = b.GetComponent<CanvasGroup>();
-                        if (bcg != null)
-                        {
-                            bcg.interactable = true;
-                            bcg.blocksRaycasts = true;
-                        }
-                    }
-                    catch { }
-
-                    try
-                    {
-                        bool hasValidListener = false;
-                        int n = b.onClick.GetPersistentEventCount();
-                        for (int k = 0; k < n; k++)
-                        {
-                            if (b.onClick.GetPersistentTarget(k) != null) { hasValidListener = true; break; }
-                        }
-                        if (hasValidListener) continue;
-
-                        bool leave = LooksLikeLeaveButton(b);
-                        if (leave) b.onClick.AddListener(() => { try { MapUIManager.Instance.LeaveScavenging(); } catch { } });
-                        else b.onClick.AddListener(() => { try { MapUIManager.Instance.ScavengeButtonClick(); } catch { } });
-                    }
-                    catch { }
+                    if (click.GetPersistentTarget(i) != null ||
+                        click.GetPersistentListenerState(i) == UnityEngine.Events.UnityEventCallState.Off ||
+                        !string.Equals(click.GetPersistentMethodName(i), expectedMethod, StringComparison.Ordinal))
+                    { preserve = true; break; }
                 }
+                var calls = CallsField?.GetValue(click);
+                var runtime = calls == null ? null : RuntimeCallsField?.GetValue(calls) as System.Collections.ICollection;
+                if (runtime == null) return;
+
+                if (Fallbacks.TryGetValue(click, out FallbackBinding existing))
+                {
+                    if (!preserve && runtime.Count == 1) return; // Already bound (or replaced by another listener).
+                    // Remove only our exact delegate: never clear the other mod's runtime handlers.
+                    click.RemoveListener(existing.Action);
+                    Fallbacks.Remove(click);
+                }
+                if (preserve || runtime.Count != 0) return;
+                click.AddListener(action);
+                Fallbacks.Add(click, new FallbackBinding { Action = action });
             }
+            catch (Exception e)
+            {
+                Debug.LogWarning("[DredgeFishing] native scavenging listener: " + e.Message);
+            }
+        }
+
+        private static void InvokeScavenge()
+        {
+            try { MapUIManager.Instance?.ScavengeButtonClick(); } catch { }
+        }
+
+        private static void InvokeLeave()
+        {
+            try { MapUIManager.Instance?.LeaveScavenging(); } catch { }
         }
 
         /// <summary>直接用与原版相同的公式刷新三条文本，接口引用缺失时也不至于停在英文预制体默认值。</summary>
@@ -207,35 +242,6 @@ namespace DredgeFishing
             {
                 Debug.LogWarning("[DredgeFishing] scavenging text refresh: " + e.Message);
             }
-        }
-
-        private static bool LooksLikeLeaveButton(Button b)
-        {
-            try
-            {
-                string n = (b.name ?? "").ToLowerInvariant();
-                if (n.Contains("leave") || n.Contains("return") || n.Contains("back") || n.Contains("exit")) return true;
-                TextMeshProUGUI[] labels = b.GetComponentsInChildren<TextMeshProUGUI>(true);
-                for (int i = 0; labels != null && i < labels.Length; i++)
-                {
-                    string s = (labels[i].text ?? "").Trim();
-                    string lower = s.ToLowerInvariant();
-                    if (s.Contains("返回") || s.Contains("离开") || s.Contains("退出") ||
-                        lower.Contains("return") || lower.Contains("leave") || lower.Contains("back") || lower.Contains("exit"))
-                        return true;
-                }
-                Text[] legacy = b.GetComponentsInChildren<Text>(true);
-                for (int i = 0; legacy != null && i < legacy.Length; i++)
-                {
-                    string s = (legacy[i].text ?? "").Trim();
-                    string lower = s.ToLowerInvariant();
-                    if (s.Contains("返回") || s.Contains("离开") || s.Contains("退出") ||
-                        lower.Contains("return") || lower.Contains("leave") || lower.Contains("back") || lower.Contains("exit"))
-                        return true;
-                }
-            }
-            catch { }
-            return false;
         }
 
         private static bool IsAlive(TextMeshProUGUI t)

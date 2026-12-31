@@ -20,6 +20,8 @@ namespace DredgeFishing
         public string id;
         public int count;
         public float maxCm;
+        public int trophyCount;
+        public bool maxTrophy;
     }
 
     [Serializable]
@@ -102,6 +104,61 @@ namespace DredgeFishing
         public static DredgeFishingMod Instance;
         public static FishingConfig Config;
 
+        private static void RegisterEconomyOptions()
+        {
+            var cfg = ModHelper.GetConfig(ModId);
+            string section = Loc.T("balance.title");
+            var price = cfg.Define("fishPrice", 100, section, () => Loc.T("balance.price"), 25, 500, () => Loc.T("balance.price.tip")+"\n"+Loc.T("balance.fair"));
+            var odds = cfg.Define("highGrade", 5.5f, section, () => Loc.T("balance.odds"), 0f, 100f, () => Loc.T("balance.odds.tip")+"\n"+Loc.T("balance.fair"));
+            var conversion = cfg.Define("fishBaseConversion", 0, section, () => Loc.T("balance.convert"), 0, 100, () => Loc.T("balance.convert.tip")+"\n"+Loc.T("balance.fair"));
+            var meat = cfg.Define("fishMeat", 100, section, () => Loc.T("balance.meat"), 25, 200, () => Loc.T("balance.meat.tip")+"\n"+Loc.T("balance.fair"));
+            var bonus = cfg.Define("rareMeat", 3, section, () => Loc.T("balance.bonus"), 0, 15, () => Loc.T("balance.bonus.tip")+"\n"+Loc.T("balance.fair"));
+            FishPricing.PricePercent = price.Value;
+            FishPricing.BaseConversion = conversion.Value;
+            conversion.OnChanged += v => { FishPricing.BaseConversion = v; RefreshOwnedFish(); };
+            FishPricing.MeatPercent = meat.Value;
+            FishPricing.RarePoints = bonus.Value;
+            FishPricing.HighGradeOdds = GradeOdds(odds.Value);
+            odds.OnChanged += v => FishPricing.HighGradeOdds = GradeOdds(v);
+            price.OnChanged += v => { FishPricing.PricePercent = v; RefreshOwnedFish(); };
+            meat.OnChanged += v => { FishPricing.MeatPercent = v; RefreshOwnedFish(); };
+            bonus.OnChanged += v => { FishPricing.RarePoints = v; RefreshOwnedFish(); };
+        }
+
+        private static int GradeOdds(float percent) =>
+            float.IsNaN(percent) ? 550 : Mathf.RoundToInt(Mathf.Clamp(percent, 0f, 100f) * 100f);
+
+        private static void RefreshOwnedFish()
+        {
+            var store = EmporiumEntry.Instance;
+            if (store == null) return;
+            var items = store.GetAllOwnedItems();
+            if (items == null) return;
+            foreach (var item in items)
+                if (item != null && item.IsTag("FISH_ITEM_TAG")) RefreshFishInfo(item);
+        }
+
+        [HarmonyLib.HarmonyPatch(typeof(ModConfigWindow), nameof(ModConfigWindow.Open))]
+        internal static class EconomyLabels
+        {
+            private static void Postfix(LoadedMod __0, CustomUIWindow __result)
+            {
+                if (__result == null || __0?.Manifest?.ID != ModId) return;
+                foreach (var key in new[] { "fishPrice", "highGrade", "fishMeat", "rareMeat" })
+                {
+                    var slider = __result.Get(key);
+                    var label = __result.Get("label_" + key);
+                    if (slider == null || label == null) continue;
+                    string title = label.GetText();
+                    Action<float> show = v => label.SetText(title + "  " + (key == "rareMeat" ? "+" : "") +
+                        v.ToString(key == "highGrade" ? "0.##" : "0") + "%");
+                    slider.OnSlider(show);
+                    show(slider.GetFloat());
+                    __result.Get("reset")?.OnClick(() => show(slider.GetFloat()));
+                }
+            }
+        }
+
         // 本 mod 的全部鱼卵 / 胎生幼体（供海底宝箱战利品池使用）。
         public static IReadOnlyList<RoeInfo> RoeList { get { return _roeList; } }
 
@@ -139,6 +196,7 @@ namespace DredgeFishing
             string folder = ResolveModFolder();
             Config = LoadConfig();
             ApplyConfig(Config);
+            RegisterEconomyOptions();
             BuildRoeTable();
             CodexBook.Prepare();
             RegisterAllSpecies();
@@ -228,7 +286,7 @@ namespace DredgeFishing
             try { SpiritFish.OnShutterClosedLate(); } catch { }
         }
 
-        // v3.11.56：原版每次写存档（自动存档/手动存档）前，把收藏室鱼缸与祭坛状态刷进图鉴书并写本地备份。
+        // v3.11.56：原版每次写存档（自动存档/手动存档）前，把收藏室鱼缸与祭坛状态同步到本次原版存档。
         private static void OnGameSavingGlobal()
         {
             try { TideRoomState.Save(); } catch { }
@@ -707,7 +765,7 @@ namespace DredgeFishing
             // 说明：每行只保留一个标签色（标签青、数值白）。
             // 不再行内嵌套第二个 <color> 标签，避免 tooltip 解析时把白色标签原样泄漏成文本。
 
-            // 体长是纯外观展示：读取本条随机到的精确小数 cm；不与体重/克重/肉量挂钩。
+            // 读取本条随机体长 cm（与售价有关，但不直接按长度换算重量和出肉）。
             float cm = 0f;
             if (item != null)
             {
@@ -770,8 +828,8 @@ namespace DredgeFishing
             {
                 // 工厂实例尚未写入热量标签时，用老年档克重 × 每克热量 × 转化率做代表性估算（按个体出肉率）。
                 if (FishSpecies.All.TryGetValue(SpeciesId(f), out FishSpecies sp) && sp != null)
-                    meatKcal = Mathf.FloorToInt(sp.stageWeightGrams[5] * sp.growthKcalPerGram *
-                        FishPricing.YieldPercent(sp.conversionEfficiency, GradeForItem(item)) / 100f);
+                    meatKcal = FishPricing.MeatKcal(sp.stageWeightGrams[5] * sp.growthKcalPerGram,
+                        sp.conversionEfficiency, GradeForItem(item));
             }
             List<(string id, int count)> yield = FishMeats.ExpectedYield(f, meatKcal);
             string yieldLine = "";
@@ -786,7 +844,7 @@ namespace DredgeFishing
             if (item != null && item.IsTag("FISH_ITEM_TAG") && !item.IsTag("FISH_IS_DEAD_TAG") &&
                 FishSpecies.All.TryGetValue(SpeciesId(f), out FishSpecies current) && current != null)
                 yieldLine += "\n" + label + Loc.T("info.meatRate") + reset +
-                    FishPricing.YieldPercent(current.conversionEfficiency, GradeForItem(item)) + "%";
+                    FishPricing.ConversionPercent(current.conversionEfficiency, GradeForItem(item)) + "%  ×  " + FishPricing.MeatPercent + "%";
 
             // v3.12.0：鱼箱零食投喂与品阶进度（只对进过鱼箱或喂过的鱼显示；畸变固定品阶不显示进阶目标）。
             string feedLine = "";
@@ -1263,9 +1321,11 @@ namespace DredgeFishing
         // ---------- 品级（v2.11.3 引入 / v2.12.0 体型与售价联动） ----------
         // 每次成功钓获都会现场评定品级：同一鱼种都能以任意品级上岸（普通→传说 共 7 档），
         // 畸变变种固定为第 8 档「畸变」。
-        // 权重为万分比：普通 5800 / 良好 2400 / 精良 1100 / 珍稀 480 / 稀有 160 / 棱彩 40 / 传说 20。
-        // v2.12.0 起品级同时决定「体型分位」（体长 cm 与克重共用同一分位 → 品质越高体型越大）
-        // 与「售价倍率」（相邻品级价格区间互不重叠 → 品质越高售价越高；畸变恒为最高档）。
+        // 权重为万分比：普通 4800 / 良好 2500 / 精良 1400 / 珍稀 750 / 稀有 360 / 棱彩 150 / 传说 40。
+        // 品级偏移体型分位（常规体长区间仍可重叠，品质越高通常越大；稀有高龄可超出常规）。
+        // 品级同时影响售价倍率；相邻品级价格范围可重叠，畸变另走固定第八档。
+        public const string TrophyTag = "DREDGE_TROPHY_TAG";
+        public static bool IsTrophy(GameItem item) => item != null && GetIntTag(item,TrophyTag,0)==1;
         public const string GradeTag = "DREDGE_GRADE_TAG";
         // 品级名（普通..畸变）在 Localization/{zh,en}.csv 的 grade.0..7，见 Loc.GradeName(tier)。
         public static readonly string[] GradeHex = { "#A9BBC4", "#8CDEC0", "#7ABDF3", "#C4A0F4", "#F09CCE", "#CCE8FF", "#FFD24D", "#9A5CFF" };
@@ -1276,26 +1336,18 @@ namespace DredgeFishing
         // 掷品级：返回 0..6（普通..传说）。所有鱼种共用同一套概率，众生平等。
         public static int RollGrade()
         {
-            int total = 0;
-            for (int i = 0; i < GradeWeights.Length; i++) total += GradeWeights[i];
-            int roll = UnityEngine.Random.Range(0, total);
-            for (int i = 0; i < GradeWeights.Length; i++)
-            {
-                if (roll < GradeWeights[i]) return i;
-                roll -= GradeWeights[i];
-            }
-            return 0;
+            return FishPricing.GradeFromRoll(UnityEngine.Random.Range(0, 10000), GradeWeights);
         }
 
         // 钓起/孵化时：先掷定品级 → 按品级对应的体型分位区间掷分位 p → 体长 cm 与克重共用同一个 p
         // （品质越高体型越大）→ 再按体型分位、品级倍率、幸运稀有、品质与随机波动计算本条鱼售价
-        // （品质越高售价越高，相邻品级不重叠）。
+        // （品质越高通常售价越高，但个体体型不同可有价格重叠）。
         // 体重在原版模拟中由身体热量推导，故二分搜索得到目标克重对应的 kcal。
         private static void FinalizeCatch(GameItem item, FishRecord f, FishSpecies sp,
             float quality, bool large, bool lucky, bool fromCatch = true,
             bool starBlessing = false, bool gamble = false, bool goldScale = false, int forcedGrade = -1,
             bool advantage = false, bool maxSize = false, bool goldenTouch = false,
-            bool luckyStrike = false, bool rareTide = false)
+            bool luckyStrike = false, bool rareTide = false, bool trophy = false)
         {
             try
             {
@@ -1305,49 +1357,68 @@ namespace DredgeFishing
                 // 品级：普通鱼现场掷品级（同一种鱼七个品级都可能出现）；畸变变种固定第 8 档「畸变」。
                 // 潮汐收藏室：深渊王冠让新鱼获最低为「精良」(2)；幽灵提灯 12% 概率让品级 +1（最高传说 6）。
                 // 这些遗物与鱼汛/祭坛祝福只作用于「新钓获」；鱼卵孵化走 fromCatch=false，不白嫖这些加成。
-                int grade = f.Aberration ? 7 : (forcedGrade >= 0 ? Mathf.Clamp(forcedGrade, 0, 6) : RollGrade());
-                if (!f.Aberration && fromCatch && forcedGrade < 0)
+                // Replay the same draws with default odds for the ranking, without advancing the RNG.
+                bool randomGrade = !f.Aberration && forcedGrade < 0;
+                bool boosted = randomGrade && fromCatch;
+                int firstRoll = randomGrade ? UnityEngine.Random.Range(0,10000) : 0;
+                int secondRoll = boosted && advantage ? UnityEngine.Random.Range(0,10000) : 0;
+                float lanternRoll = boosted && TideRoomState.IsActive("lantern") ? UnityEngine.Random.value : 1f;
+                float gambleRoll = boosted && gamble ? UnityEngine.Random.value : 1f;
+                int ResolveGrade(int odds)
                 {
-                    if (advantage)
+                    int grade = f.Aberration ? 7 : (forcedGrade >= 0 ? Mathf.Clamp(forcedGrade, 0, 6) : FishPricing.GradeFromRoll(firstRoll,GradeWeights,odds));
+                    if (!f.Aberration && fromCatch && forcedGrade < 0)
                     {
-                        int second = RollGrade();
-                        if (second > grade) grade = second;
+                        if (advantage)
+                        {
+                            int second = FishPricing.GradeFromRoll(secondRoll,GradeWeights,odds);
+                            if (second > grade) grade = second;
+                        }
+                        if (TideRoomState.IsActive("crown") && grade < 2) grade = 2;
+                        if (TideRoomState.IsActive("lantern") && lanternRoll < 0.12f)
+                            grade = Mathf.Min(6, grade + 1);
+                        // 深空潮汐鱼汛：被鱼汛点名的鱼种品级 +1
+                        if (TideEvents.IsBoostedFish(f.Id)) grade = Mathf.Min(6, grade + 1);
+                        // 祭坛祝福：下次品级 +1 / 下次鱼汛必出精良或稀有及以上
+                        if (AltarSystem.HasBlessing(AltarSystem.BlessGradeUp)) grade = Mathf.Min(6, grade + 1);
+                        if (TideEvents.IsTideNight())
+                        {
+                            if (AltarSystem.HasBlessing(AltarSystem.BlessTideFine) && grade < 2) grade = 2;
+                            if (AltarSystem.HasBlessing(AltarSystem.BlessTideRare) && grade < 4) grade = 4;
+                        }
+                        // v3.21.0「深海律动」：至少稀有（4），再叠加赌局/星辉。
+                        if (rareTide && grade < 4) grade = 4;
+                        // v3.18.0 新祝福：海神的赌局（普通/传说二选一，盖过其他品级加成）与星辉加身（至少棱彩）。
+                        if (gamble) grade = gambleRoll < 0.5f ? 0 : 6;
+                        else if (starBlessing && grade < 5) grade = 5;
                     }
-                    if (TideRoomState.IsActive("crown") && grade < 2) grade = 2;
-                    if (TideRoomState.IsActive("lantern") && UnityEngine.Random.value < 0.12f)
-                        grade = Mathf.Min(6, grade + 1);
-                    // 深空潮汐鱼汛：被鱼汛点名的鱼种品级 +1
-                    if (TideEvents.IsBoostedFish(f.Id)) grade = Mathf.Min(6, grade + 1);
-                    // 祭坛祝福：下次品级 +1 / 下次鱼汛必出精良或稀有及以上
-                    if (AltarSystem.HasBlessing(AltarSystem.BlessGradeUp)) grade = Mathf.Min(6, grade + 1);
-                    if (TideEvents.IsTideNight())
-                    {
-                        if (AltarSystem.HasBlessing(AltarSystem.BlessTideFine) && grade < 2) grade = 2;
-                        if (AltarSystem.HasBlessing(AltarSystem.BlessTideRare) && grade < 4) grade = 4;
-                    }
-                    // v3.21.0「深海律动」：至少稀有（4），再叠加赌局/星辉。
-                    if (rareTide && grade < 4) grade = 4;
-                    // v3.18.0 新祝福：海神的赌局（普通/传说二选一，盖过其他品级加成）与星辉加身（至少棱彩）。
-                    if (gamble) grade = UnityEngine.Random.value < 0.5f ? 0 : 6;
-                    else if (starBlessing && grade < 5) grade = 5;
+                    return FishPricing.CatchGrade(grade,trophy,lucky);
                 }
+                int grade = ResolveGrade(FishPricing.HighGradeOdds);
                 item.ModifyTag(GradeTag, state =>
                 {
                     state.Enable().SetInt(grade);
                 });
 
-                float p = FishPricing.SizeQuantile(grade, UnityEngine.Random.value);
-                if (large) p = Mathf.Clamp01(p + UnityEngine.Random.Range(0.10f,0.22f));
+                float sizeRoll=UnityEngine.Random.value;
+                float extraSize=large ? UnityEngine.Random.Range(0.10f,0.22f) : 0f;
                 bool senior = fromCatch && UnityEngine.Random.value < FishPricing.SeniorChance(f);
-                if (senior) p = .94f + .06f*p;
-                if (maxSize) p = 1f;
-
-                float sizeMul = FishPricing.SizeMul(grade);
-                float grams = Mathf.Lerp(wMin,wMax,p);
-                int age = senior ? FishPricing.SeniorAge(f,UnityEngine.Random.value)
-                                 : FishPricing.AgeFromProgress(f,p);
-                float cm = FishPricing.LengthAt(f,p,age);
-                if (senior) cm = FishPricing.WildLength(f,grade,cm,UnityEngine.Random.value);
+                int seniorAge=senior ? FishPricing.SeniorAge(f,UnityEngine.Random.value) : 0;
+                float wildRoll=senior ? UnityEngine.Random.value : 0f;
+                void Measure(int g,out float gramsOut,out int ageOut,out float length)
+                {
+                    float p=FishPricing.SizeQuantile(g,sizeRoll);
+                    if (large) p=Mathf.Clamp01(p+extraSize);
+                    if (senior) p=.94f+.06f*p;
+                    if (trophy) p=FishPricing.TrophySize(p);
+                    if (maxSize) p=1f;
+                    gramsOut=Mathf.Lerp(wMin,wMax,p);
+                    ageOut=senior ? seniorAge : FishPricing.AgeFromProgress(f,p);
+                    length=FishPricing.LengthAt(f,p,ageOut);
+                    if (senior) length=FishPricing.WildLength(f,g,length,wildRoll);
+                }
+                Measure(grade,out float grams,out int age,out float cm);
+                float sizeMul=FishPricing.SizeMul(grade);
                 item.ModifyTag("DREDGE_CM_TAG", state =>
                 {
                     state.Enable().SetFloat(cm);
@@ -1403,7 +1474,19 @@ namespace DredgeFishing
                 // 售价按「实际克重（基础克重 × 品质体型倍率）」计算，与 GetWeightGrams 补丁后的面板体重一致。
                 item.unitValue = FishPricing.Compute(f, grade, cm, Mathf.RoundToInt(grams * sizeMul), age,
                     qualityFactor, variance, luckyBonus, relicMul);
-                if (fromCatch) item.EnableTag("DREDGE_CATCH_TAG");
+                if (fromCatch)
+                {
+                    item.EnableTag("DREDGE_CATCH_TAG");
+                    if (StoreStation.Instance!=null) SetIntTag(item,FishAchievements.CatchDate,StoreStation.Instance.dayCounter);
+                    if (trophy)
+                    {
+                        int g=ResolveGrade(550);
+                        Measure(g,out float weight,out int years,out float length);
+                        long score=FishPricing.Compute(f,g,length,Mathf.RoundToInt(weight*FishPricing.SizeMul(g)),years,
+                            qualityFactor,variance,luckyBonus,relicMul,true);
+                        SetIntTag(item,FishAchievements.StandardValue,(int)Math.Min(int.MaxValue,score));
+                    }
+                }
 
                 // 用本条随机到的体长刷新自定义描述行。
                 item.shortDescription = BuildFishInfo(f, item);
@@ -1445,7 +1528,7 @@ namespace DredgeFishing
                     cm = item.GetTagReadonly("DREDGE_CM_TAG").GetFloat();
             }
             catch { cm = 0f; }
-            CodexBook.RecordCatch(f.Id, cm);
+            CodexBook.RecordCatch(f.Id, cm, IsTrophy(item));
             try
             {
                 int grade = GradeForItem(item);
@@ -2245,6 +2328,7 @@ namespace DredgeFishing
         // 成功后再用同一份计划生成物品并按小游戏表现结算体重/价格。
         public class CatchPlan
         {
+            public bool Trophy;
             public bool IsEgg;
             public string EggId;
             public FishRecord Fish;
@@ -2546,7 +2630,7 @@ namespace DredgeFishing
                 FinalizeFish(item, plan.Fish, quality, plan.Large, plan.Lucky, true,
                     plan.UseStarBlessing, plan.UseGambleBlessing, plan.UseGoldScaleBlessing,
                     -1, plan.UseAdvantageBlessing, plan.UseMaxSizeBlessing,
-                    plan.UseGoldenTouchBlessing, plan.UseLuckyStrikeBlessing, plan.UseRareTideBlessing);
+                    plan.UseGoldenTouchBlessing, plan.UseLuckyStrikeBlessing, plan.UseRareTideBlessing, plan.Trophy);
                 // 祝福/鱼汛次数不在生成时立刻扣：延迟到鱼确认进入背包后再由 ResolveCatch 消耗，
                 // 避免背包已满、鱼被销毁时白白吃掉一次性的祭坛祝福或鱼汛保底。
                 plan.UseTideBlessing = tideBless;
@@ -2745,12 +2829,12 @@ namespace DredgeFishing
             float quality, bool large, bool lucky, bool fromCatch = true,
             bool starBlessing = false, bool gamble = false, bool goldScale = false, int forcedGrade = -1,
             bool advantage = false, bool maxSize = false, bool goldenTouch = false,
-            bool luckyStrike = false, bool rareTide = false)
+            bool luckyStrike = false, bool rareTide = false, bool trophy = false)
         {
             FishSpecies sp;
             if (!FishSpecies.All.TryGetValue(SpeciesId(f), out sp)) return;
             FinalizeCatch(item, f, sp, quality, large, lucky, fromCatch, starBlessing, gamble, goldScale, forcedGrade,
-                advantage, maxSize, goldenTouch, luckyStrike, rareTide);
+                advantage, maxSize, goldenTouch, luckyStrike, rareTide, trophy);
         }
 
         /// <summary>v3.18.0 双尾之赐：生成一条与本次钓获同种同品阶的额外鱼（体型/售价独立计算）。</summary>
@@ -2793,7 +2877,8 @@ namespace DredgeFishing
             FishRecord f = FindFishRecord(item.identifier);
             if (f != null)
             {
-                FinalizeFish(item, f, 1f, false, false, false);
+                int chestGrade = f.Aberration ? 7 : FishPricing.ChestGrade(UnityEngine.Random.Range(0,10000));
+                FinalizeFish(item, f, 1f, false, false, false, forcedGrade:chestGrade);
                 return;
             }
             // v3.11.44：宝箱里开出的本模组鱼卵，同样 50% 概率为受精卵（与钓鱼一致；胎生幼体除外）。
@@ -2903,6 +2988,8 @@ namespace DredgeFishing
         private static int WeightWithTide(FishRecord f, bool tide, string a, string b)
         {
             int w = FishPricing.PoolWeight(f);
+            // Never resurrect excluded species via the low-sanity rounding floor.
+            if (w <= 0) return 0;
             if (tide && !f.Aberration && (f.Id == a || f.Id == b)) w *= 4;
             // v3.33.0 理智值：理智越低，畸变鱼在钓获池里的权重越高（1.0 ~ 6.0 倍）。
             if (f.Aberration)
@@ -3195,7 +3282,7 @@ public override GameObject PanelObject
         private static void Cast()
         {
             PlayerStore ps = PlayerStore.Instance;
-            if (ps == null || ps.healthData == null || _casting) return;
+            if (ps == null || ps.healthData == null || _casting || ReelGame.Blocks) return;
             // 禁止钓鱼时不得提前消耗信用点、免费祝福或增加抛竿次数。
             if (CastBlockedByWound)
             {
@@ -3244,14 +3331,29 @@ public override GameObject PanelObject
                     try { StoreUIManager.Instance.Notify(Loc.T("altar.freeCast")); } catch { }
                 }
 
-                // 仍然保留当前直接结算形式；小游戏留待后续版本。
+                // 空竿不进入收线阶段。
                 if (HealthData.RollBadLuck())
                 {
                     StoreUIManager.Instance.Notify(Loc.T("gf.empty"));
                     AudioManager.Instance.Play2("debris");
                     return;
                 }
-                ResolveCatch(0.5f, true, bellFree);
+                var plan = DredgeFishingMod.RollCatchPlan(FishingTools.RodLevel, FishingTools.BasketLevel, bellFree);
+                if (plan != null && plan.Fish != null)
+                {
+                    bool checkedAttack = false;
+                    ReelGame.Begin(plan.Fish, () =>
+                    {
+                        checkedAttack = true;
+                        return ResolveFishAttack(plan.Fish, true);
+                    }, (ok,trophy) =>
+                    {
+                        if (ok && !trophy && !checkedAttack && ResolveFishAttack(plan.Fish, false)) return;
+                        plan.Trophy = trophy;
+                        ResolveCatch(0.5f, ok, plan);
+                    });
+                }
+                else ResolveCatch(0.5f, true, plan);
             }
             finally
             {
@@ -3262,11 +3364,11 @@ public override GameObject PanelObject
 
         // 在实际生成鱼获前判定一次鱼袭击。非鱼掉落不进入本方法；
         // 原版幸运保护让鱼逃走但不受伤，原版伤势和统计负责后续恢复。
-        private static bool ResolveFishAttack(FishRecord fish)
+        private static bool ResolveFishAttack(FishRecord fish, bool missed)
         {
             if (fish == null) return false;
             int tier = FishingRiskRules.DangerTier(fish.Id, FishPricing.Cells(fish), fish.Aberration);
-            var attack = FishingRiskRules.Roll(tier, TideRoomState.FishCastsToday, UnityEngine.Random.value);
+            var attack = FishingRiskRules.Roll(tier, TideRoomState.FishCastsToday, UnityEngine.Random.value, missed);
             if (attack == FishingRiskRules.Injury.None) return false;
             if (HealthData.RollLuck())
             {
@@ -3289,7 +3391,7 @@ public override GameObject PanelObject
             NotifyCreditChanged();
         }
 
-        private static void ResolveCatch(float quality, bool success, bool suppressJunk = false)
+        private static void ResolveCatch(float quality, bool success, DredgeFishingMod.CatchPlan catchPlan)
         {
             if (!success)
             {
@@ -3299,12 +3401,8 @@ public override GameObject PanelObject
                 return;
             }
 
-            int rod = FishingTools.RodLevel;
-            int basket = FishingTools.BasketLevel;
-            DredgeFishingMod.CatchPlan catchPlan = DredgeFishingMod.RollCatchPlan(rod, basket, suppressJunk);
-            // 鱼类别已掷定，鱼/卵/其他掉落只掷一次。受伤或幸运救下时不生成物品，
-            // 也不消耗尚未入包的鱼获祝福；抛竿成本和次数在 Cast 中已结算。
-            if (catchPlan != null && catchPlan.Fish != null && ResolveFishAttack(catchPlan.Fish)) return;
+
+            // 首次失误或正常收线时已判定过袭击，此处只结算鱼获。
             GameItem catchItem = DredgeFishingMod.CommitCatch(catchPlan, quality);
             if (catchItem != null)
             {
@@ -3503,14 +3601,18 @@ public override GameObject PanelObject
                         if (caught != null)
                         {
                             // 鱼已成功入包：这里才登记进「暗涌图鉴」（满包被销毁的鱼不会误记次数/最大体长）。
+                            if (catchPlan != null && catchPlan.Trophy)
+                                DredgeFishingMod.SetIntTag(catchItem,DredgeFishingMod.TrophyTag,1);
                             DredgeFishingMod.RecordCatchToCodex(catchItem, caught);
+                            FishAchievements.SeasonCatch(catchItem);
                             if (FishShowcase.ShouldShowcase(caught))
-                                FishShowcase.Present(catchItem, caught);
+                                FishShowcase.Present(catchItem, caught, catchPlan != null && catchPlan.Trophy);
+                            // Remain in afterhourInventory, including after the showcase.
                         }
                     }
                 }
             }
-            AudioManager.Instance.Play2("debris");
+            if (catchPlan == null || catchPlan.Fish == null) AudioManager.Instance.Play2("debris");
             NotifyCreditChanged();
         }
     }

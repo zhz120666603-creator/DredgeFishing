@@ -164,7 +164,7 @@ treasure.pipe.name,灯台守のパイプ
 treasure.pipe.desc,潮汐コレクションルームの固定位置に飾ると効果を発動：大物判定とレア/変異判定がそれぞれ +3 ポイント。売却したり、展示ケースに飾って店の魅力を高めることもできます。
 treasure.pipe.flavor,旧灯台の最後の灯台守のパイプ。火皿の底には「次の夜番の者へ」と刻まれている。灯台は十七年前に消えたというのに、パイプの中にはまだ半分の煙草が残っていた。
 treasure.helmet.name,深海の潜水ヘルメット
-treasure.helmet.desc,潮汐コレクションルームの固定位置に飾ると効果を発動：投げる費用 -2 クレジット。売却したり、展示ケースに飾って店の魅力を高めることもできます。
+treasure.helmet.desc,潮汐コレクションルームの固定位置に飾ると効果を発動：投げる費用 -10 クレジット。売却したり、展示ケースに飾って店の魅力を高めることもできます。
 treasure.helmet.flavor,Zhonghua造船・深海サルベージ部の13号潜水ヘルメット。内張りにはダイビングナイフで小さく刻まれている——「もうこれ以上、潜るな」。13号潜水士の名前は、溶接トーチで焼き消されていた。
 treasure.conch.name,セイレーンの法螺
 treasure.conch.desc,潮汐コレクションルームの固定位置に飾ると効果を発動：卵から変異魚が孵る確率 +2 ポイント、変異魚の売値 +5%。売却したり、展示ケースに飾って店の魅力を高めることもできます。
@@ -220,7 +220,7 @@ room.effect.compass,宝箱・鍵のドロップ率 +20%、宝箱の各アイテ�
 room.effect.bell,毎日の初投げが無料、かつゴミが出ない
 room.effect.lantern,新たに釣った魚に 12% で品質 +1
 room.effect.pipe,大物判定とレア/変異判定がそれぞれ +3 ポイント
-room.effect.helmet,投げる費用 -2 クレジット
+room.effect.helmet,投げる費用 -10 クレジット
 room.effect.conch,卵から変異魚が孵る確率 +2 ポイント、変異魚の売値 +5%
 room.effect.emblem,新たに釣った魚の売値 +5%
 room.effect.cylinders,20% の確率で投げる費用が無料
@@ -863,11 +863,11 @@ ach.tab.side.ach.tip,実績
 ach.tab.side.lb,ランキング
 ach.tab.side.lb.tip,ランキング
 lb.window.title,ランキング
-lb.window.subtitle,深海の釣り人・Steam グローバルランキング
+lb.window.subtitle,15日ごとに更新 · 次回 {0} 00:00 UTC+8
 lb.window.refresh,更新
 lb.window.prev,前へ
 lb.window.next,次へ
-lb.board.casts,累計釣り回数
+lb.board.casts,今季の投数
 lb.board.catches,累計漁獲数
 lb.board.rare,レア漁獲数
 lb.board.maxsize,最大体長
@@ -934,7 +934,7 @@ ach.m_ab_10.desc,図鑑に畸変種 10 種を登録。
 ach.m_ab_50.title,異変の追跡者
 ach.m_ab_50.desc,図鑑に畸変種 50 種を登録。
 ach.m_ab_127.title,深淵の異譜
-ach.m_ab_127.desc,畸変種 127 種をすべて図鑑登録。
+ach.m_ab_127.desc,畸変種を127種記録。
 ach.m_grade_excellent.title,上出来の始まり
 ach.m_grade_excellent.desc,初めて「精良」品質の魚を釣る。
 ach.m_grade_rare.title,レアな獲物
@@ -1185,8 +1185,8 @@ extractor.status.waitingCount,投入枠に畸変魚 {0} 匹。一晩で 1 匹消
 extractor.status.readyCount,産出枠に変異薬 {0} 本、取り出しを。
 merchant.name,淵骸の行商人
 merchant.node.title,淵骸の行商人
-merchant.node.subtitle,ワイルド・ネットワーク · 謎の商人
-merchant.node.desc,解放すると、店の電話帳に「淵骸の行商人」の番号が現れる。変異薬、変異抽出機、そして人工変異のティラピア卵とウナギの卵を扱う。電話で予約すると翌日に訪れる。
+merchant.node.subtitle,淵骸の行商人
+merchant.node.desc,質屋の電話帳に行商人が登録されます。電話で予約すると翌日に来店し、変異薬、受精卵、抽出機、3種類の製作機械を販売します。初回の品出し時に製作手帳がもらえます。
 merchant.node.bought,解放済み · 電話帳に表示
 merchant.unlocked,「淵骸の行商人」と連絡がついた――番号が電話帳に登録された。
 merchant.line1,ふむ……やっとワイルドの回線を辿って誰かが来たか。見ていけ、どれも水の中にあってはならぬものばかりだ。
@@ -1565,7 +1565,7 @@ machine.status.clear,「{0}」のスペースを空けてください
 guide.open,製作手帳
 spirit.received,霊魚を獲得
 altar.tableSpace,カウンター上段に2×1の空きを確保してください。残りの魚は保持されます。
-forgebook.name,深淵商人の製作手帳
+forgebook.name,製作手帳
 forgebook.desc,ダブルクリックで機械の操作、素材の入手先、レシピを確認できます。
 forgebook.story,どのページも乾いている。挟まれた海藻まで。
 forgebook.received,商人から製作手帳をもらった。持ち物の本をダブルクリックで読めます。
@@ -2035,9 +2035,8 @@ item.dredge_craft_v2_living_lockpick.spentName,活触手の開錠器 (0)
 item.dredge_craft_v2_living_lockpick.spentDesc,使用回数を使い切った。売却のみ可能。
 item.dredge_craft_v2_eye_probe.name,百眼探針
 item.dredge_craft_v2_eye_probe.flavor,最後の探査では、すべての目が岸を向いていた。
-machine.rework.legacy,旧レシピ · 自動
 machine.rework.selectHint,製品選択（クリックで切替）
-machine.rework.stock,保管8枠
+machine.rework.stock,素材保管
 machine.use.observe,観測
 machine.use.cut,切断
 machine.use.membrane,被膜
@@ -2061,7 +2060,7 @@ machine.rework.withdrawHint,投入部と一時保管部の取り出せる素材�
 machine.rework.withdrawResult,素材を {0} 個戻した。
 
 # ForgeGuide V2 localized UI and machine dismantling
-guide.title,淵骸の行商人・製作手帳
+guide.title,製作手帳
 guide.catalog,変異素材図鑑
 guide.catalog.short,素材図鑑
 guide.close,閉じる
@@ -2276,14 +2275,83 @@ guide.appearance.dredge_eel_mut_1,灰色の硬いこぶが粗い鑢をなし、�
 guide.appearance.dredge_eel_mut_2,紫の下顎が可動する歯鎖に伸び、密な歯が鰓の後ろまで並ぶ。
 guide.appearance.dredge_eel_mut_3,森白色の長い棘が青黒い頭骨の頂を突き破り、中空の骨冠を形作る。
 
-lb.board.sales,累計売上
-lb.board.bestSale,最高売却額
+lb.board.sales,伝説の釣果
+lb.board.bestSale,最長飼育日数
 lb.fish,魚種 · 品質 · 全長
 lb.rareFish,代表魚 · 品質 · 全長
-lb.singleFish,売却魚 · 品質 · 全長 · 重量
+lb.singleFish,魚名・品質・体長・重量
 lb.catchCount,累計匹数
 lb.deal,売却額
-info.meatRate,歩留まり：
+info.meatRate,変換率 × 生産量：
 lb.board.sacrifice,深海の供物
 lb.board.chests,海底の宝探し
 lb.boxCount,開封数
+
+gf.reelTitle,賑やかな水域
+gf.reelHint,緑の範囲で引く
+gf.reelZone,銀河釣り場
+gf.reelPull,引く
+gf.reelHit,巻き上げ成功
+gf.reelMiss,糸が滑った
+gf.reelStart,釣り開始
+
+gf.lineLow,残量：少
+gf.lineMid,残量：中
+gf.lineHigh,残量：多
+gf.coast,沿岸
+
+gf.trophy,トロフィー
+lb.board.trophies,トロフィー捕獲数
+balance.title,魚価と養殖 · ランキングは標準値
+balance.price,魚の価格
+balance.price.tip,100%が標準。MODの丸魚のみ対象。
+balance.odds,エピック以上の確率
+balance.odds.tip,釣りと孵化時のエピック・プリズム・伝説の合計基本確率。変異と祝福は別判定。
+balance.meat,肉の生産量
+balance.meat.tip,100%で通常、200%で2倍。変換後の肉の熱量に適用してから切り分けます。
+balance.bonus,高品質魚の追加歩留まり
+balance.bonus.tip,エピック・プリズム・伝説・変異魚の換算率に加えるポイント。0で無効。
+sanity.page,暗流
+sanity.today,本日 {0} 投　·　正気度消費なし 残り {1} 投　·　変異魚の抽選比重 ×{2}
+sanity.gain,回復
+sanity.gain.body,毎日開始時に 2 回復。Immunivax 注射で 70 回復。上限は 100。 理性が100未満なら誰でも使用可能。従来の治療効果も維持。
+sanity.loss,減少
+sanity.loss.body,毎日 16 投目から 1 投ごとに 1 減少。無料の投げもカウント。変異薬を飲むと 25、一部の薬物や消毒用アルコールで 5～20 減少。
+sanity.effect,低下の影響
+sanity.effect.body,60、40、25、10 未満で変異魚の抽選比重は順に 1.5、2.5、4、6 倍。25 未満で視界が暗くなる。朝に 10 未満だと治安部が強制治療。1 日経過し、45 回復して最低 50 になる。
+fish.dredge_hammerhead_shark_ab_2.name,裂光ザメ
+fish.dredge_hammerhead_shark_ab_2.desc,"骨の隙間から青い光が漏れる。尾の触手が船べりを越えた瞬間、すべての目が閉じた。"
+showcase.length,体長
+showcase.weight,体重
+lb.days,{0} 日
+balance.fair,公平のためランキングは標準値で集計。実際の収入には設定が反映されます。品質確率はトロフィー出現率に影響しません。
+ach.m_medals_1.title,金の輪
+ach.m_medals_1.desc,トロフィー魚を累計1匹釣る。同種も可。
+ach.m_medals_10.title,光を追う者
+ach.m_medals_10.desc,トロフィー魚を累計10匹釣る。同種も可。
+ach.m_medals_50.title,星降る船倉
+ach.m_medals_50.desc,トロフィー魚を累計50匹釣る。同種も可。
+ach.m_openings_1.title,最初の錠
+ach.m_openings_1.desc,海底の宝箱を1個開ける。
+ach.m_openings_10.title,沈船の常連
+ach.m_openings_10.desc,海底の宝箱を10個開ける。
+ach.m_openings_50.title,深海の金庫番
+ach.m_openings_50.desc,海底の宝箱を50個開ける。
+ach.m_rearing_3.title,三夜の旅
+ach.m_rearing_3.desc,釣った魚を3晩生かす。水槽で判定。
+ach.m_rearing_10.title,十夜の見守り
+ach.m_rearing_10.desc,釣った魚を10晩生かす。水槽で判定。
+ach.m_rearing_30.title,月の潮
+ach.m_rearing_30.desc,釣った魚を30晩生かす。水槽で判定。
+ach.reward.next,ランダム宝箱 {0}/{1} 点・消費なし
+ach.reward.claim,宝箱を受け取る · {0} 点
+ach.reward.done,全て受取済み
+ach.reward.space,店内か倉庫に6×4の空きを確保。報酬は保留。
+ach.reward.wait,店内で受け取れます。
+ach.reward.got,獲得：{0}
+balance.convert,基本変換率（0 自動）
+balance.convert.tip,0は魚種別で品質加算後最大95%。1～100%は指定値に品質を加え最大100%。
+chest.aberrant.name,畸変海底宝箱
+chest.aberrant.desc,畸変魚が出る唯一の海底宝箱。深海の金鍵で開く。
+chest.aberrant.flavor,鍵を差す前に、鍵穴がまばたきした。
+chest.limit,1点の価値上限：{0} クレジット

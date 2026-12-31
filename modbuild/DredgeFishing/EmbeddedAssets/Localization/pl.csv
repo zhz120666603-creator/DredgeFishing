@@ -164,7 +164,7 @@ treasure.pipe.name,Fajka latarnika
 treasure.pipe.desc,Umieść w stałym miejscu w Galerii Przypływów, aby aktywować: Test dużej ryby i rzadkości/mutacji: +3 pkt proc. każdy. Można go też sprzedać lub wystawić w gablocie, aby zwiększyć atrakcyjność sklepu.
 treasure.pipe.flavor,Fajka ostatniego latarnika starej latarni. Na dnie cybucha wyryto: „Dla tego, kto obejmie następną wachtę”. Latarnia zgasła siedemnaście lat temu — a w fajce wciąż została połowa nie wypalonego tytoniu.
 treasure.helmet.name,Głębinowy hełm nurkowy
-treasure.helmet.desc,Umieść w stałym miejscu w Galerii Przypływów, aby aktywować: Koszt rzutu -2 kredyty. Można go też sprzedać lub wystawić w gablocie, aby zwiększyć atrakcyjność sklepu.
+treasure.helmet.desc,Umieść w stałym miejscu w Galerii Przypływów, aby aktywować: Koszt rzutu -10 kredyty. Można go też sprzedać lub wystawić w gablocie, aby zwiększyć atrakcyjność sklepu.
 treasure.helmet.flavor,Hełm nurkowy nr 13 głębokowodnego działu ratowniczego ZhongHua Shipbuilding. W podszewce wyryto nożem nurkowym: „Nie schodź już niżej”. Imię trzynastego nurka wypalono palnikiem.
 treasure.conch.name,Koncha syreny
 treasure.conch.desc,Umieść w stałym miejscu w Galerii Przypływów, aby aktywować: Szansa na mutację z ikry +2 pkt proc.; sprzedaż zmutowanych ryb +5%. Można go też sprzedać lub wystawić w gablocie, aby zwiększyć atrakcyjność sklepu.
@@ -220,7 +220,7 @@ room.effect.compass,Szansa na skrzynie i klucze +20%; 3% szans, że przedmiot ze
 room.effect.bell,Pierwszy rzut każdego dnia jest darmowy i nigdy nie daje śmieci
 room.effect.lantern,12% szansy na +1 poziom jakości nowo złowionej ryby
 room.effect.pipe,Test dużej ryby i rzadkości/mutacji: +3 pkt proc. każdy
-room.effect.helmet,Koszt rzutu -2 kredyty
+room.effect.helmet,Koszt rzutu -10 kredyty
 room.effect.conch,Szansa na mutację z ikry +2 pkt proc.; sprzedaż zmutowanych ryb +5%
 room.effect.emblem,Sprzedaż nowo złowionych ryb +5%
 room.effect.cylinders,20% szansy na darmowy rzut
@@ -863,11 +863,11 @@ ach.tab.side.ach.tip,Osiągnięcia
 ach.tab.side.lb,Ranking
 ach.tab.side.lb.tip,Ranking
 lb.window.title,Ranking
-lb.window.subtitle,Wędkarze głębin · Globalny ranking Steam
+lb.window.subtitle,Sezon 15 dni · Reset {0} 00:00 UTC+8
 lb.window.refresh,Odśwież
 lb.window.prev,Wstecz
 lb.window.next,Dalej
-lb.board.casts,Łączne zarzuty
+lb.board.casts,Rzuty
 lb.board.catches,Łączne połowy
 lb.board.rare,Rzadkie połowy
 lb.board.maxsize,Największa ryba
@@ -934,7 +934,7 @@ ach.m_ab_10.desc,10 wariantów aberracyjnych w kodeksie.
 ach.m_ab_50.title,Tropiciel anomalii
 ach.m_ab_50.desc,50 wariantów aberracyjnych w kodeksie.
 ach.m_ab_127.title,Katalog głębin
-ach.m_ab_127.desc,Wszystkie 127 wariantów aberracyjnych.
+ach.m_ab_127.desc,Zarejestruj 127 odmienionych gatunków.
 ach.m_grade_excellent.title,Początek kunsztu
 ach.m_grade_excellent.desc,Pierwsza ryba w jakości Doskonała.
 ach.m_grade_rare.title,Rzadka zdobycz
@@ -1185,8 +1185,8 @@ extractor.status.waitingCount,Wejście: {0} ryb aberracyjnych. Nocą zużywa si�
 extractor.status.readyCount,Wyjście: {0} fiolka(e) mutagenu — odbierz.
 merchant.name,Handlarz Relikwii Otchłani
 merchant.node.title,Handlarz Relikwii Otchłani
-merchant.node.subtitle,Sieć Wilda · Tajemniczy kupiec
-merchant.node.desc,Po odblokowaniu numer Handlarza Relikwii Otchłani pojawi się w książce telefonicznej lombardu. Sprzedaje mutagen i ekstraktory mutacji, a także sztucznie zmutowaną ikrę tilapii i węgorza; zadzwoń, a przyjdzie następnego dnia.
+merchant.node.subtitle,Handlarz Relikwii Otchłani
+merchant.node.desc,"Dodaje handlarza do książki telefonicznej lombardu. Zadzwoń, by przyszedł następnego dnia. Sprzedaje mutagen, zapłodnioną ikrę, ekstraktor i trzy maszyny do wytwarzania przedmiotów. Przy pierwszej dostawie daje darmowy podręcznik."
 merchant.node.bought,Odblokowane · w książce
 merchant.unlocked,Nawiązano kontakt z Handlarzem Relikwii Otchłani — jego numer trafił do książki telefonicznej.
 merchant.line1,Hmm… wreszcie ktoś poszedł kablami Wilda aż do mnie. Rozejrzyj się; nic z tego nie powinno istnieć w wodzie.
@@ -1565,7 +1565,7 @@ machine.status.clear,Zrób miejsce na {0}
 guide.open,Podręcznik rzemiosła
 spirit.received,Zebrano duchową rybę
 altar.tableSpace,Zwolnij 2×1 pola na górnej ladzie. Pozostałe ryby zostały zachowane.
-forgebook.name,Podręcznik rzemiosła handlarza z otchłani
+forgebook.name,Podręcznik rzemiosła
 forgebook.desc,"Kliknij dwukrotnie, aby zobaczyć obsługę urządzeń, źródła materiałów i receptury."
 forgebook.story,Wszystkie strony są suche. Nawet wodorosty między nimi.
 forgebook.received,Kupiec podarował ci podręcznik. Kliknij dwukrotnie książkę w ekwipunku.
@@ -2035,9 +2035,8 @@ item.dredge_craft_v2_living_lockpick.spentName,Żywy wytrych mackowy (0)
 item.dredge_craft_v2_living_lockpick.spentDesc,Użycia wyczerpane. Można tylko sprzedać.
 item.dredge_craft_v2_eye_probe.name,Sonda stu oczu
 item.dredge_craft_v2_eye_probe.flavor,Podczas ostatniego badania wszystkie oczy zwróciły się ku brzegowi.
-machine.rework.legacy,Stare receptury · Auto
 machine.rework.selectHint,Wybierz produkt (kliknij)
-machine.rework.stock,Osiem miejsc rezerwy
+machine.rework.stock,Magazyn materiałów
 machine.use.observe,Optyka
 machine.use.cut,Cięcie
 machine.use.membrane,Membrana
@@ -2061,7 +2060,7 @@ machine.rework.withdrawHint,Zwraca dostępne materiały z wejścia i zapasu do t
 machine.rework.withdrawResult,Zwrócono {0} materiałów.
 
 # ---- Forge guide (v3.47.8) ----
-guide.title,Podręcznik rzemiosła handlarza z otchłani
+guide.title,Podręcznik rzemiosła
 guide.catalog,Atlas materiałów aberracji
 guide.catalog.short,Atlas
 guide.close,Zamknij
@@ -2276,14 +2275,83 @@ guide.appearance.dredge_eel_mut_1,Szare twarde guzki tworzą chropowaty pilnik; 
 guide.appearance.dredge_eel_mut_2,Fioletowa dolna szczęka wydłużyła się w ruchomy łańcuch zębów; gęste uzębienie sięga za skrzela.
 guide.appearance.dredge_eel_mut_3,Długie trupio-białe kolce przebiły czarnoniebieską czaszkę i utworzyły pustą kostną koronę.
 
-lb.board.sales,Sprzedaż ryb
-lb.board.bestSale,Rekord sprzedaży
+lb.board.sales,Legendarny połów
+lb.board.bestSale,Najdłuższy chów
 lb.fish,Ryba · Jakość · Długość
 lb.rareFish,Okaz · Jakość · Długość
-lb.singleFish,Ryba · Jakość · Długość · Waga
+lb.singleFish,Ryba · Jakość · Długość · Masa
 lb.catchCount,Liczba ryb
 lb.deal,Cena sprzedaży
-info.meatRate,Uzysk mięsa: 
+info.meatRate,Konwersja × ilość: 
 lb.board.sacrifice,Ofiary rybne
 lb.board.chests,Skarby głębin
 lb.boxCount,Otwarte skrzynie
+
+gf.reelTitle,Rybne wody
+gf.reelHint,Ciągnij na zielonym
+gf.reelZone,Galaktyka
+gf.reelPull,Ciągnij
+gf.reelHit,Dobry ruch
+gf.reelMiss,Żyłka puszcza
+gf.reelStart,Zacznij
+
+gf.lineLow,Żyłka: krótka
+gf.lineMid,Żyłka: średnia
+gf.lineHigh,Żyłka: długa
+gf.coast,Brzeg
+
+gf.trophy,Okaz
+lb.board.trophies,Złowione trofea
+balance.title,Ceny i hodowla · Ranking domyślny
+balance.price,Cena całej ryby
+balance.price.tip,100% zachowuje ceny całych ryb z moda.
+balance.odds,Szansa na epicką lub lepszą
+balance.odds.tip,"Łączna bazowa szansa na epicką, pryzmatyczną i legendarną rybę podczas połowu i wylęgu. Aberracje i błogosławieństwa osobno."
+balance.meat,Ilość mięsa
+balance.meat.tip,"100% normalnie, 200% podwójnie. Mnoży kalorie mięsa po konwersji przed podziałem."
+balance.bonus,Dodatkowe mięso
+balance.bonus.tip,"Punkty procentowe dla ryb epickich, pryzmatycznych, legendarnych i zmutowanych. 0 wyłącza premię."
+sanity.page,Podskórny nurt
+sanity.today,Rzuty dziś: {0}   ·   Bez straty: {1}   ·   Waga aberracji ×{2}
+sanity.gain,Regeneracja
+sanity.gain.body,"Na początku dnia +2. Immunivax przywraca 70 punktów, maksymalnie do 100. Poniżej 100 punktów poczytalności każdy może go użyć. Pierwotne leczenie nadal działa."
+sanity.loss,Utrata
+sanity.loss.body,"Od 16. rzutu każdego dnia tracisz 1 punkt za rzut. Darmowe rzuty też się liczą. Wypicie mutagenu kosztuje 25, niektóre narkotyki i spirytus medyczny 5–20."
+sanity.effect,Skutki
+sanity.effect.body,"Poniżej 60/40/25/10 waga aberracji rośnie do ×1,5/2,5/4/6. Poniżej 25 obraz ciemnieje. Jeśli rano masz mniej niż 10, ochrona wysyła cię na odwyk. Tracisz dzień i odzyskujesz 45 punktów, do co najmniej 50."
+fish.dredge_hammerhead_shark_ab_2.name,Rekin szczelinowy
+fish.dredge_hammerhead_shark_ab_2.desc,"Spomiędzy kości sączy się błękitne światło. Gdy macki sięgają za burtę, wszystkie oczy się zamykają."
+showcase.length,Długość
+showcase.weight,Masa
+lb.days,{0} dni
+balance.fair,Dla równych szans ranking używa wartości domyślnych. Ustawienia określają zarobki. Jakość nie zmienia szansy na trofeum.
+ach.m_medals_1.title,Pierwszy blask
+ach.m_medals_1.desc,Złów 1 ryb trofealnych. Powtórki się liczą.
+ach.m_medals_10.title,Łowca światła
+ach.m_medals_10.desc,Złów 10 ryb trofealnych. Powtórki się liczą.
+ach.m_medals_50.title,Gwiezdna ładownia
+ach.m_medals_50.desc,Złów 50 ryb trofealnych. Powtórki się liczą.
+ach.m_openings_1.title,Pierwszy zamek
+ach.m_openings_1.desc,Otwórz 1 morskich skrzyń.
+ach.m_openings_10.title,Nurek wrakowy
+ach.m_openings_10.desc,Otwórz 10 morskich skrzyń.
+ach.m_openings_50.title,Skarbnik głębin
+ach.m_openings_50.desc,Otwórz 50 morskich skrzyń.
+ach.m_rearing_3.title,Trzy noce
+ach.m_rearing_3.desc,Utrzymaj połów przy życiu przez 3 nocy. Kontrola w akwarium.
+ach.m_rearing_10.title,Dziesięć wart
+ach.m_rearing_10.desc,Utrzymaj połów przy życiu przez 10 nocy. Kontrola w akwarium.
+ach.m_rearing_30.title,Miesiąc pływów
+ach.m_rearing_30.desc,Utrzymaj połów przy życiu przez 30 nocy. Kontrola w akwarium.
+ach.reward.next,Losowa skrzynia {0}/{1} pkt · Gratis
+ach.reward.claim,Odbierz skrzynię · {0} pkt
+ach.reward.done,Odebrano wszystkie skrzynie
+ach.reward.space,Zwolnij 6×4 pola w sklepie lub magazynie. Nagroda czeka.
+ach.reward.wait,Odbierz w sklepie.
+ach.reward.got,Otrzymano: {0}
+balance.convert,Konwersja bazowa (0 auto)
+balance.convert.tip,"0 według gatunku, z premią do 95%. 1–100% zastępuje bazę, z premią do 100%."
+chest.aberrant.name,Wypaczona skrzynia głębin
+chest.aberrant.desc,Tylko ta skrzynia może zawierać zmutowane ryby. Wymaga złotego klucza głębin.
+chest.aberrant.flavor,"Dziurka od klucza mrugnęła, zanim dotknął jej klucz."
+chest.limit,Limit wartości przedmiotu: {0} kredytów

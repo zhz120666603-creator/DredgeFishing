@@ -6,9 +6,10 @@
 · 两件可升级工具：钓鱼竿（提升大体型鱼概率）、科技鱼箱（双击打开 10×10 动态生态缸，鱼在箱内自由游动、免窒息）。
 · 进存档自动送一本「暗涌图鉴」（放入背包，占格 3 高 × 2 宽）：收录全部 103 种鱼与 127 种畸变变种，未获得的只显示剪影，获得后可见介绍、基础价值、捕获次数与历史最大体长；解锁记录按存档独立保存，不串档。
 · 钓获弹出八档抽奖式展示界面，点「确定」关闭。
-· 钓鱼有小概率钓出「海底宝箱」（木质 / 石质 / 铁质 / 鎏金，6 宽 × 4 高、内仓 7×5）：上锁的宝箱要先用「深海金钥」（1 宽 × 2 高，抛竿小概率钓出，也可向周一上门的 NPC 购买）拖放开启，开箱演出逐件展示随机收获与总价值，点「确定」关闭；箱内只从原版物品与本模组的鱼、畸变鱼、鱼卵中抽取（不含机器与背包，含违禁品），不会开出其它第三方模组物品，且宝箱品级越高（木质→石质→铁质→鎏金）稀有及以上物品的概率越高（约 13% / 27% / 44.5% / 66%）。
+· 海底宝箱占6×4格，使用深海金钥开启。木质、石质、银质、鎏金、畸变箱的单件价值上限分别为100、250、500、1000、1500。内仓7×5，优先放主要奖励，再用小件补齐。不含超科技、背包、机器和储藏区，只有畸变箱能开出畸变鱼。
 · 抛竿时还有约 3% 的小概率钩到原版杂物（垃圾、废金属、玻璃碎片、空啤酒瓶等），按「普通」品级展示。
-· 抛竿时极小概率（默认总约 0.45%）钓出 13 件「特殊藏品」：深渊明珠（2×2）、人鱼贝（3×3）、沉船罗盘（2×2）、幽灵船钟（3×3，顶行仅中格）、幽灵提灯（2×3）、守夜人的烟斗（4×3，粗 L 形）、深海潜水盔（3×2）、海妖螺号（3×2）、王尔德车标（4×2）、双联供气瓶（3×3，H 形）、深渊王冠（3×3）、深空暗涌黑匣（2×2）、沉没礼拜堂十字架（3×4，拉丁十字形）。它们没有特殊功效，每件都附有一段零碎的世界观小故事；可以卖给识货的顾客，也可以留作收藏——放进展示柜（Display Case）即可提升店铺吸引力（单件 +20 ~ +120，十三件全展出共 +784）。
+· 理智低于 100 时，所有角色均可使用免疫宁恢复 70 点理智，上限 100。原版特性治疗不受影响。
+· 抛竿时极小概率（默认总约 0.45%）钓出 13 件「特殊藏品」：深渊明珠（2×2）、人鱼贝（3×3）、沉船罗盘（2×2）、幽灵船钟（3×3，顶行仅中格）、幽灵提灯（2×3）、守夜人的烟斗（4×3，粗 L 形）、深海潜水盔（3×2）、海妖螺号（3×2）、王尔德车标（4×2）、双联供气瓶（3×3，H 形）、深渊王冠（3×3）、深空暗涌黑匣（2×2）、沉没礼拜堂十字架（3×4，拉丁十字形）。放入潮汐收藏室对应展位可激活效果，深海潜水盔使每竿少花 10 信用点，每件都附有一段零碎的世界观小故事；可以卖给识货的顾客，也可以留作收藏——放进展示柜（Display Case）即可提升店铺吸引力（单件 +20 ~ +120，十三件全展出共 +784）。
 · 鱼可养殖、宰杀，按鱼种掉落蟹肉 / 海胆肉 / 鱿鱼肉 / 虾肉 / 螺肉 / 鳗鱼肉 / 鱼肉等特色肉。
 · 鱼竿与科技鱼箱只能向每周一上门的「退休水产养殖户」购买（无其它获取途径）；他同时也收购所有钓获的鱼，并出售「深海金钥」。
 · 每周二上门一位「鱼货与材料收购商」：只收购鱼和材料，不出售任何东西。
@@ -24,7 +25,7 @@ DredgeFishing — deep-sea fish in your pawnshop (by Loui)
 · Two upgradable tools: Fishing Rod (higher chance of big fish) and Tech Fish Tank (double-click to open a live 10x10 aquarium: fish swim freely and never suffocate).
 · Entering a save grants the Dredge Codex (3 tall x 2 wide, placed in your bag): covers all 103 fish and 127 aberrations — uncaught ones show only a silhouette, caught ones show lore, base value, catch count and record length; unlocks are stored per save.
 · Catches pop an 8-tier gacha-style showcase; press Confirm to close.
-· Fishing can also hook Seabed Chests (Wooden / Stone / Iron / Gilded, 6 wide x 4 high, 7x5 inner grid): a locked chest is opened by dragging an Abyssal Golden Key (1 wide x 2 high; occasionally fished up and sold by the Monday NPC) onto it; an opening show reveals each random reward and the total value - press Confirm to close. Loot comes from every item in the game (machines and backpacks excluded; contraband included) plus this mod's fish, aberrations and roe.
+· Open a 6×4 seabed chest with an Abyssal Golden Key. Wood, stone, silver, gold and aberrant chests have per-item caps of 100, 250, 500, 1000 and 1500. Small items fill spare cells in the 7×5 grid. No hypertech, backpacks, machines or storage. Only aberrant chests can contain aberrant fish.
 · Casts can also, with a small chance of about 3%, hook vanilla junk (junk, scrap metal, glass shard, empty beer bottle and the like), shown with the Common tier effect.
 · Casts can also, with a very small chance (about 0.45% overall by default), hook one of 13 Special Treasures: Abyssal Pearl (2x2), Mermaid's Shell (3x3), Shipwreck Compass (2x2), Phantom Bell (3x3), Phantom Lantern (2x3), The Watchman's Pipe (4x3, thick L shape), Abyssal Diving Helmet (3x2), Siren's Conch (3x2), Wild's Rides Emblem (4x2), Twin Air Cylinders (3x3, H shape), Crown of the Abyss (3x3), Deep Surge Black Box (2x2) and Cross of the Sunken Chapel (3x4, Latin cross shape). They have no special effect and each comes with a scrap of lore; sell them to a discerning buyer or keep them as collectibles — place them in the Display Case to raise your Store Attractiveness (+20 to +120 each, +784 with all thirteen on display).
 · Fish can be farmed and butchered, dropping specialty meats (crab / urchin / squid / shrimp / whelk / eel / fish meat, etc.).
@@ -32,3 +33,8 @@ DredgeFishing — deep-sea fish in your pawnshop (by Loui)
 · Every Tuesday a Fish & Materials Buyer visits: he only buys fish and materials and sells nothing.
 · Standalone: depends on no other mods. Config: fishing_config.json.
 · Multi-language: follows the game's built-in language setting (switching the language in the main menu applies immediately) and supports all 8 game languages: English / 简体中文 / Русский / Deutsch / 日本語 / Français / Español / Polski; fish names and descriptions come from DREDGE's official texts in each language, UI strings live in Localization/<language>.csv.
+电脑端 Steam 七榜每 15 天统一换季，按北京时间零点刷新。传奇渔获只取本季奖杯鱼的最高默认估值，展示实际鱼名、品质、体长和重量。奖杯按成功捕获次数计算，可重复。最高养殖天数按捕获后存活至鱼缸过夜的最长时间计，旧鱼缺少捕获日期时从首次记录过夜算起。实际信用点按玩家设置结算。
+
+成就页按累计点数领取随机海底宝箱，达到100、250、500、750、1000、1500、2000、2500、3000、4000、5000、6000、7000、8000分各领一次。不扣分，换季不重置。请在当铺留出6×4空位。
+
+鱼肉产量：默认 100%，200% 使分切前的鱼肉热量翻倍。基础转化率默认 0，按物种自动计算，含品质奖励最高 95%；手动指定 1%～100% 时含奖励最高 100%。产量倍率最后计算，不受此上限影响。已死亡的鱼保留死亡时记录。

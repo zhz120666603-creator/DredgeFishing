@@ -14,11 +14,11 @@ namespace DredgeFishing
     public sealed class GalaxyFishingUI : MonoBehaviour
     {
         private const float DesignW = 1920f, DesignH = 1080f;
-        // v3.37.0：面板整体缩到 62%（约 670×446），移到右上方空档；
+        // v3.37.0：面板整体缩到 62%（约 562×374），移到右上方空档；
         // v3.37.1：改为直接锚定画布右上角（锚点与轴心都在右上），右边只留 PanelRightGap 的小缝紧贴屏幕边，
         //   头顶距 88（在右上角信用点 HUD 底边 y≈83 之下）。1920×1080 下实际占位 x≈1244~1914、y 88~534，
         //   仍不压住外出「地面/口袋」褐色窗口（顶边约在 y=541）。
-        private const float UiScale = 0.62f;
+        private const float UiScale = 0.52f;
         private const float PanelRightGap = 8f, PanelTopGap = 88f;
         private const float PanelW = 1080f, PanelH = 720f;
         private const int RecycleRowsPerPage = 5;
@@ -29,6 +29,11 @@ namespace DredgeFishing
 
         private GameObject _root;
         private RectTransform _panel;
+        internal static void ShowReelMenu(bool visible)
+        {
+            if (_instance != null && _instance._panel != null)
+                _instance._panel.gameObject.SetActive(visible);
+        }
         private RectTransform _recycleRoot;
         private RectTransform _recyclePanel;
 
@@ -280,7 +285,7 @@ namespace DredgeFishing
             _panel.anchorMin = _panel.anchorMax = new Vector2(1f, 1f);
             _panel.pivot = new Vector2(1f, 1f);
             _panel.anchoredPosition = new Vector2(-PanelRightGap, -PanelTopGap);
-            // v3.37.0：面板内部仍按 1080×720 设计坐标排版，整体等比缩到 UiScale（约 670×446），同时把字号预先放大补偿。
+            // v3.37.0：面板内部仍按 1080×720 设计坐标排版，整体等比缩到 UiScale（约 562×374），同时把字号预先放大补偿。
             _panel.localScale = new Vector3(UiScale, UiScale, 1f);
             Image bg = _panel.gameObject.AddComponent<Image>();
             bg.sprite = _spPanel;
@@ -291,9 +296,9 @@ namespace DredgeFishing
 
             Text title = LocalText(_panel, "Title", Loc.T("location.title"), -100f, 214f, 470f, 48f, 40, LightGold, TextAnchor.MiddleLeft, true);
             AddShadow(title, new Color(0f, 0f, 0f, 0.85f), new Vector2(2f, -2f));
-            Text sub = LocalText(_panel, "Sub", Loc.T("gf.riskSubtitle"), -100f, 176f, 520f, 24f, 22, Teal, TextAnchor.MiddleLeft, false);
+            Text sub = LocalText(_panel, "Sub", Loc.T("gf.riskSubtitle"), -100f, 174f, 660f, 34f, 28, SoftWhite, TextAnchor.MiddleLeft, true);
             AddShadow(sub, new Color(0f, 0f, 0f, 0.7f), new Vector2(1.5f, -1.5f));
-            BestFit(sub, 13, 22);
+            BestFit(sub, 18, 28);
 
             // v3.34.0：不再创建右上角 × 按钮（主面板只能通过「返回」或 Esc 离开，保证一定回到当铺）。
 
@@ -301,14 +306,14 @@ namespace DredgeFishing
             RectTransform costCard = LocalNode(_panel, "CostCard", -205f, 112f, 390f, 86f);
             Image costBg = costCard.gameObject.AddComponent<Image>();
             costBg.sprite = _spRow; costBg.type = Image.Type.Sliced; costBg.color = new Color(1f, 1f, 1f, 0.9f); costBg.raycastTarget = false;
-            LocalText(costCard, "Label", Loc.T("gf.costLabel"), 0f, 24f, 350f, 24f, 22, Muted, TextAnchor.MiddleCenter, false);
+            LocalText(costCard, "Label", Loc.T("gf.costLabel"), 0f, 24f, 350f, 34f, 28, SoftWhite, TextAnchor.MiddleCenter, true);
             _costValue = LocalText(costCard, "Value", "", 0f, -12f, 350f, 36f, 32, Gold, TextAnchor.MiddleCenter, true);
 
             // 卡片二：今日已抛竿次数与超量理智提醒
             RectTransform remainCard = LocalNode(_panel, "RemainCard", 205f, 112f, 390f, 86f);
             Image remainBg = remainCard.gameObject.AddComponent<Image>();
             remainBg.sprite = _spRow; remainBg.type = Image.Type.Sliced; remainBg.color = new Color(1f, 1f, 1f, 0.9f); remainBg.raycastTarget = false;
-            LocalText(remainCard, "Label", Loc.T("gf.castCountLabel"), 0f, 24f, 350f, 24f, 22, Muted, TextAnchor.MiddleCenter, false);
+            LocalText(remainCard, "Label", Loc.T("gf.castCountLabel"), 0f, 24f, 350f, 34f, 28, SoftWhite, TextAnchor.MiddleCenter, true);
             _remainValue = LocalText(remainCard, "Value", "", 0f, -12f, 350f, 36f, 32, Teal, TextAnchor.MiddleCenter, true);
             BestFit(_remainValue, 14, 32);
 
@@ -318,16 +323,16 @@ namespace DredgeFishing
             toolBg.sprite = _spRow; toolBg.type = Image.Type.Sliced; toolBg.color = new Color(1f, 1f, 1f, 0.9f); toolBg.raycastTarget = false;
             LocalImage(toolCard, "Divider", 0f, 0f, 2f, 56f, null, new Color(0.85f, 0.72f, 0.45f, 0.35f));
             _rodTitle = LocalText(toolCard, "RodTitle", "", -200f, 17f, 360f, 34f, 27, Gold, TextAnchor.MiddleCenter, true);
-            _rodSub = LocalText(toolCard, "RodSub", "", -200f, -17f, 360f, 26f, 22, SoftWhite, TextAnchor.MiddleCenter, false);
+            _rodSub = LocalText(toolCard, "RodSub", "", -200f, -17f, 360f, 34f, 28, SoftWhite, TextAnchor.MiddleCenter, true);
             _basketTitle = LocalText(toolCard, "BasketTitle", "", 200f, 17f, 360f, 34f, 27, Gold, TextAnchor.MiddleCenter, true);
-            _basketSub = LocalText(toolCard, "BasketSub", "", 200f, -17f, 360f, 26f, 22, SoftWhite, TextAnchor.MiddleCenter, false);
+            _basketSub = LocalText(toolCard, "BasketSub", "", 200f, -17f, 360f, 34f, 28, SoftWhite, TextAnchor.MiddleCenter, true);
 
             _castBtn = AddButton(_panel, "CastBtn", "", 0f, -80f, 640f, 74f, GalaxyFishingLocation.CastFromUI, 36, LightGold);
             _recycleBtn = AddButton(_panel, "RecycleBtn", Loc.T("gf.recycleButton"), -200f, -162f, 396f, 54f, OpenRecycle, 26, Teal);
             _returnBtn = AddButton(_panel, "ReturnBtn", Loc.T("gf.returnButton"), 200f, -162f, 396f, 54f, CloseAndReturn, 26, SoftWhite);
 
-            _recycleSummary = LocalText(_panel, "RecycleSummary", "", 0f, -210f, 800f, 24f, 22, Muted, TextAnchor.MiddleCenter, false);
-            BestFit(_recycleSummary, 13, 22);
+            _recycleSummary = LocalText(_panel, "RecycleSummary", "", 0f, -210f, 800f, 34f, 28, SoftWhite, TextAnchor.MiddleCenter, true);
+            BestFit(_recycleSummary, 18, 28);
         }
 
         private void BuildRecyclePanel()
@@ -342,8 +347,8 @@ namespace DredgeFishing
             _recycleRoot.gameObject.AddComponent<TreeNodeRender>();
 
             _recyclePanel = Node(_recycleRoot, "RecyclePanel", DesignW * 0.5f, DesignH * 0.5f, PanelW, PanelH);
-            // v3.38.0：现场回收子弹窗放大到 95%（约 1026×684），居中显示；主面板仍保持 62% 贴右上角。
-            _recyclePanel.localScale = new Vector3(0.95f, 0.95f, 1f);
+            // v3.38.0：现场回收子弹窗缩至 84%（约 907×605），居中显示；主面板仍保持 52% 贴右上角。
+            _recyclePanel.localScale = new Vector3(0.84f, 0.84f, 1f);
             Image bg = _recyclePanel.gameObject.AddComponent<Image>();
             bg.sprite = _spPanel;
             bg.type = Image.Type.Simple;
@@ -842,6 +847,40 @@ namespace DredgeFishing
 
         // ------------------------------------------------------------------ update
 
+        private RectTransform dragging;
+        private Vector2 grab;
+        private bool HandleDrag(Vector2 mouse, bool down)
+        {
+            RectTransform panel = _recycleOpen ? _recyclePanel : _panel;
+            if (panel == null) return false;
+            RectTransform parent = (RectTransform)panel.parent;
+            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, mouse, null, out Vector2 point)) return false;
+            if (down)
+            {
+                dragging = null;
+                if (RectTransformUtility.ScreenPointToLocalPointInRectangle(panel, mouse, null, out Vector2 local))
+                {
+                    Vector2 p = local - panel.rect.center;
+                    if (p.y >= 160f && p.y <= 280f && Mathf.Abs(p.x) <= 421f &&
+                        (!_recycleOpen || !Contains(_recycleCloseBtn.Rect,mouse)))
+                    {
+                        dragging = panel;
+                        grab = point - (Vector2)panel.localPosition;
+                    }
+                }
+            }
+            bool active = dragging == panel;
+            if (active && !Input.GetMouseButton(0)) dragging = null;
+            Vector2 offset = Vector2.Scale(panel.rect.center, (Vector2)panel.localScale);
+            Vector2 center = (active ? point-grab : (Vector2)panel.localPosition) + offset;
+            Vector2 limit = Vector2.Max(Vector2.zero,(parent.rect.size - Vector2.Scale(panel.rect.size,(Vector2)panel.localScale))*.5f);
+            Vector2 origin = parent.rect.center;
+            center.x = Mathf.Clamp(center.x,origin.x-limit.x,origin.x+limit.x);
+            center.y = Mathf.Clamp(center.y,origin.y-limit.y,origin.y+limit.y);
+            panel.localPosition = center-offset;
+            return active;
+        }
+
         private void Update()
         {
             try
@@ -853,14 +892,17 @@ namespace DredgeFishing
                     CloseIfAny();
                     return;
                 }
+                if (ReelGame.Blocks || AltarUI.BlocksGalaxy || FishExtraRuntime.BackConsumed) { dragging = null; return; }
                 if (Input.GetKeyDown(KeyCode.Escape))
                 {
+                    dragging = null;
                     if (_recycleOpen) CloseRecycle();
                     else CloseAndReturn();
                     return;
                 }
                 Vector2 mouse = Input.mousePosition;
                 bool down = Input.GetMouseButtonDown(0);
+                if (HandleDrag(mouse,down)) return;
 
                 for (int i = 0; i < _buttons.Count; i++)
                 {
@@ -1005,7 +1047,7 @@ namespace DredgeFishing
                     GalaxyFishingUI.CloseIfAny();
                     return;
                 }
-                if (_returnRect == null) return;
+                if (ReelGame.Blocks || AltarUI.BlocksGalaxy || FishExtraRuntime.BackConsumed || _returnRect == null) return;
                 Vector2 mouse = Input.mousePosition;
                 bool hov = RectTransformUtility.RectangleContainsScreenPoint(_returnRect, mouse, null);
                 if (_returnBg != null && _btn != null) _returnBg.sprite = (hov && _btnHover != null) ? _btnHover : _btn;

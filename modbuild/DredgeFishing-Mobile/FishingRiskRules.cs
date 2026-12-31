@@ -28,7 +28,7 @@ namespace DredgeFishing
         internal static int CastCost(int previousCasts, bool helmet)
         {
             int fee = previousCasts < 5 ? 20 : previousCasts < 10 ? 40 : 60;
-            return Math.Max(0, fee - (helmet ? 2 : 0));
+            return Math.Max(0, fee - (helmet ? 10 : 0));
         }
 
         internal static int DangerTier(string id, int cells, bool aberration)
@@ -55,9 +55,11 @@ namespace DredgeFishing
             if (major > 0f) major = Math.Min(5f, major + 0.25f * extra);
         }
 
-        internal static Injury Roll(int tier, int castNumber, float unitRoll)
+        internal static Injury Roll(int tier, int castNumber, float unitRoll, bool missed = false)
         {
             Chances(tier, castNumber, out float minor, out float major);
+            // A missed pull adds only minor wound risk. Keep the 20%/5% caps.
+            if (missed) minor = Math.Min(20f, minor + 4f + 2f * tier);
             float roll = unitRoll * 100f;
             if (roll < major) return Injury.Major;
             if (roll < major + minor) return Injury.Minor;

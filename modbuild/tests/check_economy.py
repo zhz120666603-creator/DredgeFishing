@@ -1,5 +1,5 @@
 """Economy review: real source slices in .NET stubs and deterministic data estimates; no Unity/game launch."""
-import csv, math, json, os, re, subprocess, tempfile, random, statistics
+import csv, math, json, os, re, subprocess, tempfile, random, statistics, sys
 from pathlib import Path
 build=Path(__file__).resolve().parents[1]
 pc=build/'DredgeFishing'
@@ -126,7 +126,7 @@ print('Fishing daily cast fee: 5=100, 10=300, 15=600, 30=1500, free casts still 
 # Fishing sensitivity model: current base table; approximate pre-negotiation fish prices and
 # ordinary chest shell value (not contents); no luck, bag limits or special altar blessings.
 # 100-credit start uses only 80% legal live-fish field recovery for funding.
-from bisect import bisect_left
+from bisect import bisect_right
 from itertools import accumulate
 fish=[]
 for line in (pc/'generated/FishData.g.cs').read_text(encoding='utf8').splitlines():
@@ -134,44 +134,29 @@ for line in (pc/'generated/FishData.g.cs').read_text(encoding='utf8').splitlines
     fields=dict(re.findall(r'(\w+)=("[^"]*"|[^, ]+)',line.split('Desc=')[0]))
     def number(k):return float(fields[k].rstrip('Lf'))
     fish.append(dict(id=fields['Id'].strip('"'),cells=int(number('SizeCells')),w=int(number('W')),h=int(number('H')),weight=int(number('Weight')),value=int(number('Value')),minSize=number('MinSize'),maxSize=number('MaxSize'),aberr=fields['Aberration']=='true'))
-assert len(fish)==236
+assert len(fish)==237
+# Current probabilities and prices come from compiled source, not duplicated formulas.
+sys.path.insert(0,str(build/'tests'))
+from pricing_samples import build_price_samples
+pool_weights,senior_chances,price_bank=build_price_samples(pc,cache)
+fish=[f for f in fish if pool_weights[f['id']]>0]
+assert len(fish)==231
 normal=[f for f in fish if not f['aberr']]
 danger=set(re.findall(r'"(dredge_[a-z_]+)"',(pc/'FishingRiskRules.cs').read_text(encoding='utf8')))
 normal_cum=list(accumulate(f['weight'] for f in normal))
-grade_cum=list(accumulate([4800,2500,1400,750,360,150,40]))
-grade_factor=[1,1.22,1.51,1.88,2.38,3.10,4.20,2.05]
-size_mul=[.94,.98,1.02,1.06,1.10,1.15,1.20,1.26]
-bias=[-.72,-.48,-.22,0,.25,.52,.82,.38]
+grade_weights=[int(x) for x in re.search(r'GradeWeights = \{ ([\d, ]+) \}',(pc/'DredgeFishingMod.cs').read_text(encoding='utf-8-sig'))[1].split(',')]
+assert len(grade_weights)==7 and sum(grade_weights)==10000
+grade_cum=list(accumulate(grade_weights))
 def choose(lst,cum):
-    return lst[bisect_left(cum,rng.random()*cum[-1])]
+    return lst[bisect_right(cum,rng.random()*cum[-1])]
 def pool_weight(f):
-    w=f['weight']
-    scale=.68*min(1.25,max(.45,math.sqrt(90/f['value']))) if f['aberr'] else min(1.38,max(.86,(55/w)**.16))
-    return max(1,round(w*10*scale))
+    return pool_weights[f['id']]
 print('Basic variant share',sum(pool_weight(f) for f in fish if f['aberr'])/sum(map(pool_weight,fish)))
 def grade_price(f,g,large=False,lucky=False,relic=1):
-    c=f['cells']; eel=f['w']>=3 and f['h']<=1
-    growth,young=(34,10) if c>=9 else (18,5) if c>=7 or (eel and c>=4) else (16,6) if c>=4 else (13,5)
-    wmin,wmax=(40,500) if c<=2 else (80,1000) if c<=5 else (150,2400) if eel else (120,1800)
-    u=rng.random()
-    frac=min(1,u+bias[g]*u*(1-u)+(rng.uniform(.10,.22) if large else 0))
-    lobster='lobster' in f['id']
-    senior=rng.random()<(.005 if lobster else .002)
-    if senior: frac=.94+.06*frac
-    grams=wmin+(wmax-wmin)*frac
-    size=grams*size_mul[g]
-    wt=max(0,min(1.25,(size-wmin)/(wmax-wmin)))
-    cmlo,cmhi=f['minSize'] or 10,f['maxSize'] or 20
-    if cmhi<=cmlo:cmhi=cmlo+1
-    age=round(young+(growth-1-young)*frac)
-    old={13:27,16:33,18:36,34:80}[growth]
-    if senior:age=round(growth+1+(old-5-growth)*rng.uniform(.55,1))
-    cm=cmlo+(cmhi-cmlo)*frac+cmhi*frac*(.50 if lobster else .08 if c>=9 else .15)*(max(0,age-growth)/(old-1-growth))**2
-    length=min(1,max(0,(cm-cmlo)/(cmhi-cmlo)))
-    base=f['value']**.78*(2.1 if f['aberr'] else 2.25)*min(1.65,max(.8,((20 if f['aberr'] else 550)/pool_weight(f))**.28))
-    gross=base*grade_factor[g]*(.8+.4*wt)*(.92+.20*length+.60*max(0,cm/cmhi-1))*(growth/13)**.22*(.88+.24*age/growth)*rng.uniform(.97,1.03)*relic
-    if lucky and not f['aberr']:gross*=rng.uniform(1.35,1.7)
-    return max(1,round(gross))
+    # mode 0 neutral; modes 1..4 select actual relic, large and lucky branches.
+    mode=0 if relic==1 else 1+int(large)+2*int(lucky)
+    senior=rng.random()<senior_chances[f['id']]
+    return rng.choice(price_bank[(f['id'],g,mode,senior)])
 ab_by_base={}
 for f in fish:
     m=re.match(r'(.+)_ab_\d+$',f['id'])
@@ -212,13 +197,13 @@ def run_fishing(n,mode,hardcash=False):
         minor,major=[(2,0),(4,1),(7,2),(10,3)][tier]
         extra=max(0,i+1-5); minor=min(20,minor+extra); major=min(5,major+.25*extra) if major else 0
         if rng.random()<(minor+major)/100:injuries+=1;break
-        g=7 if f['aberr'] else bisect_left(grade_cum,rng.random()*grade_cum[-1])
+        g=7 if f['aberr'] else bisect_right(grade_cum,rng.random()*grade_cum[-1])
         if relic and g<7:g=min(6,max(2,g)+(1 if rng.random()<.12 else 0))
         value=grade_price(f,g,relic and rng.random()<.12,lucky,(1.05*(1.05 if f['aberr'] else 1)) if relic else 1)
         gross+=value; got=int(value*.8); cash+=got; recyclable+=got
       samples.append(gross-cost);immediate.append(recyclable-cost);casts.append(done)
     return (round(statistics.mean(samples),1),round(statistics.median(samples),1),round(sorted(samples)[9000],1),round(sum(v<0 for v in samples)/100,1),round(statistics.mean(immediate),1),round(statistics.mean(casts),1),round(injuries/100,1))
-print("Fishing estimates per attempted daily target: mode/target, nominal mean/median/P90/loss%, fish-only immediate cash mean, actual casts, injured%; assume neutral luck (no bad-luck misses, no lucky injury protection), no chest loot/opening, no minigame/blessings, no healing; low-sanity multiplier held fixed and ignores rehab, advanced relic assumes max equipment Lv5.")
+print("Fishing estimates with compiled source price samples per attempted daily target: mode/target, nominal mean/median/P90/loss%, fish-only immediate cash mean, actual casts, injured%; assume neutral luck (no bad-luck misses, no lucky injury protection), no chest loot/opening, no minigame/blessings, no healing; low-sanity multiplier held fixed and ignores rehab, advanced relic assumes max equipment Lv5.")
 for mode in ('fresh','low-sanity','relic'):
     for n in (5,10,15,30):print(mode,n,run_fishing(n,mode))
 print('fresh 100-credit start, attempted 5/10/15/30, only recyclable fish add same-day cash',*[run_fishing(n,'fresh',True) for n in (5,10,15,30)],sep='\n')

@@ -20,6 +20,7 @@
     <Compile Include="GalaxyPanelGuard.cs" />
     <Compile Include="ScavengingPanelFix.cs" />
     <Compile Include="GalaxyFishingUI.cs" />
+    <Compile Include="ReelGame.cs" />
     <Compile Include="InputCompat.cs" />
     <Compile Include="MainMenuGuard.cs" />
     <Compile Include="EmbeddedAssets.cs" />
@@ -64,6 +65,8 @@
     <Compile Include="generated\FishData.g.cs" />
     <Compile Include="generated\ToolData.g.cs" />
     <Compile Include="FishAchievements.cs" />
+    <Compile Include="AchievementRewards.cs" />
+    <Compile Include="FishingSeason.cs" />
     <Compile Include="FishExtraRuntime.cs" />
     <Compile Include="FishExtraUi.cs" />
     <Compile Include="AchievementToast.cs" />

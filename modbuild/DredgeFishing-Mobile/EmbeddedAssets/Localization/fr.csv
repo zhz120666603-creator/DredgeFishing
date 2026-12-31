@@ -164,7 +164,7 @@ treasure.pipe.name,Pipe du gardien de phare
 treasure.pipe.desc,À placer dans son emplacement fixe de la Galerie des Marées pour activer : Tests gros poisson et rare/mutation : +3 points chacun. Peut aussi être vendu ou exposé en vitrine pour augmenter l'attractivité de la boutique.
 treasure.pipe.flavor,La pipe du dernier gardien du vieux phare. Gravé sous le fourneau : « Pour celui qui prendra la prochaine garde. » Le phare s'est éteint il y a dix-sept ans — et pourtant, il reste encore un demi-fourneau de tabac non fumé.
 treasure.helmet.name,Casque de plongée abyssal
-treasure.helmet.desc,À placer dans son emplacement fixe de la Galerie des Marées pour activer : Coût du lancer -2 crédits. Peut aussi être vendu ou exposé en vitrine pour augmenter l'attractivité de la boutique.
+treasure.helmet.desc,À placer dans son emplacement fixe de la Galerie des Marées pour activer : Coût du lancer -10 crédits. Peut aussi être vendu ou exposé en vitrine pour augmenter l'attractivité de la boutique.
 treasure.helmet.flavor,Casque de plongée n° 13 du service de récupération profonde de ZhongHua Aéronautique. La doublure porte une ligne gravée au couteau de plongée : « N'descends plus. » Le nom du plongeur n° 13 a été effacé au chalumeau.
 treasure.conch.name,Conque de sirène
 treasure.conch.desc,À placer dans son emplacement fixe de la Galerie des Marées pour activer : Chance de mutation des œufs +2 points ; poissons mutants vendus +5 %. Peut aussi être vendu ou exposé en vitrine pour augmenter l'attractivité de la boutique.
@@ -220,7 +220,7 @@ room.effect.compass,Taux de coffres/clés +20 % ; 3 % de chances qu'un objet du 
 room.effect.bell,Le premier lancer de chaque jour est gratuit et ne donne jamais de déchet
 room.effect.lantern,12 % de chance de +1 niveau de qualité pour les poissons pêchés
 room.effect.pipe,Tests gros poisson et rare/mutation : +3 points chacun
-room.effect.helmet,Coût du lancer -2 crédits
+room.effect.helmet,Coût du lancer -10 crédits
 room.effect.conch,Chance de mutation des œufs +2 points ; poissons mutants vendus +5 %
 room.effect.emblem,Poissons fraîchement pêchés vendus +5 %
 room.effect.cylinders,20 % de chance de lancer gratuitement
@@ -863,11 +863,11 @@ ach.tab.side.ach.tip,Succès
 ach.tab.side.lb,Classement
 ach.tab.side.lb.tip,Classement
 lb.window.title,Classement
-lb.window.subtitle,Pêcheurs des profondeurs · Classements mondiaux Steam
+lb.window.subtitle,Saison de 15 jours · Reprise {0} 00:00 UTC+8
 lb.window.refresh,Actualiser
 lb.window.prev,Précédent
 lb.window.next,Suivant
-lb.board.casts,Lancers totaux
+lb.board.casts,Lancers
 lb.board.catches,Prises totales
 lb.board.rare,Prises rares
 lb.board.maxsize,Plus grosse prise
@@ -934,7 +934,7 @@ ach.m_ab_10.desc,10 variantes aberrantes au codex.
 ach.m_ab_50.title,Traqueur d'anomalies
 ach.m_ab_50.desc,50 variantes aberrantes au codex.
 ach.m_ab_127.title,Catalogue abyssal
-ach.m_ab_127.desc,Les 127 variantes aberrantes au codex.
+ach.m_ab_127.desc,Enregistrez 127 variantes aberrantes.
 ach.m_grade_excellent.title,Premier ouvrage
 ach.m_grade_excellent.desc,Premier poisson de qualité Excellente.
 ach.m_grade_rare.title,Trouvaille rare
@@ -1185,8 +1185,8 @@ extractor.status.waitingCount,Entrée : {0} poissons aberrants. 1 poisson est co
 extractor.status.readyCount,Sortie : {0} flacon(s) de mutagène à récupérer.
 merchant.name,Colporteur de Reliques des Abysses
 merchant.node.title,Colporteur de Reliques des Abysses
-merchant.node.subtitle,Réseau Wild · Marchand mystère
-merchant.node.desc,Une fois débloqué, le numéro du Colporteur de Reliques des Abysses apparaît dans l'annuaire du prêteur. Il vend des flacons de mutagène et des extracteurs de mutations, et apporte des frais de tilapia et d'anguille mutés artificiellement ; appelez-le et il passe le lendemain.
+merchant.node.subtitle,Colporteur de Reliques des Abysses
+merchant.node.desc,"Ajoute le marchand à votre annuaire. Appelez-le pour le faire venir le lendemain. Il vend du mutagène, des œufs fécondés, un extracteur et trois machines de fabrication. Il offre un manuel à la première livraison."
 merchant.node.bought,Débloqué · dans l'annuaire
 merchant.unlocked,Vous avez joint le Colporteur de Reliques des Abysses — son numéro est dans l'annuaire.
 merchant.line1,Hmm… quelqu'un a enfin suivi les fils de Wild jusqu'à moi. Regardez ; rien de tout cela ne devrait exister dans l'eau.
@@ -1565,7 +1565,7 @@ machine.status.clear,Faites de la place pour {0}
 guide.open,Manuel de fabrication
 spirit.received,Poisson-esprit recueilli
 altar.tableSpace,Libérez 2×1 cases en haut du comptoir. Les autres poissons sont conservés.
-forgebook.name,Manuel du marchand des abysses
+forgebook.name,Manuel de fabrication
 forgebook.desc,"Double-cliquez pour consulter les machines, les matériaux et les recettes."
 forgebook.story,Toutes les pages sont sèches. Même les algues glissées entre elles.
 forgebook.received,Le marchand vous offre un manuel. Double-cliquez sur le livre dans votre inventaire.
@@ -2035,9 +2035,8 @@ item.dredge_craft_v2_living_lockpick.spentName,Crochet tentaculaire vivant (0)
 item.dredge_craft_v2_living_lockpick.spentDesc,Plus aucune utilisation ; peut seulement être vendu.
 item.dredge_craft_v2_eye_probe.name,Sonde aux cent yeux
 item.dredge_craft_v2_eye_probe.flavor,"Lors de la dernière détection, tous les yeux regardaient la rive."
-machine.rework.legacy,Anciennes recettes · Auto
 machine.rework.selectHint,Choisir un produit (cliquer)
-machine.rework.stock,Huit emplacements de réserve
+machine.rework.stock,Réserve de matériaux
 machine.use.observe,Optique
 machine.use.cut,Coupe
 machine.use.membrane,Membrane
@@ -2061,7 +2060,7 @@ machine.rework.withdrawHint,"Les matériaux récupérables de l’entrée et de 
 machine.rework.withdrawResult,{0} matériaux rendus.
 
 # ForgeGuide localized interface and text
-guide.title,Manuel du marchand des abysses
+guide.title,Manuel de fabrication
 guide.catalog,Atlas des matériaux d'aberrations
 guide.catalog.short,Atlas des matériaux
 guide.close,Fermer
@@ -2276,14 +2275,83 @@ guide.appearance.dredge_eel_mut_1,"Des nodules gris durs forment une râpe gross
 guide.appearance.dredge_eel_mut_2,"Une mandibule violette s'étire en chaîne dentée mobile, aux dents serrées jusqu'après les branchies."
 guide.appearance.dredge_eel_mut_3,De longues épines blanches percent le crâne bleu noir pour former une couronne d'os creuse.
 
-lb.board.sales,Ventes de poissons
-lb.board.bestSale,Vente record
+lb.board.sales,Prise légendaire
+lb.board.bestSale,Élevage record
 lb.fish,Poisson · Qualité · Longueur
 lb.rareFish,Prise · Qualité · Longueur
-lb.singleFish,Poisson · Qualité · Longueur · Poids
+lb.singleFish,Poisson · Qualité · Taille · Poids
 lb.catchCount,Total des prises
 lb.deal,Prix de vente
-info.meatRate,Rendement : 
+info.meatRate,Conversion × production : 
 lb.board.sacrifice,Sacrifices
 lb.board.chests,Chasse au trésor
 lb.boxCount,Coffres ouverts
+
+gf.reelTitle,Eaux poissonneuses
+gf.reelHint,Tirez dans le vert
+gf.reelZone,Galaxie
+gf.reelPull,Tirer
+gf.reelHit,Belle prise
+gf.reelMiss,Fil détendu
+gf.reelStart,Pêcher
+
+gf.lineLow,Fil : court
+gf.lineMid,Fil : moyen
+gf.lineHigh,Fil : long
+gf.coast,Côte
+
+gf.trophy,Trophée
+lb.board.trophies,Prises trophées
+balance.title,Prix et élevage · Classement aux valeurs par défaut
+balance.price,Prix du poisson entier
+balance.price.tip,100% conserve le prix de base des poissons entiers du mod.
+balance.odds,Chance de qualité épique ou supérieure
+balance.odds.tip,"Chance de base cumulée des grades épique, prismatique et légendaire à la pêche et à l’éclosion. Aberrations et bénédictions séparées."
+balance.meat,Production de viande
+balance.meat.tip,"100 % normal, 200 % double. Multiplie les calories après conversion et avant découpe."
+balance.bonus,Chair supplémentaire
+balance.bonus.tip,"Points de pourcentage pour les poissons épiques, prismatiques, légendaires et aberrants. 0 désactive le bonus."
+sanity.page,Courant profond
+sanity.today,Lancers du jour : {0}   ·   Sans perte : {1}   ·   Poids des aberrations ×{2}
+sanity.gain,Récupération
+sanity.gain.body,"+2 en début de journée. Immunivax rend 70 points, sans dépasser 100. Sous 100 de santé mentale tout le monde peut l’utiliser. Le traitement habituel reste disponible."
+sanity.loss,Pertes
+sanity.loss.body,"Dès le 16e lancer du jour, chaque lancer coûte 1 point. Les lancers gratuits comptent. Mutagène bu : −25. Certaines drogues et l’alcool médical : −5 à −20."
+sanity.effect,Effets
+sanity.effect.body,"Sous 60/40/25/10, le poids des aberrations passe à ×1,5/2,5/4/6. Sous 25, la vue s’assombrit. Sous 10 au réveil, la Sécurité impose une cure. Un jour passe et vous récupérez 45 points, pour atteindre au moins 50."
+fish.dredge_hammerhead_shark_ab_2.name,Requin lumifaille
+fish.dredge_hammerhead_shark_ab_2.desc,"Une lueur cyan filtre entre ses os. Tous ses yeux se ferment quand ses filaments franchissent le plat-bord."
+showcase.length,Longueur
+showcase.weight,Poids
+lb.days,{0} j
+balance.fair,"Par équité, les scores utilisent les valeurs par défaut. Vos réglages déterminent les crédits reçus. La qualité ne change pas les chances de trophée."
+ach.m_medals_1.title,Premier éclat
+ach.m_medals_1.desc,"Pêchez 1 poissons trophées, doublons compris."
+ach.m_medals_10.title,Chasseur de lumière
+ach.m_medals_10.desc,"Pêchez 10 poissons trophées, doublons compris."
+ach.m_medals_50.title,Cale étoilée
+ach.m_medals_50.desc,"Pêchez 50 poissons trophées, doublons compris."
+ach.m_openings_1.title,Premier verrou
+ach.m_openings_1.desc,Ouvrez 1 coffres marins.
+ach.m_openings_10.title,Plongeur des épaves
+ach.m_openings_10.desc,Ouvrez 10 coffres marins.
+ach.m_openings_50.title,Trésorier des abysses
+ach.m_openings_50.desc,Ouvrez 50 coffres marins.
+ach.m_rearing_3.title,Trois nuits
+ach.m_rearing_3.desc,Gardez une prise en vie 3 nuits. Vérification en bassin.
+ach.m_rearing_10.title,Dix veillées
+ach.m_rearing_10.desc,Gardez une prise en vie 10 nuits. Vérification en bassin.
+ach.m_rearing_30.title,Un mois de marées
+ach.m_rearing_30.desc,Gardez une prise en vie 30 nuits. Vérification en bassin.
+ach.reward.next,Coffre aléatoire {0}/{1} pts · Gratuit
+ach.reward.claim,Récupérer le coffre · {0} pts
+ach.reward.done,Tous les coffres récupérés
+ach.reward.space,Libérez 6×4 cases en boutique ou en réserve. Gain conservé.
+ach.reward.wait,À retirer en boutique.
+ach.reward.got,Reçu : {0}
+balance.convert,Conversion de base (0 auto)
+balance.convert.tip,"0 selon l’espèce, bonus inclus jusqu’à 95 %. De 1 à 100 %, base personnalisée plafonnée à 100 % avec bonus."
+chest.aberrant.name,Coffre abyssal aberrant
+chest.aberrant.desc,Seul ce coffre peut contenir des poissons aberrants. Ouvrez-le avec la clé dorée des abysses.
+chest.aberrant.flavor,"Avant même que la clé entre, la serrure cligna des yeux."
+chest.limit,Valeur par objet : {0} crédits maximum

@@ -164,7 +164,7 @@ treasure.pipe.name,Pfeife des Leuchtturmwächters
 treasure.pipe.desc,Im festen Platz im Tiden-Sammlungssaal aufstellen, um zu aktivieren: Großfisch- und Seltenheitsprüfung je +3 Prozentpunkte. Kann auch verkauft oder in der Vitrine für mehr Ladenattraktivität ausgestellt werden.
 treasure.pipe.flavor,Die Pfeife des letzten Wächters des alten Leuchtturms. In den Pfeifenkopf graviert: „Für den, der die nächste Wache hält.“ Der Leuchtturm erlosch vor siebzehn Jahren – doch in der Pfeife liegt noch eine halbe Ladung ungerauchten Tabaks.
 treasure.helmet.name,Tiefsee-Taucherhelm
-treasure.helmet.desc,Im festen Platz im Tiden-Sammlungssaal aufstellen, um zu aktivieren: Wurfkosten -2 Credits. Kann auch verkauft oder in der Vitrine für mehr Ladenattraktivität ausgestellt werden.
+treasure.helmet.desc,Im festen Platz im Tiden-Sammlungssaal aufstellen, um zu aktivieren: Wurfkosten -10 Credits. Kann auch verkauft oder in der Vitrine für mehr Ladenattraktivität ausgestellt werden.
 treasure.helmet.flavor,Taucherhelm Nr. 13 der Tiefsee-Bergungsabteilung von ZhongHua Schiffsbau. In das Futter ist mit einem Tauchmesser gekratzt: „Steig nicht weiter hinab.“ Der Name von Taucher Nr. 13 wurde mit einem Schweißbrenner ausgebrannt.
 treasure.conch.name,Sirenenmuschel
 treasure.conch.desc,Im festen Platz im Tiden-Sammlungssaal aufstellen, um zu aktivieren: Mutationschance bei Eiern +2 Prozentpunkte; Mutationsfische +5% Verkaufswert. Kann auch verkauft oder in der Vitrine für mehr Ladenattraktivität ausgestellt werden.
@@ -220,7 +220,7 @@ room.effect.compass,Truhen-/Schlüsseldrop +20%; 3 % Chance, dass ein Truhengege
 room.effect.bell,Der erste Wurf pro Tag ist kostenlos und bringt nie Müll
 room.effect.lantern,Neu gefangene Fische haben 12% Chance auf +1 Qualitätsstufe
 room.effect.pipe,Großfisch- und Seltenheitsprüfung je +3 Prozentpunkte
-room.effect.helmet,Wurfkosten -2 Credits
+room.effect.helmet,Wurfkosten -10 Credits
 room.effect.conch,Mutationschance bei Eiern +2 Prozentpunkte; Mutationsfische +5% Verkaufswert
 room.effect.emblem,Neu gefangene Fische +5% Verkaufswert
 room.effect.cylinders,20% Chance auf kostenlosen Wurf
@@ -863,11 +863,11 @@ ach.tab.side.ach.tip,Erfolge
 ach.tab.side.lb,Rangliste
 ach.tab.side.lb.tip,Rangliste
 lb.window.title,Rangliste
-lb.window.subtitle,Tiefsee-Angler · Globale Steam-Ranglisten
+lb.window.subtitle,15 Tage · Neustart {0} 00:00 UTC+8
 lb.window.refresh,Aktualisieren
 lb.window.prev,Zurück
 lb.window.next,Weiter
-lb.board.casts,Würfe gesamt
+lb.board.casts,Würfe
 lb.board.catches,Fänge gesamt
 lb.board.rare,Seltene Fänge
 lb.board.maxsize,Größter Fang
@@ -934,7 +934,7 @@ ach.m_ab_10.desc,10 aberrante Varianten im Kodex.
 ach.m_ab_50.title,Spurenleser des Fremden
 ach.m_ab_50.desc,50 aberrante Varianten im Kodex.
 ach.m_ab_127.title,Katalog der Tiefe
-ach.m_ab_127.desc,Alle 127 aberranten Varianten im Kodex.
+ach.m_ab_127.desc,127 mutierte Arten eintragen.
 ach.m_grade_excellent.title,Guter Anfang
 ach.m_grade_excellent.desc,Zum ersten Mal einen Fisch in exzellenter Qualität gefangen.
 ach.m_grade_rare.title,Seltener Fund
@@ -1185,8 +1185,8 @@ extractor.status.waitingCount,Eingang: {0} aberrante Fische. Pro Nacht wird 1 Fi
 extractor.status.readyCount,Ausgabe: {0} Mutagen-Fläschchen — bitte entnehmen.
 merchant.name,Abgrund-Reliktenhändler
 merchant.node.title,Abgrund-Reliktenhändler
-merchant.node.subtitle,Wild-Netzwerk · Geheimnisvoller Händler
-merchant.node.desc,Nach dem Freischalten erscheint die Nummer des Abgrund-Reliktenhändlers im Telefonbuch des Pfandhauses. Er verkauft Mutagen-Flaschen und Mutations-Extraktoren und bringt künstlich mutierte Tilapia- und Aal-Eier mit; ruf an, und er kommt am nächsten Tag.
+merchant.node.subtitle,Abgrund-Reliktenhändler
+merchant.node.desc,"Fügt den Händler dem Telefonbuch hinzu. Ruf ihn an, damit er am nächsten Tag kommt. Er verkauft Mutagen, befruchtete Eier, einen Extraktor und drei Fertigungsmaschinen. Bei der ersten Lieferung gibt es ein kostenloses Handbuch."
 merchant.node.bought,Freigeschaltet · im Telefonbuch
 merchant.unlocked,Du hast den Abgrund-Reliktenhändler erreicht – seine Nummer steht nun im Telefonbuch.
 merchant.line1,Hm… endlich ist jemand Wilds Leitungen bis zu mir gefolgt. Schau dich um; nichts davon sollte im Wasser existieren.
@@ -1565,7 +1565,7 @@ machine.status.clear,Platz für {0} schaffen
 guide.open,Werkbuch
 spirit.received,Geisterfisch gesammelt
 altar.tableSpace,Oben auf der Theke 2×1 Felder freihalten. Die übrigen Fische bleiben erhalten.
-forgebook.name,Werkbuch des Tiefseehändlers
+forgebook.name,Werkbuch
 forgebook.desc,"Doppelklick zum Nachschlagen von Maschinen, Materialien und Rezepten."
 forgebook.story,Alle Seiten sind trocken. Sogar der Seetang zwischen ihnen ist trocken.
 forgebook.received,Der Händler schenkt dir sein Werkbuch. Doppelklick im Inventar zum Lesen.
@@ -2035,9 +2035,8 @@ item.dredge_craft_v2_living_lockpick.spentName,Lebender Tentakelschlüssel (0)
 item.dredge_craft_v2_living_lockpick.spentDesc,Keine Anwendungen mehr; nur noch verkäuflich.
 item.dredge_craft_v2_eye_probe.name,Hundertaugen-Sonde
 item.dredge_craft_v2_eye_probe.flavor,Bei der letzten Prüfung blickten alle Augen zum Ufer.
-machine.rework.legacy,Alte Rezepte · Auto
 machine.rework.selectHint,Produkt auswählen (klicken)
-machine.rework.stock,Acht Lagerplätze
+machine.rework.stock,Materiallager
 machine.use.observe,Optik
 machine.use.cut,Schneiden
 machine.use.membrane,Membran
@@ -2061,7 +2060,7 @@ machine.rework.withdrawHint,"Entnehmbare Materialien aus Einwurf und Vorrat komm
 machine.rework.withdrawResult,{0} Materialien zurückgegeben.
 
 # ForgeGuide localized interface and text
-guide.title,Werkbuch des Tiefseehändlers
+guide.title,Werkbuch
 guide.catalog,Materiallexikon der Mutationen
 guide.catalog.short,Materiallexikon
 guide.close,Schließen
@@ -2276,14 +2275,83 @@ guide.appearance.dredge_eel_mut_1,Graue harte Knoten bilden eine grobe Feile mit
 guide.appearance.dredge_eel_mut_2,"Ein violetter Unterkiefer zieht sich zur beweglichen Zahnkette aus, dicht gezähnt bis hinter die Kiemen."
 guide.appearance.dredge_eel_mut_3,Lange bleiche Stacheln brechen aus dem blauschwarzen Schädeldach und wölben sich zur hohlen Knochenkrone.
 
-lb.board.sales,Fischumsatz
-lb.board.bestSale,Rekordverkauf
+lb.board.sales,Legendärer Fang
+lb.board.bestSale,Längste Zucht
 lb.fish,Fisch · Qualität · Länge
 lb.rareFish,Fang · Qualität · Länge
 lb.singleFish,Fisch · Qualität · Länge · Gewicht
 lb.catchCount,Anzahl
 lb.deal,Verkaufspreis
-info.meatRate,Fleischausbeute: 
+info.meatRate,Umwandlung × Menge: 
 lb.board.sacrifice,Fischopfer
 lb.board.chests,Schatzsuche
 lb.boxCount,Geöffnete Truhen
+
+gf.reelTitle,Fischreiche See
+gf.reelHint,Im grünen Bereich ziehen
+gf.reelZone,Galaxie
+gf.reelPull,Ziehen
+gf.reelHit,Eingeholt
+gf.reelMiss,Schnur rutscht
+gf.reelStart,Angeln
+
+gf.lineLow,Schnur: Kurz
+gf.lineMid,Schnur: Mittel
+gf.lineHigh,Schnur: Lang
+gf.coast,Küste
+
+gf.trophy,Trophäenfisch
+lb.board.trophies,Trophäenfänge
+balance.title,Fisch & Zucht · Ranglisten mit Standardwerten
+balance.price,Preis ganzer Fische
+balance.price.tip,100% ist der Grundpreis. Nur ganze Mod-Fische.
+balance.odds,Chance auf episch oder höher
+balance.odds.tip,"Gesamtchance für episch, prismatisch und legendär bei Fang und Schlupf. Mutationen und Segen zählen separat."
+balance.meat,Fleischmenge
+balance.meat.tip,"100 % normal, 200 % doppelt. Gilt für Fleischkalorien nach Umwandlung vor dem Zerlegen."
+balance.bonus,Zusätzliche Ausbeute
+balance.bonus.tip,"Prozentpunkte für epische, prismatische, legendäre und mutierte Fische. 0 deaktiviert den Bonus."
+sanity.page,Unterströmung
+sanity.today,Heute {0} Würfe   ·   Noch {1} ohne Verlust   ·   Gewichtung für Mutationen ×{2}
+sanity.gain,Erholung
+sanity.gain.body,"Zu Tagesbeginn +2. Immunivax gibt 70 Punkte zurück, bis maximal 100. Unter 100 geistiger Gesundheit für alle nutzbar. Die ursprüngliche Behandlung bleibt erhalten."
+sanity.loss,Verlust
+sanity.loss.body,"Ab dem 16. Wurf täglich −1 pro Wurf. Gratiswürfe zählen mit. Mutagen trinken kostet 25, bestimmte Drogen und Reinigungsalkohol 5–20."
+sanity.effect,Folgen
+sanity.effect.body,"Unter 60/40/25/10 steigt die Gewichtung für Mutationen auf ×1,5/2,5/4/6. Unter 25 wird es dunkel. Unter 10 zu Tagesbeginn erzwingt die Sicherheit einen Entzug. Ein Tag entfällt, +45 auf mindestens 50."
+fish.dredge_hammerhead_shark_ab_2.name,Spaltlichthai
+fish.dredge_hammerhead_shark_ab_2.desc,"Blaues Licht sickert aus den Knochen. Als die Ranken über die Reling greifen, schließen sich alle Augen."
+showcase.length,Länge
+showcase.weight,Gewicht
+lb.days,{0} Tage
+balance.fair,Für faire Ranglisten gelten Standardwerte. Deine Einstellungen bestimmen den Erlös. Qualität beeinflusst die Trophäenchance nicht.
+ach.m_medals_1.title,Erster Glanz
+ach.m_medals_1.desc,Fange 1 Trophäenfische. Wiederholungen zählen.
+ach.m_medals_10.title,Lichtjäger
+ach.m_medals_10.desc,Fange 10 Trophäenfische. Wiederholungen zählen.
+ach.m_medals_50.title,Sternenfracht
+ach.m_medals_50.desc,Fange 50 Trophäenfische. Wiederholungen zählen.
+ach.m_openings_1.title,Erstes Schloss
+ach.m_openings_1.desc,Öffne 1 Seekisten.
+ach.m_openings_10.title,Wracktaucher
+ach.m_openings_10.desc,Öffne 10 Seekisten.
+ach.m_openings_50.title,Schatzmeister
+ach.m_openings_50.desc,Öffne 50 Seekisten.
+ach.m_rearing_3.title,Drei Nächte
+ach.m_rearing_3.desc,Halte einen Fang 3 Nächte am Leben. Prüfung im Becken.
+ach.m_rearing_10.title,Zehn Nachtwachen
+ach.m_rearing_10.desc,Halte einen Fang 10 Nächte am Leben. Prüfung im Becken.
+ach.m_rearing_30.title,Gezeitenmonat
+ach.m_rearing_30.desc,Halte einen Fang 30 Nächte am Leben. Prüfung im Becken.
+ach.reward.next,Zufallskiste {0}/{1} Pkt. · Kostenlos
+ach.reward.claim,Zufallskiste abholen · {0} Pkt.
+ach.reward.done,Alle Kisten abgeholt
+ach.reward.space,6×4 Plätze im Laden oder Lager freimachen. Belohnung bleibt.
+ach.reward.wait,Im Laden abholen.
+ach.reward.got,Erhalten: {0}
+balance.convert,Grundumsatz (0 auto)
+balance.convert.tip,"0 je nach Art, mit Qualitätsbonus bis 95 %. 1–100 % ersetzt die Basis, mit Bonus bis 100 %."
+chest.aberrant.name,Mutierte Tiefseetruhe
+chest.aberrant.desc,Nur diese Truhe kann mutierte Fische enthalten. Mit dem goldenen Tiefseeschlüssel öffnen.
+chest.aberrant.flavor,"Noch bevor der Schlüssel das Schloss berührte, blinzelte das Schlüsselloch."
+chest.limit,Maximalwert je Gegenstand: {0} Credits

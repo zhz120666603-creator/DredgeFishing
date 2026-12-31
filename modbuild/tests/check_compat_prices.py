@@ -42,6 +42,7 @@ class NpcSprites {
  static Sprite Load(string key)=>new();
 '''+body('DredgeNpcs','public static Sprite Get(string key)')+'''
 }
+class PlayerStore {public Dictionary<string,int> networkUpgrade=new();}
 class NetworkUpgradeList {public static Dictionary<string,Action> UnlockActions=new();}
 class DredgeFishingMod {public const string ModId="dredge_fishing";}
 class Loc {public static string T(string s)=>s;}
@@ -60,10 +61,11 @@ class Test{
 '''+body('DredgeMerchant','private static void RegisterNode(')+body('FishingTools','private static void Prefix(GameItem __instance, ref bool withChild)')+body('DredgeNpcs','private static bool Prefix(string key, ref Sprite __result)')+body('GameLoadRescue','private static void Prefix(SpriteDict __instance, ref List<SpriteDict.SpriteEntry> __0)')+'''
  static void Check(bool ok,string why){if(!ok)throw new Exception(why);}
  static void Main(){
- try{RegisterNode();}catch(InvalidOperationException){}
+ var store=new PlayerStore();
+ try{RegisterNode(store);}catch(InvalidOperationException){}
  Check(!_nodeRegistered,"early registration");
- RegisterNode();RegisterNode();Check(_nodeRegistered&&ModHelper.count==2,"network retry");
- NetworkUpgradeList.UnlockActions.Clear();RegisterNode();Check(ModHelper.count==3,"network rebuilt");
+ RegisterNode(store);store.networkUpgrade["vendor"]=600;RegisterNode(store);Check(_nodeRegistered&&ModHelper.count==2,"network retry");
+ NetworkUpgradeList.UnlockActions.Clear();RegisterNode(store);Check(ModHelper.count==3,"network rebuilt");
  Sprite foreign=new();Sprite result=foreign;
  foreach(var k in new string[]{null,"other.author.npc","dredge_npc_unknown","native"})Check(Prefix(k,ref result)&&result==foreign,"foreign lookup intercepted");
  foreach(var k in NpcSprites.AllKeys)Check(!Prefix(k,ref result)&&result!=foreign,"own lookup");

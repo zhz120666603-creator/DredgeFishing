@@ -30,7 +30,7 @@ namespace DredgeFishing
     {
         private static GameObject _current;
 
-        public static void Present(GameItem item, FishRecord f)
+        public static void Present(GameItem item, FishRecord f, bool trophy=false)
         {
             if (item == null || f == null) return;
             try
@@ -43,6 +43,7 @@ namespace DredgeFishing
 
                 GameObject go = new GameObject("DredgeFishing Fish Showcase");
                 FishShowcaseController comp = go.AddComponent<FishShowcaseController>();
+                comp.Trophy=trophy;
                 comp.Configure(item, f, isNew);
                 _current = go;
             }
@@ -631,6 +632,51 @@ namespace DredgeFishing
         public const float AbyssBandOverlap = 0.26f;
         private static Sprite[] _abyssArmBandCache;
 
+        // Filter in source coordinates so both sides of the first joint agree.
+        // Only runs on cache misses. Premultiplied RGB prevents dark transparent fringes.
+        private static void SoftenArmBase(Color[] pixels, Color[] source, int w, int bandPx, int y0)
+        {
+            int radius=Math.Max(1,bandPx/5);
+            int rows=source.Length/w;
+            int lo=w/4, hi=w-lo;
+            var tmp=new Color[(hi-lo)*rows];
+            for(int y=0;y<rows;y++)
+            {
+                Color sum=Color.clear;
+                for(int x=lo-radius;x<hi+radius;x++)
+                {
+                    Color v=source[y*w+x];
+                    v.r*=v.a; v.g*=v.a; v.b*=v.a;
+                    source[y*w+x]=v;
+                    sum+=v;
+                    if(x>lo+radius) sum-=source[y*w+x-2*radius-1];
+                    if(x>=lo+radius) tmp[(x-radius-lo)*rows+y]=sum;
+                }
+            }
+            int size=2*radius+1;
+            for(int x=lo;x<hi;x++)
+            {
+                int start=(x-lo)*rows;
+                Color sum=Color.clear;
+                float dx=(x+.5f-w*.5f)/(w*.192f);
+                float bottom=bandPx*(.98f-.96f*Mathf.Sqrt(Mathf.Max(0f,1f-dx*dx)));
+                for(int y=0;y<rows-radius;y++)
+                {
+                    if(y==0) for(int n=0;n<radius;n++) sum+=tmp[start+n];
+                    sum+=tmp[start+y+radius];
+                    if(y>radius) sum-=tmp[start+y-radius-1];
+                    if(y<y0) continue;
+                    int i=(y-y0)*w+x;
+                    if(i>=pixels.Length) break;
+                    Color blur=sum.a>.001f ? new Color(sum.r/sum.a,sum.g/sum.a,sum.b/sum.a,sum.a/(size*size)) : Color.clear;
+                    float mix=1f-Smooth(.42f*bandPx,1.63f*bandPx,y);
+                    Color c=Color.Lerp(pixels[i],blur,mix);
+                    c.a*=Smooth(bottom,bottom+.79f*bandPx,y);
+                    pixels[i]=c;
+                }
+            }
+        }
+
         public static Sprite AbyssArmBand(int kind, int band)
         {
             kind &= 3;
@@ -657,6 +703,8 @@ namespace DredgeFishing
             int y1 = band == AbyssArmBands - 1 ? H : (band + 1) * bandPx;
             int hh = y1 - y0;
             Color[] px = st.GetPixels(0, y0, W, hh);
+            if (band < 2 && W >= 64 && bandPx >= 8)
+                SoftenArmBase(px, st.GetPixels(0, 0, W, y1 + bandPx/5), W, bandPx, y0);
             Texture2D bt = new Texture2D(W, hh, TextureFormat.RGBA32, false);
             bt.wrapMode = TextureWrapMode.Clamp;
             bt.filterMode = FilterMode.Bilinear;
@@ -948,24 +996,10 @@ namespace DredgeFishing
         }
 
         // 神光射线（自底部中心向上发散的柔边光楔，按像素等比计算角度）
-        public static Sprite Beam
-        {
-            get
-            {
-                return Make("beam", 128, 512, (x, y) =>
-                {
-                    float nx = x * 64f;
-                    float ny = Mathf.Max((y + 1f) * 0.5f * 512f, 0.5f);
-                    float ang = Mathf.Atan2(nx, ny);
-                    float angular = Mathf.Exp(-(ang * ang) / (0.062f * 0.062f));
-                    float r = Mathf.Sqrt(nx * nx + ny * ny) / 512f;
-                    float radial = Smooth(0.03f, 0.36f, r) * (1f - Smooth(0.72f, 1.0f, r));
-                    return new Color(1f, 1f, 1f, angular * radial);
-                }, Vector4.zero);
-            }
-        }
+        public static Sprite Beam => FileSprite("tide_shaft","tide_shaft.png");
+        public static Sprite TideOrbit => FileSprite("tide_orbit","tide_orbit.png");
+        public static Sprite TideVeil => FileSprite("tide_veil","tide_veil.png");
 
-        // 八芒星闪光（四根主芒 + 四根斜向短芒 + 柔晕，更璀璨）
         public static Sprite Sparkle
         {
             get
@@ -1301,6 +1335,7 @@ namespace DredgeFishing
         private Color _bright;
         private Color _deep;
         private long _price;
+        private string _lengthReadout, _weightReadout;
         private float _dropPct;
         private string _dropOverride;   // 非空时覆盖概率文本（如特殊藏品的两位小数百分比 "0.11%"）
         private float _phaseStart;
@@ -1397,12 +1432,14 @@ namespace DredgeFishing
 
         // v2.7 棱彩档「棱光」舞台：PNG 贴图（彩晕 / 光柱 / 双飘带 / 宝石轨道环 / 刻度细环 / 彩虹主环 / 高光扫掠 / 棱镜水晶 / 法阵地 / 涟漪）
         private RectTransform _p5RayRoot;
-        private Image _p5Aura, _p5Pillar, _p5RibbonA, _p5RibbonB, _p5Orbit, _p5Fine, _p5Main, _p5Sweep, _p5Floor, _p5Flare;
+        private PrismStreamers _streamers;
+        private Image _p5Aura, _p5Pillar, _p5Orbit, _p5Fine, _p5Main, _p5Sweep, _p5Floor, _p5Flare;
         private readonly List<Image> _p5Gems = new List<Image>();
         private readonly List<Image> _p5Ripples = new List<Image>();
 
         // v2.8 普通/良好/精良/珍稀/稀有/传说 档「主题舞台」：PNG 贴图（t{k}_*：彩晕 / 光柱 / 主环 / 轨道环 / 刻度环 / 徽章水晶 / 法阵地 / 涟漪）
         private RectTransform _tkRayRoot;
+        private TierBackdrop _tierBackdrop;
         private Image _tkAura, _tkPillar, _tkOrbit, _tkFine, _tkMain, _tkSweep, _tkFloor, _tkFlare;
         private readonly List<Image> _tkGems = new List<Image>();
         private readonly List<Image> _tkRipples = new List<Image>();
@@ -1455,9 +1492,13 @@ namespace DredgeFishing
         private AudioSource _source;
         private AudioClip _revealClip;
 
+        internal bool Trophy;
         public void Configure(GameItem item, FishRecord f, bool isNew)
         {
             long price = item != null && item.unitValue > 0L ? item.unitValue : f.Value;
+            _lengthReadout = DredgeFishingMod.GetFloatTag(item,"DREDGE_CM_TAG",0f).ToString("0.##")+" cm";
+            int grams = AquacultureHelper.GetWeightGrams(item);
+            _weightReadout = grams>=1000 ? (grams/1000d).ToString("0.###")+" kg" : grams+" g";
             ConfigureInternal(item, f, isNew, false, -1, -1, price, DredgeFishingMod.LoadItemSprite(f));
         }
 
@@ -1859,11 +1900,8 @@ namespace DredgeFishing
             for (int j = 0; j < _rays.Count; j++) AdoptRay(_rays[j]);
             for (int j = 0; j < _raysFront.Count; j++) AdoptRay(_raysFront[j]);
 
-            _p5RibbonA = CImage(_stage, "Prism ribbon a", 0f, 0f, 660f, 660f, new Color(1f, 1f, 1f, 0f));
-            _p5RibbonA.sprite = ShowcaseSprites.PrismRibbonTex;
-            _p5RibbonB = CImage(_stage, "Prism ribbon b", 0f, 0f, 660f, 660f, new Color(1f, 1f, 1f, 0f));
-            _p5RibbonB.sprite = ShowcaseSprites.PrismRibbonTex;
-
+            _streamers=CNode(_stage,"Prism silk",0f,0f,908f,420f).gameObject.AddComponent<PrismStreamers>();
+            _streamers.raycastTarget=false;
             _p5Orbit = CImage(_stage, "Prism orbit", 0f, 0f, 604f, 604f, new Color(1f, 1f, 1f, 0f));
             _p5Orbit.sprite = ShowcaseSprites.PrismRingOrbitTex;
 
@@ -1874,7 +1912,7 @@ namespace DredgeFishing
             _p5Main.sprite = ShowcaseSprites.PrismRingMainTex;
 
             _p5Sweep = CImage(_stage, "Prism sweep", 0f, 0f, 438f, 438f, new Color(1f, 1f, 1f, 0f));
-            _p5Sweep.sprite = ShowcaseSprites.PrismSweepTex;
+            _p5Sweep.sprite = ShowcaseSprites.TideOrbit;
 
             // 棱镜水晶轨道（8 枚，偶数位大 / 奇数位小）
             for (int k = 0; k < 8; k++)
@@ -1935,6 +1973,9 @@ namespace DredgeFishing
             for (int j = 0; j < _rays.Count; j++) AdoptTierRay(_rays[j]);
             for (int j = 0; j < _raysFront.Count; j++) AdoptTierRay(_raysFront[j]);
 
+            _tierBackdrop = CNode(_stage, "Tier signature backdrop", 0f, 0f, PanelW, PanelH).gameObject.AddComponent<TierBackdrop>();
+            _tierBackdrop.Configure(_tier);
+
             _tkOrbit = CImage(_stage, "Tier orbit", 0f, 0f, 604f, 604f, new Color(1f, 1f, 1f, 0f));
             _tkOrbit.sprite = ShowcaseSprites.TierTex(_tier, "ring_orbit");
 
@@ -1945,7 +1986,7 @@ namespace DredgeFishing
             _tkMain.sprite = ShowcaseSprites.TierTex(_tier, "ring_main");
 
             _tkSweep = CImage(_stage, "Tier sweep", 0f, 0f, 440f, 440f, new Color(1f, 1f, 1f, 0f));
-            _tkSweep.sprite = ShowcaseSprites.PrismSweepTex;
+            _tkSweep.sprite = ShowcaseSprites.TideOrbit;
 
             int gemN = TierGemCount[Mathf.Clamp(_tier, 0, 7)];
             for (int k = 0; k < gemN; k++)
@@ -2169,11 +2210,19 @@ namespace DredgeFishing
 
         private void AddAbyssEye(float x, float y, float size, float phase, float period, float seed, bool red)
         {
-            Color tint = red ? new Color(1f, 0.30f, 0.38f) : new Color(0.46f, 1f, 0.70f);
-            // v3.38.7：眼球四周不加光晕；贴图改回当前 Steam 已上传版（v3.37.1）的原版邪眼（毒绿 / 猩红，按 1.35f 缩放保持存在感）。
-            Image eye = CImage(_motifRoot, "Abyss eye", x, y, size * 1.35f, size * 1.35f, Alpha(Color.white, 0f));
-            eye.sprite = red ? ShowcaseSprites.AbyssEye2Tex : ShowcaseSprites.AbyssEyeTex;
-            _abyssEyes.Add(new AbyssEye { Eye = eye, Glow = null, X = x, Y = y, Size = size, Seed = seed, Period = period, Phase = phase, Tint = tint });
+            Color tint = red ? new Color(1f,.29f,.13f) : new Color(.68f,.23f,.94f);
+            var glow=CImage(_motifRoot,"Ember",x,y,size*2f,size,Alpha(tint,0f));
+            glow.sprite=ShowcaseSprites.Glow;
+            var eye=CImage(_motifRoot,"Watcher",x,y,size*1.48f,size*.87f,Alpha(Color.white,0f));
+            eye.sprite=WatchFrame(2);
+            _abyssEyes.Add(new AbyssEye { Eye=eye, Glow=glow, X=x,Y=y,Size=size,Seed=seed,Period=period,Phase=phase,Tint=tint });
+        }
+
+        private static readonly Sprite[] WatchFrames=new Sprite[3];
+        private static Sprite WatchFrame(int i)
+        {
+            if(WatchFrames[i]==null) WatchFrames[i]=DredgeFishingMod.LoadUiSprite("sanity_eye_"+(2+i)+".png");
+            return WatchFrames[i] ?? ShowcaseSprites.AbyssEyeTex;
         }
 
         private void AddAbyssArc(float x, float y, float len, float rot, float seed, float rate, bool cyan)
@@ -2251,43 +2300,18 @@ namespace DredgeFishing
             _abRootHaze.Add(new AbyssRootHaze { Img = img, BaseColor = tint, BaseAlpha = alpha, Phase = phase, X = x, Y = y, Drift = drift });
         }
 
-        // v2.9.3 触手姿态原型参数（0=claw 内卷利爪 / 1=fern 外展卷须 / 2=sway S形扭摆 / 3=lash 甩鞭乱探），与预览脚本 ABYSS_ARCH 同表
-        // out:根部外倾系数  wamp:行波幅度  k:行波波数  cf:卷尖方向(-1 向内/+1 向外)  c0/c1:卷尖基值/摆幅  lk:扑击卷曲  stat:常驻S  w2:高次谐波
-        private static readonly float[] AbyssArchOut = { 0.55f, 1.15f, 0.35f, 0.85f };
-        private static readonly float[] AbyssArchWamp = { 1.55f, 1.45f, 2.10f, 1.75f };
-        private static readonly float[] AbyssArchWaveK = { 5.6f, 5.2f, 6.3f, 5.4f };
-        private static readonly float[] AbyssArchCf = { -1f, 1f, -1f, -1f };
-        private static readonly float[] AbyssArchC0 = { 4.2f, 3.6f, 1.4f, 2.8f };
-        private static readonly float[] AbyssArchC1 = { 3.6f, 3.8f, 2.2f, 3.2f };
-        private static readonly float[] AbyssArchLk = { 2.2f, 2.0f, 1.8f, 2.4f };
-        private static readonly float[] AbyssArchStat = { 0.35f, 0.30f, 0.45f, 0.30f };
-        private static readonly float[] AbyssArchW2 = { 0.42f, 0.35f, 0.45f, 0.50f };
-
-        // v2.9.3 单段触手绝对切线角（弧度）：绝对切线角剖面（不再对曲率积分，形态完全可控），与预览脚本 abyss_band_angle_deg 完全一致：
-        //   θ(s,t) = 根部方向(rot+外倾+慢探)*(1-0.16s) + 常驻 S 姿态 + 根→梢行波(主波+高次谐波, sin(πs)^0.72 包络)
-        //          + 尖端卷曲(基值 + 卷曲波 + 扑击脉冲) * s^2.6 + 梢部高频颤振 * s^2.2
-        private float AbyssBandAngle(AbyssArm arm, float age, int b)
+        // Root stays planted. Absolute tangents carry a delayed wave up the arm.
+        private static float AbyssBandAngle(AbyssArm arm, float age, int b)
         {
-            int a = Mathf.Clamp(arm.Arch, 0, 3);
-            int kd = Mathf.Clamp(arm.Kind, 0, 3);
-            float B = ShowcaseSprites.AbyssArmBands;
-            float s = (b + 0.5f) / B;
-            float ph = arm.Ph, sw = arm.Sway, fr = arm.Freq;
-            float side = arm.Rot >= 0f ? 1f : -1f;
-            float lean = arm.Rot + side * AbyssArchOut[a] * sw
-                + (0.42f * sw) * (0.68f * Mathf.Sin(age * (0.82f + 0.05f * kd) + ph * 1.3f)
-                                  + 0.32f * Mathf.Sin(age * (0.47f + 0.04f * kd) + ph * 2.7f + 1.0f));
-            float stat = AbyssArchStat[a] * sw * Mathf.Sin(2f * Mathf.PI * s + 0.7f * ph);
-            float env = Mathf.Pow(Mathf.Sin(Mathf.PI * Mathf.Min(0.999f, s)), 0.72f);
-            float wave = AbyssArchWamp[a] * sw * env * Mathf.Sin(age * fr * 2.05f - s * AbyssArchWaveK[a] + ph);
-            float wave2 = AbyssArchW2[a] * sw * env * Mathf.Sin(age * fr * 2.05f * 1.83f - s * AbyssArchWaveK[a] * 1.7f + ph * 1.7f + 0.9f);
-            float lunge = Mathf.Pow(Mathf.Max(0f, Mathf.Sin(age * (1.05f + 0.08f * kd) + ph * 1.9f - 0.25f)), 6f);
-            float curl = AbyssArchCf[a] * side * sw * (AbyssArchC0[a]
-                + AbyssArchC1[a] * Mathf.Sin(age * (1.85f + 0.10f * kd) + ph * 2.3f - s * 1.4f)
-                + AbyssArchLk[a] * lunge) * Mathf.Pow(s, 2.6f);
-            float trem = 0.45f * sw * Mathf.Pow(s, 2.2f) * Mathf.Sin(age * fr * 4.4f - s * 12.0f + ph * 2.1f);
-            float deg = lean * (1.0f - 0.16f * s) + stat + wave + wave2 + curl + trem;
-            return deg * Mathf.Deg2Rad;
+            float s = (b + .5f) / ShowcaseSprites.AbyssArmBands;
+            float side = Mathf.Sign(arm.Rot);
+            float beat = age * arm.Freq * 1.29f + arm.Ph;
+            float lean = arm.Rot * (.91f - .25f*s);
+            float sway = arm.Sway * (1.24f + .31f*s) * Mathf.Sin(beat - 2.65f*s);
+            float flex = arm.Sway * (1.12f + .14f*arm.Arch) * Mathf.Sin(beat*1.47f - 6.4f*s + arm.Ph);
+            float hook = arm.Sway * s*s * (1.84f*Mathf.Sin(beat - 4.3f*s) - side*(1.32f + .28f*arm.Arch));
+            float deg = lean + (.21f+.79f*s)*sway + Mathf.Sin(Mathf.PI*s)*flex + hook;
+            return -deg * Mathf.Deg2Rad;
         }
 
         private void UpdateAbyss(float age, float fadeIn, float decay)
@@ -2317,15 +2341,14 @@ namespace DredgeFishing
             {
                 AbyssEye e = _abyssEyes[i];
                 float cyc = Mathf.Repeat(age / e.Period + e.Phase, 1f);
-                float aIn = SmoothStep(0.06f, 0.16f, cyc) * (1f - SmoothStep(0.66f, 0.82f, cyc));
-                float g1 = Mathf.Exp(-Mathf.Pow((cyc - 0.34f) / 0.020f, 2f));
-                float g2 = Mathf.Exp(-Mathf.Pow((cyc - 0.50f) / 0.020f, 2f));
-                float lid = Mathf.Clamp01(1f - 0.94f * (g1 + g2));
-                Vector2 ep = new Vector2(e.X + Mathf.Sin(age * 0.5f + e.Seed * 5.1f) * 7f, e.Y + Mathf.Sin(age * 0.37f + e.Seed * 3.3f) * 4f);
-                e.Eye.rectTransform.anchoredPosition = ep;
-                e.Eye.rectTransform.sizeDelta = new Vector2(e.Size * 1.35f, e.Size * 1.35f * Mathf.Max(0.04f, lid));
-                e.Eye.rectTransform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(age * 0.9f + e.Seed * 7.3f) * 14f);
-                e.Eye.color = Alpha(Color.white, aIn * fadeIn);
+                float aIn = SmoothStep(.02f,.20f,cyc)*(1f-SmoothStep(.58f,.8f,cyc));
+                float blink = Mathf.Abs(cyc-(.3f+.2f*e.Seed))*e.Period;
+                float lid = aIn*SmoothStep(.038f,.12f,blink);
+                Vector2 ep = new Vector2(e.X + Mathf.Sin(age*.5f+e.Seed*5.1f)*5f,e.Y+Mathf.Sin(age*.37f+e.Seed*3.3f)*4f);
+                e.Eye.rectTransform.anchoredPosition=ep;
+                e.Eye.sprite=WatchFrame(lid<.17f ? 2 : lid<.61f ? 1 : 0);
+                e.Eye.rectTransform.localRotation=Quaternion.Euler(0f,0f,-Mathf.Sign(e.X)*(4f+7f*e.Seed));
+                e.Eye.color=Alpha(Color.white,aIn*fadeIn);
                 if (e.Glow != null)
                 {
                     e.Glow.rectTransform.anchoredPosition = ep;
@@ -2373,10 +2396,7 @@ namespace DredgeFishing
                 AbyssArm arm = _abyssArms[i];
                 float gk = Mathf.Clamp01((age - arm.Delay) / 0.55f);
                 float grow = 0.26f + 0.74f * EaseOutCubic(gk);
-                float lunge0 = Mathf.Pow(Mathf.Max(0f, Mathf.Sin(age * (0.90f + 0.10f * arm.Kind) + arm.Ph * 1.7f - 0.405f)), 5f);
-                float gs = grow * (1f + 0.06f * lunge0);
-                float jx = Mathf.Sin(age * 12.3f + arm.Ph * 3.1f) * 2.4f * gk;
-                float jy = Mathf.Sin(age * 9.7f + arm.Ph * 2.3f) * 1.6f * gk;
+                float gs = grow;
                 float al = arm.Alpha * SmoothStep(0f, 0.20f, gk) * fadeIn;
                 int kd = Mathf.Clamp(arm.Kind, 0, 3);
                 float hpx = AbyssArmH[kd];
@@ -2385,7 +2405,7 @@ namespace DredgeFishing
                 // 贴图段尺寸已乘过 arm.K，接点步进 / 尖端坐标也必须按同一比例 ksc（arm.K * gs）累计，
                 // 否则 16 段带重叠的小图会按未缩放的段高散开成一地碎块（与预览脚本 ksc 对齐）。
                 float ksc = arm.K * gs;
-                float px = arm.X + jx, py = arm.Y + jy;
+                float px = arm.X, py = arm.Y;
                 float tx = px, ty = py;
                 bool tipSet = false;
                 for (int b = 0; b < bands; b++)
@@ -2751,27 +2771,22 @@ namespace DredgeFishing
             float br = 1f + 0.022f * Mathf.Sin(age * 1.9f);
             float sc = rp * br;
 
-            _p5RibbonA.rectTransform.localScale = new Vector3(rp, rp, 1f);
-            _p5RibbonA.rectTransform.localRotation = Quaternion.Euler(0f, 0f, age * 11f);
-            _p5RibbonA.color = Alpha(Color.white, (0.56f + 0.07f * Mathf.Sin(age * 1.6f)) * fadeIn);
-            _p5RibbonB.rectTransform.localScale = new Vector3(rp, rp, 1f);
-            _p5RibbonB.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -age * 9f + 168f);
-            _p5RibbonB.color = Alpha(Color.white, (0.44f + 0.07f * Mathf.Sin(age * 1.4f + 1.3f)) * fadeIn);
+            _streamers.Animate(age,fadeIn);
 
             _p5Orbit.rectTransform.localScale = new Vector3(sc, sc, 1f);
-            _p5Orbit.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -age * 17f);
-            _p5Orbit.color = Alpha(Color.white, (0.95f + 0.05f * Mathf.Sin(age * 2.4f)) * fadeIn);
+            _p5Orbit.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -age * 12f);
+            _p5Orbit.color = Alpha(Color.white, (0.72f + 0.09f * Mathf.Sin(age * 2.4f)) * fadeIn);
 
             _p5Fine.rectTransform.localScale = new Vector3(sc, sc, 1f);
-            _p5Fine.rectTransform.localRotation = Quaternion.Euler(0f, 0f, age * 28f);
+            _p5Fine.rectTransform.localRotation = Quaternion.Euler(0f, 0f, age * 20f);
             _p5Fine.color = Alpha(Color.white, (0.85f + 0.10f * Mathf.Sin(age * 1.7f + 0.5f)) * fadeIn);
 
             _p5Main.rectTransform.localScale = new Vector3(sc, sc, 1f);
-            _p5Main.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -age * 22f);
-            _p5Main.color = Alpha(Color.white, (0.96f + 0.04f * Mathf.Sin(age * 2.0f)) * fadeIn);
+            _p5Main.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -age * 32f);
+            _p5Main.color = Alpha(Color.white, (0.79f + 0.06f * Mathf.Sin(age * 2.0f)) * fadeIn);
 
             _p5Sweep.rectTransform.localScale = new Vector3(sc, sc, 1f);
-            _p5Sweep.rectTransform.localRotation = Quaternion.Euler(0f, 0f, age * 150f + 30f);
+            _p5Sweep.rectTransform.localRotation = Quaternion.Euler(0f, 0f, age * 53f + 30f);
             _p5Sweep.color = Alpha(Color.white, (0.88f + 0.10f * Mathf.Sin(age * 3.3f)) * fadeIn);
 
             // 棱镜水晶椭圆轨道（8 枚，沿 248 半径椭圆绕行 + 自转 + 上下浮动）
@@ -2779,20 +2794,24 @@ namespace DredgeFishing
             {
                 float ang = k * (Mathf.PI * 2f / 8f) + age * 0.52f;
                 float rad = 248f + 10f * Mathf.Sin(age * 1.3f + k * 0.8f);
+                // Eight glints chase the outer ring as the crystals turn edge-on.
+                float phase = age * 3.2f - k * (Mathf.PI / 4f);
+                float flash = Mathf.Max(0f, Mathf.Cos(phase));
+                flash *= flash;
                 float gx = Mathf.Cos(ang) * rad;
                 float gy = 4f + Mathf.Sin(ang) * rad * 0.78f + Mathf.Sin(age * 2.1f + k * 1.3f) * 5f;
-                float gs = rp * (0.92f + 0.10f * Mathf.Sin(age * 2.6f + k));
+                float gs = rp * (0.92f + 0.27f * flash + 0.10f * Mathf.Sin(age * 2.6f + k));
                 Image gem = _p5Gems[k];
                 gem.rectTransform.anchoredPosition = new Vector2(gx, gy);
-                gem.rectTransform.localScale = new Vector3(gs, gs, 1f);
+                gem.rectTransform.localScale = new Vector3(gs * (0.32f + 0.68f * Mathf.Abs(Mathf.Cos(age * 2.4f + k))), gs, 1f);
                 gem.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -(age * 46f + k * 33f));
-                gem.color = Alpha(Color.white, (0.94f + 0.06f * Mathf.Sin(age * 2.2f + k)) * fadeIn);
+                gem.color = Alpha(Color.white, (0.84f + 0.16f * Mathf.Sin(age * 2.2f + k)) * fadeIn);
             }
 
             // 棱彩法阵地：呼吸 + 3 道透视彩虹涟漪 + 镜头光斑
             float fs = 1f + 0.02f * Mathf.Sin(age * 2.0f);
             _p5Floor.rectTransform.localScale = new Vector3(fs, fs, 1f);
-            _p5Floor.color = Alpha(Color.white, (0.78f + 0.07f * Mathf.Sin(age * 2.1f)) * fadeIn);
+            _p5Floor.color = Alpha(Color.white, (0.91f + 0.07f * Mathf.Sin(age * 2.1f)) * fadeIn);
             for (int r = 0; r < _p5Ripples.Count; r++)
             {
                 float t = Mathf.Repeat(age * 0.62f + r * 0.3333f, 1f);
@@ -2849,13 +2868,14 @@ namespace DredgeFishing
         {
             int ti = Mathf.Clamp(_tier, 0, 7);
             Color bright = Color.Lerp(tint, Color.white, 0.5f);
+            if (_tierBackdrop != null) _tierBackdrop.Animate(age, fadeIn);
 
             float auraS = 1f + 0.03f * Mathf.Sin(age * 1.5f) + decay * 0.10f;
             _tkAura.rectTransform.localScale = new Vector3(auraS, auraS, 1f);
             _tkAura.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -age * TierAuraSpeed[ti]);
-            _tkAura.color = Alpha(Color.white, (0.50f + 0.06f * Mathf.Sin(age * 1.8f + 0.4f)) * fadeIn);
+            _tkAura.color = Alpha(Color.white, ((ti == 2 ? 0.43f : 0.50f) + 0.06f * Mathf.Sin(age * 1.8f + 0.4f)) * fadeIn);
 
-            _tkPillar.color = Alpha(Color.white, (0.44f + 0.08f * Mathf.Sin(age * 2.1f + 0.6f)) * fadeIn);
+            _tkPillar.color = Alpha(Color.white, ((ti == 2 ? 0.31f : 0.44f) + 0.08f * Mathf.Sin(age * 2.1f + 0.6f)) * fadeIn);
 
             float rp = 0.78f + 0.22f * BackOut(Mathf.Clamp01(age / 0.5f));
             float br = 1f + 0.022f * Mathf.Sin(age * 1.9f);
@@ -2863,7 +2883,7 @@ namespace DredgeFishing
 
             _tkOrbit.rectTransform.localScale = new Vector3(sc, sc, 1f);
             _tkOrbit.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -age * TierOrbitSpeed[ti]);
-            _tkOrbit.color = Alpha(Color.white, (0.95f + 0.05f * Mathf.Sin(age * 2.4f)) * fadeIn);
+            _tkOrbit.color = Alpha(Color.white, (0.72f + 0.09f * Mathf.Sin(age * 2.4f)) * fadeIn);
 
             _tkFine.rectTransform.localScale = new Vector3(sc, sc, 1f);
             _tkFine.rectTransform.localRotation = Quaternion.Euler(0f, 0f, age * TierFineSpeed[ti]);
@@ -2871,10 +2891,10 @@ namespace DredgeFishing
 
             _tkMain.rectTransform.localScale = new Vector3(sc, sc, 1f);
             _tkMain.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -age * TierMainSpeed[ti]);
-            _tkMain.color = Alpha(Color.white, (0.96f + 0.04f * Mathf.Sin(age * 2.0f)) * fadeIn);
+            _tkMain.color = Alpha(ti == 2 ? (Color)new Color32(183,228,255,255) : Color.white, (0.79f + 0.06f * Mathf.Sin(age * 2.0f)) * fadeIn * (ti == 2 ? 0.86f : 1f));
 
             _tkSweep.rectTransform.localScale = new Vector3(sc, sc, 1f);
-            _tkSweep.rectTransform.localRotation = Quaternion.Euler(0f, 0f, age * TierSweepSpeed[ti] + 30f + _tier * 23f);
+            _tkSweep.rectTransform.localRotation = Quaternion.Euler(0f, 0f, age * .43f * TierSweepSpeed[ti] + 30f + _tier * 23f);
             _tkSweep.color = Alpha(Color.white, (0.80f + 0.10f * Mathf.Sin(age * 3.3f)) * fadeIn);
 
             int gemN = _tkGems.Count;
@@ -2884,7 +2904,7 @@ namespace DredgeFishing
                 float rad = TierGemRadius[ti] + 10f * Mathf.Sin(age * 1.3f + k * 0.8f);
                 float gx = Mathf.Cos(ang) * rad;
                 float gy = 4f + Mathf.Sin(ang) * rad * 0.78f + Mathf.Sin(age * 2.1f + k * 1.3f) * 5f;
-                float gs = rp * (0.92f + 0.10f * Mathf.Sin(age * 2.6f + k));
+                float gs = rp * (0.92f + 0.10f * Mathf.Sin(age * 2.6f + k)) * (ti == 2 ? 1.12f : 1f);
                 Image gem = _tkGems[k];
                 gem.rectTransform.anchoredPosition = new Vector2(gx, gy);
                 gem.rectTransform.localScale = new Vector3(gs, gs, 1f);
@@ -2894,7 +2914,7 @@ namespace DredgeFishing
 
             float fs = 1f + 0.02f * Mathf.Sin(age * 2.0f);
             _tkFloor.rectTransform.localScale = new Vector3(fs, fs, 1f);
-            _tkFloor.color = Alpha(Color.white, (0.78f + 0.07f * Mathf.Sin(age * 2.1f)) * fadeIn);
+            _tkFloor.color = Alpha(ti == 2 ? (Color)new Color32(174,222,255,255) : Color.white, ((ti == 2 ? 0.63f : 0.78f) + 0.07f * Mathf.Sin(age * 2.1f)) * fadeIn);
             for (int r = 0; r < _tkRipples.Count; r++)
             {
                 float t = Mathf.Repeat(age * 0.60f + r * 0.3333f, 1f);
@@ -2966,7 +2986,7 @@ namespace DredgeFishing
             }
 
             // 鱼名
-            _nameText = CText(_panel, "Name", Loc.FishName(_fish), 0f, NameY, 880f, 54f, 38,
+            _nameText = CText(_panel, "Name", (Trophy ? Loc.T("gf.trophy")+" · " : "")+Loc.FishName(_fish), 0f, NameY, 880f, 54f, 38,
                 Color.Lerp(Color.white, _tint, 0.10f), TextAnchor.MiddleCenter);
             _nameText.fontStyle = FontStyle.Bold;
             Outline ol = _nameText.gameObject.AddComponent<Outline>();
@@ -3048,19 +3068,24 @@ namespace DredgeFishing
             _statsGroup = _statsRoot.gameObject.AddComponent<CanvasGroup>();
             _statsGroup.alpha = 0f;
 
-            BuildChip(-138f, ChipY, Loc.T("showcase.price"), _price.ToString("N0"), out _priceValue);
-            BuildChip(138f, ChipY, Loc.T("showcase.chance"),
+            bool fishStats = _lengthReadout!=null;
+            if(fishStats){
+                BuildChip(-369f,ChipY,Loc.T("showcase.length"),_lengthReadout,out _);
+                BuildChip(369f,ChipY,Loc.T("showcase.weight"),_weightReadout,out _);
+            }
+            BuildChip(fishStats?-123f:-138f, ChipY, Loc.T("showcase.price"), _price.ToString("N0"), out _priceValue);
+            BuildChip(fishStats?123f:138f, ChipY, Loc.T("showcase.chance"),
                 !string.IsNullOrEmpty(_dropOverride) ? _dropOverride : _dropPct.ToString("0.###") + "%", out _probValue);
         }
 
         private void BuildChip(float cx, float cy, string label, string value, out Text valueText)
         {
-            RectTransform chip = CNode(_statsRoot, "Chip " + label, cx, cy, 256f, 46f);
+            RectTransform chip = CNode(_statsRoot, "Chip " + label, cx, cy, 238f, 46f);
 
-            Image bg = CImage(chip, "Chip bg", 0f, 0f, 256f, 46f, ChipDark);
+            Image bg = CImage(chip, "Chip bg", 0f, 0f, 238f, 46f, ChipDark);
             bg.sprite = ShowcaseSprites.RoundFill; bg.type = Image.Type.Sliced;
 
-            Image bd = CImage(chip, "Chip border", 0f, 0f, 256f, 46f, Alpha(_tint, 0.42f));
+            Image bd = CImage(chip, "Chip border", 0f, 0f, 238f, 46f, Alpha(_tint, 0.42f));
             bd.sprite = ShowcaseSprites.RoundBorder; bd.type = Image.Type.Sliced;
 
             Image iconGlow = CImage(chip, "Icon glow", -104f, 0f, 36f, 36f, Alpha(_tint, 0.45f));
@@ -3069,9 +3094,11 @@ namespace DredgeFishing
             Image icon = CImage(chip, "Icon", -104f, 0f, 15f, 15f, _bright);
             icon.sprite = ShowcaseSprites.Diamond;
 
-            CText(chip, "Label", label, -52f, 0f, 78f, 30f, 16, TextMuted, TextAnchor.MiddleLeft);
+            var caption=CText(chip, "Label", label, -53f, 0f, 78f, 30f, 17, TextMain, TextAnchor.MiddleLeft);
+            caption.resizeTextForBestFit=true;caption.resizeTextMinSize=11;caption.resizeTextMaxSize=17;
 
-            valueText = CText(chip, "Value", value, 56f, 0f, 130f, 34f, 23, TextMain, TextAnchor.MiddleRight);
+            valueText = CText(chip, "Value", value, 46f, 0f, 121f, 34f, 23, TextMain, TextAnchor.MiddleRight);
+            valueText.resizeTextForBestFit=true;valueText.resizeTextMinSize=13;valueText.resizeTextMaxSize=23;
             valueText.fontStyle = FontStyle.Bold;
             AddShadow(valueText, new Color(0f, 0f, 0f, 0.55f), new Vector2(1.5f, -1.5f));
         }
@@ -3606,7 +3633,7 @@ namespace DredgeFishing
             _tierText.color = Alpha(_bright, e);
             _tierText.rectTransform.anchoredPosition = new Vector2(0f, RibbonY + (1f - e) * 6f);
 
-            _nameText.color = Alpha(Color.Lerp(Color.white, _tint, 0.10f), e);
+            _nameText.color = Alpha(Trophy ? new Color(1f,.81f,.25f) : Color.Lerp(Color.white, _tint, 0.10f), e);
             _nameText.rectTransform.localScale = Vector3.one * (0.94f + 0.06f * BackOut(fade));
             _nameText.rectTransform.anchoredPosition = new Vector2(0f, NameY + (1f - e) * 8f);
 
@@ -3893,4 +3920,258 @@ namespace DredgeFishing
             if (_revealClip != null) UnityEngine.Object.Destroy(_revealClip);
         }
     }
+    // v3.47.49: six approved rear motifs, one throttled mesh behind the ring and fish.
+    public sealed class TierBackdrop : MaskableGraphic
+    {
+        private int tier=-1;
+        private float age,fade,previousAge=-1f;
+        private readonly Image[] blossoms=new Image[6];
+        private static readonly Color Silver=new Color32(182,216,240,255), Jade=new Color32(98,244,191,255),
+            Ice=new Color32(54,154,255,255), IceTip=new Color32(174,231,255,255),
+            Lavender=new Color32(219,182,255,255), Pink=new Color32(255,205,228,255),
+            Gold=new Color32(244,180,62,255), GoldLight=new Color32(255,233,144,255);
+        private static readonly Vector2[] PetalOutline={
+            new Vector2(0,-1.06f),new Vector2(-.54f,-.67f),new Vector2(-.91f,-.12f),new Vector2(-1,.47f),
+            new Vector2(-.8f,.91f),new Vector2(-.4f,1.17f),new Vector2(-.1f,1.05f),new Vector2(0,.82f),
+            new Vector2(.18f,1.05f),new Vector2(.51f,1.13f),new Vector2(.83f,.83f),new Vector2(.96f,.35f),
+            new Vector2(.76f,-.18f),new Vector2(.4f,-.76f)
+        };
+        private static readonly Vector2[] PetalFacet={
+            new Vector2(0,-.9f),new Vector2(-.49f,-.38f),new Vector2(-.72f,.45f),new Vector2(-.4f,.93f),new Vector2(-.1f,.88f),new Vector2(0,.52f)
+        };
+        private const float Tau=6.28318530718f;
+        internal static bool Supports(int t)=>(t>=0&&t<=4)||t==6;
+        internal void Configure(int value)
+        {
+            tier=Supports(value)?value:-1;raycastTarget=false;
+            if(tier!=4)return;
+            Sprite sprite=ShowcaseSprites.TierTex(4,"gem");
+            for(int i=0;i<blossoms.Length;i++)
+            {
+                var go=new GameObject("Falling sakura "+i,typeof(RectTransform));
+                go.transform.SetParent(transform,false);
+                Image im=go.AddComponent<Image>();im.sprite=sprite;im.preserveAspect=true;im.raycastTarget=false;
+                im.color=new Color(1f,1f,1f,0f);
+                var rt=im.rectTransform;rt.anchorMin=rt.anchorMax=new Vector2(.5f,.5f);rt.pivot=new Vector2(.5f,.5f);
+                blossoms[i]=im;
+            }
+        }
+        internal void Animate(float time,float opacity)
+        {
+            if(tier<0)return;
+            // Throttle slow particle motion to 30 Hz; avoid per-frame GameObject churn.
+            if(previousAge>=0f&&time>=previousAge&&time-previousAge<1f/30f)return;
+            previousAge=age=time;fade=Mathf.Clamp01(opacity);
+            if(tier==4)
+            {
+                int index=0;
+                for(int side=-1;side<=1;side+=2)for(int k=0;k<13;k+=5)
+                {
+                    Vector2 pos=SakuraPosition(side,k,out float a,out float angle,out _);
+                    Image im=blossoms[index++];if(im==null)continue;
+                    var rt=im.rectTransform;rt.anchoredPosition=pos;
+                    float sz=30f+8f*Seed(k,.27f);rt.sizeDelta=new Vector2(sz,sz);
+                    rt.localRotation=Quaternion.Euler(0,0,angle*Mathf.Rad2Deg);
+                    im.color=new Color(1,1,1,Mathf.Clamp01(a*fade));
+                }
+            }
+            SetVerticesDirty();
+        }
+        private static float Seed(int i,float offset)=>Mathf.Repeat(i*.61803398875f+offset,1f);
+        private static float Pulse(float u,float strength)=>Mathf.Pow(Mathf.Max(0f,Mathf.Sin(Mathf.PI*u)),strength);
+        private static Vector2 Unit(float q)=>new Vector2(Mathf.Cos(q),Mathf.Sin(q));
+        private static Vector2 Rot(Vector2 p,float q)
+        {
+            float c=Mathf.Cos(q),s=Mathf.Sin(q);
+            return new Vector2(p.x*c-p.y*s,p.x*s+p.y*c);
+        }
+        private Color A(Color c,float a){c.a=Mathf.Clamp01(a*fade);return c;}
+        private static void Quad(VertexHelper v,Vector2 a,Vector2 b,Vector2 c,Vector2 d,Color ca,Color cb,Color cc,Color cd)
+        {
+            int i=v.currentVertCount;v.AddVert(a,ca,Vector2.zero);v.AddVert(b,cb,Vector2.zero);v.AddVert(c,cc,Vector2.zero);v.AddVert(d,cd,Vector2.zero);
+            v.AddTriangle(i,i+1,i+2);v.AddTriangle(i,i+2,i+3);
+        }
+        private void Stroke(VertexHelper v,Vector2 p,Vector2 q,Color c,float a,float w,bool soft=true)
+        {
+            if(a*fade<=.002f||w<=0f)return;Vector2 delta=q-p;float len=delta.magnitude;if(len<.0001f)return;
+            Vector2 normal=new Vector2(-delta.y,delta.x)/len,n=normal*(w*.5f);
+            Color solid=A(c,a);Quad(v,p-n,p+n,q+n,q-n,solid,solid,solid,solid);
+            if(!soft)return;
+            Vector2 g=normal*(w*.5f+2.9f);Color weak=A(c,a*.20f),zero=A(c,0);
+            Quad(v,p-g,p-n,q-n,q-g,zero,weak,weak,zero);Quad(v,p+n,p+g,q+g,q+n,weak,zero,zero,weak);
+        }
+        private void Dot(VertexHelper v,Vector2 pos,float r,Color c,float a)
+        {
+            if(a*fade<=.002f||r<=0)return;const int n=10;int p=v.currentVertCount;
+            Color solid=A(c,a),edge=A(c,a*.7f),zero=A(c,0);
+            v.AddVert(pos,solid,Vector2.zero);
+            for(int i=0;i<n;i++)v.AddVert(pos+Unit(i*Tau/n)*r,edge,Vector2.zero);
+            for(int i=0;i<n;i++)v.AddVert(pos+Unit(i*Tau/n)*(r+2.3f),zero,Vector2.zero);
+            for(int i=0;i<n;i++){int j=(i+1)%n;v.AddTriangle(p,p+1+i,p+1+j);v.AddTriangle(p+1+i,p+1+n+i,p+1+n+j);v.AddTriangle(p+1+i,p+1+n+j,p+1+j);}
+        }
+        private void Star(VertexHelper v,Vector2 pos,float r,Color col,float a,float rotation=0)
+        {
+            if(a*fade<=.002f)return;Color c=A(col,a);int b=v.currentVertCount;v.AddVert(pos,c,Vector2.zero);
+            for(int i=0;i<8;i++)v.AddVert(pos+Unit(rotation+i*Tau/8)*(i%2==0?r:r*.18f),c,Vector2.zero);
+            for(int k=0;k<8;k++)v.AddTriangle(b,b+1+k,b+1+(k+1)%8);
+        }
+        private void Tri(VertexHelper v,Vector2 a,Vector2 b,Vector2 c,Color color,float alpha)
+        {
+            int i=v.currentVertCount;Color co=A(color,alpha);v.AddVert(a,co,Vector2.zero);v.AddVert(b,co,Vector2.zero);v.AddVert(c,co,Vector2.zero);v.AddTriangle(i,i+1,i+2);
+        }
+        private void Shape(VertexHelper v,Vector2 pos,Vector2[] pts,Vector2 size,float angle,Color col,float a,bool outline=false)
+        {
+            if(a*fade<=.002f)return;Color c=A(col,a);int i=v.currentVertCount;v.AddVert(pos,c,Vector2.zero);
+            for(int k=0;k<pts.Length;k++)v.AddVert(pos+Rot(new Vector2(pts[k].x*size.x,pts[k].y*size.y),angle),c,Vector2.zero);
+            for(int k=0;k<pts.Length;k++)v.AddTriangle(i,i+1+k,i+1+(k+1)%pts.Length);
+            if(!outline)return;
+            for(int k=0;k<pts.Length;k++){Vector2 p=pts[k],q=pts[(k+1)%pts.Length];Stroke(v,pos+Rot(new Vector2(p.x*size.x,p.y*size.y),angle),pos+Rot(new Vector2(q.x*size.x,q.y*size.y),angle),Pink,a*.55f,.85f,false);}
+        }
+        private Vector2 Wave(int side,float u,float q)=>new Vector2(side*(200+55*u+(45+145*u)*Mathf.Cos(q)),8+Mathf.Sin(q)*(28+63*u));
+        private void SilverTide(VertexHelper v)
+        {
+            for(int side=-1;side<=1;side+=2)
+            {
+                for(int j=0;j<3;j++)
+                {
+                    float u=Mathf.Repeat(age*.34f+j/3f,1f),a=Pulse(u,1.3f)*.5f;Vector2 prev=Wave(side,u,-1.15f);
+                    for(int k=1;k<=24;k++){Vector2 next=Wave(side,u,-1.15f+k*2.3f/24);Stroke(v,prev,next,Silver,a,1.7f);prev=next;}
+                    Dot(v,Wave(side,u,-.76f),1.6f,Silver,a*.9f);Dot(v,Wave(side,u,.76f),1.6f,Silver,a*.9f);
+                }
+                for(int k=0;k<8;k++){float u=Mathf.Repeat(Seed(k,.23f)+age*.20f,1);Vector2 p=new Vector2(side*(244+130*Seed(k,.37f)+11*Mathf.Sin(age*1.2f+k)),-116+232*u);Dot(v,p,1+1.5f*Seed(k,.71f),Silver,.28f*Pulse(u,1));}
+            }
+        }
+        private void JadePlankton(VertexHelper v)
+        {
+            for(int side=-1;side<=1;side+=2)for(int k=0;k<10;k++)
+            {
+                float u=Mathf.Repeat(Seed(k,.21f+side*.06f)+age*(.11f+.025f*(k%3)),1f);
+                Vector2 p=new Vector2(side*(230+153*Seed(k,.36f))+15*Mathf.Sin(age*1.4f+k*1.6f),-155+303*u);
+                float a=Pulse(u,.7f)*(.43f+.16f*Mathf.Sin(k+age)),r=5+12*Seed(k,.11f)+3*u;
+                Vector2 prev=p+new Vector2(r,0);
+                for(int j=1;j<=16;j++){float q=j*Tau/16;Vector2 next=p+new Vector2(r*Mathf.Cos(q),r*.84f*Mathf.Sin(q));Stroke(v,prev,next,Jade,a,1.6f,false);prev=next;}
+                Dot(v,p+new Vector2(-r*.23f,r*.30f),Mathf.Max(1.2f,r*.14f),new Color32(202,255,228,255),a*.95f);
+                if(k%3==0)Dot(v,p+new Vector2(r*.7f,-r*.1f),r*.16f,Jade,a*.6f);
+            }
+        }
+        private static Vector2 Track(float q,int side)=>Rot(new Vector2(270*Mathf.Cos(q),109*Mathf.Sin(q)),24f*Mathf.Deg2Rad*side)+new Vector2(0,8);
+        private void TwinComets(VertexHelper v)
+        {
+            for(int side=-1;side<=1;side+=2)
+            {
+                Vector2 prev=Track(0,side);
+                for(int k=1;k<=64;k++){Vector2 next=Track(k*Tau/64,side);Stroke(v,prev,next,Ice,.22f,1,false);prev=next;}
+                for(int j=0;j<3;j++)
+                {
+                    float head=side*(age*.66f+j*Tau/3)+.9f*(side+1);
+                    for(int k=0;k<24;k++){float u=k/24f,g=u*u;Stroke(v,Track(head-side*1.08f*(1-u),side),Track(head-side*1.08f*(1-(k+1)/24f),side),Color.Lerp(Ice,IceTip,g),.14f+.81f*g,1+5*g);}
+                    Vector2 p=Track(head,side);Dot(v,p,4.8f,IceTip,.96f);Dot(v,p,2.1f,Color.white,1);
+                    if(Mathf.Sin(age*2.2f+j*1.7f+side)>.45f)Star(v,p,8,IceTip,.91f);
+                }
+            }
+        }
+        private void PurpleShards(VertexHelper v)
+        {
+            for(int side=-1;side<=1;side+=2)for(int k=0;k<5;k++)
+            {
+                Vector2 p=new Vector2(side*(255+45*(k%3)+18*Mathf.Sin(age*.9f+k*2.1f)),-112+k*53+12*Mathf.Sin(age*1.1f+k*1.2f));
+                float a=.52f+.28f*Mathf.Sin(age*1.9f+k*1.5f),r=13+9*Seed(k,.17f),h=r*(1.5f+.6f*Seed(k,.81f)),q=side*(.36f+.16f*Mathf.Sin(age*1.15f+k));
+                Vector2 p0=p+Rot(new Vector2(0,h),q),p1=p+Rot(new Vector2(r,h*.15f),q),p2=p+Rot(new Vector2(r*.55f,-h*.51f),q),p3=p+Rot(new Vector2(0,-h),q),p4=p+Rot(new Vector2(-r*.61f,-h*.23f),q),p5=p+Rot(new Vector2(-r,h*.27f),q);
+                Color high=new Color32(174,116,255,255),low=new Color32(108,76,202,255);
+                Tri(v,p,p0,p1,high,a*.87f);Tri(v,p,p1,p2,high,a*.87f);Tri(v,p,p2,p3,new Color32(85,36,153,255),a*.9f);
+                Tri(v,p,p3,p4,low,a*.93f);Tri(v,p,p4,p5,low,a*.93f);Tri(v,p,p5,p0,low,a*.93f);
+                Stroke(v,p0,p1,Lavender,a*.91f,1.5f);Stroke(v,p1,p2,Lavender,a*.91f,1.5f);Stroke(v,p2,p3,Lavender,a*.91f,1.5f);
+                Stroke(v,p3,p4,Lavender,a*.91f,1.5f);Stroke(v,p4,p5,Lavender,a*.91f,1.5f);Stroke(v,p5,p0,Lavender,a*.91f,1.5f);
+                Stroke(v,p0,p3,Lavender,a*.72f,.95f,false);if(Mathf.Sin(age*2+k*1.7f+side)>.7f)Star(v,p0,7,Lavender,a);
+            }
+        }
+        private Vector2 SakuraPosition(int side,int k,out float a,out float angle,out float size)
+        {
+            float u=Mathf.Repeat(Seed(k,.12f+(side>0?.29f:0))+age*(.095f+.032f*(k%4)),1f);
+            float x=side*(190+188*Seed(k,.32f+side*.04f))+30*Mathf.Sin(u*Tau+k*.91f)+10*Mathf.Sin(age*.8f+k);
+            a=Pulse(u,.62f)*(.69f+.19f*Mathf.Sin(age*1.3f+k*1.5f));
+            angle=side*(age*.54f+k*1.37f)+.35f*Mathf.Sin(age*1.4f+k);size=8+8*Seed(k,.66f);
+            return new Vector2(x,172-352*u);
+        }
+        private void FallingSakura(VertexHelper v)
+        {
+            for(int side=-1;side<=1;side+=2)for(int k=0;k<13;k++)
+            {
+                if(k%5==0)continue;
+                Vector2 p=SakuraPosition(side,k,out float a,out float q,out float r),sz=new Vector2(r*.72f,r);
+                Color c=new Color32(250,(byte)(126+Mathf.RoundToInt(44*Seed(k,.3f))),(byte)(181+Mathf.RoundToInt(33*Seed(k,.4f))),255);
+                Shape(v,p,PetalOutline,sz,q,c,a,true);Shape(v,p,PetalFacet,sz,q,Pink,a*.73f);
+                Stroke(v,p+Rot(new Vector2(0,-.79f*r),q),p+Rot(new Vector2(-.09f*sz.x,.48f*r),q),new Color32(190,65,121,255),a*.53f,1,false);
+                if(k%6==0&&Mathf.Sin(age*1.4f+k)>.3f)Star(v,p+new Vector2(side*12,-9),5,Pink,a*.72f);
+            }
+        }
+        private void GoldenCorona(VertexHelper v)
+        {
+            for(int side=-1;side<=1;side+=2)
+            {
+                for(int k=0;k<7;k++)
+                {
+                    float q=-.86f+k*.285f+.025f*Mathf.Sin(age*1.15f+k),pulse=.65f+.35f*Mathf.Sin(age*2.15f+k*.85f),ext=(76+23*Mathf.Sin(k*1.9f))*(.85f+.15f*pulse);
+                    Vector2 p=new Vector2(side*254*Mathf.Cos(q),254*Mathf.Sin(q)*.64f+9),tip=new Vector2(side*(254+ext)*Mathf.Cos(q),(254+ext)*Mathf.Sin(q)*.64f+9);
+                    Vector2 d=tip-p,n=new Vector2(-d.y,d.x).normalized*7,m=p+d*.31f;
+                    Tri(v,p,m+n,tip,Gold,.38f+.39f*pulse);Tri(v,p,tip,m-n,Gold,.38f+.39f*pulse);
+                    Stroke(v,p,tip,GoldLight,.7f*pulse,1.5f);if(k%2==0)Star(v,tip,7+3*pulse,GoldLight,.69f*pulse);
+                }
+                for(int j=0;j<6;j++){float u=Mathf.Repeat(Seed(j,.21f)+age*.15f,1);Star(v,new Vector2(side*(259+130*Seed(j,.63f)),-136+264*u),2+4*Seed(j,.1f),GoldLight,.43f*Pulse(u,1));}
+            }
+        }
+        protected override void OnPopulateMesh(VertexHelper v)
+        {
+            v.Clear();if(fade<.002f)return;
+            switch(tier){case 0:SilverTide(v);break;case 1:JadePlankton(v);break;case 2:TwinComets(v);break;case 3:PurpleShards(v);break;case 4:FallingSakura(v);break;case 6:GoldenCorona(v);break;}
+        }
+    }
+
+    public sealed class PrismStreamers : MaskableGraphic
+    {
+        private float time, opacity;
+        internal void Animate(float age, float fade)
+        {
+            time=age;
+            opacity=fade;
+            SetVerticesDirty();
+        }
+
+        // Four vertices across each section give a shaded underside and a bright silk edge.
+        protected override void OnPopulateMesh(VertexHelper vh)
+        {
+            vh.Clear();
+            const int steps=108;
+            for(int j=0;j<3;j++)
+            {
+                int start=vh.currentVertCount;
+                for(int i=0;i<=steps;i++)
+                {
+                    float u=i/(float)steps, x=(u-.5f)*908f;
+                    float phase=8.8f*u+2.1f*j-time*(j==1 ? -1.45f : 1.68f);
+                    float y=(j==0 ? 64f : j==1 ? -47f : -90f)
+                        + (j==2 ? 57f : 82f)*Mathf.Sin(phase)+19f*Mathf.Sin(phase*1.73f+j);
+                    float twist=Mathf.Cos(phase*1.31f+.52f*time);
+                    float width=(j==2 ? 14f : 21f)*(.11f+.89f*Mathf.Abs(twist));
+                    float edge=Mathf.SmoothStep(0f,1f,Mathf.Min(u,1f-u)*12f);
+                    float side=Mathf.SmoothStep(0f,1f,Mathf.Abs(x)/250f);
+                    Color dye=Color.HSVToRGB(Mathf.Repeat(.58f+1.58f*u+j*.32f-time*.084f,1f),.73f,1f);
+                    float a=opacity*edge*(.28f+.64f*side)*(j==2 ? .77f : 1f);
+                    for(int k=0;k<4;k++)
+                    {
+                        float v=k==0 ? -1f : k==1 ? -.66f : k==2 ? .8f : 1f;
+                        Color c=Color.Lerp(dye,Color.white,k==3 ? .82f : k==2 ? .33f : .04f);
+                        c*= (twist<0f ? .76f : 1f)*(k==0 ? .60f : 1f);
+                        c.a=a;
+                        vh.AddVert(new Vector3(x,y+width*v,0f),c,Vector2.zero);
+                        if(i==0 || k==0) continue;
+                        int q=start+i*4+k;
+                        vh.AddTriangle(q-5,q-4,q);
+                        vh.AddTriangle(q-5,q,q-1);
+                    }
+                }
+            }
+        }
+    }
+
 }

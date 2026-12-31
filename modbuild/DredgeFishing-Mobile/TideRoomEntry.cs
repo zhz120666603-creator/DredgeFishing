@@ -88,12 +88,19 @@ namespace DredgeFishing
 
         public static void EnsureCreated()
         {
-            if (_instance != null) return;
+            if (_instance != null && _instance._root != null) {
+                _instance.gameObject.SetActive(true);
+                _instance.enabled = true;
+                RefreshVisibilityImmediate();
+                return;
+            }
+            if (_instance != null) UnityEngine.Object.Destroy(_instance.gameObject);
+            GameObject go = null;
             try
             {
                 LoadPrefs();
                 EnsureEventSystem();
-                GameObject go = new GameObject("DredgeFishing Tide Room Entry");
+                go = new GameObject("DredgeFishing Tide Room Entry", typeof(RectTransform));
                 UnityEngine.Object.DontDestroyOnLoad(go);
                 Canvas canvas = go.AddComponent<Canvas>();
                 canvas.renderMode = RenderMode.ScreenSpaceOverlay;
@@ -120,6 +127,7 @@ namespace DredgeFishing
             }
             catch (Exception ex)
             {
+                if (go != null) UnityEngine.Object.Destroy(go);
                 Debug.LogWarning("[DredgeFishing] tide room entry create failed: " + ex.Message);
                 _instance = null;
             }
@@ -348,6 +356,7 @@ namespace DredgeFishing
             _appliedCanvasH = ch;
             float x = _nx * cw - cw * 0.5f;
             float y = _ny * ch - ch * 0.5f;
+            FitEntry(cw,ch,ref x,ref y);
             _root.anchoredPosition = new Vector2(x, y);
         }
 
@@ -358,6 +367,7 @@ namespace DredgeFishing
 
         // ------------------------------------------------------------------ visibility
 
+        internal static bool CanEnterFromCalendar() => ComputeCanShow();
         private static bool ComputeCanShow()
         {
             try
@@ -393,33 +403,47 @@ namespace DredgeFishing
 
         // Letterbox 模式（非 16:9 屏幕出现黑边）下，游戏会把所有 UI 画布切到 UICamera 的
         // ScreenSpaceCamera；入口画布也要跟着切，才能在同一个排序体系里继续被所有界面盖住。
+
+        private Rect _lastSafe;
+        private float _retrySpriteAt;
         private void SyncCanvasMode()
         {
             if (_canvas == null) return;
-            // 切场景后仍可能保持黑边模式，但原相机已销毁。按真实绑定检查并重试。
-            bool bars = LetterboxManager.DockRoot != null;
-            Camera cam = bars ? LetterboxManager.UICamera : null;
-            if (bars && cam == null) return;
-            RenderMode mode = bars ? RenderMode.ScreenSpaceCamera : RenderMode.ScreenSpaceOverlay;
-            if (_scaler != null)
-            {
-                float match = Screen.width * RefH >= Screen.height * RefW ? 1f : 0f;
-                if (_scaler.matchWidthOrHeight != match) _scaler.matchWidthOrHeight = match;
+            if (!_canvas.enabled) _canvas.enabled = true;
+            if (_canvas.renderMode != RenderMode.ScreenSpaceOverlay || _canvas.worldCamera != null) {
+                _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+                _canvas.worldCamera = null;
+                _appliedCanvasW = -1f;
             }
-            if (_canvas.renderMode == mode && _canvas.worldCamera == cam &&
-                _canvas.sortingOrder == -1000 && (!bars || Mathf.Approximately(_canvas.planeDistance, 500f))) return;
+            if (_canvas.sortingOrder != -1) _canvas.sortingOrder = -1;
+            float match = Screen.width * RefH >= Screen.height * RefW ? 1f : 0f;
+            if (_scaler != null && _scaler.matchWidthOrHeight != match) _scaler.matchWidthOrHeight = match;
+            if (_lastSafe != Screen.safeArea) {
+                _lastSafe = Screen.safeArea;
+                _appliedCanvasW = -1f;
+            }
+        }
 
-            _canvas.renderMode = mode;
-            _canvas.worldCamera = cam;
-            if (bars) _canvas.planeDistance = 500f;
-            _canvas.sortingOrder = -1000;
-            _appliedCanvasW = -1f;
-            _pressing = _dragging = false;
+        // Keep the whole tilted fish inside both the usable screen and the centered shop viewport.
+        private static float LimitCenter(float pos,float size,float lo,float hi,float margin)
+        {
+            float min = Mathf.Max(-size*.5f,lo) + margin;
+            float max = Mathf.Min(size*.5f,hi) - margin;
+            return min<=max ? Mathf.Clamp(pos,min,max) : (min+max)*.5f;
+        }
+
+        private void FitEntry(float cw,float ch,ref float x,ref float y)
+        {
+            Rect safe = Screen.safeArea;
+            if(safe.width<=0 || safe.height<=0 || Screen.width<=0 || Screen.height<=0) return;
+            float w = Mathf.Min(cw,ch*RefW/RefH), h = Mathf.Min(ch,cw*RefH/RefW);
+            x = LimitCenter(x,w,(safe.xMin/Screen.width-.5f)*cw,(safe.xMax/Screen.width-.5f)*cw,70f);
+            y = LimitCenter(y,h,(safe.yMin/Screen.height-.5f)*ch,(safe.yMax/Screen.height-.5f)*ch,102f);
         }
 
         private void SetVisible(bool show, bool force = false)
         {
-            if (!force && show == _visible)
+            if (!force && show == _visible && _root != null && _root.gameObject.activeSelf == show && (!show || _canvasGroup.alpha > .99f))
             {
                 if (!show && _tooltip != null && _tooltip.gameObject.activeSelf) _tooltip.gameObject.SetActive(false);
                 return;
@@ -465,6 +489,11 @@ namespace DredgeFishing
                     _canShow = ComputeCanShow();
                 }
                 SetVisible(_canShow);
+                if (_visible && (_img.sprite == null || _img.sprite.texture == null) && now >= _retrySpriteAt) {
+                    _retrySpriteAt = now + 2f;
+                    _spEntry = DredgeFishingMod.LoadUiSprite("tide_entry.png");
+                    if (_spEntry != null) _img.sprite = _shadow.sprite = _spEntry;
+                }
 
                 if (_visible && (Mathf.Abs(CanvasW - _appliedCanvasW) > 1f || Mathf.Abs(CanvasH - _appliedCanvasH) > 1f))
                     ApplyPosition();
@@ -506,7 +535,13 @@ namespace DredgeFishing
                 if (!_visible) return;
 
 
-                Vector2 mouse = Input.mousePosition;
+                bool touch=Input.touchCount==1;
+                Touch finger=touch?Input.GetTouch(0):default(Touch);
+                if(Input.touchCount>1 || (touch && finger.phase==TouchPhase.Canceled)){
+                    _pressing=_dragging=false;
+                    return;
+                }
+                Vector2 mouse=touch?finger.position:(Vector2)Input.mousePosition;
                 bool hover = HitEntry(mouse);
                 // v3.11.7：入口在所有 UI 之下，只有当指针位置没有被别的可见界面盖住时才算真正悬停/可点。
                 // 被窗口压住时：不显示提示、不响应点击/拖动；窗口移开或关闭后入口立刻在原位恢复可交互。
@@ -516,7 +551,7 @@ namespace DredgeFishing
                 // 首次引导提示：只在入口真实可见时倒计时，避免被界面挡住时白白耗完。
                 UpdateFirstHint(canHover, now);
 
-                bool downLeft = Input.GetMouseButtonDown(0);
+                bool downLeft = touch ? finger.phase==TouchPhase.Began : Input.GetMouseButtonDown(0);
                 bool downRight = Input.GetMouseButtonDown(1);
                 if ((downLeft || downRight) && canHover)
                 {
@@ -525,8 +560,8 @@ namespace DredgeFishing
                     _dragButton = downRight && !downLeft ? 1 : 0;
                     _pressTime = now;
                     _pressMouse = mouse;
-                    _pressNormX = _nx;
-                    _pressNormY = _ny;
+                    _pressNormX = .5f + _root.anchoredPosition.x / CanvasW;
+                    _pressNormY = .5f + _root.anchoredPosition.y / CanvasH;
                     _blockedAtPress = false;
                     Vector2 lp;
                     if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(_root.parent as RectTransform, mouse, UiCam, out lp))
@@ -539,7 +574,7 @@ namespace DredgeFishing
 
                 if (_pressing)
                 {
-                    bool held = _dragButton == 0 ? Input.GetMouseButton(0) : Input.GetMouseButton(1);
+                    bool held = touch ? finger.phase!=TouchPhase.Ended : _dragButton == 0 ? Input.GetMouseButton(0) : Input.GetMouseButton(1);
                     if (held)
                     {
                         if (!_dragging)
@@ -570,7 +605,7 @@ namespace DredgeFishing
                     }
 
                     int upButton = _dragButton == 0 ? 0 : 1;
-                    if (Input.GetMouseButtonUp(upButton) || !held)
+                    if (!held || (!touch && Input.GetMouseButtonUp(upButton)))
                     {
                         bool wasDrag = _dragging;
                         int btn = _dragButton;

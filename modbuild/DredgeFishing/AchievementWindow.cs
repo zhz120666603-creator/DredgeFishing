@@ -63,6 +63,8 @@ namespace DredgeFishing
             Refresh();
         }
 
+        private static Image _reward;
+        private static TextMeshProUGUI _rewardLabel;
         private static TextMeshProUGUI _progressText, _rangeText, _emptyText, _pointsText;
         private static Image _progressFill;
         private static float _progressBarW;
@@ -279,6 +281,16 @@ namespace DredgeFishing
             }
 
             // 状态筛选（卡片下方的空隙，靠右三个小胶囊；7 个分类标签占满上方整行）
+            _reward=Sprite("milestone_reward",_panel,_spChip,Image.Type.Sliced,true);
+            FishExtraUi.Place(_reward.rectTransform,0f,1f,0f,1f,GridX,-723f,525f,FilterH);
+            _rewardLabel=FishExtraUi.Tmp("claim",_reward.transform,"",19f,FishExtraUi.GoldBright,true,TextAlignmentOptions.Center);
+            FishExtraUi.PlaceStretch(_rewardLabel.rectTransform,Vector2.zero,Vector2.one);
+            FishExtraUi.FitLabel(_rewardLabel);
+            FishExtraUi.MakeButton(_reward,()=>{
+                string result=FishAchievements.ClaimChest();
+                Refresh();
+                if (!string.IsNullOrEmpty(result)) StoreUIManager.Instance.Notify(result);
+            });
             float fx = PanelW - GridX - (3f * FilterW + 2f * FilterGap);
             for (int i = 0; i < _filters.Length; i++)
             {
@@ -320,7 +332,7 @@ namespace DredgeFishing
             FishExtraUi.FitLabel(_rangeText);
 
             TextMeshProUGUI hint = FishExtraUi.Tmp("hint", _panel, Loc.T("ach.window.hint"), 15f, FishExtraUi.TextMuted, false, TextAlignmentOptions.MidlineLeft);
-            FishExtraUi.Place(hint.rectTransform, 0f, 0f, 0f, 0f, GridX + 10f, 168f, 700f, 24f);
+            FishExtraUi.Place(hint.rectTransform, 0f, 0f, 0f, 0f, GridX + 545f, 168f, 330f, 24f);
             FishExtraUi.FitLabel(hint);
 
             _root.gameObject.SetActive(false);
@@ -419,6 +431,12 @@ namespace DredgeFishing
             int unlocked = FishAchievements.UnlockedCount;
             int totalAch = FishAchievements.TotalCount;
             int points = FishAchievements.TotalPoints;
+            int gate=FishAchievements.NextGate;
+            bool ready=gate>0 && points>=gate;
+            _reward.raycastTarget=ready;
+            _rewardLabel.raycastTarget=false;
+            _rewardLabel.color=ready ? FishExtraUi.GoldBright : FishExtraUi.TextMain;
+            _rewardLabel.text=gate==0 ? Loc.T("ach.reward.done") : ready ? Loc.T("ach.reward.claim",gate) : Loc.T("ach.reward.next",points,gate);
             _progressText.text = Loc.T("ach.window.progress", unlocked, totalAch);
             _pointsText.text = Loc.T("ach.window.points", points);
             float ratio = totalAch > 0 ? Mathf.Clamp01((float)unlocked / totalAch) : 0f;
@@ -506,6 +524,8 @@ namespace DredgeFishing
                 c.iconSlot.sprite = on ? _spSlotOn : _spSlotOff;
                 c.iconSlot.color = Color.white;
             }
+            float inset=FishAchievements.OceanIcon(d.IconKey)?3f:9f;
+            FishExtraUi.PlaceStretch(c.icon.rectTransform, Vector2.zero, Vector2.one, inset,inset,inset,inset);
             c.icon.sprite = v.Icon;
             if (v.Icon != null)
             {

@@ -849,7 +849,7 @@ namespace DredgeFishing
 
         public static int BuyerStage()
         {
-            return BuyerStageOf(TideRoomState.BuyerMutatedFish);
+            return DredgeNpcs.VisitStage(2, TideRoomState.BuyerMutatedFish);
         }
 
         private static string BuyerNameKey(int stage)
@@ -860,13 +860,6 @@ namespace DredgeFishing
             return "npc.buyer";
         }
 
-        private static string BuyerSpriteKey(int stage)
-        {
-            if (stage >= 3) return NpcSprites.BuyerHeavy;
-            if (stage == 2) return NpcSprites.BuyerMedium;
-            if (stage == 1) return NpcSprites.BuyerLight;
-            return NpcSprites.Buyer;
-        }
 
         private static int _mondayQueuedDay = -1;
         private static int _tuesdayQueuedDay = -1;
@@ -1005,7 +998,8 @@ namespace DredgeFishing
                 // v3.46：收购商巴洛有了专属基础立绘，并按累计收购的畸变鱼数切换 轻度/中度/重度 畸变立绘。
                 int stage = BuyerStage();
                 c.displayName = Loc.T(BuyerNameKey(stage));
-                c.spriteName = BuyerSpriteKey(stage);
+                c.spriteName = NpcSprites.Buyer;
+                if (stage > 0) c.AddTag("df_visit_" + stage);
                 c.clientIntent = StoreClient.ClientIntent.BUY;
                 c.isRegularSellDisable = true;
                 // v3.47.0：素材与旧日封箱都是中级违禁品，巴洛必须显式继续接收。
@@ -1050,7 +1044,6 @@ namespace DredgeFishing
 
                 // v3.46：每收购一条畸变鱼计数 +1；畸变后依然来当铺消费，但可被原版报警/霰弹枪处理，
                 // 被抓或被击毙后永久退场（BuyerGone），原形态的巴洛也不会再出现。
-                c.onItemBought = (item, cost) => OnBuyerBought(item);
                 if (stage >= 1)
                 {
                     c.nonShootable = false;
@@ -1104,32 +1097,7 @@ namespace DredgeFishing
         }
 
         /// <summary>v3.46：周二收购商收购一条畸变鱼后累计计数；跨过阈值提示玩家他正在畸变。</summary>
-        private static void OnBuyerBought(GameItem item)
-        {
-            try
-            {
-                if (item == null || !CultNpc.IsAberrantFish(item)) return;
-                int before = TideRoomState.BuyerMutatedFish;
-                TideRoomState.AddBuyerMutatedFish(1);
-                int after = TideRoomState.BuyerMutatedFish;
-                int beforeStage = BuyerStageOf(before);
-                int afterStage = BuyerStageOf(after);
-                if (beforeStage < 1 && afterStage >= 1)
-                {
-                    try { StoreUIManager.Instance.Notify(Loc.T("npc.buyerBecomeLight")); } catch { }
-                }
-                else if (beforeStage < 2 && afterStage >= 2)
-                {
-                    try { StoreUIManager.Instance.Notify(Loc.T("npc.buyerBecomeMedium")); } catch { }
-                }
-                else if (beforeStage < 3 && afterStage >= 3)
-                {
-                    try { StoreUIManager.Instance.Notify(Loc.T("npc.buyerBecomeHeavy")); } catch { }
-                }
-                Debug.Log("[DredgeFishing] buyer bought aberrant fish: " + before + " -> " + after);
-            }
-            catch (Exception e) { Debug.LogWarning("[DredgeFishing] buyer mutation hook failed: " + e.Message); }
-        }
+
 
         // 周一上门时，科技鱼箱与深海金钥每次各补到一件。鱼竿和套装仍只卖给未拥有的玩家。
         // 工具只此一条获取途径：垃圾场掉落已移除，原版周二来的退休水产养殖户也不再上架我们的工具。

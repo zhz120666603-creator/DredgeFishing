@@ -48,7 +48,7 @@ namespace DredgeFishing
             "searobin", "searobin_ab_1", "arapaima_ab_1", "deep_form_ab_1",
             "sailfish", "sailfish_ab_1", "sailfish_ab_2",
             "mackerel_ab_1", "mackerel_ab_2", "mackerel_ab_3",
-            "hammerhead_shark", "hammerhead_shark_ab_1",
+            "hammerhead_shark", "hammerhead_shark_ab_1", "hammerhead_shark_ab_2",
             "sturgeon", "sturgeon_ab_1",
             "cusk_eel", "cusk_eel_ab_1",
             "fangtooth", "fangtooth_ab_1", "giant_dragonfish_ab_1",

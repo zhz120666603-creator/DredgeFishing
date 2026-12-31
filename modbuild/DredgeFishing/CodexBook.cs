@@ -764,7 +764,7 @@ namespace DredgeFishing
             // 标题：小号暖金棕编号 + 大号名字
             string numTag = "<size=23><color=" + HexNum + ">#" + e.Number + "</color></size>   ";
             ui.SetVisible(p + "title", true);
-            ui.SetText(p + "title", numTag + (unlocked ? Loc.FishName(f) : locked));
+            ui.SetText(p + "title", numTag + (unlocked ? TrophyName(rec, Loc.FishName(f)) : locked));
 
             // 鱼图：已解锁显示原色贴图；未解锁显示同一条鱼的剪影（仿《渔帆暗涌》图鉴）
             ui.SetVisible(p + "img", unlocked);
@@ -792,7 +792,7 @@ namespace DredgeFishing
             ui.SetText(p + "val", unlocked
                 ? f.Value.ToString("N0") + "<size=17><color=" + HexDimInk + "> " + Loc.T("codex.credits") + "</color></size>"
                 : locked);
-            ui.SetText(p + "recLabel", Loc.T("codex.record"));
+            ui.SetText(p + "recLabel", Loc.T("codex.record") + (rec != null && rec.trophyCount > 0 ? "  ·  " + Loc.T("gf.trophy") + " ×" + rec.trophyCount : ""));
             if (!unlocked)
                 ui.SetText(p + "rec", locked);
             else if (maxCm > 0f)
@@ -833,7 +833,9 @@ namespace DredgeFishing
                 CenterFit(ui, p + "ab" + k + "img", bx + 8f, 636f + 8f, 136f, 136f);
                 CenterFit(ui, p + "ab" + k + "sil", bx + 8f, 636f + 8f, 136f, 136f);
                 ui.SetVisible(p + "ab" + k + "name", true);
-                ui.SetText(p + "ab" + k + "name", vUnlocked ? Loc.FishName(v) : locked);
+                var vr = FindRecord(v.Id);
+                ui.SetText(p + "ab" + k + "name", vUnlocked ? TrophyName(vr, Loc.FishName(v)) +
+                    (vr != null && vr.trophyCount > 0 ? "  " + (vr.maxTrophy ? "" : Loc.T("gf.trophy")) + "×" + vr.trophyCount : "") : locked);
             }
         }
 
@@ -894,7 +896,23 @@ namespace DredgeFishing
         }
 
         /// <summary>钓起/孵化后登记：累计次数 +1，历史最大体长取最大值；结果立即写进当前存档的图鉴书。</summary>
-        public static void RecordCatch(string fishId, float cm)
+        internal static int TrophyTotal
+        {
+            get
+            {
+                if (!_dexLoaded) RefreshFromBook();
+                long total = 0;
+                foreach (var entry in _dex) total += entry.trophyCount;
+                return (int)System.Math.Min(total, int.MaxValue);
+            }
+        }
+
+        static string TrophyName(DexRecord record, string name)
+        {
+            return record != null && record.maxTrophy ? "[" + Loc.T("gf.trophy") + "] " + name : name;
+        }
+
+        public static void RecordCatch(string fishId, float cm, bool trophy = false)
         {
             try
             {
@@ -906,8 +924,10 @@ namespace DredgeFishing
                     r = new DexRecord { id = fishId, count = 0, maxCm = 0f };
                     _dex.Add(r);
                 }
-                r.count = Mathf.Max(0, r.count) + 1;
-                if (cm > r.maxCm) r.maxCm = cm;
+                if (r.count < int.MaxValue) r.count++;
+                if (trophy && r.trophyCount < r.count) r.trophyCount++;
+                cm = Mathf.Round(cm * 100f) / 100f;
+                if (cm > r.maxCm) { r.maxCm = cm; r.maxTrophy = trophy; }
                 FlushDexToBook();
             }
             catch (Exception e)
@@ -952,7 +972,8 @@ namespace DredgeFishing
                 if (r.count <= 0 && r.maxCm <= 0f) continue;
                 sb.Append(r.id).Append(',')
                   .Append(r.count.ToString(CultureInfo.InvariantCulture)).Append(',')
-                  .Append(r.maxCm.ToString("0.##", CultureInfo.InvariantCulture)).Append(';');
+                  .Append(r.maxCm.ToString("0.##", CultureInfo.InvariantCulture))
+                  .Append(',').Append(r.trophyCount).Append(',').Append(r.maxTrophy ? 1 : 0).Append(';');
             }
             return sb.ToString();
         }
@@ -973,7 +994,10 @@ namespace DredgeFishing
                 float.TryParse(f[2], NumberStyles.Float, CultureInfo.InvariantCulture, out cm);
                 if (count <= 0 && cm <= 0f) continue;
                 if (FindRecord(f[0]) != null) continue;
-                _dex.Add(new DexRecord { id = f[0], count = Mathf.Max(0, count), maxCm = Mathf.Max(0f, cm) });
+                int trophies = 0;
+                if (f.Length >= 4) int.TryParse(f[3], out trophies);
+                trophies = Mathf.Clamp(trophies, 0, Mathf.Max(0,count));
+                _dex.Add(new DexRecord { id = f[0], trophyCount = trophies, maxTrophy = trophies > 0 && f.Length >= 5 && f[4]=="1", count = Mathf.Max(0, count), maxCm = Mathf.Max(0f, cm) });
             }
         }
 

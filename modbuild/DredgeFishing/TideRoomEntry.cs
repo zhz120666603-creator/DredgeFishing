@@ -358,6 +358,7 @@ namespace DredgeFishing
 
         // ------------------------------------------------------------------ visibility
 
+        internal static bool CanEnterFromCalendar() => ComputeCanShow();
         private static bool ComputeCanShow()
         {
             try

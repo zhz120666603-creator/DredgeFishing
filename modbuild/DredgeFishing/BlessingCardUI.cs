@@ -743,6 +743,7 @@ namespace DredgeFishing
                 {
                     if (Input.GetKeyDown(KeyCode.Escape))
                     {
+                        FishExtraRuntime.ConsumeBack();
                         CancelAndClose();
                         return;
                     }

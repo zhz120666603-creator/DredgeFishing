@@ -219,6 +219,42 @@ namespace DredgeFishing
         // 复刻原版 BreakDownMeat + CreateFilletPieces 的实际结算：
         // meatKcal 为已乘过转化率（conversionEfficiency）的“肉量千卡”（= 原版 GetMeatKcal 结果），
         // 按各档千卡阈值贪心拆分肉块；余量 ≥25 千卡时原版还会额外产出 1 块鱼边角料（fish_scrap）。
+        // Some invertebrates reuse vanilla fillet sprites, so meat category alone is insufficient.
+        internal static bool MergeRemainder(FishRecord f)
+        {
+            if (f == null || string.IsNullOrEmpty(f.Id)) return false;
+            switch (Classify(f))
+            {
+                case MeatKind.Crab:
+                case MeatKind.Shrimp:
+                case MeatKind.Urchin:
+                case MeatKind.Snail:
+                case MeatKind.Squid: return true;
+            }
+            string id = f.Id;
+            return id.Contains("octopus") || id.Contains("jellyfish") || id.Contains("amphipod")
+                || id.Contains("sea_scorpion") || id.Contains("kerygmachela") || id.Contains("opabinia")
+                || id.Contains("trilobite") || id.Contains("tullimonstrum") || id.Contains("vetulicolia");
+        }
+
+        // Called before the aberration patch appends materials. Use the actual spawned items
+        // so carcass calories, minimum portions and the vanilla 25 kcal threshold stay intact.
+        internal static void MergeScrap(FishRecord f, List<GameItem> pieces)
+        {
+            if (!MergeRemainder(f) || pieces.Count < 2) return;
+            int index = pieces.FindLastIndex(p => p != null && p.identifier == "fish_scrap");
+            if (index < 0) return;
+            var scrap = pieces[index];
+            var cuts = MeatItems(Classify(f));
+            var meat = pieces.FindLast(p => p != null && Array.Exists(cuts, c => c.id == p.identifier));
+            if (meat == null || !meat.IsTag("CALORIE_VALUE_TAG") || !scrap.IsTag("CALORIE_VALUE_TAG")) return;
+            int kcal = meat.GetTagReadonly("CALORIE_VALUE_TAG").GetInt() + scrap.GetTagReadonly("CALORIE_VALUE_TAG").GetInt();
+            meat.ModifyTag("CALORIE_VALUE_TAG", t => t.Enable().SetInt(kcal));
+            meat.unitValue += scrap.unitValue;
+            pieces.RemoveAt(index);
+            GraphUtils.DestroyIfUnplaced(scrap);
+        }
+
         public static List<(string id, int count)> ExpectedYield(FishRecord f, float meatKcal)
         {
             List<(string id, int count)> result = new List<(string id, int count)>();
@@ -259,7 +295,7 @@ namespace DredgeFishing
                 if (id == "fish_scrap") continue;
                 result.Add((id, counts[id]));
             }
-            if (kcal >= 25) result.Add(("fish_scrap", 1));
+            if (kcal >= 25 && !MergeRemainder(f)) result.Add(("fish_scrap", 1));
             return result;
         }
 

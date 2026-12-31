@@ -5,6 +5,13 @@ root=Path(__file__).resolve().parent.parent; build=root/"modbuild"; pc=build/"Dr
 ver=ET.parse(pc/"manifest.xml").findtext("ModVersion"); assert ver and ET.parse(mob/"manifest.xml").findtext("ModVersion")==ver
 out=root/"成品"/("开发测试-v"+ver)
 assert not out.exists(), "Existing development package; choose a new checkpoint version."
+# Restoring an older PNG may not invalidate MSBuild's incremental resources.
+art=(pc/"EmbeddedAssets/Textures/Items/dredge_hammerhead_shark_ab_2.png").read_bytes()
+for proj in (pc,mob):
+    raw=(proj/"bin/Release/DredgeFishing.dll").read_bytes()
+    assert art in raw, f"{proj.name}: stale Riftlight art, rebuild before packaging"
+    assert not any(f.read_bytes() in raw for f in (pc/"NextWatch/Portraits").glob("*.png")), "Optional portraits in main DLL"
+    del raw
 out.mkdir(parents=True)
 langs=("zh","en","de","es","fr","ja","pl","ru")
 def add(z,p,arc):

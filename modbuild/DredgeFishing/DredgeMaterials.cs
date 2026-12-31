@@ -258,29 +258,48 @@ namespace DredgeFishing
             catch (Exception e) { Debug.LogWarning("[DredgeFishing] material type init failed: " + e.Message); }
         }
 
+        private static ModItemDirectory directory;
+
+        // Expose retired factories only during decoding, before GameLoadRescue checks Has().
+        [HarmonyPatch(typeof(SaveManager), nameof(SaveManager.DecodeNodes))]
+        internal static class LegacyInventoryLoad
+        {
+            [HarmonyPriority(1000)]
+            private static void Prefix(List<SaveItemNode> __0, out List<string> __state)
+            {
+                __state = new List<string>();
+                if (__0 == null || directory == null) return;
+                foreach (var node in __0)
+                {
+                    string id = node?.identifier;
+                    if (string.IsNullOrEmpty(id) || directory.Has(id)) continue;
+                    if (MaterialOf(id)?.Dedicated == false && directory.Add(id, () => CreateMaterial(id)))
+                        __state.Add(id);
+                    else if (CraftedOf(id)?.Reworked == false && directory.Add(id, () => CreateCrafted(id)))
+                        __state.Add(id);
+                }
+            }
+
+            [HarmonyPriority(Priority.Last)]
+            private static void Finalizer(List<string> __state)
+            {
+                if (__state != null && directory != null)
+                    foreach (string id in __state) directory.Remove(id);
+            }
+        }
+
         public static void Register(ModItemDirectory dir)
         {
             Init();
             if (dir == null) return;
-            foreach (MaterialDef d in SharedMaterials)
-            {
-                if (dir.Has(d.Id)) continue;
-                string id = d.Id;
-                dir.Add(id, () => CreateMaterial(id));
-            }
-            foreach (MaterialDef d in ExclusiveMaterials)
-            {
-                if (dir.Has(d.Id)) continue;
-                string id = d.Id;
-                dir.Add(id, () => CreateMaterial(id));
-            }
+            directory = dir;
             foreach (MaterialDef d in DedicatedMaterials)
             {
                 if (dir.Has(d.Id)) continue;
                 string id = d.Id;
                 dir.Add(id, () => CreateMaterial(id));
             }
-            foreach (CraftedDef d in AllCrafted)
+            foreach (CraftedDef d in ReworkedCrafted)
             {
                 if (dir.Has(d.Id)) continue;
                 string id = d.Id;
@@ -329,6 +348,7 @@ namespace DredgeFishing
         public static MaterialDef DedicatedOfFish(string id)
         {
             if (string.IsNullOrEmpty(id)) return null;
+            if (id == "dredge_hammerhead_shark_ab_2") id = "dredge_hammerhead_shark_ab_1";
             return _dedicatedByFish.TryGetValue(id, out MaterialDef d) ? d : null;
         }
 
@@ -342,6 +362,7 @@ namespace DredgeFishing
         {
             def = null;
             if (string.IsNullOrEmpty(fishId)) return false;
+            if (fishId == "dredge_hammerhead_shark_ab_2") fishId = "dredge_hammerhead_shark_ab_1";
             return _dropByFish.TryGetValue(fishId, out def);
         }
 
@@ -382,8 +403,7 @@ namespace DredgeFishing
         {
             foreach (var def in SharedMaterials) yield return def.Id;
             foreach (var def in ExclusiveMaterials) yield return def.Id;
-            // New raw material art is deferred: uniquely keyed temporary aliases are scaled to one cell,
-            // not stretched over the entire irregular footprint.
+            // Dedicated sprites use the full footprint. Only emergency aliases keep one-cell scaling.
             foreach (var def in DedicatedMaterials)
                 if (!_temporarySpriteIds.Contains(def.Id)) yield return def.Id;
             foreach (var def in AllCrafted) if (!_temporarySpriteIds.Contains(def.Id)) yield return def.Id;
@@ -393,7 +413,7 @@ namespace DredgeFishing
         }
 
         // A reused existing icon is a temporary visual only. The new material keeps its own identity and shape.
-        // No new dedicated texture files are produced. Real assets with matching keys take precedence.
+        // Use only when the package is incomplete. Matching item art takes precedence.
         private static void EnsureTemporarySprite(string id, string fallback)
         {
             if (string.IsNullOrEmpty(fallback) || string.IsNullOrEmpty(id)) return;
@@ -784,19 +804,13 @@ namespace DredgeFishing
         {
             int rarity;
             List<GameItem> loot;
-            if (box.IsTag(ReworkBoxTag))
+            // Retain old sale prices, use the current cached reward pool.
             {
                 // 新版封箱第一次开箱前保存预抽内容，满背包/读档不能重抽。
                 if (!ReadOrCreateReworkBoxPlan(box, out rarity, out List<BoxRewardPlan> plan)) return;
                 loot = new List<GameItem>();
                 foreach (var row in plan)
                     loot.Add(row.Value > 0 ? CreateReworkedCrafted(row.Id, row.Value) : CreateMaterial(row.Id));
-            }
-            else
-            {
-                // 老箱使用原来的奖励池和保底，不偷换旧物品内容。
-                rarity = RollBoxRarity();
-                loot = RollSealedBoxLoot(rarity);
             }
             // 创建失败（含只生成了部分奖励）不能消耗箱子或保底。
             if (loot.Count == 0 || loot.Contains(null))
@@ -834,17 +848,6 @@ namespace DredgeFishing
             finally { box.Destroy(); }
         }
 
-        private static int RollBoxRarity()
-        {
-            TideRoomState.GetSealedBoxPity(out bool forceRare, out bool forceLegend);
-            int roll = UnityEngine.Random.Range(0, forceRare ? 12 : 100);
-            if (forceLegend) return 3;
-            if (forceRare) return roll < 10 ? 2 : 3;
-            if (roll < 60) return 0;
-            if (roll < 88) return 1;
-            if (roll < 98) return 2;
-            return 3;
-        }
 
         private sealed class BoxRewardPlan
         {
@@ -947,45 +950,6 @@ namespace DredgeFishing
                 try { it?.Destroy(); } catch (Exception e) { Debug.LogWarning("[DredgeFishing] loot rollback: " + e.Message); }
         }
 
-        private static List<GameItem> RollSealedBoxLoot(int rarity)
-        {
-            List<GameItem> list = new List<GameItem>();
-            if (rarity <= 1)
-            {
-                int count = rarity == 0 ? UnityEngine.Random.Range(4, 7) : UnityEngine.Random.Range(3, 6);
-                AddRandomSharedMats(list, count, rarity == 0 ? 1 : 2, rarity == 0 ? 2 : 3);
-            }
-            else if (rarity == 2)
-            {
-                string[] curios = { "dredge_craft_rainbow_inlay", "dredge_craft_gland_bottle", "dredge_craft_tentacle_specimen", "dredge_craft_bone_windchime", "dredge_craft_multieye_orb" };
-                AddCrafted(list, curios[UnityEngine.Random.Range(0, curios.Length)]);
-                AddRandomSharedMats(list, UnityEngine.Random.Range(2, 4), 2, 3);
-            }
-            else
-            {
-                AddCrafted(list, UnityEngine.Random.value < 0.6f ? SleeperShieldId : AbyssCrownId);
-                AddRandomSharedMats(list, UnityEngine.Random.Range(3, 6), 3, 4);
-            }
-            return list;
-        }
-
-        private static void AddCrafted(List<GameItem> list, string id)
-        {
-            list.Add(CreateCrafted(id));
-        }
-
-        private static void AddRandomSharedMats(List<GameItem> list, int count, int minTier, int maxTier)
-        {
-            string[] fams = { "scale", "shell", "spine", "tendril", "jaw", "fin", "gland", "eye", "fossil" };
-            List<string> pool = fams.OrderBy(x => UnityEngine.Random.value).ToList();
-            for (int i = 0; i < count; i++)
-            {
-                string fam = pool[i % pool.Count];
-                int tier = UnityEngine.Random.Range(minTier, maxTier + 1);
-                string id = "dredge_mat_" + fam + "_" + tier;
-                list.Add(CreateMaterial(id));
-            }
-        }
 
         // ------------------------------------------------------------------ 击杀掉落
 

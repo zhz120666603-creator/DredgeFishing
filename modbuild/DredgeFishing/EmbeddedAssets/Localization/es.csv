@@ -164,7 +164,7 @@ treasure.pipe.name,Pipa del farero
 treasure.pipe.desc,Colócalo en su lugar fijo de la Galería de las Mareas para activar: Comprobación de pez grande y rareza/mutación: +3 puntos cada una. También puede venderse o exponerse en la vitrina para aumentar el atractivo de la tienda.
 treasure.pipe.flavor,La pipa del último farero del viejo faro. Grabado bajo la cazoleta: «Para quien haga la próxima guardia». El faro se apagó hace diecisiete años, pero aún queda medio hornillo de tabaco sin fumar.
 treasure.helmet.name,Escafandra abisal
-treasure.helmet.desc,Colócalo en su lugar fijo de la Galería de las Mareas para activar: Coste de lanzamiento -2 créditos. También puede venderse o exponerse en la vitrina para aumentar el atractivo de la tienda.
+treasure.helmet.desc,Colócalo en su lugar fijo de la Galería de las Mareas para activar: Coste de lanzamiento -10 créditos. También puede venderse o exponerse en la vitrina para aumentar el atractivo de la tienda.
 treasure.helmet.flavor,Escafandra n.º 13 del departamento de salvamento profundo de Construcciones Navales ZhongHua. En el forro hay una frase grabada con cuchillo de buceo: «No bajes más». El nombre del buzo n.º 13 fue borrado con soplete.
 treasure.conch.name,Caracola de sirena
 treasure.conch.desc,Colócalo en su lugar fijo de la Galería de las Mareas para activar: Probabilidad de mutación en huevos +2 puntos; peces mutados +5 % de venta. También puede venderse o exponerse en la vitrina para aumentar el atractivo de la tienda.
@@ -220,7 +220,7 @@ room.effect.compass,Probabilidad de cofres y llaves +20 %; 3 % de probabilidad d
 room.effect.bell,El primer lanzamiento de cada día es gratis y nunca saca basura
 room.effect.lantern,12 % de probabilidad de +1 nivel de calidad al pescar
 room.effect.pipe,Comprobación de pez grande y rareza/mutación: +3 puntos cada una
-room.effect.helmet,Coste de lanzamiento -2 créditos
+room.effect.helmet,Coste de lanzamiento -10 créditos
 room.effect.conch,Probabilidad de mutación en huevos +2 puntos; peces mutados +5 % de venta
 room.effect.emblem,Los peces recién pescados se venden +5 %
 room.effect.cylinders,20 % de probabilidad de lanzar gratis
@@ -863,11 +863,11 @@ ach.tab.side.ach.tip,Logros
 ach.tab.side.lb,Clasificación
 ach.tab.side.lb.tip,Clasificación
 lb.window.title,Clasificación
-lb.window.subtitle,Pescadores abisales · Clasificación global de Steam
+lb.window.subtitle,Temporada de 15 días · Reinicio {0} 00:00 UTC+8
 lb.window.refresh,Actualizar
 lb.window.prev,Anterior
 lb.window.next,Siguiente
-lb.board.casts,Lances totales
+lb.board.casts,Lances
 lb.board.catches,Capturas totales
 lb.board.rare,Capturas raras
 lb.board.maxsize,Mayor tamaño
@@ -934,7 +934,7 @@ ach.m_ab_10.desc,10 variantes aberrantes en el códice.
 ach.m_ab_50.title,Rastreador de anomalías
 ach.m_ab_50.desc,50 variantes aberrantes en el códice.
 ach.m_ab_127.title,Catálogo abisal
-ach.m_ab_127.desc,Las 127 variantes aberrantes en el códice.
+ach.m_ab_127.desc,Registra 127 variantes aberrantes.
 ach.m_grade_excellent.title,Comienzo fino
 ach.m_grade_excellent.desc,Primer pez de calidad Excelente.
 ach.m_grade_rare.title,Hallazgo raro
@@ -1185,8 +1185,8 @@ extractor.status.waitingCount,Entrada: {0} peces aberrantes. Se consume 1 pez po
 extractor.status.readyCount,Salida: {0} frasco(s) de mutágeno, recógelos.
 merchant.name,Buhonero de Reliquias Abisales
 merchant.node.title,Buhonero de Reliquias Abisales
-merchant.node.subtitle,Red Wild · Mercader misterioso
-merchant.node.desc,Al desbloquearlo, el número del Buhonero de Reliquias Abisales aparece en la agenda del empeño. Vende frascos de mutágeno y extractores de mutaciones, y trae huevos de tilapia y anguila mutados artificialmente; llámalo y vendrá al día siguiente.
+merchant.node.subtitle,Buhonero de Reliquias Abisales
+merchant.node.desc,"Añade al mercader a la agenda de la tienda. Llámalo para que venga al día siguiente. Vende mutágeno, huevos fecundados, un extractor y tres máquinas de fabricación. Con la primera entrega regala un manual."
 merchant.node.bought,Desbloqueado · en la agenda
 merchant.unlocked,Has contactado con el Buhonero de Reliquias Abisales: su número ya está en la agenda.
 merchant.line1,Mmm… por fin alguien siguió los cables de Wild hasta mí. Mira: nada de esto debería existir en el agua.
@@ -1565,7 +1565,7 @@ machine.status.clear,Haz sitio para {0}
 guide.open,Manual de fabricación
 spirit.received,Pez espíritu recogido
 altar.tableSpace,Deja 2×1 casillas libres en el mostrador superior. Conservas los peces restantes.
-forgebook.name,Manual del mercader abisal
+forgebook.name,Manual de fabricación
 forgebook.desc,"Doble clic para consultar máquinas, orígenes de materiales y recetas."
 forgebook.story,Todas las páginas están secas. Hasta las algas entre ellas.
 forgebook.received,El mercader te regaló el manual. Haz doble clic en el libro del inventario.
@@ -2035,9 +2035,8 @@ item.dredge_craft_v2_living_lockpick.spentName,Ganzúa de tentáculo vivo (0)
 item.dredge_craft_v2_living_lockpick.spentDesc,Sin usos restantes; solo se puede vender.
 item.dredge_craft_v2_eye_probe.name,Sonda de cien ojos
 item.dredge_craft_v2_eye_probe.flavor,"En la última exploración, todos los ojos miraron hacia la orilla."
-machine.rework.legacy,Recetas antiguas · Auto
 machine.rework.selectHint,Elige producto (clic para cambiar)
-machine.rework.stock,Ocho espacios de reserva
+machine.rework.stock,Reserva de materiales
 machine.use.observe,Óptica
 machine.use.cut,Corte
 machine.use.membrane,Membrana
@@ -2061,7 +2060,7 @@ machine.rework.withdrawHint,Devuelve materiales extraíbles de entrada y reserva
 machine.rework.withdrawResult,Se devolvieron {0} materiales.
 
 # ForgeGuide V2 localized UI and machine dismantling
-guide.title,Manual de fabricación del mercader abisal
+guide.title,Manual de fabricación
 guide.catalog,Catálogo de materiales aberrantes
 guide.catalog.short,Materiales
 guide.close,Cerrar
@@ -2276,14 +2275,83 @@ guide.appearance.dredge_eel_mut_1,"Nódulos grises duros unidos en una lima grue
 guide.appearance.dredge_eel_mut_2,"Una mandíbula inferior violeta estirada en una cadena dentada móvil, con dientes apretados hasta detrás de las branquias."
 guide.appearance.dredge_eel_mut_3,Largas púas blanco hueso atraviesan la cima del cráneo azul negro y forman una corona ósea hueca.
 
-lb.board.sales,Ventas de peces
-lb.board.bestSale,Venta récord
+lb.board.sales,Captura legendaria
+lb.board.bestSale,Mayor crianza
 lb.fish,Pez · Calidad · Longitud
 lb.rareFish,Captura · Calidad · Longitud
 lb.singleFish,Pez · Calidad · Longitud · Peso
 lb.catchCount,Capturas
 lb.deal,Precio de venta
-info.meatRate,Rendimiento: 
+info.meatRate,Conversión × producción: 
 lb.board.sacrifice,Sacrificios
 lb.board.chests,Tesoros marinos
 lb.boxCount,Cofres abiertos
+
+gf.reelTitle,Aguas abundantes
+gf.reelHint,Tira en la zona verde
+gf.reelZone,Galaxia
+gf.reelPull,Tirar
+gf.reelHit,Buen tirón
+gf.reelMiss,Hilo suelto
+gf.reelStart,Empezar
+
+gf.lineLow,Línea: Baja
+gf.lineMid,Línea: Media
+gf.lineHigh,Línea: Alta
+gf.coast,Costa
+
+gf.trophy,Trofeo
+lb.board.trophies,Capturas trofeo
+balance.title,Precio y cría · Clasificación con valores base
+balance.price,Precio del pescado entero
+balance.price.tip,100% mantiene el precio base de peces enteros del mod.
+balance.odds,Probabilidad de épico o superior
+balance.odds.tip,"Probabilidad base conjunta de épico, prismático y legendario al pescar o eclosionar. Aberraciones y bendiciones aparte."
+balance.meat,Producción de carne
+balance.meat.tip,"100% normal, 200% doble. Escala las calorías después de convertirlas y antes del corte."
+balance.bonus,Carne adicional
+balance.bonus.tip,"Puntos porcentuales para peces épicos, prismáticos, legendarios y aberrantes. 0 desactiva el extra."
+sanity.page,Corriente oculta
+sanity.today,Lances hoy: {0}   ·   Sin pérdida: {1}   ·   Peso de aberraciones ×{2}
+sanity.gain,Recuperación
+sanity.gain.body,"Recuperas 2 al empezar el día. Immunivax restaura 70, hasta un máximo de 100. Con menos de 100 de cordura cualquiera puede usarlo. Se mantiene el tratamiento original."
+sanity.loss,Pérdida
+sanity.loss.body,Desde el lance 16 del día pierdes 1 por lance. Los gratuitos cuentan. Beber mutágeno cuesta 25. Algunas drogas y el alcohol sanitario cuestan 5–20.
+sanity.effect,Efectos
+sanity.effect.body,"Por debajo de 60/40/25/10, el peso de las aberraciones pasa a ×1,5/2,5/4/6. Con menos de 25 se oscurece la vista. Si empiezas el día por debajo de 10, Seguridad impone rehabilitación. Pierdes un día y recuperas 45, hasta al menos 50."
+fish.dredge_hammerhead_shark_ab_2.name,Tiburón de luz hendida
+fish.dredge_hammerhead_shark_ab_2.desc,"Una luz azul se filtra entre sus huesos. Al asomar los tentáculos por la borda, se cierran todos sus ojos."
+showcase.length,Longitud
+showcase.weight,Peso
+lb.days,{0} días
+balance.fair,Por equidad se puntúa con valores predeterminados. Tus ajustes determinan los créditos reales. La calidad no afecta a la probabilidad de trofeo.
+ach.m_medals_1.title,Primer brillo
+ach.m_medals_1.desc,Pesca 1 peces trofeo. Se admiten repetidos.
+ach.m_medals_10.title,Cazaluz
+ach.m_medals_10.desc,Pesca 10 peces trofeo. Se admiten repetidos.
+ach.m_medals_50.title,Bodega estelar
+ach.m_medals_50.desc,Pesca 50 peces trofeo. Se admiten repetidos.
+ach.m_openings_1.title,Primer cerrojo
+ach.m_openings_1.desc,Abre 1 cofres marinos.
+ach.m_openings_10.title,Buzo de pecios
+ach.m_openings_10.desc,Abre 10 cofres marinos.
+ach.m_openings_50.title,Tesorero abisal
+ach.m_openings_50.desc,Abre 50 cofres marinos.
+ach.m_rearing_3.title,Tres noches
+ach.m_rearing_3.desc,Mantén viva una captura 3 noches. Se comprueba en el tanque.
+ach.m_rearing_10.title,Diez vigilias
+ach.m_rearing_10.desc,Mantén viva una captura 10 noches. Se comprueba en el tanque.
+ach.m_rearing_30.title,Un mes de mareas
+ach.m_rearing_30.desc,Mantén viva una captura 30 noches. Se comprueba en el tanque.
+ach.reward.next,Cofre aleatorio {0}/{1} pts · Gratis
+ach.reward.claim,Recoger cofre · {0} pts
+ach.reward.done,Todos los cofres recogidos
+ach.reward.space,Libera 6×4 casillas en la tienda o almacén. Premio reservado.
+ach.reward.wait,Recógelo en la tienda.
+ach.reward.got,Recibido: {0}
+balance.convert,Conversión base (0 auto)
+balance.convert.tip,"0 según especie, hasta 95% con calidad. De 1 a 100% sustituye la base, hasta 100% con bonificaciones."
+chest.aberrant.name,Cofre abisal aberrante
+chest.aberrant.desc,Solo este cofre puede contener peces aberrantes. Requiere la llave dorada abisal.
+chest.aberrant.flavor,"Antes de introducir la llave, el ojo de la cerradura parpadeó."
+chest.limit,Valor máximo por objeto: {0} créditos

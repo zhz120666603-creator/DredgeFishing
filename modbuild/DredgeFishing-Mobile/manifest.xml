@@ -3,8 +3,8 @@
   <ID>dredge_fishing</ID>
   <Name>深空暗涌 · 手机移植版</Name>
   <Author>Loui</Author>
-  <ModVersion>3.47.14</ModVersion>
-  <Description>夜间前往银河钓场，收集鱼种、养殖畸变鱼、探索潮汐收藏室。用畸变素材制作造物或旧日封箱，完成收藏家的订单。 【Android 手机移植版 · 独立工坊条目】本版本为手机移植版单独发布的创意工坊条目：已彻底移除 Steam 全球排行榜（图鉴右侧只保留奖杯「成就」徽章，没有皇冠排行榜徽章与排行榜窗口，手机版不编入排行榜代码），不需要 Steam 功能授权；其余内容、存档与电脑版 v3.47.14 一致。</Description>
+  <ModVersion>3.47.51</ModVersion>
+  <Description>夜间前往银河钓场，收集鱼种、养殖畸变鱼、探索潮汐收藏室。用畸变素材制作造物或旧日封箱，完成收藏家的订单。 【Android 手机移植版 · 独立工坊条目】本版本为手机移植版单独发布的创意工坊条目：已彻底移除 Steam 全球排行榜（图鉴右侧只保留奖杯「成就」徽章，没有皇冠排行榜徽章与排行榜窗口，手机版不编入排行榜代码），不需要 Steam 功能授权；其余内容、存档与电脑版 v3.47.51 一致。</Description>
   <GameVersions>
     <Version>1.0.2.2</Version>
   </GameVersions>

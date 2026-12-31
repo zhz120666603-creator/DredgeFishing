@@ -22,7 +22,6 @@ namespace DredgeFishing
         static readonly string[] typeKeys={"guide.catalog.all","machine.use.observe","machine.use.cut","machine.use.energy","machine.use.support","machine.use.membrane","machine.use.traction","machine.use.drive","machine.use.adhesive"};
         static readonly string[] recipeIds={"dredge_craft_v2_kaleidoscope","dredge_craft_v2_paper_cutter","dredge_craft_v2_line_reel","dredge_craft_v2_palm_lamp","dredge_craft_v2_doorbell","dredge_craft_v2_shadow_screen","dredge_craft_v2_net_clasp","dredge_craft_v2_rain_bag","dredge_craft_v2_sleeper_shield","dredge_craft_v2_abyss_crown","dredge_craft_v2_octomouth_bow","dredge_craft_v2_frost_sprayer","dredge_craft_v2_resonant_saw","dredge_craft_v2_twin_spear","dredge_craft_v2_living_lockpick","dredge_craft_v2_eye_probe","dredge_old_sealed_box"};
         static readonly string[] machineIds={DredgeMaterials.CurioMachineId,DredgeMaterials.ArmoryMachineId,DredgeMaterials.BoxPressMachineId};
-        static readonly string[] icons={"dredge_craft_sleeper_shield","dredge_craft_abyss_crown","dredge_craft_tendril_lockpick","dredge_old_sealed_box"};
         static readonly Sprite[] machineImages=new Sprite[3];
         const int Ink=0x243d38,Paper=0xf0e4c5,Rust=0x844629,Dim=0x705635,Dark=0x101e23,Gold=0xe5c181,
             Light=0xf3ead5,Muted=0xbad2ce,ButtonBg=0x21363b,Teal=0x28514c,Rule=0xb8a47a;
@@ -91,7 +90,7 @@ namespace DredgeFishing
         void Update()
         {
             if(screenW!=Screen.width||screenH!=Screen.height)Scale();
-            if(tip!=null && dismissTouch && (Time.unscaledTime>tooltipTimeout || Input.GetMouseButtonDown(0)))Clear(ref tip);
+            if(tip!=null && dismissTouch && (Time.unscaledTime>tooltipTimeout || Input.GetMouseButtonDown(0) || (Input.touchCount>0 && Input.GetTouch(0).phase==TouchPhase.Began)))Clear(ref tip);
             if(Input.GetKeyDown(KeyCode.Escape)){
                 FishExtraRuntime.ConsumeBack();
                 if(popup!=null)Clear(ref popup);
@@ -106,8 +105,16 @@ namespace DredgeFishing
                 float wheel=Input.mouseScrollDelta.y;
                 if (Mathf.Abs(wheel)>.01f) {delta=wheel>0?-1:1;scrollReady=Time.unscaledTime+.16f;}
             }
-            if(delta!=0)Step(delta);
+            if(delta!=0){Rustle();Step(delta);}
         }
+        AudioClip pageClip;
+        AudioSource pageSource;
+        void Rustle(){
+            try { if(!pageClip)pageClip=ReelGame.ReadCue("guide_leaf");
+            if(!pageSource)pageSource=ReelGame.NewSource(gameObject);
+            if(pageClip && pageSource)pageSource.PlayOneShot(pageClip,.57f); } catch (Exception e) { Debug.LogWarning(e.Message); }
+        }
+        void OnDestroy(){if(pageClip)Destroy(pageClip);}
         void Step(int d)
         {
             if(!catalog)Go(page+d);
@@ -135,6 +142,13 @@ namespace DredgeFishing
         }
         Text T(string text,int x,int y,int w,int h,int size=17,int color=Ink,bool bold=false,bool center=false,Transform parent=null)
         {
+            if (!bold)
+            {
+                size += size <= 16 ? 3 : 2;
+                if (color == Muted) color = 0xe2f1ed;
+                if (color == Dim) color = 0x543b22;
+                bold = true;
+            }
             Text t=DredgeUI.TxtLocal(parent??panel,"label",text,x+(w-W)*0.5f,(H-h)*0.5f-y,w,h,size,C(color),
                 center?TextAnchor.MiddleCenter:TextAnchor.MiddleLeft,bold,true);
             DredgeUI.BestFit(t,Math.Max(10,size-7),size);
@@ -149,7 +163,7 @@ namespace DredgeFishing
             b.navigation=new Navigation{mode=Navigation.Mode.None};
             var colors=b.colors;colors.highlightedColor=new Color(.86f,.91f,.88f);colors.pressedColor=new Color(.68f,.74f,.77f);
             colors.fadeDuration=.05f;b.colors=colors;
-            b.onClick.AddListener(()=>{Clear(ref tip);action();});
+            b.onClick.AddListener(()=>{Rustle();Clear(ref tip);action();});
             T(s,x+4,y+1,w-8,h-2,size,(active!=paper)?Ink:Light,false,true,parent);
         }
         static void Hook(UnityEngine.EventSystems.EventTrigger tr,EventTriggerType kind,Action f)
@@ -182,7 +196,7 @@ namespace DredgeFishing
                     T(flavor,a+18,b+rule+4,338,th-rule-11,15,0xc6ccc0,false,false,tip);
                 }
             };
-            Hook(trigger,EventTriggerType.PointerEnter,show);
+            Hook(trigger,EventTriggerType.PointerEnter,()=>{if(!Application.isMobilePlatform && Input.touchCount==0)show();});
             Hook(trigger,EventTriggerType.PointerExit,()=>{if(!dismissTouch)Clear(ref tip);});
             Hook(trigger,EventTriggerType.PointerClick,()=>{
                 show();
@@ -192,6 +206,10 @@ namespace DredgeFishing
         }
         void Art(string id,int x,int y,int w,int h,Transform parent=null,Sprite sprite=null)
         {
+            // Guide plates show the full cutout without the inventory cell constraints.
+            if(sprite==null && id!=null && (id.StartsWith("dredge_mat_spec_",StringComparison.Ordinal) ||
+                id.StartsWith("dredge_craft_v2_",StringComparison.Ordinal)))
+                sprite=DredgeFishingMod.LoadUiSprite("guide_"+id+".png");
             if(sprite==null&&id!=null)sprite=id=="merchant_icon"?DredgeFishingMod.LoadUiSprite("merchant_icon.png"):
                 DredgeFishingMod.LoadItemSprite(new FishRecord{Id=id});
             if(sprite==null)return;
@@ -226,7 +244,7 @@ namespace DredgeFishing
             Btn(L("catalog.short"),1003,10,99,41,()=>All(),catalog);
             Btn(Loc.T("guide.open"),1109,10,99,41,()=>Go(page),!catalog);
             Btn(L("close"),1215,10,58,41,Close);
-            if(catalog)Catalog();else Book();
+            if(catalog)Catalog();else {Hint(GuideGift.Id,33,8,490,45);Book();}
             T(L("footer"),34,807,1200,31,15,Muted);
         }
         void Book()
@@ -246,22 +264,39 @@ namespace DredgeFishing
                 Box(x,177,523,2,Dim);
             }
             if(page==0)Intro();else if(page==1)Farm();else Recipe(page-2);
-            Btn(L("prev"),33,759,103,42,()=>Step(-1));
-            Btn((page+1)+" / 19    "+Name(page)+"    ▼",502,759,302,42,PagePicker);
-            Btn(L("next"),1170,759,103,42,()=>Step(1));
+            Btn("◀  "+L("prev"),33,751,163,55,()=>Step(-1),false,false,null,19);
+            Btn((page+1)+" / 19    "+Name(page)+"    ▼",502,751,302,55,PagePicker);
+            Btn(L("next")+"  ▶",1110,751,163,55,()=>Step(1),false,false,null,19);
         }
         void Overlay(string title,int y,int h)
         {
             Clear(ref popup);popup=Layer("choose");
             var veil=Box(0,0,W,H,Dark,popup);veil.color=new Color(0,0,0,.73f);veil.raycastTarget=true;
-            var b=veil.gameObject.AddComponent<Button>();b.targetGraphic=veil;b.onClick.AddListener(()=>Clear(ref popup));
+            var b=veil.gameObject.AddComponent<Button>();b.targetGraphic=veil;b.onClick.AddListener(()=>{Rustle();Clear(ref popup);});
             Box(231,y,844,h,Rule,popup);
             var fill=Box(233,y+2,840,h-4,Dark,popup);fill.raycastTarget=true;
             T(title,258,y+9,460,41,20,Light,true,false,popup);
-            Btn(L("back"),967,y+10,85,41,()=>Clear(ref popup),false,false,popup);
+            Btn(L("back"),967,y+10,85,41,()=>{Rustle();Clear(ref popup);},false,false,popup);
         }
         void PagePicker()
         {
+            Clear(ref tip);
+            if(!Application.isMobilePlatform) {
+                Clear(ref popup);popup=Layer("page-list");
+                var outside=Box(0,0,W,H,Dark,popup);outside.color=Color.clear;outside.raycastTarget=true;
+                var close=outside.gameObject.AddComponent<Button>();close.targetGraphic=outside;
+                close.onClick.AddListener(()=>{Rustle();Clear(ref popup);});
+                Box(501,102,304,649,0x526c6d,popup);
+                for(int i=0;i<19;i++){
+                    int n=i,y=103+i*34;
+                    var row=Box(502,y,302,34,i==page?0x526c6d:ButtonBg,popup);row.raycastTarget=true;
+                    var select=row.gameObject.AddComponent<Button>();select.targetGraphic=row;
+                    select.navigation=new Navigation{mode=Navigation.Mode.None};
+                    select.onClick.AddListener(()=>{Rustle();Go(n);});
+                    T((i+1)+" / 19    "+Name(i),515,y,277,34,16,i==page?Gold:Light,false,false,popup);
+                }
+                return;
+            }
             Overlay(L("jump"),187,470);
             for(int i=0;i<19;i++){int n=i;Btn((i+1)+"  "+Name(i),256+267*(i%3),252+56*(i/3),257,49,()=>Go(n),i==page,false,popup);}
         }
@@ -283,6 +318,7 @@ namespace DredgeFishing
             Hint(GuideGift.Id,707,193,65,58);
             Hint(GuideGift.Id,790,198,432,46,null,Math.Min(432,L("title").Length*18));
             T(L("intro.first",RecipeName(3)),698,257,522,42,19,Rust,true);
+            Hint(recipeIds[3],698,257,522,42);
             T(L("intro.harvest"),698,294,522,39);
             Part(Fish[75],335);Part(Fish[12],414);
             T(L("intro.lamp1",MachineName(0),RecipeName(3)),698,500,520,32);
@@ -298,10 +334,11 @@ namespace DredgeFishing
         }
         void Part(string[] r,int y,string key=null,bool specific=false)
         {
-            Art(r[11],698,y+5,95,63);
-            T(MaterialName(r),805,y+3,270,35,18,Ink,true);
-            T(FishName(r)+" · "+(r[5]==""?L("kill"):L("killOrFarm",r[5])),805,y+37,304,31,15,Dim);
-            Hint(MaterialId(r),805,y,270,36,null,Math.Min(270,MaterialName(r).Length*18));
+            Art(MaterialId(r),698,y+4,82,66);Hint(MaterialId(r),698,y+4,82,66);
+            T(MaterialName(r),795,y+3,168,35,18,Ink,true);
+            T(FishName(r)+" · "+(r[5]==""?L("kill"):L("killOrFarm",r[5])),795,y+35,177,36,15,Dim);
+            Hint(MaterialId(r),795,y,168,36,null,Math.Min(168,MaterialName(r).Length*18));
+            Art(r[11],980,y+6,111,62);Hint(MaterialId(r),980,y+6,111,62);
             if(key!=null)Btn(L("all"),1113,y+13,105,43,()=>All(key),false,true);
             else if(specific)T("× 1",1151,y+10,60,48,17,Rust,true);
             Box(698,y+76,523,1,Rule);
@@ -316,9 +353,10 @@ namespace DredgeFishing
             for(int nights=1;nights<=7;nights++) foreach(var r in Fish){
                 if(r[5]!=nights.ToString())continue;
                 int x=86+612*(idx/8),y=294+54*(idx%8);idx++;
-                Art(r[11],x,y+2,80,48);
+                Art(MaterialId(r),x,y+2,80,48);Hint(MaterialId(r),x,y+2,80,48);
+                Art(r[11],x+244,y+3,73,45);Hint(MaterialId(r),x+244,y+3,73,45);
                 T(MaterialName(r),x+88,y,155,51,17,Ink,true);
-                T(FishName(r),x+250,y,188,51,16,Dim);
+                T(FishName(r),x+321,y,136,51,16,Dim);
                 T(L("nights",r[5]),x+459,y,61,51,16,Rust,true);
                 Box(x,y+52,523,1,Rule);Hint(MaterialId(r),x+88,y+6,152,38,null,Math.Min(152,MaterialName(r).Length*17));
             }
@@ -333,11 +371,11 @@ namespace DredgeFishing
             T("1. "+(g==2?L("box.step1"):L("machine.step1")),86,474,523,34);
             T("2. "+(g==2?L("box.step2"):id<8?L("machine.step2"):L("machine.stepSpecific")),86,508,523,34);
             T("3. "+(g==2?L("box.step3"):L("machine.step3")),86,542,523,34);
-            int icon=id==8?0:id==9?1:id==14?2:id==16?3:-1;
-            if(icon>=0)Art(icons[icon],700,190,65,60);
-            T(RecipeName(id),icon>=0?779:698,188,435,62,28,Ink,true);if(icon>=0)Hint(recipeIds[id],700,190,65,60);
-            Hint(recipeIds[id],icon>=0?779:698,197,435,44,null,Math.Min(435,RecipeName(id).Length*28));
-            T(RecipeDesc(id),698,254,521,56);
+            T(RecipeName(id),698,186,330,54,28,Ink,true);
+            Hint(recipeIds[id],698,186,330,54,null,Math.Min(330,RecipeName(id).Length*28));
+            Art(recipeIds[id],1043,186,176,111);
+            Hint(recipeIds[id],1043,186,176,111);
+            T(RecipeDesc(id),698,241,331,69);
             if(g==2){
                 T(L("box.example",MaterialName(Fish[75]),MaterialName(Fish[12])),86,590,523,40);
                 Btn(L("farm.view"),86,642,176,46,()=>Go(1),false,true);
@@ -345,7 +383,7 @@ namespace DredgeFishing
                 string[] loot={L("box.common"),L("box.fine"),L("box.rare"),L("box.legend")};
                 for(int i=0;i<4;i++)T(loot[i],698,351+39*i,520,36);
                 for(int i=0;i<2;i++){
-                    int x=698+262*i; Art(icons[i],x,534,88,74);
+                    int x=698+262*i; Art(recipeIds[8+i],x,534,88,74);
                     T(RecipeName(8+i),x+90,540,154,63,18,Ink,true);Hint(recipeIds[8+i],x,530,247,80);
                 }
                 Note(L("box.note"));
@@ -413,9 +451,10 @@ namespace DredgeFishing
         void Card(string[] r,int x,int y)
         {
             Box(x,y,405,186,0x192f35,cards);Box(x,y,405,2,0x548380,cards);
-            Art(r[11],x+9,y+9,110,65,cards);
-            T(r[0]+"   "+FishName(r),x+130,y+6,188,30,15,Muted,false,false,cards);
-            T(MaterialName(r),x+130,y+35,194,36,21,Gold,true,false,cards);
+            Art(MaterialId(r),x+9,y+8,66,65,cards);Hint(MaterialId(r),x+9,y+8,66,65,cards);
+            Art(r[11],x+78,y+9,66,63,cards);Hint(MaterialId(r),x+78,y+9,66,63,cards);
+            T(r[0]+"   "+FishName(r),x+151,y+6,173,30,15,Muted,false,false,cards);
+            T(MaterialName(r),x+151,y+35,171,36,21,Gold,true,false,cards);
             int row=0,col=0;
             foreach(char c in r[8]){
                 if(c=='/'){row++;col=0;continue;}
@@ -425,7 +464,7 @@ namespace DredgeFishing
             string appearance=Loc.T(appearanceKey);
             T(appearance==appearanceKey?L("catalog.component",MaterialUses(r)):appearance,x+12,y+75,382,46,15,Light,false,false,cards);
             T(L("catalog.stats",TypeName(r[4]),r[3],r[6],r[7],r[5]==""?L("catalog.killOnly"):L("catalog.every",r[5])),x+12,y+118,382,31,15,Muted,false,false,cards);
-            Hint(MaterialId(r),x+130,y+35,188,36,cards,Math.Min(188,MaterialName(r).Length*21));
+            Hint(MaterialId(r),x+151,y+35,171,36,cards,Math.Min(188,MaterialName(r).Length*21));
             Hint(MaterialId(r),x+325,y+6,74,65,cards);
             string[] made=r[10].Split('、');
             int width=385/made.Length;

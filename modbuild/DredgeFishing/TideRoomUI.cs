@@ -87,8 +87,6 @@ namespace DredgeFishing
             public float GrowBounce;       // 吃到鱼食后「鼓一下」的短促弹性（1 → 0）
             // v3.11.49 领地鱼群：同种鱼成群、不同鱼种分领地
             public string SchoolKey;
-            public int SchoolSlot;
-            public int SchoolCount;
             public SchoolTerritory Territory;
             public bool Chasing;
             public bool Returning;  // v3.13.2：追食后离开领地，正在平滑游回（期间不做领地硬钳位）
@@ -182,7 +180,8 @@ namespace DredgeFishing
         private RectTransform _backRect;
         private Image _backBg;
         private Text _backLabel;
-        private Text _statusText;
+        private Text _statusText, _buffText;
+        private Image _statusPanel;
 
         // 悬停提示
         private RectTransform _slotHl;
@@ -413,6 +412,9 @@ namespace DredgeFishing
 
             _spiritHint = MakeText(_roomRoot, "SpiritHint", Loc.T("spirit.clickHint"), 1024f, 300f, 320f, 34f, 21,
                 new Color(0.76f, 1f, 0.96f, 1f), TextAnchor.MiddleCenter, true);
+            _spiritHint.rectTransform.sizeDelta = new Vector2(218f,44f);
+            MakeBestFit(_spiritHint,13,22);
+            AddShadow(_spiritHint,Color.black,new Vector2(2f,-2f));
             _spiritHint.gameObject.SetActive(false);
 
             // 13 个固定展位（新展廊无玻璃门，所以不再叠加柜门/鱼缸全屏反光层）
@@ -438,6 +440,11 @@ namespace DredgeFishing
 
             // 鱼缸点击区
             _tankHit = Node(_roomRoot, "TankHit", (TankX0 + TankW * 0.5f), (TankY0 + TankH * 0.5f) + 10f, TankW - 40f, TankH - 100f);
+
+            // 独立于水层，置于遗物、鱼群和投食之上；弹窗仍优先。
+            RectTransform spiritLayer = Node(_roomRoot, "SpiritForeground", waterCx, waterCy, _waterW, _waterH);
+            _spiritFishRt.SetParent(spiritLayer, false);
+            _spiritHint.transform.SetAsLastSibling();
 
             // 顶部 UI
             BuildTopBar();
@@ -518,10 +525,10 @@ namespace DredgeFishing
             AddShadow(title, new Color(0f, 0f, 0f, 0.85f), new Vector2(2f, -2f));
 
             // 右上状态 + 返回按钮
-            Image rightBg = MakeImage(_roomRoot, "RightPanel", 1668f, 61f, 704f, 68f, _spPanel, Color.white);
+            Image rightBg = MakeImage(_roomRoot, "RightPanel", 1510f, 61f, 1020f, 76f, _spPanel, Color.white);
             rightBg.type = Image.Type.Sliced;
             rightBg.raycastTarget = false;
-            _statusText = MakeText(_roomRoot, "Status", "", 1536f, 60f, 500f, 48f, 31, new Color(0.98f, 0.95f, 0.88f, 1f), TextAnchor.MiddleCenter, true);
+            _statusText = MakeText(_roomRoot, "Status", "", 1245f, 61f, 450f, 46f, 29, new Color(0.98f, 0.95f, 0.88f, 1f), TextAnchor.MiddleCenter, true);
             AddShadow(_statusText, new Color(0f, 0f, 0f, 0.88f), new Vector2(2f, -2f));
 
             _backRect = Node(_roomRoot, "BackButton", 1902f, 61f, 190f, 52f);
@@ -530,7 +537,12 @@ namespace DredgeFishing
             _backLabel = MakeText(_backRect, "BackLabel", Loc.T("room.back"), 0f, 0f, 180f, 40f, 26, new Color(1f, 0.95f, 0.84f, 1f), TextAnchor.MiddleCenter, true, true);
             AddShadow(_backLabel, new Color(0f, 0f, 0f, 0.8f), new Vector2(2f, -2f));
             MakeBestFit(_backLabel, 14, 26);
-            MakeBestFit(_statusText, 22, 31);
+            MakeBestFit(_statusText, 15, 29);
+            _statusPanel = rightBg;
+            _buffText = MakeText(_roomRoot, "SpiritDays", "", 1638f, 61f, 302f, 44f, 26,
+                new Color(.49f,1f,.91f,1f), TextAnchor.MiddleCenter, true);
+            AddShadow(_buffText, Color.black, new Vector2(1f,-2f));
+            MakeBestFit(_buffText, 14, 26);
         }
 
         /// <summary>v3.11.40：鱼缸顶部（黄铜缸盖正中）的「喂食」按钮。</summary>
@@ -1110,8 +1122,12 @@ namespace DredgeFishing
             if (_statusText != null)
             {
                 string s = Loc.T("room.status", TideRoomState.PlacedCount, TideRoomState.TankCount, TideRoomState.TankCapacity);
-                if (SpiritFish.IsBuffActive)
-                    s += "    " + Loc.T("spirit.status", SpiritFish.BuffDaysLeft);
+                bool buff = SpiritFish.IsBuffActive;
+                _statusPanel.rectTransform.sizeDelta = new Vector2(buff ? 1020f : 700f, 76f);
+                _statusPanel.rectTransform.anchoredPosition = new Vector2((buff ? 1510f : 1670f) - DesignW*.5f, DesignH*.5f-61f);
+                _statusText.rectTransform.anchoredPosition = new Vector2((buff ? 1245f : 1565f) - DesignW*.5f, DesignH*.5f-61f);
+                _buffText.gameObject.SetActive(buff);
+                if (buff) _buffText.text = Loc.T("spirit.status", SpiritFish.BuffDaysLeft);
                 if (_statusText.text != s) _statusText.text = s;
             }
         }
@@ -1141,12 +1157,8 @@ namespace DredgeFishing
 
             IReadOnlyList<TankFishEntry> list = TideRoomState.TankFish;
             float waterW = WaterX1 - WaterX0, waterH = WaterY1 - WaterY0;
-            int placedOrdinal = 0;
             int totalFish = Mathf.Min(list.Count, 16);
-            // 初始位置按「竖长网格」错开铺满鱼缸上半区，避免多条鱼同一帧生成在同一个小区域里。
-            int gridCols = Mathf.Clamp(Mathf.RoundToInt(Mathf.Sqrt(Mathf.Max(1, totalFish) * (waterW / Mathf.Max(1f, waterH)) * 1.2f)), 2, 4);
-            int gridRows = Mathf.Max(1, Mathf.CeilToInt(totalFish / (float)gridCols));
-
+            float zoneH = (waterH-6f) / Mathf.Max(1, (totalFish+1)/2);
             for (int i = 0; i < list.Count && i < 16; i++)
             {
                 TankFishEntry e = list[i];
@@ -1182,7 +1194,10 @@ namespace DredgeFishing
                     if (w < 24f) { w = 24f; h = Mathf.Min(62f, w / Mathf.Max(0.2f, aspect)); }
                 }
                 // v3.11.42：喂食养大的视觉体型（基准尺寸保持 1.0，显示时用 localScale 乘 Grow，方便做平滑长大动画）
-                float baseW = w, baseH = h;
+                // 给喂食长大及转身留空间，不改变存档中真实尺寸。
+                float fit = Mathf.Min(1f, Mathf.Min((totalFish <= 2 ? 260f : 124f)/w,
+                    (zoneH*.90f-14f)/h) / TideRoomState.MaxVisualGrow);
+                float baseW = w*fit, baseH = h*fit;
                 float grow0 = TideRoomState.VisualGrow(e);
                 float drawnW = baseW * grow0, drawnH = baseH * grow0;
 
@@ -1224,21 +1239,7 @@ namespace DredgeFishing
 
                 int slot = i;
                 int seed = StableSeed(e.uid, slot + 1);
-                float r1 = (seed % 1000) / 1000f;
-                float r2 = ((seed / 1000) % 1000) / 1000f;
-                // 分层网格 + 小幅抖动：同时入缸的多条鱼从第一帧起就分散在不同高度/水平位置。
-                int gcol = placedOrdinal % gridCols;
-                int grow = placedOrdinal / gridCols;
-                placedOrdinal++;
-                float cu = Mathf.Clamp01((gcol + 0.5f + (r1 - 0.5f) * 0.80f) / gridCols);
-                float cv = Mathf.Clamp01((grow + 0.5f + (r2 - 0.5f) * 0.74f) / gridRows);
-                float marginX = Mathf.Min(waterW * 0.24f, drawnW * 0.56f + 8f);
-                float marginY = Mathf.Min(waterH * 0.13f, drawnH * 0.56f + 8f);
-                // 垂直方向只落在鱼缸上半区（离缸底 26%~88%），给底部水草/珊瑚/小宝箱留出空间。
-                float initX = Mathf.Clamp(Mathf.Lerp(marginX, waterW - marginX, cu), marginX, waterW - marginX);
-                float initY = Mathf.Clamp(Mathf.Lerp(waterH * 0.26f, waterH * 0.88f, cv),
-                    Mathf.Max(marginY, waterH * 0.24f), waterH - marginY);
-                Swimmer motion = new Swimmer(seed, initX, initY);
+                Swimmer motion = new Swimmer(seed, waterW*.5f, waterH*.5f);
                 float speed = 17f + (slot % 5) * 2.6f;   // 17~27 设计像素/秒，接近科技鱼箱的活跃巡游速度
                 if (snakeFish) speed *= 0.78f;            // 长条蛇形鱼慢一点
                 else if (aspect < 1.1f) speed *= 0.84f;   // 圆身/水母略慢
@@ -1263,32 +1264,16 @@ namespace DredgeFishing
                 fv.Eel = snakeFish;
                 fv.Phase = (slot * 0.6180339f % 1f) * 6.283f;
                 fv.Seed = (slot * 0.381966f % 1f) * 6.283f;
-                fv.SchoolKey = NormalizeSpeciesKey(e.id);
+                fv.SchoolKey = (e.uid ?? e.id) + ":" + slot;
                 fv.Facing = motion.VX < 0.0 ? -1f : 1f;
                 _fishViews.Add(fv);
                 UpdateFish(fv, 0f, Time.unscaledTime, true);
             }
-            // v3.11.49 领地鱼群：按鱼种划分领地并分配同种鱼群里的位置。
+            // v3.11.49 领地鱼群：按个体划分巡游区。
             RebuildTerritories();
             // 入缸第一帧前先做多轮柔性松弛，把初始网格里仍互相贴近的鱼推开并同步到画面，
             // 避免刚打开鱼缸时先挤成一团再慢慢散开。
             RelaxFishLayout();
-        }
-
-        private static string NormalizeSpeciesKey(string id)
-        {
-            if (string.IsNullOrEmpty(id)) return "";
-            int ab = id.LastIndexOf("_ab_", StringComparison.Ordinal);
-            if (ab > 0 && ab + 4 < id.Length)
-            {
-                bool digits = true;
-                for (int i = ab + 4; i < id.Length; i++)
-                {
-                    if (id[i] < '0' || id[i] > '9') { digits = false; break; }
-                }
-                if (digits) return id.Substring(0, ab);
-            }
-            return id;
         }
 
         private static int StableTerritoryHash(string value)
@@ -1304,63 +1289,22 @@ namespace DredgeFishing
             }
         }
 
-        // 同种鱼共用一个缓慢巡游的鱼群锚点并围着锚点成群；不同鱼种各占一块互不重叠的领地。
+        // 每条鱼独立巡游，直接在自己的水层出生。投喂期间仍可跨区。
         private void RebuildTerritories()
         {
-            float waterW = WaterX1 - WaterX0, waterH = WaterY1 - WaterY0;
-            if (_fishViews.Count == 0 || waterW <= 1f || waterH <= 1f)
-            {
-                _territories.Clear();
-                return;
-            }
-            Dictionary<string, List<FishView>> bySpecies = new Dictionary<string, List<FishView>>(StringComparer.Ordinal);
+            _territories.Clear();
+            TerritoryLayout.Compute(_fishViews.Count, 2, 3, _waterW-2, _waterH-3, _territoryZones);
             for (int i = 0; i < _fishViews.Count; i++)
             {
                 FishView f = _fishViews[i];
-                if (f == null) continue;
-                string key = string.IsNullOrEmpty(f.SchoolKey) ? "?" : f.SchoolKey;
-                if (!bySpecies.TryGetValue(key, out List<FishView> list))
-                {
-                    list = new List<FishView>();
-                    bySpecies[key] = list;
-                }
-                list.Add(f);
-            }
-            if (bySpecies.Count == 0)
-            {
-                _territories.Clear();
-                return;
-            }
-            List<string> keys = new List<string>(bySpecies.Keys);
-            keys.Sort(StringComparer.Ordinal);
-            TerritoryLayout.Compute(keys.Count, 2.0, 3.0, waterW - 2.0, waterH - 3.0, _territoryZones);
-            Dictionary<string, SchoolTerritory> next = new Dictionary<string, SchoolTerritory>(StringComparer.Ordinal);
-            for (int i = 0; i < keys.Count; i++)
-            {
-                string key = keys[i];
                 double[] z = _territoryZones[i];
-                _territories.TryGetValue(key, out SchoolTerritory t);
-                if (t == null || !t.SameRect(z[0], z[1], z[2], z[3]))
-                {
-                    if (t == null) t = new SchoolTerritory();
-                    t.Configure(key, z[0], z[1], z[2], z[3], StableTerritoryHash(key));
-                }
-                next[key] = t;
-            }
-            _territories.Clear();
-            foreach (KeyValuePair<string, SchoolTerritory> kv in next) _territories[kv.Key] = kv.Value;
-            for (int i = 0; i < keys.Count; i++)
-            {
-                string key = keys[i];
-                List<FishView> list = bySpecies[key];
-                list.Sort((a, b) => a.Seed.CompareTo(b.Seed));
-                SchoolTerritory territory = _territories[key];
-                for (int slot = 0; slot < list.Count; slot++)
-                {
-                    list[slot].Territory = territory;
-                    list[slot].SchoolSlot = slot;
-                    list[slot].SchoolCount = list.Count;
-                }
+                var t = new SchoolTerritory();
+                t.Configure(f.SchoolKey,z[0],z[1],z[2],z[3],StableTerritoryHash(f.SchoolKey));
+                _territories.Add(f.SchoolKey,t);
+                f.Territory = t;
+                TerritoryBounds(f,_waterW,_waterH,out double l,out double r,out double b,out double top);
+                f.Motion.X = Math.Max(l,Math.Min(r,t.AnchorX));
+                f.Motion.Y = Math.Max(b,Math.Min(top,t.AnchorY));
             }
         }
 
@@ -1375,7 +1319,7 @@ namespace DredgeFishing
 
         /// <summary>
         /// 鱼与鱼之间的柔性避让：把每条鱼视作水平椭圆，重叠时沿椭圆法线平稳推开并限位在缸内。
-        /// 只修正位置（不累加速度），不会抖动；半径按精灵包围盒的 0.34/0.36 取值，允许尾鳍轻微交叠但身体保持舒适间距。
+        /// 只修正位置（不累加速度），不会抖动；半径按精灵包围盒的 0.46/0.48 取值，允许尾鳍轻微交叠但身体保持舒适间距。
         /// </summary>
         private void SeparateFish(float dt)
         {
@@ -1407,8 +1351,8 @@ namespace DredgeFishing
                     if (b == null || b.Motion == null) continue;
                     float dx = (float)(b.Motion.X - a.Motion.X);
                     float dy = (float)(b.Motion.Y - a.Motion.Y);
-                    float rx = (a.BodyW + b.BodyW) * 0.34f + 2f;
-                    float ry = (a.BodyH + b.BodyH) * 0.36f + 2f;
+                    float rx = (a.BodyW + b.BodyW) * 0.46f + 3f;
+                    float ry = (a.BodyH + b.BodyH) * 0.48f + 3f;
                     float nx = dx / rx, ny = dy / ry;
                     float d2 = nx * nx + ny * ny;
                     if (d2 >= 1f) continue;
@@ -1520,7 +1464,7 @@ namespace DredgeFishing
                         {
                             f.Returning = false;
                             // v3.11.49 领地鱼群：平时只在自己的领地内跟着同种鱼群游动。
-                            f.Territory.TargetFor(f.SchoolSlot, f.SchoolCount, out double tx, out double ty);
+                            f.Territory.TargetFor(0, 1, out double tx, out double ty);
                             f.Motion.StepTerritory(step, waterW, waterH, f.BodyW + 12f, f.BodyH + 12f,
                                 f.Territory.X0, f.Territory.Y0, f.Territory.X1, f.Territory.Y1,
                                 tx, ty, f.Territory.AnchorVX, f.Territory.AnchorVY);
@@ -1653,6 +1597,30 @@ namespace DredgeFishing
                     return;
                 }
 
+                // 使用实际显示坐标，鱼身、指示文字与中间的空隙均优先收集。
+                if (_spiritFishRt != null && _spiritFishRt.gameObject.activeInHierarchy &&
+                    (RectTransformUtility.RectangleContainsScreenPoint(_spiritHint.rectTransform,mouse,null) ||
+                     (RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)_spiritFishRt.parent,mouse,null,out Vector2 hit)
+                      && Mathf.Abs(hit.x-_spiritFishRt.anchoredPosition.x) <= 68f && Mathf.Abs(hit.y-_spiritFishRt.anchoredPosition.y) <= 48f)))
+                {
+                    UpdateRoomHoverClear();
+                    if (down)
+                    {
+                        PlayClick();
+                        if (SpiritFish.Collect())
+                        {
+                            _spiritFishRt.gameObject.SetActive(false);
+                            _spiritHint.gameObject.SetActive(false);
+                            try { SpiritNotice.Show(_spSpiritFish); }
+                            catch { ShowToast(Loc.T("spirit.collected")); }
+                            _fishDirty = true;
+                            _lastSpiritState = "";
+                            RefreshStatus();
+                        }
+                    }
+                    if (down || !held && !up) return;
+                }
+
                 // 顶部返回按钮悬停
                 bool backHover = _backRect != null && RectTransformUtility.RectangleContainsScreenPoint(_backRect, mouse, null);
                 if (backHover != _backHover && _backBg != null)
@@ -1680,11 +1648,6 @@ namespace DredgeFishing
                 int hoverSlot = -1;
                 if (hoverRelic != null) hoverSlot = _slots.IndexOf(hoverRelic);
                 bool tankHover = _tankHit != null && RectTransformUtility.RectangleContainsScreenPoint(_tankHit, mouse, null);
-                bool spiritHover = _spiritFishRt != null && _spiritFishRt.gameObject.activeSelf
-                    && RectTransformUtility.ScreenPointToLocalPointInRectangle(_fishLayer, mouse, null, out Vector2 localMouse)
-                    && Mathf.Abs(localMouse.x - _spiritFishRt.anchoredPosition.x) <= 57f
-                    && Mathf.Abs(localMouse.y - _spiritFishRt.anchoredPosition.y) <= 41f;
-
                 int handleHover;
                 bool flipHover;
                 bool overRelicControl = UpdateRelicFrameHover(mouse, out handleHover, out flipHover);
@@ -1693,21 +1656,6 @@ namespace DredgeFishing
 
                 if (down)
                 {
-                    if (spiritHover)
-                    {
-                        PlayClick();
-                        if (SpiritFish.Collect())
-                        {
-                            _spiritFishRt.gameObject.SetActive(false);
-                            _spiritHint.gameObject.SetActive(false);
-                            try { SpiritNotice.Show(_spSpiritFish); }
-                            catch { ShowToast(Loc.T("spirit.collected")); }
-                            _fishDirty = true;
-                            _lastSpiritState = "";
-                            RefreshStatus();
-                        }
-                        return;
-                    }
                     if (backHover)
                     {
                         ClearRelicSelection();
@@ -1839,7 +1787,7 @@ namespace DredgeFishing
                 float sx = Mathf.Sin(phase) * safeX;
                 float sy = 17f + safeY * (.81f * Mathf.Sin(now * .32f + .8f) + .14f * Mathf.Sin(phase * 2f));
                 _spiritFishRt.anchoredPosition = new Vector2(sx, sy);
-                _spiritFishRt.SetAsLastSibling();
+
                 float turn = Mathf.Clamp(vx * 4f, -1f, 1f);
                 float fx = -turn * (1.5f - .5f * turn * turn);
                 _spiritFishRt.localScale = new Vector3(fx, 1f, 1f);

@@ -190,7 +190,7 @@ namespace DredgeFishing
 
         // ---- 单件展示 ----
         private RectTransform _itemRoot;
-        private Image _itemGlow, _itemDisc, _itemRingA, _itemRingB, _itemRingC, _itemSigil, _itemBeam, _itemFloorRing, _itemSweep, _itemIcon, _itemFlash, _itemChip;
+        private Image _itemGlow, _itemDisc, _itemRingA, _itemRingB, _itemRingC, _itemSigil, _itemBeam, _itemFloorRing, _itemMask, _itemSweep, _itemIcon, _itemFlash, _itemChip;
         private readonly List<Image> _itemRays = new List<Image>();
         private readonly List<Image> _itemStars = new List<Image>();
         private Text _itemGot, _itemCount, _itemName, _itemValue;
@@ -208,7 +208,7 @@ namespace DredgeFishing
 
         // ---- 音频 ----
         private AudioSource _source;
-        private AudioClip _openChime, _openClip, _itemClip, _summaryClip;
+        private AudioClip _openChime, _openClip, _itemClip;
 
         // ================================================================ 初始化
 
@@ -246,7 +246,7 @@ namespace DredgeFishing
                 _source.spatialBlend = 0f;
                 _openChime = ShowcaseSynth.Reveal(2);
                 _openClip = ShowcaseSynth.ChestOpen(_def != null ? _def.Kind : "wood");
-                _summaryClip = ShowcaseSynth.Reveal(Mathf.Max(2, Mathf.Min(6, ShowcaseStyle.FeedbackTier(_total))));
+    
                 try
                 {
                     EmporiumAudioPlayer player = EmporiumAudioPlayer.Instance;
@@ -373,9 +373,8 @@ namespace DredgeFishing
             Image haze = CImage(_panel, "Panel haze", 0f, 50f, 980f, 600f, Alpha(_tint, 0.11f));
             haze.sprite = ShowcaseSprites.Glow;
 
-            Text wm = CText(_panel, "Watermark", Loc.T("chest.reveal.watermark"), 0f, 0f, 900f, 240f, 150,
-                Alpha(_tint, 0.04f), TextAnchor.MiddleCenter);
-            wm.fontStyle = FontStyle.Bold;
+            CImage(_panel,"Tidal filaments",0f,0f,PanelW-22f,PanelH-24f,Alpha(_bright,.42f)).sprite=ShowcaseSprites.TideVeil;
+
 
             Image border = CImage(_panel, "Panel border", 0f, 0f, PanelW, PanelH, Alpha(_tint, 0.62f));
             border.sprite = ShowcaseSprites.RoundBorder; border.type = Image.Type.Sliced;
@@ -445,7 +444,7 @@ namespace DredgeFishing
             _sigilInner.sprite = ShowcaseSprites.ArcRing;
 
             _ringA = CImage(_openRoot, "Ring A", 0f, ChestY, 560f, 560f, Alpha(_bright, 0.26f));
-            _ringA.sprite = ShowcaseSprites.SegRing;
+            _ringA.sprite = ShowcaseSprites.TideOrbit;
 
             _ringB = CImage(_openRoot, "Ring B", 0f, ChestY, 610f, 610f, Alpha(_tint, 0.32f));
             _ringB.sprite = ShowcaseSprites.TickRing;
@@ -556,13 +555,13 @@ namespace DredgeFishing
             }
 
             _itemRingA = CImage(_itemRoot, "Item ring A", 0f, 26f, 430f, 430f, Alpha(_bright, 0.26f));
-            _itemRingA.sprite = ShowcaseSprites.SegRing;
+            _itemRingA.sprite = ShowcaseSprites.TideOrbit;
 
             _itemRingB = CImage(_itemRoot, "Item ring B", 0f, 26f, 470f, 470f, Alpha(_tint, 0.32f));
             _itemRingB.sprite = ShowcaseSprites.TickRing;
 
             _itemRingC = CImage(_itemRoot, "Item ring C", 0f, 26f, 390f, 390f, Alpha(_tint, 0.28f));
-            _itemRingC.sprite = ShowcaseSprites.ArcRing;
+            _itemRingC.sprite = ShowcaseSprites.TideOrbit;
 
             _itemFloorRing = CImage(_itemRoot, "Item floor ring", 0f, -104f, 440f, 150f, Alpha(_tint, 0.30f));
             _itemFloorRing.sprite = ShowcaseSprites.RingY;
@@ -574,7 +573,9 @@ namespace DredgeFishing
             _itemFlash.sprite = ShowcaseSprites.Glow;
 
             // 宝物揭晓时斜向扫过图标的金色高光带
-            _itemSweep = CImage(_itemRoot, "Item sweep", 0f, 26f, 150f, 280f, new Color(1f, 0.98f, 0.9f, 0f));
+            _itemMask = CImage(_itemRoot, "Reward silhouette",0f,26f,220f,200f,Color.white);
+            _itemMask.gameObject.AddComponent<UnityEngine.UI.Mask>().showMaskGraphic=false;
+            _itemSweep = CImage(_itemMask.rectTransform, "Item sweep", 0f, 0f, 82f, 450f, new Color(1f, 0.98f, 0.9f, 0f));
             _itemSweep.sprite = ShowcaseSprites.SheenBand;
             _itemSweep.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 24f);
 
@@ -585,11 +586,17 @@ namespace DredgeFishing
                 _itemStars.Add(star);
             }
 
-            _itemGot = CText(_itemRoot, "Item got", Loc.T("chest.reveal.got"), 0f, 240f, 420f, 30f, 24, _bright, TextAnchor.MiddleCenter);
+            foreach(int side in new[]{-1,1})
+            {
+                CImage(_itemRoot,"Ripple",side*213f,248f,178f,4f,Alpha(_bright,.75f)).sprite=ShowcaseSprites.LineGlow;
+                CImage(_itemRoot,"Pearl",side*112f,248f,14f,14f,_bright).sprite=ShowcaseSprites.Diamond;
+            }
+            _itemGot = CText(_itemRoot, "Item got", Loc.T("chest.reveal.got"), 0f, 248f, 208f, 42f, 28, _bright, TextAnchor.MiddleCenter);
             _itemGot.fontStyle = FontStyle.Bold;
-            _itemCount = CText(_itemRoot, "Item count", "", 372f, 280f, 240f, 30f, 24, TextMuted, TextAnchor.MiddleRight);
+            _itemCount = CText(_itemRoot, "Item count", "", 372f, 280f, 240f, 30f, 24, TextMain, TextAnchor.MiddleRight);
 
             _itemName = CText(_itemRoot, "Item name", "", 0f, -152f, 880f, 52f, 38, TextMain, TextAnchor.MiddleCenter);
+            _itemName.resizeTextForBestFit=true; _itemName.resizeTextMinSize=18; _itemName.resizeTextMaxSize=38;
             _itemName.fontStyle = FontStyle.Bold;
             _itemName.horizontalOverflow = HorizontalWrapMode.Wrap;
             _itemName.verticalOverflow = VerticalWrapMode.Truncate;
@@ -635,14 +642,14 @@ namespace DredgeFishing
 
         private void BuildSummaryCards()
         {
-            int count = Mathf.Min(_rewards.Count, 12);
+            int count = _rewards.Count;
             if (count <= 0) return;
-            int cols = count <= 5 ? count : (count <= 8 ? 4 : 5);
+            int cols = count<=5 ? count : count<=8 ? 4 : count<=10 ? 5 : count<=18 ? 6 : count<=28 ? 7 : 9;
             int rows = (count + cols - 1) / cols;
-            const float cardW = 142f;
-            const float gapX = 16f;
-            const float rowStep = 172f;
-            float baseY = rows <= 1 ? 64f : (rows == 2 ? 120f : 148f);
+            float cardW=Mathf.Min(142f, 918f/cols - 8f);
+            float rowStep=Mathf.Min(172f,400f/rows);
+            float baseY=25f+(rows-1)*rowStep*.5f;
+            const float gapX=8f;
 
             for (int i = 0; i < count; i++)
             {
@@ -651,18 +658,18 @@ namespace DredgeFishing
                 int inRow = Mathf.Min(cols, count - row * cols);
                 float x = (col - (inRow - 1) * 0.5f) * (cardW + gapX);
                 float y = baseY - row * rowStep;
-                _cards.Add(CreateCard(i, x, y));
+                _cards.Add(CreateCard(i, x, y,cardW,rowStep-8f));
             }
         }
 
-        private SumCard CreateCard(int index, float x, float y)
+        private SumCard CreateCard(int index, float x, float y,float cardW,float cardH)
         {
             ChestReward r = _rewards[index];
             int tier = ShowcaseStyle.FeedbackTier(r.Value);
             Color tc = ShowcaseStyle.ForTier(tier).Tint;
             Color tb = Color.Lerp(tc, Color.white, 0.5f);
-            const float cardW = 142f;
-            const float cardH = 158f;
+            float iconH=cardH-54f;
+            float iconW=cardW-12f;
 
             SumCard c = new SumCard();
             c.Root = CNode(_sumRoot, "Reward " + index, x, y, cardW, cardH);
@@ -671,26 +678,28 @@ namespace DredgeFishing
             c.Group.interactable = false;
             c.Group.blocksRaycasts = false;
 
-            c.Glow = CImage(c.Root, "Glow", 0f, 0f, 226f, 244f, Alpha(tc, 0.25f));
+            c.Glow = CImage(c.Root, "Glow", 0f, 0f, cardW+20f, cardH+20f, Alpha(tc, 0.18f));
             c.Glow.sprite = ShowcaseSprites.Glow;
 
-            c.Fill = CImage(c.Root, "Fill", 0f, 0f, cardW, cardH, new Color(0.05f, 0.075f, 0.12f, 0.95f));
+            c.Fill = CImage(c.Root, "Fill", 0f, 0f, cardW, cardH, Color.Lerp(new Color(.025f,.055f,.09f,1f),tc,.13f));
             c.Fill.sprite = ShowcaseSprites.RoundFill; c.Fill.type = Image.Type.Sliced;
 
             c.Border = CImage(c.Root, "Border", 0f, 0f, cardW, cardH, Alpha(tc, 0.75f));
             c.Border.sprite = ShowcaseSprites.RoundBorder; c.Border.type = Image.Type.Sliced;
 
-            c.Icon = CImage(c.Root, "Icon", 0f, 34f, 106f, 72f, Color.white);
+            CImage(c.Root,"Lustre",0f,cardH*.5f-3f,cardW*.81f,5f,tb).sprite=ShowcaseSprites.LineGlow;
+            c.Icon = CImage(c.Root, "Icon", 0f, 24f, iconW, iconH, Color.white);
             c.Icon.sprite = r.Icon;
             c.Icon.preserveAspect = true;
-            FitIcon(c.Icon, r.Icon, 106f, 72f);
+            FitIcon(c.Icon, r.Icon, iconW, iconH);
             c.Icon.enabled = r.Icon != null;
 
-            Text val = CText(c.Root, "Value", FormatNumber(r.Value), 0f, -20f, 128f, 24f, 19, tb, TextAnchor.MiddleCenter);
+            Text val = CText(c.Root, "Value", FormatNumber(r.Value), 0f, 36f-cardH*.5f, cardW-6f, 21f, 17, tb, TextAnchor.MiddleCenter);
             val.fontStyle = FontStyle.Bold;
             c.Value = val;
 
-            c.Name = CText(c.Root, "Name", r.Name ?? "", 0f, -58f, 132f, 40f, 16, TextMain, TextAnchor.UpperCenter);
+            c.Name = CText(c.Root, "Name", r.Name ?? "", 0f, 15f-cardH*.5f, cardW-6f, 26f, 16, TextMain, TextAnchor.MiddleCenter);
+            c.Name.resizeTextForBestFit=true; c.Name.resizeTextMinSize=10; c.Name.resizeTextMaxSize=16;
             c.Name.horizontalOverflow = HorizontalWrapMode.Wrap;
             c.Name.verticalOverflow = VerticalWrapMode.Truncate;
             c.Name.lineSpacing = 0.86f;
@@ -777,7 +786,7 @@ namespace DredgeFishing
             if (_openSprite != null) _chestImg.sprite = _openSprite;
             // 开盖音效按箱体材质区分：木板嘎吱 / 沉闷石声 / 金属铰链 / 鎏金共鸣。
             PlayClip(_openClip, 0.95f);
-            PlayClip(_openChime, 0.32f);
+
         }
 
         private void EnterItem(int index)
@@ -802,6 +811,9 @@ namespace DredgeFishing
             _itemIcon.sprite = r.Icon;
             _itemIcon.enabled = r.Icon != null;
             FitIcon(_itemIcon, r.Icon, 300f, 225f);
+            _itemMask.gameObject.SetActive(r.Icon!=null);
+            _itemMask.sprite=r.Icon;
+            _itemMask.rectTransform.sizeDelta=_itemIcon.rectTransform.sizeDelta;
             _itemIcon.color = new Color(1f, 1f, 1f, 0f);
 
             _itemName.text = r.Name ?? "";
@@ -861,7 +873,7 @@ namespace DredgeFishing
                 _cards[i].Root.localScale = Vector3.one;
             }
             _sumTotal.text = FormatNumber(0L) + "  " + Loc.T("chest.reveal.credits");
-            PlayClip(_summaryClip, 0.7f);
+            PlayClip(_openClip, 0.58f);
         }
 
         private void BeginClose()
@@ -994,8 +1006,8 @@ namespace DredgeFishing
             _aura.color = Alpha(_tint, (0.14f + 0.05f * Mathf.Sin(t * 2.4f)) * enter);
             _ringA.rectTransform.localRotation = Quaternion.Euler(0f, 0f, t * 26f);
             _ringB.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -t * 18f);
-            _ringA.color = Alpha(_bright, 0.26f * enter);
-            _ringB.color = Alpha(_tint, 0.30f * enter);
+            _ringA.color = Alpha(_bright, 0.94f * enter);
+            _ringB.color = Alpha(_tint, 0.65f * enter);
             _floorGlow.color = Alpha(_tint, (0.16f + 0.06f * Mathf.Sin(t * 3f)) * enter);
 
             // 星盘法阵 + 地面透视法阵环：开箱前蓄能加速，开盖后爆发并持续流转
@@ -1183,13 +1195,13 @@ namespace DredgeFishing
 
             _itemRingA.rectTransform.localRotation = Quaternion.Euler(0f, 0f, age * 22f);
             _itemRingB.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -age * 14f);
-            _itemRingC.rectTransform.localRotation = Quaternion.Euler(0f, 0f, age * 32f);
+            _itemRingC.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -age * 29f + 91f);
 
             // 背后的大星盘法阵缓慢旋转
             _itemSigil.rectTransform.localRotation = Quaternion.Euler(0f, 0f, age * 9f);
             float sigPulse = 1f + 0.02f * Mathf.Sin(age * 1.6f);
             _itemSigil.rectTransform.localScale = new Vector3(sigPulse, sigPulse, 1f);
-            _itemSigil.color = Alpha(_itemBright, (0.20f + 0.06f * Mathf.Sin(age * 1.7f)) * enter);
+            _itemSigil.color = Alpha(_itemBright, (.07f + .025f * Mathf.Sin(age * 1.7f)) * enter);
             _itemBeam.color = Alpha(_itemBright, (0.11f + 0.05f * Mathf.Sin(age * 2.1f)) * enter);
             float flp = 1f + 0.04f * Mathf.Sin(age * 2.2f);
             _itemFloorRing.rectTransform.localScale = new Vector3(flp, flp, 1f);
@@ -1198,25 +1210,25 @@ namespace DredgeFishing
             float flashK = Mathf.Clamp01(age / 0.45f);
             float breathe = 0.5f + 0.5f * Mathf.Sin(age * 3f);
             _itemGlow.color = Alpha(_itemTint, (0.16f + 0.07f * breathe) + 0.35f * (1f - flashK));
-            _itemRingA.color = Alpha(_itemBright, 0.26f * enter);
+            _itemRingA.color = Alpha(_itemBright, 0.94f * enter);
             _itemRingB.color = Alpha(_itemTint, 0.32f * enter);
-            _itemRingC.color = Alpha(_itemTint, 0.30f * enter);
+            _itemRingC.color = Alpha(_itemTint, 0.65f * enter);
 
             for (int k = 0; k < _itemRays.Count; k++)
             {
                 Image ray = _itemRays[k];
                 ray.rectTransform.localRotation = Quaternion.Euler(0f, 0f, k * 30f + age * 9f);
-                ray.color = Alpha(_itemBright, 0.095f * (0.65f + 0.35f * Mathf.Sin(age * 1.7f + k * 0.8f)) * enter);
+                ray.color = Alpha(_itemBright, 0.18f * (0.65f + 0.35f * Mathf.Sin(age * 1.7f + k * 0.8f)) * enter);
             }
 
-            // 斜向扫过宝物的金色高光带（每 1.35s 一次）
-            float swAge = age - 0.15f;
+            // 斜向扫过宝物的金色高光带（仅在入场时，按物品透明轮廓裁切）
+            float swAge = age - 0.22f;
             if (swAge > 0f)
             {
-                float swp = Mathf.Repeat(swAge / 1.35f, 1f);
+                float swp = Mathf.Clamp01(swAge / .66f);
                 float swx = Mathf.Lerp(-235f, 235f, swp);
-                _itemSweep.rectTransform.anchoredPosition = new Vector2(swx, 26f);
-                float swA = Mathf.Sin(swp * Mathf.PI) * 0.34f * enter;
+                _itemSweep.rectTransform.anchoredPosition = new Vector2(swx, 0f);
+                float swA = Mathf.Sin(swp * Mathf.PI) * 0.29f * enter;
                 _itemSweep.color = new Color(1f, 0.98f, 0.9f, swA);
             }
             else
@@ -1228,6 +1240,8 @@ namespace DredgeFishing
             float pop = 0.72f + 0.28f * BackOut(k2);
             _itemIcon.rectTransform.localScale = new Vector3(pop, pop, 1f);
             _itemIcon.rectTransform.anchoredPosition = new Vector2(0f, 26f + (1f - EaseOutCubic01(k2)) * 26f);
+            _itemMask.rectTransform.localScale=_itemIcon.rectTransform.localScale;
+            _itemMask.rectTransform.anchoredPosition=_itemIcon.rectTransform.anchoredPosition;
             _itemIcon.color = new Color(1f, 1f, 1f, Mathf.Clamp01(k2 * 1.4f));
 
             _itemFlash.color = new Color(1f, 1f, 1f, 0.5f * (1f - Mathf.Clamp01(age / 0.35f)));
@@ -1276,7 +1290,7 @@ namespace DredgeFishing
             for (int i = 0; i < _cards.Count; i++)
             {
                 SumCard c = _cards[i];
-                float k = Mathf.Clamp01((age - 0.08f - i * 0.055f) / 0.26f);
+                float k = Mathf.Clamp01((age - 0.08f - i * Mathf.Min(.055f,.55f/_cards.Count)) / 0.26f);
                 float s = 0.70f + 0.30f * BackOut(k);
                 c.Root.localScale = new Vector3(s, s, 1f);
                 c.Group.alpha = Mathf.Clamp01(k * 1.25f);
@@ -1374,7 +1388,7 @@ namespace DredgeFishing
             if (_openChime != null) { try { UnityEngine.Object.Destroy(_openChime); } catch { } }
             if (_openClip != null) { try { UnityEngine.Object.Destroy(_openClip); } catch { } }
             if (_itemClip != null) { try { UnityEngine.Object.Destroy(_itemClip); } catch { } }
-            if (_summaryClip != null) { try { UnityEngine.Object.Destroy(_summaryClip); } catch { } }
+
         }
 
         private static bool RectContains(RectTransform rt, Vector2 screenPoint)

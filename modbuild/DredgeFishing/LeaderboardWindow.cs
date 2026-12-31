@@ -36,6 +36,7 @@ namespace DredgeFishing
             public GameObject root;
             public Image bg, medal;
             public TextMeshProUGUI rank, name, score, fish;
+            public Image trophy;
         }
 
         private static readonly TabBtn[] _tabs = new TabBtn[LeaderboardService.BoardCount];
@@ -170,7 +171,7 @@ namespace DredgeFishing
             title.characterSpacing = 0.8f;
             FishExtraUi.FitLabel(title);
 
-            TextMeshProUGUI sub = FishExtraUi.Tmp("subtitle", _panel, Loc.T("lb.window.subtitle"), 15f, FishExtraUi.TextMuted, false, TextAlignmentOptions.TopLeft);
+            TextMeshProUGUI sub = seasonTitle = FishExtraUi.Tmp("subtitle", _panel, Loc.T("lb.window.subtitle",FishAchievements.NextReset), 15f, FishExtraUi.TextMuted, false, TextAlignmentOptions.TopLeft);
             FishExtraUi.Place(sub.rectTransform, 0f, 1f, 0f, 1f, 295f, -232f, 560f, 20f);
             FishExtraUi.FitLabel(sub);
 
@@ -321,6 +322,11 @@ namespace DredgeFishing
             r.fish = FishExtraUi.Tmp("fish", body, "", 17f, FishExtraUi.TextMain, false, TextAlignmentOptions.MidlineLeft);
             FishExtraUi.Place(r.fish.rectTransform, 0f, .5f, 0f, .5f, 365f, 0f, 465f, 31f);
             FishExtraUi.FitLabel(r.fish);
+            r.trophy = FishExtraUi.Image("trophy",body,Color.white);
+            r.trophy.sprite = FishExtraUi.UiSprite("codex_tab_ach_trophy_v2.png");
+            r.trophy.preserveAspect = true;
+            FishExtraUi.Place(r.trophy.rectTransform,0f,.5f,0f,.5f,365f,0f,28f,28f);
+            r.trophy.gameObject.SetActive(false);
             r.score = FishExtraUi.Tmp("score", body, "", 22f, FishExtraUi.GoldBright, true, TextAlignmentOptions.MidlineRight);
             FishExtraUi.Place(r.score.rectTransform, 1f, 0.5f, 1f, 0.5f, -26f, 0f, 320f, 31f);
             FishExtraUi.FitLabel(r.score);
@@ -329,8 +335,10 @@ namespace DredgeFishing
 
         // ------------------------------------------------------------------ 刷新
 
+        private static TextMeshProUGUI seasonTitle;
         public static void RefreshView()
         {
+            if (seasonTitle!=null) seasonTitle.text=Loc.T("lb.window.subtitle",FishAchievements.NextReset);
             if (_root == null) return;
             if (_boundTab != LeaderboardService.CurrentTab)
             {
@@ -380,7 +388,7 @@ namespace DredgeFishing
             bool showFish=LeaderboardService.HasFish(tab);
             _fishHeading.gameObject.SetActive(showFish);
             _fishHeading.text = Loc.T("lb.singleFish");
-            _scoreHeading.text = Loc.T(tab==1 ? "lb.catchCount" : tab==5 ? "lb.boxCount" : tab==4 ? "lb.deal" : "lb.col.score");
+            _scoreHeading.text = Loc.T(tab==1 ? "lb.catchCount" : tab==5 ? "lb.boxCount" : tab==6 ? "lb.catchCount" : "lb.col.score");
             int rowCount = LeaderboardService.Rows.Count;
             ulong selfId = LeaderboardService.SelfIdOrZero();
             for (int i = 0; i < _rows.Length; i++)
@@ -413,7 +421,15 @@ namespace DredgeFishing
                 r.name.rectTransform.sizeDelta = new Vector2(showFish ? 238f : 590f,31f);
                 r.score.rectTransform.sizeDelta = new Vector2(showFish ? 194f : 320f,31f);
                 r.fish.gameObject.SetActive(showFish);
-                if (showFish) r.fish.text = row.Fish;
+                string prefix = "[" + Loc.T("gf.trophy") + "] ";
+                bool medal = showFish && r.trophy.sprite != null && row.Fish.StartsWith(prefix, System.StringComparison.Ordinal);
+                r.trophy.gameObject.SetActive(medal);
+                if (showFish)
+                {
+                    float dx = medal ? 30f : 0f;
+                    FishExtraUi.Place(r.fish.rectTransform,0f,.5f,0f,.5f,365f+dx,0f,465f-dx,31f);
+                    r.fish.text = medal ? row.Fish.Substring(prefix.Length) : row.Fish;
+                }
                 r.name.text = row.Name ?? "";
                 r.name.color = self ? FishExtraUi.GoldBright : FishExtraUi.TextMain;
                 r.name.fontStyle = self ? FontStyles.Bold : FontStyles.Normal;

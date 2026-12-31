@@ -44,7 +44,7 @@ namespace DredgeFishing
     /// 旧存档首次进入时按图鉴里已有的捕获次数补算，不丢老玩家的收集进度。
     /// 解锁时通过 AchievementToast 播放与参考成就模组一致的右上角卡片和提示音。
     /// </summary>
-    public static class FishAchievements
+    public static partial class FishAchievements
     {
         public const string CatFirst = "first";
         public const string CatTen = "ten";
@@ -68,6 +68,15 @@ namespace DredgeFishing
         // 45 项远航里程碑：数据驱动的进度成就
         private static readonly ExtraDef[] ExtraDefs =
         {
+            new ExtraDef("m_medals_1", "medals", 1, 15, "ach_medals_0"),
+            new ExtraDef("m_medals_10", "medals", 10, 40, "ach_medals_1"),
+            new ExtraDef("m_medals_50", "medals", 50, 100, "ach_medals_2"),
+            new ExtraDef("m_openings_1", "openings", 1, 15, "ach_openings_0"),
+            new ExtraDef("m_openings_10", "openings", 10, 40, "ach_openings_1"),
+            new ExtraDef("m_openings_50", "openings", 50, 100, "ach_openings_2"),
+            new ExtraDef("m_rearing_3", "rearing", 3, 15, "ach_rearing_0"),
+            new ExtraDef("m_rearing_10", "rearing", 10, 40, "ach_rearing_1"),
+            new ExtraDef("m_rearing_30", "rearing", 30, 100, "ach_rearing_2"),
             new ExtraDef("m_cast_1",            "totalCasts",      1,   10,  "ach_rod"),
             new ExtraDef("m_cast_25",           "totalCasts",      25,  15,  "ach_rod"),
             new ExtraDef("m_cast_100",          "totalCasts",      100, 25,  "ach_rod"),
@@ -169,8 +178,9 @@ namespace DredgeFishing
         {
             internal string Id;
             internal int Grade, Hundredths, Grams;
-            internal Trophy(string id, int grade, int cm, int grams=0)
-            { Id=id; Grade=grade; Hundredths=cm; Grams=grams; }
+            internal bool IsTrophy;
+            internal Trophy(string id, int grade, int cm, int grams=0, bool trophy=false)
+            { Id=id; Grade=grade; Hundredths=cm; Grams=grams; IsTrophy=trophy; }
             internal static Trophy Capture(GameItem fish)
             {
                 try
@@ -187,7 +197,7 @@ namespace DredgeFishing
                         return new Trophy("@"+species.speciesID,8,0,grams);
                     }
                     return new Trophy(fish.identifier, DredgeFishingMod.GradeForItem(fish),
-                        Mathf.RoundToInt(DredgeFishingMod.GetFloatTag(fish,"DREDGE_CM_TAG",0f)*100f),grams);
+                        Mathf.RoundToInt(DredgeFishingMod.GetFloatTag(fish,"DREDGE_CM_TAG",0f)*100f),grams,DredgeFishingMod.IsTrophy(fish));
                 }
                 catch { return default; }
             }
@@ -209,6 +219,8 @@ namespace DredgeFishing
             if (SaveManager.IsDecoding || !TideRoomState.IsReadyForSave) return;
             EnsureLoaded();
             if (_openedSeaChests < int.MaxValue) _openedSeaChests++;
+            SeasonAdd(5,1);
+            Evaluate(false);
             SaveIfReady();
         }
         internal static void RecordSale(long paid, int price, Trophy fish)
@@ -217,6 +229,13 @@ namespace DredgeFishing
             try
             {
                 EnsureLoaded();
+                // Do not amplify Steam sale records with a custom markup. Cash is untouched.
+                int scale = FishPricing.PricePercent;
+                if (scale > 100)
+                {
+                    paid = Math.Max(1L, (long)Math.Round(paid * (100d / scale)));
+                    price = Math.Max(1, (int)Math.Round(price * (100d / scale)));
+                }
                 Sales += Math.Min(paid, long.MaxValue-Sales);
                 if (price > BestPrice) { BestPrice = price; BestSale = fish; }
                 SaveIfReady();
@@ -467,6 +486,35 @@ namespace DredgeFishing
             return CustomIcon(d.IconKey);
         }
 
+        private static Texture2D _ocean;
+        internal static bool OceanIcon(string key) => !string.IsNullOrEmpty(key) &&
+            (key.StartsWith("ach_medals_",StringComparison.Ordinal) ||
+             key.StartsWith("ach_openings_",StringComparison.Ordinal) ||
+             key.StartsWith("ach_rearing_",StringComparison.Ordinal));
+
+        private static Sprite OceanSprite(string key)
+        {
+            if (_ocean==null)
+            {
+                var tex=new Texture2D(2,2,TextureFormat.RGBA32,true);
+                var bytes=EmbeddedAssets.LoadBytes("Textures/Achievements/ach_ocean.png");
+                if (bytes==null || !tex.LoadImage(bytes,true)) { UnityEngine.Object.Destroy(tex); return null; }
+                tex.name="dredge_milestones";
+                tex.filterMode=FilterMode.Trilinear;
+                tex.wrapMode=TextureWrapMode.Clamp;
+                _ocean=tex;
+            }
+            int col=key[key.Length-1]-'0';
+            int row=key.StartsWith("ach_medals_",StringComparison.Ordinal)?0:key.StartsWith("ach_openings_",StringComparison.Ordinal)?1:2;
+            int left=col==0?0:col==1?420:837, right=col==0?420:col==1?837:1263;
+            int cut=col==2?763:770;
+            int top=row==0?0:row==1?417:cut, bottom=row==0?417:row==1?cut:1245;
+            var rect=new Rect(left,_ocean.height-bottom,right-left,bottom-top);
+            var sprite=Sprite.Create(_ocean,rect,new Vector2(.5f,.5f),100f,0,SpriteMeshType.FullRect);
+            sprite.name=key;
+            return sprite;
+        }
+
         public static Sprite CustomIcon(string key)
         {
             if (string.IsNullOrEmpty(key)) key = "ach_trophy";
@@ -474,6 +522,12 @@ namespace DredgeFishing
             if (_iconCache.TryGetValue(key, out sp) && sp != null) return sp;
             try
             {
+                if (OceanIcon(key))
+                {
+                    sp=OceanSprite(key);
+                    if(sp!=null) return _iconCache[key]=sp;
+                    return CustomIcon("ach_trophy");
+                }
                 byte[] bytes = EmbeddedAssets.LoadBytes("Textures/Achievements/" + key + ".png");
                 if (bytes != null && bytes.Length > 0)
                 {
@@ -511,6 +565,9 @@ namespace DredgeFishing
         {
             switch (stat)
             {
+                case "medals": return CodexBook.TrophyTotal;
+                case "openings": return _openedSeaChests;
+                case "rearing": return longest;
                 case "totalCasts": return _casts;
                 case "totalCaught": return _caught;
                 case "uniqueSpecies": return CountUniqueSpecies();
@@ -641,6 +698,7 @@ namespace DredgeFishing
         {
             if (d == null || _unlocked.Contains(d.Id)) return;
             _unlocked.Add(d.Id);
+            if (!silent) SeasonAdd(2,d.Points);
             if (d.Cat == CatFirst) _unlockedFirstCount++;
             if (newly != null) newly.Add(d);
         }
@@ -698,7 +756,7 @@ namespace DredgeFishing
             _fedSpecies.Clear();
             _relics.Clear();
             _blessIds.Clear();
-            Sales = 0; BestPrice = 0; _openedSeaChests = 0; RareExample = BestSale = default;
+            claimed=longest=0; ClearSeason(); Sales = 0; BestPrice = 0; _openedSeaChests = 0; RareExample = BestSale = default;
             _casts = 0; _caught = 0; _rare = 0; _legend = 0; _fed = 0; _gradeUps = 0;
             _seaBites = 0; _seaGrown = 0; _territory = 0; _deaths = 0; _maxDayCasts = 0;
             _dayCaught = 0; _nightCaught = 0; _highestGrade = -1; _bestCm = 0f; _unlockedFirstCount = 0;
@@ -712,6 +770,7 @@ namespace DredgeFishing
         {
             EnsureLoaded();
             _casts++;
+            SeasonAdd(0,1);
             if (castsToday > _maxDayCasts) _maxDayCasts = castsToday;
             bool changed = Evaluate(false);
             if (changed || save) SaveIfReady();
@@ -867,6 +926,7 @@ namespace DredgeFishing
             EnsureLoaded();
             if (fishCount <= 0) return;
             _sacrifices += fishCount;
+            SeasonAdd(1,fishCount);
             if (maxGrade > _sacMaxGrade) _sacMaxGrade = maxGrade;
             Evaluate(false);
             SaveIfReady();
@@ -937,7 +997,8 @@ namespace DredgeFishing
                   .Append(_nightCaught).Append(';').Append(_highestGrade + 1).Append(';')
                   .Append(_bestCm.ToString("0.##", CultureInfo.InvariantCulture))
                   .Append(';').Append(Sales.ToString(CultureInfo.InvariantCulture)).Append(';').Append(BestPrice)
-                  .Append(';').Append(RareExample.Encode()).Append(';').Append(BestSale.Encode()).Append(';').Append(BestSale.Grams).Append(';').Append(_openedSeaChests);
+                  .Append(';').Append(RareExample.Encode()).Append(';').Append(BestSale.Encode()).Append(';').Append(BestSale.Grams).Append(';').Append(_openedSeaChests).Append(';').Append(BestSale.IsTrophy ? 1 : 0);
+                WriteSeason(sb);
                 sb.Append('|');
                 List<string> fed = new List<string>(_fedSpecies);
                 fed.Sort(StringComparer.Ordinal);
@@ -963,6 +1024,7 @@ namespace DredgeFishing
                     if (i > 0) sb.Append(',');
                     sb.Append(bIds[i]);
                 }
+                sb.Append('|').Append(claimed).Append(';').Append(longest);
                 return sb.ToString();
             }
             catch (Exception e)
@@ -979,7 +1041,7 @@ namespace DredgeFishing
             _fedSpecies.Clear();
             _relics.Clear();
             _blessIds.Clear();
-            Sales = 0; BestPrice = 0; _openedSeaChests = 0; RareExample = BestSale = default;
+            claimed=longest=0; ClearSeason(); Sales = 0; BestPrice = 0; _openedSeaChests = 0; RareExample = BestSale = default;
             _casts = 0; _caught = 0; _rare = 0; _legend = 0; _fed = 0; _gradeUps = 0;
             _seaBites = 0; _seaGrown = 0; _territory = 0; _deaths = 0; _maxDayCasts = 0;
             _dayCaught = 0; _nightCaught = 0; _highestGrade = -1; _bestCm = 0f; _unlockedFirstCount = 0;
@@ -992,6 +1054,13 @@ namespace DredgeFishing
             {
                 string[] p = raw.Split('|');
                 if (p.Length < 2) return;
+                if (p.Length>7)
+                {
+                    var awards=p[7].Split(';');
+                    claimed=Mathf.Clamp(ParseInt(awards,0),0,Gates.Length);
+                    longest=Math.Max(0,ParseInt(awards,1));
+                }
+
                 if (!string.IsNullOrEmpty(p[1]))
                 {
                     string[] ids = p[1].Split(';');
@@ -1018,6 +1087,9 @@ namespace DredgeFishing
                     BestSale = Trophy.Read(n,20);
                     BestSale.Grams = ParseInt(n,23);
                     _openedSeaChests = ParseInt(n,24);
+                    BestSale.IsTrophy = ParseInt(n,25)==1;
+                    ReadSeason(n);
+                    longest=Math.Max(longest,scores[4]);
                 }
                 if (p.Length >= 4 && !string.IsNullOrEmpty(p[3]))
                 {

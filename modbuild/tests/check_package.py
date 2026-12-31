@@ -44,18 +44,21 @@ class PackageTest{
 }
 '''
 ver=sys.argv[1] if len(sys.argv)>1 else ET.parse(build/'DredgeFishing/manifest.xml').findtext('ModVersion')
+addon='--nextwatch' in sys.argv
+folder='NextWatch' if addon else 'DredgeFishing'
+prefix='深空暗涌-替夜-' if addon else '深空暗涌-'
 env=dict(os.environ,DOTNET_CLI_HOME=str(cache),DOTNET_CLI_TELEMETRY_OPTOUT='1',DOTNET_NOLOGO='1',DOTNET_ADD_GLOBAL_TOOLS_TO_PATH='0',NuGetAudit='false')
 with tempfile.TemporaryDirectory(dir=cache) as tmp:
  d=Path(tmp)
  folders=[]
  for platform in ('电脑版','手机版'):
-  p=next((base/'成品').rglob('深空暗涌-'+platform+'-v'+ver+'.zip'))
+  p=next((base/'成品').rglob(prefix+platform+'-v'+ver+'.zip'))
   dest=d/platform
   with zipfile.ZipFile(p) as z:
    assert z.testzip() is None
-   assert all(n.startswith('DredgeFishing/') and '..' not in n and '\\' not in n for n in z.namelist())
+   assert all(n.startswith(folder+'/') and '..' not in n and '\\' not in n for n in z.namelist())
    z.extractall(dest)
-  folders.append(str(dest/'DredgeFishing'))
+  folders.append(str(dest/folder))
  (d/'Check.csproj').write_text('<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><UseAppHost>false</UseAppHost><TargetFramework>net10.0</TargetFramework></PropertyGroup></Project>')
  (d/'Program.cs').write_text(source,encoding='utf8')
  subprocess.run(['dotnet','build',str(d/'Check.csproj'),'-v:q'],env=env,check=True)

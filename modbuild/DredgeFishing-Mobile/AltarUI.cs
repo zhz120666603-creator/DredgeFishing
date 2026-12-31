@@ -21,6 +21,8 @@ namespace DredgeFishing
         private int _pickCellX = -1, _pickCellY = -1;
 
         public static bool IsOpen { get; private set; }
+        private static int closedFrame = -1;
+        internal static bool BlocksGalaxy => IsOpen || BlessingCardUI.IsOpen || closedFrame == Time.frameCount;
         private static AltarUI _instance;
 
         private sealed class Staged
@@ -113,7 +115,7 @@ namespace DredgeFishing
                 GameObject go = new GameObject("DredgeFishing Altar");
                 Canvas canvas = go.AddComponent<Canvas>();
                 canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-                canvas.sortingOrder = 27000; // 高于当铺 UI，低于收藏室(27500)/展示(32000)
+                canvas.sortingOrder = 27300; // 高于当铺 UI，低于收藏室(27500)/展示(32000)
                 CanvasScaler scaler = go.AddComponent<CanvasScaler>();
                 scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
                 scaler.referenceResolution = new Vector2(DesignW, DesignH);
@@ -136,6 +138,7 @@ namespace DredgeFishing
         {
             if (_instance != null) { try { Destroy(_instance.gameObject); } catch { } }
             _instance = null;
+            if (IsOpen) closedFrame = Time.frameCount;
             IsOpen = false;
         }
 
@@ -143,6 +146,7 @@ namespace DredgeFishing
         {
             try { BlessingCardUI.CloseIfAny(); } catch { }
             if (_instance == this) _instance = null;
+            if (IsOpen) closedFrame = Time.frameCount;
             IsOpen = false;
         }
 
@@ -1200,13 +1204,14 @@ namespace DredgeFishing
             try
             {
                 // v3.21.0：祝福卡牌三选一弹层开启期间，祭坛底层界面冻结，避免点到后面的按钮或被 Esc 直接关掉。
-                if (BlessingCardUI.IsOpen) return;
+                if (BlessingCardUI.IsOpen || FishExtraRuntime.BackConsumed) return;
                 float now = Time.unscaledTime;
                 if (_toastText != null && _toastText.gameObject.activeSelf && now > _toastUntil)
                     _toastText.gameObject.SetActive(false);
 
                 if (Input.GetKeyDown(KeyCode.Escape))
                 {
+                    FishExtraRuntime.ConsumeBack();
                     if (_pickerOpen) HidePicker();
                     else Close();
                     return;

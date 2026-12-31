@@ -34,6 +34,7 @@ namespace DredgeFishing
         }
 
         private static int backFrame = -1;
+        internal static bool BackConsumed => backFrame == Time.frameCount;
         internal static void ConsumeBack() => backFrame = Time.frameCount;
         private static PaperUI VisibleBook()
         {
@@ -42,7 +43,7 @@ namespace DredgeFishing
         }
         private static bool HasOverlay()
         {
-            if (ForgeGuide.Visible || AchievementWindow.IsOpen) return true;
+            if (ReelGame.Blocks || AltarUI.BlocksGalaxy || ForgeGuide.Visible || AchievementWindow.IsOpen) return true;
             if (LeaderboardWindow.IsOpen) return true;
             return VisibleBook() != null;
         }
@@ -61,6 +62,7 @@ namespace DredgeFishing
 
         private static void BookInput()
         {
+            if (ReelGame.Blocks || AltarUI.BlocksGalaxy || BackConsumed) return;
             bool esc = Input.GetKeyDown(KeyCode.Escape);
             float wheel = Input.mouseScrollDelta.y;
             if (!esc && Mathf.Abs(wheel) < .01f) return;

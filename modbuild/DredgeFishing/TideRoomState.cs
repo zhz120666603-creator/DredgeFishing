@@ -17,6 +17,7 @@ namespace DredgeFishing
         public string atlasPath;
         public bool useMod;
         public float cm;
+        public bool trophy;
         public int grade = -1;
         public long value;
         public int weightG;
@@ -55,7 +56,6 @@ namespace DredgeFishing
     [Serializable]
     internal class TideRoomSaveData
     {
-        // v3.13.0：3 = 增加 rev/stamp 修订号，并在存档内 modData 再写一份（三重保险：图鉴书标签 / 存档内 modData / ModData 目录文件）
         public int ver;
         public int rev;          // 状态修订号：每次 Save +1，读档时选「修订号最新」的来源
         public long stamp;       // 保存时的 UTC Ticks（仅作同修订号时的兜底比较）
@@ -138,13 +138,12 @@ namespace DredgeFishing
         private static int _bellDay = -1;
 
         // v3.13.0：只有「已真正读过一次档 / 已开新游戏」之后才允许 Save 落盘。
-        // 读档途中（OnGameLoadedInit 之后到 LoadFromBook 之前）任何存档事件都不得用空内存覆盖图鉴书标签和本地备份。
+        // 读档途中（OnGameLoadedInit 之后到 LoadFromBook 之前）任何存档事件都不得用空内存覆盖图鉴书标签和存档内 modData。
         private static bool _stateReady;
         private static int _rev;
         private const string ModDataKey = "tide_room_state";
         private const string SrcBook = "book_tag";
         private const string SrcModData = "save_moddata";
-        private const string SrcBackup = "local_backup";
 
         // ---- v3.11.0 新状态（与 TideRoomSaveData 对应，全部随「暗涌图鉴」保存） ----
         internal static int _altarPoints, _altarTotal, _altarBlessing, _altarBlessingLeft;
@@ -447,7 +446,6 @@ namespace DredgeFishing
             return true;
         }
 
-        /// <summary>v3.14.0：保存某件已摆放遗物的位置 / 缩放 / 翻转，并写入三重存档渠道。</summary>
         public static void SetRelicLayout(string kind, float x, float y, float scale, bool flip)
         {
             if (string.IsNullOrEmpty(kind) || !_placed.Contains(kind)) return;
@@ -503,7 +501,6 @@ namespace DredgeFishing
 
         /// <summary>
         /// 读档完成后调用：从当前存档里「暗涌图鉴」的 ROOM_TAG 还原收藏室状态。
-        /// v3.13.0：三重存档渠道（图鉴书标签 / 存档内 PlayerStore.modData / ModData 目录滚动备份），
         /// 按修订号 rev 取最新的一份，而不是「哪边鱼多选哪边」；
         /// 只有读档真正完成后才允许 Save 写入，防止加载途中被空内存覆盖。
         /// </summary>
@@ -520,7 +517,6 @@ namespace DredgeFishing
                     return;
                 }
 
-                bool earlierDay = IsLoadedEarlierDay();
                 TideRoomSaveData best = null;
                 string bestSrc = null;
 
@@ -535,22 +531,9 @@ namespace DredgeFishing
                 // 2) 存档内 modData：跟着槽位存档文件一起走，不怕图鉴书被换/丢/重复。
                 string modRaw = null;
                 try { modRaw = ModHelper.GetModData(DredgeFishingMod.ModId, ModDataKey, null); } catch { modRaw = null; }
-                ConsiderCandidate(ParseRoomData(modRaw, "moddata"), SrcModData, ref best, ref bestSrc);
-
-                // 3) ModData 目录本地备份（当前 + 上一份 + 旧版命名）。
-                // 「更早某一天」的历史档不读取本地文件备份，避免把最新一天的鱼带进旧档（标签与存档内 modData 仍可用）。
-                if (!earlierDay)
-                {
-                    List<string> backups = ReadBackupCandidates();
-                    for (int i = 0; i < backups.Count; i++)
-                    {
-                        ConsiderCandidate(ParseRoomData(backups[i], "backup"), SrcBackup, ref best, ref bestSrc);
-                    }
-                }
-                else
-                {
-                    Debug.Log("[DredgeFishing] tide room earlier-day load: local file backup skipped (tag/modData still used).");
-                }
+                // 原版存档内的数据优先。旧图鉴仅在该档缺少有效 modData 时兜底。
+                var snapshot = ParseRoomData(modRaw, "moddata");
+                if (snapshot != null) { best = snapshot; bestSrc = SrcModData; }
 
                 if (best != null)
                 {
@@ -559,7 +542,7 @@ namespace DredgeFishing
                     _stateReady = true;
                     Debug.Log("[DredgeFishing] tide room loaded. fish=" + _tank.Count + " src=" + bestSrc +
                               " rev=" + best.rev + " ver=" + best.ver);
-                    // 三个渠道统一刷成同一份最新数据（含补写缺失渠道、升级旧格式 rev）。
+                    // 同步原版存档内的两份数据。
                     Save();
                 }
                 else
@@ -830,9 +813,8 @@ namespace DredgeFishing
                 _rev = _rev + 1;
                 TideRoomSaveData data = BuildSaveData();
                 string json = JsonUtility.ToJson(data);
-                // 三重写入：存档内 modData（随存档文件走）+ ModData 目录滚动备份 + 所有图鉴书标签。
+                // 随原版存档保存 modData 和图鉴标签。
                 WriteModDataCopy(json);
-                if (!IsLoadedEarlierDay()) WriteBackup(json);
                 if (!WriteBookTags(json))
                 {
                     Debug.LogWarning("[DredgeFishing] tide room save deferred: codex book not found");
@@ -877,7 +859,7 @@ namespace DredgeFishing
 
         /// <summary>
         /// 读档后 CodexBook.EnsureGifted() 可能回收旧书并补发新书（新书没有 ROOM_TAG）。
-        /// 在补发完成后再把当前内存状态同步进所有图鉴书，避免只靠本地备份兜底。
+        /// 在补发完成后再把当前内存状态同步进所有图鉴书，避免只靠存档内 modData兜底。
         /// </summary>
         public static void SyncToBooksAfterGift()
         {
@@ -1007,7 +989,7 @@ namespace DredgeFishing
 
         // ------------------------------------------------------------------ 纯字符串块编解码（v3.11.56）
         // 把鱼缸条目 / 祝福条目编码成一行一条的文本再 Base64，完全绕开 JsonUtility 对嵌套对象数组的序列化，
-        // 同时写进 ROOM_TAG 与独立备份文件；旧格式的 tank / blessList 数组仍保留用于兼容旧存档读取。
+        // 同时写进 ROOM_TAG 与存档内 modData；旧格式的 tank / blessList 数组仍保留用于兼容旧存档读取。
 
         private static string EncTank(TankFishEntry e)
         {
@@ -1031,7 +1013,7 @@ namespace DredgeFishing
             sb.Append(Flt(e.qualMul)).Append('|');
             sb.Append(Flt(e.varMul)).Append('|');
             sb.Append(Flt(e.luckyMul)).Append('|');
-            sb.Append(Flt(e.relicMul));
+            sb.Append(Flt(e.relicMul)).Append('|').Append(e.trophy ? 1 : 0);
             return sb.ToString();
         }
 
@@ -1061,6 +1043,7 @@ namespace DredgeFishing
             e.qualMul = p.Length > 16 ? PFlt(p[16], 0f) : 0f;
             e.varMul = p.Length > 17 ? PFlt(p[17], 0f) : 0f;
             e.luckyMul = p.Length > 18 ? PFlt(p[18], 0f) : 0f;
+            e.trophy = p.Length > 20 && p[20]=="1";
             e.relicMul = p.Length > 19 ? PFlt(p[19], 0f) : 0f;
             if (string.IsNullOrEmpty(e.id)) return null;
             return e;
@@ -1188,10 +1171,6 @@ namespace DredgeFishing
             return 0;
         }
 
-        // ------------------------------------------------------------------ 本存档独立滚动备份（ModData/dredge_fishing/room_backup_<run12>.txt + .bak.txt）
-        // v3.13.0：备份文件名改为只按 runID（不再依赖 saveSlot，复制存档/槽位重排也不会失联），
-        // 覆盖前把上一份有效备份滚到 .bak.txt；同时兼容读取旧版的 room_backup_s<slot>_<run>.txt。
-
         private static string CurrentRunId()
         {
             try
@@ -1210,100 +1189,6 @@ namespace DredgeFishing
                 return ps != null ? ps.saveSlotId : -1;
             }
             catch { return -1; }
-        }
-
-        private static string RunHex(string run)
-        {
-            StringBuilder sb = new StringBuilder();
-            if (!string.IsNullOrEmpty(run))
-            {
-                for (int i = 0; i < run.Length && sb.Length < 12; i++)
-                {
-                    char c = run[i];
-                    if ((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F')) sb.Append(char.ToLowerInvariant(c));
-                }
-            }
-            if (sb.Length == 0) sb.Append("norun");
-            return sb.ToString();
-        }
-
-        private static string BackupFileName(string run)
-        {
-            return "room_backup_" + RunHex(run) + ".txt";
-        }
-
-        private static string BackupPrevName(string run)
-        {
-            return "room_backup_" + RunHex(run) + ".bak.txt";
-        }
-
-        private static void WriteBackup(string json)
-        {
-            try
-            {
-                string run = CurrentRunId();
-                if (string.IsNullOrEmpty(run) || string.IsNullOrEmpty(json)) return;
-                string curName = BackupFileName(run);
-                string bakName = BackupPrevName(run);
-                try
-                {
-                    string old = ModHelper.ReadModDataFileText(DredgeFishingMod.ModId, curName);
-                    if (!string.IsNullOrEmpty(old) && old != json)
-                    {
-                        TideRoomSaveData od = null;
-                        try { od = JsonUtility.FromJson<TideRoomSaveData>(old); } catch { od = null; }
-                        if (od != null && RunMatchesCurrent(od))
-                            ModHelper.WriteModDataFileText(DredgeFishingMod.ModId, bakName, old);
-                    }
-                }
-                catch { }
-                ModHelper.WriteModDataFileText(DredgeFishingMod.ModId, curName, json);
-            }
-            catch (Exception e)
-            {
-                Debug.LogWarning("[DredgeFishing] tide room backup write failed: " + e.Message);
-            }
-        }
-
-        private static List<string> ReadBackupCandidates()
-        {
-            List<string> result = new List<string>();
-            try
-            {
-                string run = CurrentRunId();
-                if (string.IsNullOrEmpty(run)) return result;
-                int slot = CurrentSlotId();
-                string hex = RunHex(run);
-                string[] names = new string[]
-                {
-                    "room_backup_" + hex + ".txt",
-                    "room_backup_" + hex + ".bak.txt",
-                    "room_backup_s" + slot + "_" + hex + ".txt"
-                };
-                for (int i = 0; i < names.Length; i++)
-                {
-                    string raw = null;
-                    try { raw = ModHelper.ReadModDataFileText(DredgeFishingMod.ModId, names[i]); } catch { raw = null; }
-                    if (!string.IsNullOrEmpty(raw) && !result.Contains(raw)) result.Add(raw);
-                }
-            }
-            catch { }
-            return result;
-        }
-
-        /// <summary>
-        /// 当前读入的是不是「更早某一天」的历史档。
-        /// v3.11.56：只读 NewGameData.saveFile（加载历史档时由原版 LoadGameUI 填入），
-        /// 不再调用 SaveFiles.ResolveLoadFile / SaveFiles.Slot —— ModLoader 审计会把它们判为未声明的文件权限。
-        /// </summary>
-        private static bool IsLoadedEarlierDay()
-        {
-            try
-            {
-                NewGameData ng = NewGameData.Instance;
-                return ng != null && !string.IsNullOrEmpty(ng.saveFile);
-            }
-            catch { return false; }
         }
 
         // ------------------------------------------------------------------ 藏品固定展位：放入 / 收回
@@ -1486,6 +1371,7 @@ namespace DredgeFishing
             }
             try
             {
+                e.trophy = DredgeFishingMod.IsTrophy(item);
                 if (item.IsTag("DREDGE_CM_TAG")) e.cm = item.GetTagReadonly("DREDGE_CM_TAG").GetFloat();
             }
             catch { e.cm = 0f; }
@@ -1584,6 +1470,7 @@ namespace DredgeFishing
             catch { }
             try
             {
+                if (e.trophy) DredgeFishingMod.SetIntTag(fish,DredgeFishingMod.TrophyTag,1);
                 if (e.cm > 0f)
                 {
                     float cm = e.cm;

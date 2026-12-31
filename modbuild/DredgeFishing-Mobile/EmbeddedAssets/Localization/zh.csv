@@ -162,7 +162,7 @@ treasure.pipe.name,守夜人的烟斗
 treasure.pipe.desc,放入潮汐收藏室的固定展位可激活：大体型判定与稀有/畸变判定各 +3 百分点。也可以出售，或在展示柜中提升店铺吸引力。
 treasure.pipe.flavor,旧灯塔最后一任守夜人的烟斗。斗钵底刻着「留给下一个值夜的人」——可灯塔早在十七年前就熄了，烟斗里却还有半截没抽完的烟丝。
 treasure.helmet.name,深海潜水盔
-treasure.helmet.desc,放入潮汐收藏室的固定展位可激活：每次抛竿费用 -2 信用点。也可以出售，或在展示柜中提升店铺吸引力。
+treasure.helmet.desc,放入潮汐收藏室的固定展位可激活：每次抛竿费用 -10 信用点。也可以出售，或在展示柜中提升店铺吸引力。
 treasure.helmet.flavor,中华船舶深海打捞部 13 号潜水盔。内衬用潜水刀刻着一行小字：「别再往下捞了」。第 13 号潜水员的名字，被人用焊枪抹掉了。
 treasure.conch.name,海妖螺号
 treasure.conch.desc,放入潮汐收藏室的固定展位可激活：鱼卵孵出畸变的概率 +2 百分点；畸变鱼售价 +5%。也可以出售，或在展示柜中提升店铺吸引力。
@@ -218,7 +218,7 @@ room.effect.compass,宝箱与金钥掉率 +20%；宝箱单件有 3% 概率从 25
 room.effect.bell,每日首竿免费，且当日首竿不会钓到杂物
 room.effect.lantern,新钓获的鱼有 12% 概率品级 +1
 room.effect.pipe,大体型判定与稀有/畸变判定各 +3 百分点
-room.effect.helmet,每次抛竿费用 -2 信用点
+room.effect.helmet,每次抛竿费用 -10 信用点
 room.effect.conch,鱼卵孵出畸变的概率 +2 百分点；畸变鱼售价 +5%
 room.effect.emblem,新钓获的鱼售价 +5%
 room.effect.cylinders,每次抛竿有 20% 概率免收信用点
@@ -861,11 +861,11 @@ ach.tab.side.ach.tip,成就
 ach.tab.side.lb,排行榜
 ach.tab.side.lb.tip,排行榜
 lb.window.title,排行榜
-lb.window.subtitle,全球深空钓手 · Steam 全球排行榜
+lb.window.subtitle,15 天一季 · 下次刷新 {0} 00:00（北京时间）
 lb.window.refresh,刷新
 lb.window.prev,上一页
 lb.window.next,下一页
-lb.board.casts,累计垂钓
+lb.board.casts,本季抛竿
 lb.board.catches,累计渔获
 lb.board.rare,稀有渔获
 lb.board.maxsize,最大体长
@@ -932,7 +932,7 @@ ach.m_ab_10.desc,图鉴收录 10 种畸变变种。
 ach.m_ab_50.title,异变追踪者
 ach.m_ab_50.desc,图鉴收录 50 种畸变变种。
 ach.m_ab_127.title,深渊异谱
-ach.m_ab_127.desc,图鉴集齐全部 127 种畸变变种。
+ach.m_ab_127.desc,在图鉴中记录 127 种畸变鱼。
 ach.m_grade_excellent.title,精良之始
 ach.m_grade_excellent.desc,首次钓到「精良」品质的鱼。
 ach.m_grade_rare.title,稀有之获
@@ -1183,8 +1183,8 @@ extractor.status.waitingCount,投入格里有 {0} 条畸变鱼，过夜后消耗
 extractor.status.readyCount,产出格里有 {0} 瓶畸变药剂，记得取走。
 merchant.name,渊骸行商
 merchant.node.title,渊骸行商
-merchant.node.subtitle,王尔德网络 · 神秘商人
-merchant.node.desc,解锁后，「渊骸行商」的号码会出现在当铺电话簿里。他出售畸变药剂与畸变萃取机，也带来人工畸变的罗非鱼卵与鳗鱼卵；拨打电话预约，他次日上门。
+merchant.node.subtitle,渊骸行商
+merchant.node.desc,解锁后，渊骸行商会加入当铺电话簿。拨号预约，他次日上门出售畸变药剂、受精卵、畸变萃取机和三种造物机器。首次摆货时赠送《造物手册》。
 merchant.node.bought,已解锁 · 电话簿可见
 merchant.unlocked,已联系上「渊骸行商」——他的号码已存入电话簿。
 merchant.line1,唔……终于有人顺着王尔德的线路找过来了。随便看，都是些水里本不该存在的东西。
@@ -1519,14 +1519,14 @@ item.dredge_craft_tendril_lockpick.spentDesc,触须中的活性已经耗尽，�
 lockpick.uses,剩余使用次数：{0}
 lockpick.unlocked,开锁成功，剩余使用次数：{0}
 item.dredge_mach_armory.name,旧日军械台
-item.dredge_mach_armory.desc,按选定配方投入三件指定材料，每夜可造出一件交易收藏品或实用道具；仍支持旧配方。
-item.dredge_mach_armory.flavor,有些古怪的东西，还是留在柜台后面为好。
+item.dredge_mach_armory.desc,装入三件指定材料，每晚组装一件武器或工具。
+item.dredge_mach_armory.flavor,台钳有八道齿痕。行商说，第一把弩不肯松口。
 item.dredge_mach_curio.name,腥潮工艺机
-item.dredge_mach_curio.desc,按所选配方每夜加工一件商品或典藏品；支持新旧配方。
-item.dredge_mach_curio.flavor,工坊静下来时，它的工具仍在缓缓转动。
+item.dredge_mach_curio.desc,每晚加工一件商品或典藏品。
+item.dredge_mach_curio.flavor,机身钉着两块铭牌。底下那块写着「失物招领」。
 item.dredge_mach_boxpress.name,旧日沉箱机
-item.dredge_mach_boxpress.desc,新版配方投入八件基础价≤50、至少两种工艺用途的专属素材，过夜压成封箱；旧配方仍可用。
-item.dredge_mach_boxpress.flavor,合上旧日的箱盖，也许就能听见海底回声。
+item.dredge_mach_boxpress.desc,压入八件合用的材料，每晚封箱一次。
+item.dredge_mach_boxpress.flavor,检修单上只有一句话。「眨眼时，手拿开。」
 item.dredge_old_sealed_box.name,旧日封箱
 item.dredge_old_sealed_box.desc,双击或右键打开。新版封箱基础价等于八件原料合计；旧箱保留原价。开箱失败时保留预抽结果。
 item.dredge_old_sealed_box.flavor,一只被铜绿与藤壶封死的旧日木箱，锁孔早已锈成黑洞，里面却时不时传来轻响。
@@ -1563,11 +1563,11 @@ machine.status.clear,请为「{0}」腾出空间
 guide.open,造物手册
 spirit.received,已收集灵鱼
 altar.tableSpace,请在购物台上方留出 2×1 空位，未献祭的鱼已保留。
-forgebook.name,渊骸行商造物手册
-forgebook.desc,双击打开，查看机器、专属素材和造物配方。
+forgebook.name,造物手册
+forgebook.desc,查阅机器操作、材料来源和成品用途。
 forgebook.story,这本的每一页都是干的。连夹在里面的海草也是。
 forgebook.received,渊骸行商送了你一本《造物手册》。双击背包里的书即可阅读。
-forgebook.noSpace,请在背包留出 2×3 空位，再点《暗涌图鉴》侧边的书本补领。
+forgebook.noSpace,背包需要 2×3 空位。下次渊骸行商摆货时会再次尝试赠送。
 forgebook.how,在王尔德网络解锁渊骸行商并电话预约。首次摆货时赠送手册。
 kit.nightCarry,鱼箱可取出。夜间可单独背套装，携带科技鱼箱须将它放入套装。
 
@@ -2033,9 +2033,8 @@ item.dredge_craft_v2_living_lockpick.spentName,活体触须开锁器 (0)
 item.dredge_craft_v2_living_lockpick.spentDesc,次数已耗尽，只可出售。
 item.dredge_craft_v2_eye_probe.name,百眼探针
 item.dredge_craft_v2_eye_probe.flavor,最后一次探测，所有眼睛都朝向了岸上。
-machine.rework.legacy,旧配方 · 自动
 machine.rework.selectHint,选择成品（点击切换）
-machine.rework.stock,八格暂存
+machine.rework.stock,材料暂存
 machine.use.observe,观测
 machine.use.cut,切割
 machine.use.membrane,覆膜
@@ -2059,7 +2058,7 @@ machine.rework.withdrawHint,将投入口与暂存位的可取材料退回背包�
 machine.rework.withdrawResult,已退回 {0} 件材料。
 
 # V3.47.8 guide and dismantling localization
-guide.title,渊骸行商造物手册
+guide.title,造物手册
 guide.catalog,畸变取材图鉴
 guide.catalog.short,取材图鉴
 guide.close,关闭
@@ -2274,14 +2273,83 @@ guide.appearance.dredge_eel_mut_1,灰色硬结连成一条粗锉，一端裹着�
 guide.appearance.dredge_eel_mut_2,紫色下颚拉成一条活动齿链，密齿一直排到鳃后
 guide.appearance.dredge_eel_mut_3,森白长刺破出青黑颅顶，拱起一座中空骨冠
 
-lb.board.sales,累计出售
-lb.board.bestSale,天价单鱼
+lb.board.sales,传奇渔获榜
+lb.board.bestSale,最高养殖天数
 lb.fish,鱼种 · 品质 · 体长
 lb.rareFish,代表鱼 · 品质 · 体长
-lb.singleFish,成交鱼 · 品质 · 体长 · 体重
+lb.singleFish,鱼名 · 品质 · 体长 · 重量
 lb.catchCount,累计条数
 lb.deal,成交价
-info.meatRate,净热量出肉率：
+info.meatRate,转化率 × 产量：
 lb.board.sacrifice,深海献祭
 lb.board.chests,海底寻宝
 lb.boxCount,开箱数
+
+gf.reelTitle,热闹的水域
+gf.reelHint,指针进入绿区时拉线
+gf.reelZone,银河钓场
+gf.reelPull,拉
+gf.reelHit,收线加速
+gf.reelMiss,鱼线滑脱
+gf.reelStart,开始钓鱼
+
+gf.lineLow,余量：低
+gf.lineMid,余量：中
+gf.lineHigh,余量：高
+gf.coast,近海
+
+gf.trophy,奖杯鱼
+lb.board.trophies,奖杯捕获次数
+balance.title,鱼价与养殖 · 排行榜按默认值计分
+balance.price,整鱼价格
+balance.price.tip,100% 为原价，仅影响本模组整鱼。
+balance.odds,稀有及以上概率
+balance.odds.tip,钓获和孵化时稀有、棱彩、传说的合计基础概率。畸变和祝福另算。
+balance.meat,鱼肉产量
+balance.meat.tip,100% 正常，200% 双倍。按转化后的鱼肉热量计算，再分切成肉块。
+balance.bonus,高品质额外出肉
+balance.bonus.tip,稀有、棱彩、传说及畸变鱼额外增加的百分点。设为 0 可关闭。
+sanity.page,暗涌
+sanity.today,今日已抛 {0} 竿　·　免扣理智还剩 {1} 竿　·　畸变鱼权重 ×{2}
+sanity.gain,恢复理智
+sanity.gain.body,每天开始时恢复 2 点。使用免疫宁注射器恢复 70 点，最高 100 点。 理智未满时所有角色均可使用免疫宁。原有治疗效果保留。
+sanity.loss,消耗理智
+sanity.loss.body,每天从第 16 竿起，每竿扣 1 点，免费竿也计数。饮用畸变药剂扣 25 点，部分药物和医用酒精扣 5–20 点。
+sanity.effect,低理智影响
+sanity.effect.body,低于 60、40、25、10 时，畸变鱼权重分别为 ×1.5、×2.5、×4、×6。低于 25 时视野变暗。次日开始时若低于 10，治安部会强制戒毒，跳过一天，恢复 45 点且至少回到 50 点。
+fish.dredge_hammerhead_shark_ab_2.name,裂光鲨
+fish.dredge_hammerhead_shark_ab_2.desc,"青光从骨缝里漏出来。尾须探过船舷时，所有的眼睛都闭上了。"
+showcase.length,体长
+showcase.weight,当前重量
+lb.days,{0} 天
+balance.fair,为公平起见，排行榜按默认数值计分，实际信用点收入仍按你的设置结算。高品质概率不影响奖杯机会。
+ach.m_medals_1.title,金环初现
+ach.m_medals_1.desc,累计捕获 1 条奖杯鱼，同种也计数。
+ach.m_medals_10.title,逐光钓手
+ach.m_medals_10.desc,累计捕获 10 条奖杯鱼，同种也计数。
+ach.m_medals_50.title,满舱星辉
+ach.m_medals_50.desc,累计捕获 50 条奖杯鱼，同种也计数。
+ach.m_openings_1.title,第一把锁
+ach.m_openings_1.desc,累计开启 1 个海底宝箱。
+ach.m_openings_10.title,沉船常客
+ach.m_openings_10.desc,累计开启 10 个海底宝箱。
+ach.m_openings_50.title,深海司库
+ach.m_openings_50.desc,累计开启 50 个海底宝箱。
+ach.m_rearing_3.title,三夜同舟
+ach.m_rearing_3.desc,让同一条钓获的鱼活到第 3 次过夜，在鱼缸中结算。
+ach.m_rearing_10.title,十夜守望
+ach.m_rearing_10.desc,让同一条钓获的鱼活到第 10 次过夜，在鱼缸中结算。
+ach.m_rearing_30.title,一月潮生
+ach.m_rearing_30.desc,让同一条钓获的鱼活到第 30 次过夜，在鱼缸中结算。
+ach.reward.next,随机宝箱  {0} / {1} 分 · 领取不扣分
+ach.reward.claim,领取 {0} 分奖励 · 随机宝箱
+ach.reward.done,全部宝箱已领取
+ach.reward.space,请在店内前台或后仓留出 6×4 空位，奖励会保留。
+ach.reward.wait,请在当铺内领取。
+ach.reward.got,已领取：{0}
+balance.convert,基础转化率（0 自动）
+balance.convert.tip,0 沿用物种差异，含品质奖励最高 95%。手动设 1%～100% 替代物种基础值，含品质奖励最高 100%。
+chest.aberrant.name,畸变海底宝箱
+chest.aberrant.desc,只有这种海底宝箱能开出畸变鱼。使用深海金钥开启。
+chest.aberrant.flavor,钥匙还没插进去，锁孔先眨了一下。
+chest.limit,单件价值上限：{0} 信用点

@@ -22,7 +22,7 @@ import io, os, re, shutil, subprocess, sys, hashlib
 BASE = os.path.dirname(os.path.abspath(__file__))  # 当前工程目录（e.g. ...\深空暗涌\modbuild）
 PC = os.path.join(BASE, "DredgeFishing")
 MOB = os.path.join(BASE, "DredgeFishing-Mobile")
-SKIP_DIRS = {"bin", "obj", ".vs", ".git"}
+SKIP_DIRS = {"NextWatch", "bin", "obj", ".vs", ".git"}
 SKIP_FILES = {"manifest.xml", "LeaderboardService.cs", "LeaderboardWindow.cs"}
 LEADERBOARD_FILES = ["LeaderboardService.cs", "LeaderboardWindow.cs"]
 MOBILE_TITLE = "深空暗涌 · 手机移植版"
@@ -210,6 +210,88 @@ t = rep1(t,
 write_text(p, t)
 print("patched DredgeFishingMod.cs: mobile watcher/ppu/null guards")
 
+# Mobile ports can omit the desktop letterbox camera. Avoid even resolving that type.
+for hook in ("OnGameLoadedLate()", "OnNewGameStarted(string scenarioId)"):
+    head = "        private void " + hook + "\n        {\n"
+    t = rep1(t, head, head + "            TideRoomEntry.EnsureCreated();\n", "early entry " + hook)
+write_text(p,t)
+p = os.path.join(MOB,"TideRoomEntry.cs")
+t = read_text(p)
+start = t.index("        private void SyncCanvasMode()")
+end = t.index("        private void SetVisible(",start)
+t = t[:start] + """
+        private Rect _lastSafe;
+        private float _retrySpriteAt;
+        private void SyncCanvasMode()
+        {
+            if (_canvas == null) return;
+            if (!_canvas.enabled) _canvas.enabled = true;
+            if (_canvas.renderMode != RenderMode.ScreenSpaceOverlay || _canvas.worldCamera != null) {
+                _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+                _canvas.worldCamera = null;
+                _appliedCanvasW = -1f;
+            }
+            if (_canvas.sortingOrder != -1) _canvas.sortingOrder = -1;
+            float match = Screen.width * RefH >= Screen.height * RefW ? 1f : 0f;
+            if (_scaler != null && _scaler.matchWidthOrHeight != match) _scaler.matchWidthOrHeight = match;
+            if (_lastSafe != Screen.safeArea) {
+                _lastSafe = Screen.safeArea;
+                _appliedCanvasW = -1f;
+            }
+        }
+
+        // Keep the whole tilted fish inside both the usable screen and the centered shop viewport.
+        private static float LimitCenter(float pos,float size,float lo,float hi,float margin)
+        {
+            float min = Mathf.Max(-size*.5f,lo) + margin;
+            float max = Mathf.Min(size*.5f,hi) - margin;
+            return min<=max ? Mathf.Clamp(pos,min,max) : (min+max)*.5f;
+        }
+
+        private void FitEntry(float cw,float ch,ref float x,ref float y)
+        {
+            Rect safe = Screen.safeArea;
+            if(safe.width<=0 || safe.height<=0 || Screen.width<=0 || Screen.height<=0) return;
+            float w = Mathf.Min(cw,ch*RefW/RefH), h = Mathf.Min(ch,cw*RefH/RefW);
+            x = LimitCenter(x,w,(safe.xMin/Screen.width-.5f)*cw,(safe.xMax/Screen.width-.5f)*cw,70f);
+            y = LimitCenter(y,h,(safe.yMin/Screen.height-.5f)*ch,(safe.yMax/Screen.height-.5f)*ch,102f);
+        }
+
+""" + t[end:]
+assert "LetterboxManager" not in t
+t = rep1(t, "            _root.anchoredPosition = new Vector2(x, y);",
+         "            FitEntry(cw,ch,ref x,ref y);\n            _root.anchoredPosition = new Vector2(x, y);","fit mobile entry")
+t = rep1(t, "            if (!force && show == _visible)", "            if (!force && show == _visible && _root != null && _root.gameObject.activeSelf == show && (!show || _canvasGroup.alpha > .99f))","restore mobile root")
+t = rep1(t, "                SetVisible(_canShow);", """                SetVisible(_canShow);
+                if (_visible && (_img.sprite == null || _img.sprite.texture == null) && now >= _retrySpriteAt) {
+                    _retrySpriteAt = now + 2f;
+                    _spEntry = DredgeFishingMod.LoadUiSprite("tide_entry.png");
+                    if (_spEntry != null) _img.sprite = _shadow.sprite = _spEntry;
+                }""", "retry mobile entry texture")
+t = rep1(t, "            if (_instance != null) return;\n            try", """            if (_instance != null && _instance._root != null) {
+                _instance.gameObject.SetActive(true);
+                _instance.enabled = true;
+                RefreshVisibilityImmediate();
+                return;
+            }
+            if (_instance != null) UnityEngine.Object.Destroy(_instance.gameObject);
+            GameObject go = null;
+            try""", "restore mobile entry")
+t = rep1(t, 'GameObject go = new GameObject("DredgeFishing Tide Room Entry");','go = new GameObject("DredgeFishing Tide Room Entry", typeof(RectTransform));',"entry root")
+t = rep1(t,'Debug.LogWarning("[DredgeFishing] tide room entry create failed:', 'if (go != null) UnityEngine.Object.Destroy(go);\n                Debug.LogWarning("[DredgeFishing] tide room entry create failed:',"entry cleanup")
+t = rep1(t,"_pressNormX = _nx;\n                    _pressNormY = _ny;", "_pressNormX = .5f + _root.anchoredPosition.x / CanvasW;\n                    _pressNormY = .5f + _root.anchoredPosition.y / CanvasH;", "drag from visible mobile position")
+t = rep1(t,"Vector2 mouse = Input.mousePosition;", """bool touch=Input.touchCount==1;
+                Touch finger=touch?Input.GetTouch(0):default(Touch);
+                if(Input.touchCount>1 || (touch && finger.phase==TouchPhase.Canceled)){
+                    _pressing=_dragging=false;
+                    return;
+                }
+                Vector2 mouse=touch?finger.position:(Vector2)Input.mousePosition;""","touch position")
+t = rep1(t,"bool downLeft = Input.GetMouseButtonDown(0);","bool downLeft = touch ? finger.phase==TouchPhase.Began : Input.GetMouseButtonDown(0);","touch begin")
+t = rep1(t,"bool held = _dragButton","bool held = touch ? finger.phase!=TouchPhase.Ended : _dragButton","touch hold")
+t = rep1(t,"if (Input.GetMouseButtonUp(upButton) || !held)","if (!held || (!touch && Input.GetMouseButtonUp(upButton)))","touch release")
+write_text(p,t)
+
 # ------------------------------------------------------------------ 5. manifest.xml：手机版专用
 man = read_text(os.path.join(PC, "manifest.xml"))
 ver = re.search(r"<ModVersion>([^<]+)</ModVersion>", man).group(1)
@@ -242,7 +324,7 @@ print("sync done: 0 MOBILE_PORT / 0 Leaderboard in mobile cs/csproj")
 if "--build" in sys.argv:
     for label, proj in [("PC", PC), ("Mobile", MOB)]:
         print("== dotnet build %s ==" % label)
-        r = subprocess.run(["dotnet", "build", os.path.join(proj, "DredgeFishing.csproj"), "-c", "Release"],
+        r = subprocess.run(["dotnet", "build", os.path.join(proj, "DredgeFishing.csproj"), "-c", "Release", "--no-incremental"],
                            capture_output=True, text=True, encoding="utf-8", errors="replace")
         tail = [ln for ln in (r.stdout + r.stderr).splitlines() if ln.strip()][-6:]
         print("\n".join(tail))

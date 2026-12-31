@@ -376,10 +376,24 @@ namespace DredgeFishing
         }
     }
 
+    // 原版物品仍检查所有权并负责消耗。满理智时保留原版治疗资格。
+    [HarmonyPatch(typeof(HealthData), "CanUseImmunivax")]
+    internal static class SanityImmunivaxEligibilityPatch
+    {
+        static void Postfix(ref bool __result)
+        {
+            if (!__result && SanitySystem.Value < SanitySystem.MaxSanity)
+                __result = true;
+        }
+    }
+
     /// <summary>原版免疫宁注射器 → 大幅恢复理智（治疗手段）。</summary>
     [HarmonyPatch(typeof(HealthData), "ConsumeImmunivax")]
     internal static class SanityImmunivaxPatch
     {
+        // 普通角色跳过原版特性计时，Harmony 仍执行下方恢复理智的 Postfix。
+        static bool Prefix() => HealthData.IsSentinel();
+
         private static void Postfix()
         {
             try { SanitySystem.OnImmunivax(); } catch { }

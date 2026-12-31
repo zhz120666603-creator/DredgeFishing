@@ -19,7 +19,7 @@ namespace DredgeFishing
                 stageWeightGrams=s.stageWeightGrams, maintenanceKcalPer100gPerNight=s.maintenanceKcalPer100gPerNight,
                 growthKcalPerGram=s.growthKcalPerGram, eggKcalPerGram=s.eggKcalPerGram,
                 meatItems=s.meatItems, diet=s.diet, pelletProof=s.pelletProof,
-                conversionEfficiency=FishPricing.YieldPercent(s.conversionEfficiency,DredgeFishingMod.GradeForItem(item))/100f
+                conversionEfficiency=FishPricing.YieldFactor(s.conversionEfficiency,DredgeFishingMod.GradeForItem(item))
             };
         }
     }
@@ -61,8 +61,7 @@ namespace DredgeFishing
                 float feed = Mathf.Max(0f, eaten - eggs * species.eggKcalPerGram);
                 if (DredgeFishingMod.FindFishRecord(item.identifier) != null && item.IsTag("FISH_ITEM_TAG"))
                 {
-                    int percent = FishPricing.YieldPercent(species.conversionEfficiency, DredgeFishingMod.GradeForItem(item));
-                    __result = Mathf.FloorToInt(feed * percent / 100f);
+                    __result = FishPricing.MeatKcal(feed, species.conversionEfficiency, DredgeFishingMod.GradeForItem(item));
                 }
                 else __result = Mathf.FloorToInt(feed * species.conversionEfficiency);
                 return false;
@@ -255,6 +254,7 @@ namespace DredgeFishing
                 string id = stock.identifier;
                 if (string.IsNullOrEmpty(id) || !id.StartsWith("dredge_", StringComparison.Ordinal)) return;
                 DredgeFishingMod.RefreshFishPrice(stock);
+                FishAchievements.SeasonNight(stock);
             }
             catch (Exception e) { Debug.LogWarning("[DredgeFishing] nightly fish price refresh: " + e.Message); }
         }
@@ -290,6 +290,9 @@ namespace DredgeFishing
                 if (orig == null) return;
                 item.onCycleEndSlotItemFunc = (curItem, curInv, marker) =>
                 {
+                    // Check the current container each night, including pre-3.47.40 loot.
+                    if (tag == "fish" && curInv != null && curInv.IsTag("DF_CHEST_GRID")) return;
+                    if (curItem != null && curItem.IsTag("DF_CHEST_AIR")) curItem.DisableTag("DF_CHEST_AIR");
                     if (curInv != null && curInv.IsTag(FishingTools.TankGridTag)) return;
                     orig(curItem, curInv, marker);
                 };

@@ -16,7 +16,7 @@ namespace DredgeFishing
 
     /// <summary>
     /// 深空暗涌 · 全球排行榜客户端（Steam 排行榜，任何订阅本 mod、在 Steam 上游戏的玩家都会自动上榜）：
-    ///   · 保留垂钓、成就历史键，增加献祭、寻宝、鱼类总销售和单条最高价。
+    ///   · 七榜共用十五日周期，独立于历史累计成绩。
     ///   · 前100名在本地滚动，另取本人排名，保持原有上传限速。
     ///    · 失败、超时（20s）、Steam 离线都有可读提示，并保留上次成功的数据。
     /// 实现参考 CS 武器拓展（3834110482）的 Steam 排行榜方案，使用游戏自带的 Steamworks.NET。
@@ -36,7 +36,7 @@ namespace DredgeFishing
             
             LeaderboardWindow.RefreshView();
         }
-        public const int BoardCount = 6;
+        public const int BoardCount = 7;
 
         // 榜单键（ASCII、带版本后缀，避免与其它模组冲突）
         private static readonly string[] BoardKeys =
@@ -44,31 +44,31 @@ namespace DredgeFishing
             "DF_Deepsea_Casts_v1",
             "DF_Deepsea_FishSacrificed_v1",
             "DF_Deepsea_AchPts_v1",
-            "DF_Deepsea_FishSales_v1",
-            "DF_Deepsea_SingleFishSale_v1",
-            "DF_Deepsea_SeaChests_v1"
+            "DF_Deepsea_Legend_v2",
+            "DF_Deepsea_FarmDays_v2",
+            "DF_Deepsea_SeaChests_v1", "DF_Deepsea_TrophyCatches_v1"
         };
         public static readonly string[] BoardTitleKeys =
         {
-            "lb.board.casts", "lb.board.sacrifice", "lb.board.achpts", "lb.board.sales", "lb.board.bestSale", "lb.board.chests"
+            "lb.board.casts", "lb.board.sacrifice", "lb.board.achpts", "lb.board.sales", "lb.board.bestSale", "lb.board.chests", "lb.board.trophies"
         };
 
         private static int[] _requestDetails;
-        internal static bool HasFish(int tab) => tab == 4;
+        internal static bool HasFish(int tab) => tab == 3 || tab == 4;
         // Versioned payload uses the stable identifier, never a locale-specific name or array position.
         internal static int[] Details(int tab)
         {
-            var fish = FishAchievements.BestSale;
+            var fish = FishAchievements.SeasonFish(tab);
             if (!HasFish(tab) || string.IsNullOrEmpty(fish.Id) || fish.Id.Length > 60) return EmptyDetails;
             int[] data = new int[4+fish.Id.Length];
-            data[0]=2; data[3]=fish.Grams; data[1]=fish.Grade; data[2]=fish.Hundredths;
+            data[0]=fish.IsTrophy?3:2; data[3]=fish.Grams; data[1]=fish.Grade; data[2]=fish.Hundredths;
             for (int i=0;i<fish.Id.Length;i++) data[i+4]=fish.Id[i];
             return data;
         }
         internal static string FishLabel(int[] data, int count)
         {
-            if (count < 4 || count > data.Length || (data[0]!=1 && data[0]!=2) || data[1]<0 || data[1]>8 || data[2]<0) return "—";
-            int start=data[0]==2?4:3;
+            if (count < 4 || count > data.Length || (data[0]!=1 && data[0]!=2 && data[0]!=3) || data[1]<0 || data[1]>8 || data[2]<0) return "—";
+            int start=data[0]>=2?4:3;
             if (count<=start) return "—";
             string weight=start==4 && data[3]>0 ? "  ·  "+(data[3]>=1000 ? (data[3]/1000f).ToString("0.###")+" kg" : data[3]+" g") : "";
             char[] id = new char[count-start];
@@ -87,7 +87,7 @@ namespace DredgeFishing
             if (data[1]>7) return "—";
             var fish=DredgeFishingMod.FindFishRecord(key);
             if (fish==null) return "—";
-            return Loc.FishName(fish)+"  ·  "+Loc.GradeName(data[1])+"  ·  "+
+            return (data[0]==3 ? "["+Loc.T("gf.trophy")+"] " : "")+Loc.FishName(fish)+"  ·  "+Loc.GradeName(data[1])+"  ·  "+
                 (data[2]>0 ? FishExtraUi.SizeText(data[2]/100f) : "—")+weight;
         }
         private static readonly int[] EmptyDetails = new int[0];
@@ -133,15 +133,7 @@ namespace DredgeFishing
         {
             try
             {
-                switch (tab)
-                {
-                    case 0: return Mathf.Clamp(FishAchievements.TotalCasts, 0, 1000000000);
-                    case 1: return FishAchievements.SacrificedFish;
-                    case 5: return FishAchievements.OpenedSeaChests;
-                    case 2: return FishAchievements.TotalPoints;
-                    case 3: return (int)Math.Min(int.MaxValue,FishAchievements.Sales);
-                    case 4: return FishAchievements.BestPrice;
-                }
+                return FishAchievements.SeasonScore(tab);
             }
             catch { }
             return 0;
@@ -155,7 +147,8 @@ namespace DredgeFishing
         public static string FormatScore(int tab, int score)
         {
             if (tab == 2) return Loc.T("lb.score.points", FishExtraUi.Num(score));
-            if (tab == 3 || tab == 4) return FishExtraUi.Num(score)+" ¢";
+            if (tab == 3) return Loc.T("lb.score.points",FishExtraUi.Num(score));
+            if (tab == 4) return Loc.T("lb.days",FishExtraUi.Num(score));
             return FishExtraUi.Num(score);
         }
 
@@ -163,9 +156,14 @@ namespace DredgeFishing
 
         public static void OpenTab(int tab, bool resetPage)
         {
+            if (SteamReady(out _)) FishAchievements.SyncClock(SteamUtils.GetServerRealTime());
             tab = Mathf.Clamp(tab, 0, BoardCount - 1);
-            if (resetPage)
+            if (resetPage || _period!=FishAchievements.CurrentSeason)
             {
+                CancelPending();
+                _period=FishAchievements.CurrentSeason;
+                _lastRequestTime=-99f;
+                MyFish=null;
                 CurrentTab = tab;
                 First = 0;
                 HasLoadedPage = false;
@@ -195,8 +193,20 @@ namespace DredgeFishing
             try { OnChanged?.Invoke(); } catch { }
         }
 
+        static int _period;
+        static float nextClock;
         public static void Tick()
         {
+            if (Time.unscaledTime>=nextClock)
+            {
+                nextClock=Time.unscaledTime+30f;
+                if (SteamReady(out _)) FishAchievements.SyncClock(SteamUtils.GetServerRealTime());
+            }
+            if (LeaderboardWindow.IsOpen && _period!=FishAchievements.CurrentSeason)
+            {
+                OpenTab(CurrentTab,true);
+                return;
+            }
             if (!Loading) return;
             if (Time.unscaledTime - _requestStart > TimeoutSeconds)
             {
@@ -293,7 +303,7 @@ namespace DredgeFishing
 
             Notify();
 
-            string key = BoardKeys[_requestTab];
+            string key = BoardKeys[_requestTab]+"_s"+_period.ToString(System.Globalization.CultureInfo.InvariantCulture);
             bool wantUpload = uploadWanted && _requestScore > 0 && CanUploadNow(key, _requestScore);
             if (uploadWanted && _requestScore > 0 && !wantUpload)
             {
@@ -310,7 +320,7 @@ namespace DredgeFishing
                        : SteamUserStats.FindLeaderboard(key),
                 (LeaderboardFindResult_t res, bool failed) =>
                 {
-                    if (rid != _requestId) return;
+                    if (rid != _requestId || _period!=FishAchievements.CurrentSeason) return;
                     try
                     {
                         if (failed)
@@ -365,7 +375,7 @@ namespace DredgeFishing
                 SteamUserStats.UploadLeaderboardScore(new SteamLeaderboard_t(board), ELeaderboardUploadScoreMethod.k_ELeaderboardUploadScoreMethodKeepBest, score, _requestDetails, _requestDetails.Length),
                 (LeaderboardScoreUploaded_t res, bool failed) =>
                 {
-                    if (rid != _requestId) return;
+                    if (rid != _requestId || _period!=FishAchievements.CurrentSeason) return;
                     bool ok = !failed && res.m_bSuccess != 0 && res.m_hSteamLeaderboard.m_SteamLeaderboard == board;
                     if (ok)
                     {
@@ -397,7 +407,7 @@ namespace DredgeFishing
                 SteamUserStats.DownloadLeaderboardEntries(new SteamLeaderboard_t(board), ELeaderboardDataRequest.k_ELeaderboardDataRequestGlobal, start, end),
                 (LeaderboardScoresDownloaded_t res, bool failed) =>
                 {
-                    if (rid != _requestId) return;
+                    if (rid != _requestId || _period!=FishAchievements.CurrentSeason) return;
                     try
                     {
                         if (failed || res.m_hSteamLeaderboard.m_SteamLeaderboard != board)
@@ -441,7 +451,7 @@ namespace DredgeFishing
                 SteamUserStats.DownloadLeaderboardEntries(new SteamLeaderboard_t(board), ELeaderboardDataRequest.k_ELeaderboardDataRequestGlobalAroundUser, 0, 0),
                 (LeaderboardScoresDownloaded_t res, bool failed) =>
                 {
-                    if (rid != _requestId) return;
+                    if (rid != _requestId || _period!=FishAchievements.CurrentSeason) return;
                     try
                     {
                         List<LeaderboardRow> self = ReadRows(res, failed, 1);
@@ -501,7 +511,7 @@ namespace DredgeFishing
 
         private static void Finish(int rid, string message, bool isError, bool keepData)
         {
-            if (rid != _requestId) return;
+            if (rid != _requestId || _period!=FishAchievements.CurrentSeason) return;
             Loading = false;
             IsError = isError;
             Message = message;

@@ -252,6 +252,33 @@ namespace DredgeFishing
         }
     }
 
+    // Vanilla appends the scrap entry before its total-kcal summary. Keep that total unchanged.
+    [HarmonyPatch(typeof(AquacultureHelper), "DescribeYield")]
+    internal static class NonFishYieldPatch
+    {
+        private static void Postfix(FishSpecies species, ref string __result)
+        {
+            const string prefix = "DREDGE_SP_";
+            string id = species?.speciesID;
+            if (id == null || !id.StartsWith(prefix, StringComparison.Ordinal) || string.IsNullOrEmpty(__result)) return;
+            int start = __result.IndexOf(" + fish scrap (", StringComparison.Ordinal);
+            if (start < 0 || !FishMeats.MergeRemainder(DredgeFishingMod.FindFishRecord(id.Substring(prefix.Length)))) return;
+            int end = __result.IndexOf(')', start);
+            if (end > start) __result = __result.Remove(start, end - start + 1);
+        }
+    }
+
+    // PlaceAll rolls back the entire fillet batch if even one byproduct is rejected.
+    // Leave ownership, grid capacity, harvest filters and dispenser routing to vanilla.
+    [HarmonyPatch(typeof(MachineAutoButcher), "IsTrayItem")]
+    internal static class AutoButcherMaterialPatch
+    {
+        private static void Postfix(GameItem __0, ref bool __result)
+        {
+            if (!__result && DredgeMaterials.IsMaterial(__0)) __result = true;
+        }
+    }
+
     /// <summary>
     /// 畸变鱼宰杀：原版 CreateFilletPieces 产出鱼片/肉块后，统一打上原版违禁品标签（中级）。
     /// 只处理来源是畸变鱼（_ab_N 野生畸变 / _mut_N 人工畸变体）的产出，普通鱼不受影响。
@@ -266,6 +293,7 @@ namespace DredgeFishing
                 if (fish == null || __result == null) return;
                 string fid = null;
                 try { fid = fish.identifier; } catch { }
+                FishMeats.MergeScrap(DredgeFishingMod.FindFishRecord(fid), __result);
                 if (!FunctionalFish.IsAberrantId(fid)) return;
                 // v3.47.0：先追加素材掉落（不依赖肉块是否为空），再处理肉块标签。
                 try { DredgeMaterials.AppendButcherDrops(fish, __result); }

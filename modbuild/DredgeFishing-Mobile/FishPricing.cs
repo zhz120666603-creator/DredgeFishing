@@ -3,17 +3,32 @@ using UnityEngine;
 
 namespace DredgeFishing
 {
-    // v5: shared species odds, individual quality and body measurements; no reroll on load.
+    // v6: separate wild catch eligibility from static rarity pricing; smoothly reward extreme lengths.
     public static class FishPricing
     {
-        public const int Version = 5;
+        public const int Version = 6;
         public const string VerTag = "DREDGE_VALUE_VER_TAG";
         public const string QualityTag = "DREDGE_QF_TAG";
         public const string VarianceTag = "DREDGE_VAR_TAG";
         public const string LuckyTag = "DREDGE_LUCKY_TAG";
         public const string RelicTag = "DREDGE_RELIC_TAG";
 
+        public static bool IsArtificialFish(FishRecord f)
+        {
+            return f != null && !string.IsNullOrEmpty(f.Id)
+                && f.Id.IndexOf("_mut_", StringComparison.Ordinal) >= 0;
+        }
+
+        // Artificial mutagen fish stay registered for the mutagen chain, old saves,
+        // codex and material drops, but are not a natural wild catch.
         public static int PoolWeight(FishRecord f)
+        {
+            return IsArtificialFish(f) ? 0 : RarityWeight(f);
+        }
+
+        // Historical price/rareness calibration deliberately ignores wild eligibility.
+        // Removing artificial fish from the wild pool must not inflate their existing price.
+        private static int RarityWeight(FishRecord f)
         {
             if (f == null || f.Weight <= 0) return 0;
             // Preserve explicit exclusions and weight overrides. Rarer variants get less exposure.
@@ -39,10 +54,51 @@ namespace DredgeFishing
                 default: return .76f;
             }
         }
-        private static readonly int[] MeatBonus = { 0, 2, 5, 8, 11, 14, 18, 10 };
-        public static int YieldPercent(float baseline, int grade)
+        internal static int PricePercent = 100;
+        internal static int MeatPercent = 100;
+        internal static int RarePoints = 3;
+        internal static int HighGradeOdds = 550; // basis points, before blessings
+
+        // Re-map one 0..9999 roll. Preserve the original sequence at defaults.
+        internal static int GradeFromRoll(int roll, int[] weights)
         {
-            return Mathf.Clamp(Mathf.RoundToInt(100f * baseline) + MeatBonus[Mathf.Clamp(grade,0,7)], 1, 95);
+            return GradeFromRoll(roll,weights,HighGradeOdds);
+        }
+        internal static int GradeFromRoll(int roll, int[] weights, int odds)
+        {
+            int split = 10000 - odds;
+            int high = weights[4] + weights[5] + weights[6];
+            int low = 10000 - high;
+            int i = roll < split ? 0 : 4;
+            int offset = i == 0 ? roll * low / split : (roll - split) * high / odds;
+            for (; i < weights.Length; i++)
+            {
+                if (offset < weights[i]) return i;
+                offset -= weights[i];
+            }
+            return 6;
+        }
+
+        private static readonly int[] MeatBonus = { 0, 2, 5, 8, 11, 14, 18, 10 };
+        internal static int BaseConversion; // 0 uses species rates, including legacy defaults.
+        public static int ConversionPercent(float baseline, int grade)
+        {
+            grade = Mathf.Clamp(grade, 0, 7);
+            int basis = BaseConversion == 0 ? Mathf.RoundToInt(100f * baseline) : BaseConversion;
+            int bonus = MeatBonus[grade] + (grade >= 4 ? RarePoints : 0);
+            return Mathf.Clamp(basis + bonus, 1, BaseConversion == 0 ? 95 : 100);
+        }
+
+        internal static float YieldFactor(float baseline, int grade) =>
+            ConversionPercent(baseline,grade) * MeatPercent / 10000f;
+
+        public static int YieldPercent(float baseline, int grade) =>
+            Mathf.RoundToInt(ConversionPercent(baseline,grade) * MeatPercent / 100f);
+
+        internal static int MeatKcal(float feed, float baseline, int grade)
+        {
+            int normal = (int)Math.Floor(feed * ConversionPercent(baseline, grade) / 100f);
+            return (int)Math.Min(int.MaxValue, (long)normal * MeatPercent / 100L);
         }
 
         // 品质倍率（8 档）：普通 / 良好 / 精良 / 珍稀 / 稀有 / 棱彩 / 传说 / 畸变
@@ -78,6 +134,14 @@ namespace DredgeFishing
 
         // Monotone across the full interval, including both endpoints at every grade.
         private static readonly float[] SizeBias = { -.72f, -.48f, -.22f, 0f, .25f, .52f, .82f, .38f };
+        internal static int CatchGrade(int grade,bool trophy,bool lucky)
+            => Math.Max(grade,lucky ? 4 : trophy ? 2 : 0);
+        internal static float TrophySize(float p) => .90f+.10f*Mathf.Clamp01(p);
+        // Separate chest distribution, conditional on a non-aberrant fish.
+        internal static int ChestGrade(int roll) => roll<4300?0:roll<7100?1:roll<8800?2:
+            roll<9600?3:roll<9900?4:roll<9980?5:6;
+        internal static bool ChestAberrant(int roll) => roll<600;
+
         public static float SizeQuantile(int grade, float roll)
         {
             float u = Mathf.Clamp01(roll);
@@ -202,7 +266,7 @@ namespace DredgeFishing
             if (f == null) return 0f;
             // Static rarity only: a temporary tide cannot retroactively devalue a fish.
             float typical = f.Aberration ? 20f : 550f;
-            float rarity = Mathf.Clamp(Mathf.Pow(typical / Mathf.Max(1,PoolWeight(f)),.28f),.80f,1.65f);
+            float rarity = Mathf.Clamp(Mathf.Pow(typical / Mathf.Max(1,RarityWeight(f)),.28f),.80f,1.65f);
             float value = Mathf.Max(1f, f.Value);
             return Mathf.Pow(value, .78f) * (f.Aberration ? 2.1f : 2.25f) * rarity;
         }
@@ -239,9 +303,22 @@ namespace DredgeFishing
             return Mathf.RoundToInt(Mathf.Lerp(days[3], days[5] - 1, Mathf.Clamp01(t)));
         }
 
+        // Keep the original curve through 1.5 × the usual maximum.
+        // Beyond that, a smooth diminishing bonus rises toward +0.24, so even
+        // 5 × lobster outliers stay economically bounded rather than multiplying price.
+        public static float LengthValueFactor(FishRecord f, float cm)
+        {
+            float cmMin = CmMin(f), cmMax = CmMax(f);
+            float lt = Mathf.Clamp01(Mathf.InverseLerp(cmMin, cmMax, cm));
+            float oversized = Mathf.Max(0f, cm / cmMax - 1f);
+            float tail = Mathf.Max(0f, oversized - .50f);
+            float tailBonus = .24f * (1f - 1f / (1f + tail));
+            return LengthBase + LengthGain * lt + Mathf.Clamp(oversized, 0f, .50f) * .60f + tailBonus;
+        }
+
         /// <summary>核心售价公式。grade：0..7；age：当前年龄（游戏日）。</summary>
         public static long Compute(FishRecord f, int grade, float cm, int grams, int age,
-            float qualityFactor, float variance, float luckyBonus, float relicMul)
+            float qualityFactor, float variance, float luckyBonus, float relicMul, bool standard=false)
         {
             if (f == null) return 1L;
             grade = Mathf.Clamp(grade, 0, 7);
@@ -252,12 +329,8 @@ namespace DredgeFishing
             float wt = WeightProgress(f, grams);
             wt = Mathf.Clamp(wt, 0f, WeightCap);
 
-            float cmMin = CmMin(f), cmMax = CmMax(f);
-            float lt = Mathf.Clamp01(Mathf.InverseLerp(cmMin, cmMax, cm));
-
             float weightFactor = WeightBase + WeightGain * wt;
-            float oversized = Mathf.Clamp(cm / cmMax - 1f, 0f, .50f);
-            float lengthFactor = LengthBase + LengthGain * lt + oversized * .60f;
+            float lengthFactor = LengthValueFactor(f, cm);
 
             int growDays = days[5] > 0 ? days[5] : (int)ReferenceGrowthDays;
             float growthFactor = Mathf.Pow(growDays / ReferenceGrowthDays, GrowthExponent);
@@ -275,7 +348,8 @@ namespace DredgeFishing
                           * qualityFactor * variance * luckyBonus * relicMul;
 
 
-            return Math.Max(1L, (long)Math.Round(price));
+            long original = Math.Max(1L, (long)Math.Round(price));
+            return standard || PricePercent == 100 ? original : Math.Max(1L, (long)Math.Round(original * (PricePercent / 100d)));
         }
     }
 }

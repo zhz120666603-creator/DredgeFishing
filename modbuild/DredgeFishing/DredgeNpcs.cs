@@ -16,30 +16,21 @@ namespace DredgeFishing
     public static class NpcSprites
     {
         public const string Cultist = "dredge_npc_cultist";
-        public const string CultistLight = "dredge_npc_cultist_light";
-        public const string CultistMedium = "dredge_npc_cultist_medium";
-        public const string CultistMut = "dredge_npc_cultist_mut";
         public const string Noble = "dredge_npc_noble";
         public const string Poor = "dredge_npc_poor";
         public const string LowerA = "dredge_npc_lower_a";
         public const string LowerB = "dredge_npc_lower_b";
         public const string Farmwife = "dredge_npc_farmwife";
-        public const string FarmwifeLight = "dredge_npc_farmwife_light";
-        public const string FarmwifeMedium = "dredge_npc_farmwife_medium";
-        public const string FarmwifeMut = "dredge_npc_farmwife_mut";
         public const string Buyer = "dredge_npc_buyer";
-        public const string BuyerLight = "dredge_npc_buyer_light";
-        public const string BuyerMedium = "dredge_npc_buyer_medium";
-        public const string BuyerHeavy = "dredge_npc_buyer_heavy";
         public const string Sheriff = "dredge_npc_sheriff";
         public const string Informant = "dredge_npc_informant";
         public const string Hooded = "dredge_npc_hooded";
 
         private static readonly string[] AllKeys =
         {
-            Cultist, CultistLight, CultistMedium, CultistMut, Noble, Poor, LowerA, LowerB,
-            Farmwife, FarmwifeLight, FarmwifeMedium, FarmwifeMut,
-            Buyer, BuyerLight, BuyerMedium, BuyerHeavy, Sheriff, Informant, Hooded
+            Cultist, Noble, Poor, LowerA, LowerB,
+            Farmwife,
+            Buyer, Sheriff, Informant, Hooded
         };
 
         private static readonly Dictionary<string, Sprite> _cache = new Dictionary<string, Sprite>(StringComparer.Ordinal);
@@ -475,13 +466,14 @@ namespace DredgeFishing
         // ═════════════════════════════ 农妇（正常 / 轻度 / 中度 / 重度四阶段） ═════════════════════════════
 
         /// <summary>0=正常 1=轻度畸变 2=中度畸变 3=重度畸变（v3.46 删除旧「疯狂」阶段）。</summary>
-        public static int FarmwifeStage()
+        // Optional listener supplies a visit stage. Legacy counters are read-only.
+        public static int FarmwifeStage() => VisitStage(0, TideRoomState.FarmwifeFed);
+        internal static int VisitStage(int actor, int legacy)
         {
-            int fed = TideRoomState.FarmwifeFed;
-            if (fed >= FarmwifeMutAt) return 3;
-            if (fed >= FarmwifeMediumAt) return 2;
-            if (fed >= FarmwifeLightAt) return 1;
-            return 0;
+            int[] request = { actor, legacy, 0 };
+            try { ModHelper.SendMessage(DredgeFishingMod.ModId, "visit", request); }
+            catch (Exception ex) { Debug.LogWarning(ex.Message); }
+            return Math.Max(0, Math.Min(3, request[2]));
         }
 
         private static string FarmwifeNameKey(int stage)
@@ -492,13 +484,6 @@ namespace DredgeFishing
             return "npc.farmwife";
         }
 
-        private static string FarmwifeSpriteKey(int stage)
-        {
-            if (stage >= 3) return NpcSprites.FarmwifeMut;
-            if (stage == 2) return NpcSprites.FarmwifeMedium;
-            if (stage == 1) return NpcSprites.FarmwifeLight;
-            return NpcSprites.Farmwife;
-        }
 
         private static void TryQueueFarmwife(int day, StoreClientManager mgr)
         {
@@ -522,7 +507,8 @@ namespace DredgeFishing
                 c.identifier = FarmwifeId;
                 c.nonShootable = stage < 1;   // 一旦开始畸变就可以被枪击/报警
                 c.displayName = Loc.T(FarmwifeNameKey(stage));
-                c.spriteName = FarmwifeSpriteKey(stage);
+                c.spriteName = NpcSprites.Farmwife;
+                if (stage > 0) c.AddTag("df_visit_" + stage);
                 StoreClientFactionSetup.InitLowerLevelCitizen(c);
 
                 if (c.clientBuyingTagList == null) c.clientBuyingTagList = new List<string>();
@@ -538,7 +524,6 @@ namespace DredgeFishing
                     try { c.SetBudget(budget); } catch { }
                     c.clientBuyingTagList.Add(CultNpc.BuyTag);
                     c.willAcceptItem = CultNpc.IsAberrantFish;
-                    c.onItemBought = (item, cost) => OnFarmwifeAte(item);
 
                     c.nonShootable = false;
                     c.arrestable = true;
@@ -573,7 +558,6 @@ namespace DredgeFishing
                     try { c.SetBudget(260 + day * 8); } catch { }
                     c.clientBuyingTagList.Add(CultNpc.BuyTag);
                     c.willAcceptItem = CultNpc.IsAberrantFish;
-                    c.onItemBought = (item, cost) => OnFarmwifeAte(item);
                     SetupFarmwifeDialogue(c, "npc.farmwifeLine1", "npc.farmwifeLine2", "npc.farmwifeLine3", () => OfferPoorFish());
                 }
 
@@ -604,24 +588,7 @@ namespace DredgeFishing
         }
 
         /// <summary>农妇吃下一条畸变鱼：计数推进形态，跨过阈值时提示玩家她的变化。</summary>
-        private static void OnFarmwifeAte(GameItem item)
-        {
-            try
-            {
-                if (item == null || !CultNpc.IsAberrantFish(item)) return;
-                int before = TideRoomState.FarmwifeFed;
-                TideRoomState.AddFarmwifeFed(1);
-                int after = TideRoomState.FarmwifeFed;
-                if (before < FarmwifeLightAt && after >= FarmwifeLightAt)
-                    Notify("npc.farmwifeBecomeLight");
-                else if (before < FarmwifeMediumAt && after >= FarmwifeMediumAt)
-                    Notify("npc.farmwifeBecomeMedium");
-                else if (before < FarmwifeMutAt && after >= FarmwifeMutAt)
-                    Notify("npc.farmwifeBecomeMut");
-                Debug.Log("[DredgeFishing] farmwife ate aberrant fish: " + before + " -> " + after);
-            }
-            catch (Exception e) { Debug.LogWarning("[DredgeFishing] farmwife ate hook failed: " + e.Message); }
-        }
+
 
         /// <summary>变异农妇被原版治安部逮捕时的对话（结尾必须调用原版 OnArrestDialoguePlayed 走完流程）。</summary>
         private static Dialogue BuildFarmwifeArrestDialogue()

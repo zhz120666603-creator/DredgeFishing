@@ -55,7 +55,8 @@ namespace DredgeFishing
             // Retry on new game / save load, without flagging a failed call as successful.
             try
             {
-                if (NetworkUpgradeList.UnlockActions != null) RegisterNode();
+                PlayerStore store = TryGetReadyStore();
+                if (store != null && NetworkUpgradeList.UnlockActions != null) RegisterNode(store);
             }
             catch (Exception e) { Debug.LogWarning("[DredgeFishing] merchant node deferred: " + e.Message); }
             try
@@ -78,9 +79,20 @@ namespace DredgeFishing
 
         // ------------------------------------------------------------------ 王尔德网络节点
 
-        private static void RegisterNode()
+        // PlayerStore.Instance lazily constructs a store; reading it before NewGameData is ready
+        // throws in the native constructor and can initialize state while still in the menu.
+        private static PlayerStore TryGetReadyStore()
         {
-            if (_nodeRegistered && NetworkUpgradeList.UnlockActions.ContainsKey(NodeId)) return;
+            NewGameData data = NewGameData.Instance;
+            if (data == null || data.isInMainMenu || !PlayerStore.HasInstance) return null;
+            PlayerStore store = PlayerStore.Instance;
+            return store != null && store.networkUpgrade != null ? store : null;
+        }
+
+        private static void RegisterNode(PlayerStore store)
+        {
+            if (_nodeRegistered && NetworkUpgradeList.UnlockActions.ContainsKey(NodeId)
+                && store.networkUpgrade.ContainsKey(NodeId)) return;
             ModHelper.AddNetworkUpgrade(
                 DredgeFishingMod.ModId,
                 NodeId,
@@ -90,7 +102,7 @@ namespace DredgeFishing
                 () => Loc.T("merchant.node.desc"),
                 OnNodeUnlocked,
                 null,
-                DredgeFishingMod.ModId + ":merchant_icon",
+                DredgeFishingMod.ModId + ":abyss_peddler",
                 null,
                 0,
                 () => Loc.T("merchant.node.subtitle"),
@@ -116,11 +128,33 @@ namespace DredgeFishing
 
         public static bool IsUnlocked()
         {
-            try { return NetworkUpgrade.IsUnlocked(NodeId); }
+            try { return TryGetReadyStore() != null && NetworkUpgrade.IsUnlocked(NodeId); }
             catch { return false; }
         }
 
-        // 把内嵌贴图挂进 LoadedMod.Sprites，供王尔德网络卡片按 iconKey（modId:merchant_icon）解析。
+        // Resolve the icon when the network builds its slots as well as at startup:
+        // the loaded sprite dictionary may not be ready during Install.
+        [HarmonyPatch(typeof(WildNetworkUI), "BuildSlot")]
+        internal static class MerchantSlotPatch
+        {
+            private static void Prefix(string __1)
+            {
+                if (__1 == NodeId) InjectIcon();
+            }
+
+            private static void Postfix(RectTransform __0, string __1)
+            {
+                if (__1 != NodeId || __0 == null || __0.childCount == 0) return;
+                var slot = __0.GetChild(__0.childCount - 1);
+                if (slot.name != "slot_" + NodeId) return;
+                var icon = slot.Find("icon")?.GetComponent<UnityEngine.UI.Image>();
+                var sprite = DredgeFishingMod.LoadUiSprite("abyss_peddler.png");
+                if (icon != null && sprite != null) icon.sprite = sprite;
+                var tip = slot.GetComponent<CustomUITooltipTrigger>() ?? slot.gameObject.AddComponent<CustomUITooltipTrigger>();
+                tip.tooltipText = Loc.T("merchant.name") + "\n" + Loc.T("merchant.node.desc");
+            }
+        }
+
         private static void InjectIcon()
         {
             try
@@ -128,17 +162,12 @@ namespace DredgeFishing
                 LoadedMod loaded = ModLoader.Mods.Find(m => m.Manifest != null && m.Manifest.ID == DredgeFishingMod.ModId);
                 if (loaded == null || loaded.Sprites == null) return;
                 Sprite old;
-                if (loaded.Sprites.TryGetValue("merchant_icon", out old) && old != null) return;
+                if (loaded.Sprites.TryGetValue("abyss_peddler", out old) && old != null) return;
 
-                Texture2D tex = DredgeFishingMod.LoadUiTexture("merchant_icon.png", false);
-                if (tex == null) return;
-                tex.name = "dredge_ui_merchant_icon";
-                tex.filterMode = FilterMode.Point;
-                tex.wrapMode = TextureWrapMode.Clamp;
-                Sprite sp = Sprite.Create(tex, new Rect(0f, 0f, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f, 0u, SpriteMeshType.FullRect);
-                sp.name = "merchant_icon";
-                loaded.Sprites["merchant_icon"] = sp;
-                Debug.Log("[DredgeFishing] merchant icon sprite injected: " + tex.width + "x" + tex.height);
+                var sprite = DredgeFishingMod.LoadUiSprite("abyss_peddler.png");
+                if (sprite == null) return;
+                sprite.texture.filterMode = FilterMode.Point;
+                loaded.Sprites["abyss_peddler"] = sprite;
             }
             catch (Exception e)
             {
@@ -166,22 +195,22 @@ namespace DredgeFishing
         {
             try
             {
-                if (PlayerStore.Instance == null || PlayerStore.Instance.networkUpgrade == null || PlayerStore.Instance.PhoneClientDict == null) return;
+                PlayerStore store = TryGetReadyStore();
+                if (store == null || store.PhoneClientDict == null) return;
                 if (!IsUnlocked()) return;
-                if (!PlayerStore.Instance.PhoneClientDict.ContainsKey(PhoneNumber))
+                if (!store.PhoneClientDict.TryGetValue(PhoneNumber, out StorePhoneClient pc) || pc == null)
                 {
-                    PlayerStore.Instance.PhoneClientDict[PhoneNumber] = CreatePhoneClient();
+                    store.PhoneClientDict[PhoneNumber] = CreatePhoneClient();
                     Debug.Log("[DredgeFishing] merchant phone client added: " + PhoneNumber);
                 }
                 else
                 {
-                    StorePhoneClient pc = PlayerStore.Instance.PhoneClientDict[PhoneNumber];
-                    if (pc != null && string.IsNullOrEmpty(pc.dialogFuncId)) pc.dialogFuncId = PhoneDialogId;
+                    if (string.IsNullOrEmpty(pc.dialogFuncId)) pc.dialogFuncId = PhoneDialogId;
                 }
             }
             catch (Exception e)
             {
-                Debug.LogWarning("[DredgeFishing] merchant phone register failed: " + e.Message);
+                Debug.LogWarning("[DredgeFishing] merchant phone register failed: " + e);
             }
         }
 

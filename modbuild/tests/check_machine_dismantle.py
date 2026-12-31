@@ -9,6 +9,8 @@ assert 'if (!DredgeCraftMachines.EvacuateForDismantle(machine))' in src
 assert 'RuinedMachineHelper.Dismantle(machine, tool);' in src
 assert 'typeof(GameItemElement)' not in src and 'typeof(GameItem), nameof(GameItem.Destroy)' not in src
 body=src[src.index("        internal static bool IsProtectedMachine("):src.index("        private static string SelectedRequirements(")]
+migration=src[src.index("        private const string GridVersion"):src.index("        private static string Selection")]
+migration=migration.replace('        [HarmonyPatch(typeof(SaveManager), "DecodeNodesInternal")]','').replace("private static void Prefix","public static void Prefix")
 stubs=r"""
 using System;
 using System.Collections.Generic;
@@ -53,7 +55,19 @@ public class GameGridInventory:GameInventory {
    return s;
  }
 }
-public class GameSlotInventory:GameInventory {}
+public class TagSystem {
+ public bool migrated;
+ public bool IsTag(string key)=>migrated;
+ public void EnableTag(string key)=>migrated=true;
+}
+public class SaveItemNode {
+ public string identifier;
+ public long uuid;
+ public TagSystem itemState=new();
+ public List<long> childItems=new();
+ public List<int> childItemInventoryNode=new();
+ public GridShapeBuilder itemShape=new(4,4),itemModifiedShape=new(4,4);
+}
 public class SlotMarker {
  public GameItem item,targetItem; public GameInventory inventory;public GridShape itemGridShape;public int numTransfer;
  public bool IsValid()=>numTransfer>0;
@@ -90,7 +104,7 @@ public static class DredgeCraftMachines {
    output=machine.Stores.OfType<GameGridInventory>().Skip(1).FirstOrDefault();
    return input!=null&&output!=null;
  }
- private static List<GameSlotInventory> StockSlots(GameItem machine)=>machine.Stores.OfType<GameSlotInventory>().ToList();
+ private static List<GameGridInventory> StockSlots(GameItem machine)=>machine.Stores.OfType<GameGridInventory>().Skip(2).ToList();
  private static void RefreshStatus(GameItem machine){}
 """
 tests=r"""
@@ -103,18 +117,37 @@ public class Tests {
     var i=new GameItem{identifier=id,modifiedShape=Shape(s,w,x,y)};
     Check(inv.UncheckedAccept(i),"test setup");return i;
  }
- static (GameItem machine,GameItem tool,GameGridInventory input,GameGridInventory output,GameSlotInventory stock) Setup(int main,int back){
+ static (GameItem machine,GameItem tool,GameGridInventory input,GameGridInventory output,GameGridInventory stock) Setup(int main,int back){
     EmporiumEntry.Instance=new(){invElement=Bag(main,1),backInvinvElement=Bag(back,1)};
     var work=Bag(9,4);
     var machine=Item(work,DredgeMaterials.BoxPressMachineId);
     var tool=Item(work,"welder",x:1);
-    var input=Bag(6,4);var output=Bag(6,4);var stock=new GameSlotInventory();
+    var input=Bag(6,4);var output=Bag(6,4);var stock=Bag(16,8);
     machine.Stores.AddRange(new GameInventory[]{input,output,stock});
     foreach(var inv in machine.Stores)inv.Owner=machine;
     EmporiumEntry.Instance.owned.AddRange(new[]{machine,tool});
     return(machine,tool,input,output,stock);
  }
  static int Main(){try{
+    var press=new SaveItemNode{identifier="b"};
+    var nodes=new List<SaveItemNode>{press};
+    for(int n=1;n<=10;n++){
+      press.childItems.Add(n);press.childItemInventoryNode.Add(n+1);
+      nodes.Add(new SaveItemNode{uuid=n});
+    }
+    DredgeCraftMachines.StockMigration.Prefix(nodes);
+    Check(press.childItemInventoryNode.SequenceEqual(new[]{2,3,4,4,4,4,4,4,4,4}),"inventory mapping");
+    var cells=new HashSet<int>();
+    foreach(var node in nodes.Skip(3)){
+      var shape=node.itemModifiedShape.Build();
+      Check(shape.minX==node.itemShape.minX && shape.minY==node.itemShape.minY,"shape agreement");
+      for(int x=shape.minX;x<shape.minX+4;x++)for(int y=shape.minY;y<shape.minY+4;y++)
+        Check(x>=0&&x<16&&y>=0&&y<8&&cells.Add(x+16*y),"stock overlap");
+    }
+    nodes[3].itemModifiedShape.SetPosition(7,2);
+    DredgeCraftMachines.StockMigration.Prefix(nodes);
+    Check(nodes[3].itemModifiedShape.minX==7 && cells.Count==128,"reload preserves custom position");
+    Console.WriteLine("PASS: eight full slots migrated, repeat decode preserves grid");
     var (m,t,i,o,s)=Setup(2,1);
     GameItem a=Item(i), b=Item(o,"product"), c=Item(s,"stored");
     Check(DredgeCraftMachines.CanDismantle(t,m),"welder valid");
@@ -148,7 +181,7 @@ with tempfile.TemporaryDirectory(dir=cache) as tmp:
  out=Path(tmp)
  for name in ("GridShape.cs","GridShapeBuilder.cs"):
   (out/name).write_bytes((orig/name).read_bytes())
- (out/"Tests.cs").write_text(stubs+body+tests,encoding="utf-8")
+ (out/"Tests.cs").write_text(stubs+migration+body+tests,encoding="utf-8")
  (out/"Tests.csproj").write_text('<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><UseAppHost>false</UseAppHost><TargetFramework>net10.0</TargetFramework><UseSharedCompilation>false</UseSharedCompilation></PropertyGroup></Project>')
  subprocess.run(["dotnet","build",str(out/"Tests.csproj"),"-c","Release","-v:q"],env=env,check=True)
  assert not (out/"bin/Release/net10.0/Tests.exe").exists()

@@ -65,7 +65,26 @@ for lang in ("zh","en","de","es","fr","ja","pl","ru"):
  loc=list(csv.reader((p/"EmbeddedAssets/Localization"/f"{lang}.csv").open(encoding="utf-8-sig")))
  counts=collections.Counter(row[0] for row in loc if row)
  assert all(counts[k]==1 for k in keys),(lang,[k for k in keys if counts[k]!=1])
-assert not list((p/"EmbeddedAssets/Textures").rglob("dredge_mat_spec_*.png"))
-assert not list((p/"EmbeddedAssets/Textures").rglob("dredge_craft_v2_*.png"))
-print("133 dedicated materials, 16 farming species, 16 recipes, all eight specific 9x4 combinations fit, box pools and eight locale keys passed; no dedicated/crafted new artwork")
-
+from PIL import Image
+from hashlib import sha256
+seen=set()
+thin=[]
+for d in [*mats.values(),*crafted.values()]:
+    key=d["Id"]
+    w,h=int(d["W"]),int(d["H"])
+    mask=d.get("Mask","1"*(w*h))
+    for folder,name in [("Items",key),("UI","guide_"+key)]:
+        path=p/"EmbeddedAssets/Textures"/folder/(name+".png")
+        with Image.open(path) as img:
+            assert img.mode=="RGBA" and img.getchannel("A").getextrema()==(0,255),key
+            if folder=="UI":continue
+            assert img.size==(w*64,h*64),key
+            digest=sha256(img.tobytes()).digest()
+            assert digest not in seen,key
+            seen.add(digest)
+            for j,c in enumerate(mask):
+                x=j%w*64;y=j//w*64
+                coverage=4096-img.getchannel("A").crop((x,y,x+64,y+64)).histogram()[0]
+                assert (coverage>=100 if c=="1" else coverage==0),(key,j,coverage)
+                if c=="1" and coverage<250:thin.append((key,j,coverage))
+print("PASS 133 materials, 16 products, 149 guide plates, unique textures and exact masks",thin)
