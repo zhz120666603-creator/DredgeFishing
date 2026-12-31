@@ -323,7 +323,7 @@ namespace DredgeFishing
                     if (inner != null) inner.mayInventoryAddItemFunc = oldMay;
                 }
                 int placed = inner != null && inner.childItems != null ? inner.childItems.Count : 0;
-                if (placed > 0) FishAchievements.CountSeaChest();
+                if (placed > 0) FishAchievements.CountSeaChest(def.Kind);
                 Debug.Log("[DredgeFishing] sea chest contents generated on open: " + def.Kind + ", items=" + placed);
             }
             catch (Exception e)

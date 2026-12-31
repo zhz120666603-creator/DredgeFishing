@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Reflection;
@@ -25,6 +25,7 @@ public sealed class TankView : MonoBehaviour
     private readonly List<GameItemElement> removed = new List<GameItemElement>();
     private readonly Dictionary<string, SchoolTerritory> territories = new Dictionary<string, SchoolTerritory>(StringComparer.Ordinal);
     private readonly List<double[]> territoryZones = new List<double[]>();
+    private Dictionary<string, List<FishActor>> schools = new Dictionary<string, List<FishActor>>(StringComparer.Ordinal);
     private readonly Dictionary<string, RosterLine> roster = new Dictionary<string, RosterLine>(StringComparer.Ordinal);
     private float nextRefresh;
     private bool released;
@@ -635,10 +636,12 @@ public sealed class TankView : MonoBehaviour
         float height = grid.heightPixels;
         if (width <= 0f || height <= 0f || fish.Count == 0)
         {
+            schools.Clear();
             territories.Clear();
             return;
         }
         Dictionary<string, List<FishActor>> bySpecies = new Dictionary<string, List<FishActor>>(StringComparer.Ordinal);
+        schools = bySpecies;
         foreach (FishActor actor in fish.Values)
         {
             if (actor == null || !actor.Alive || actor.IsCorpse) continue;
@@ -768,12 +771,17 @@ public sealed class TankView : MonoBehaviour
             {
                 territory.Tick(dt, Math.Max(2.0, territory.Width * 0.028));
             }
+            PrepareSchoolPlay(dt, width, height, scale);
 
             // v3.12.0 鱼箱生态：底部水草生长/被啃食、撒食/抢食、三五成群嬉戏、领地围攻与逃跑、死亡沉底翻肚。
             EnsureWeedsSeeded(width, height);
             UpdateWeeds(dt, width, height, now);
             UpdateFood(dt, width, height, now, scale);
             UpdateEcology(dt, width, height, scale);
+            // 有成员追食、受惊、围攻或死亡，全群停止嬉戏而非把同伴留在圈里。
+            foreach (var group in schools.Values)
+                foreach (var actor in group)
+                    if (actor.PlayBlocked) { actor.Territory?.CancelPlay(); break; }
 
             foreach (FishActor actor in fish.Values)
             {
@@ -803,6 +811,7 @@ public sealed class TankView : MonoBehaviour
             actor.Dispose();
         }
         fish.Clear();
+        schools.Clear();
         territories.Clear();
         ClearVisualFx();
         if (water != null) water.Shadows.Clear();
@@ -1256,6 +1265,49 @@ public sealed class TankView : MonoBehaviour
         }
     }
 
+    private void PrepareSchoolPlay(float dt, float width, float height, float scale)
+    {
+        foreach (var kv in schools)
+        {
+            if (!territories.TryGetValue(kv.Key, out SchoolTerritory t)) continue;
+            var group = kv.Value;
+            if (group.Count < 3 || group.Count > 5) { t.CancelPlay(); continue; }
+            double radius = 0.0, speed = double.MaxValue;
+            bool eligible = true, ready = true;
+            foreach (var actor in group)
+            {
+                if (!actor.CanJoinPlay) { eligible = false; break; }
+                Vector2 d = actor.BodySize(width,height);
+                radius = Math.Max(radius, Math.Sqrt(d.x*d.x+d.y*d.y)*0.5);
+                speed = Math.Min(speed, actor.PlaySpeed(scale));
+                ready &= actor.AtPlaySlot();
+            }
+            if (!eligible) { t.CancelPlay(); continue; }
+            bool wasPlaying = t.Playing;
+            t.PreparePlay(dt, group.Count, radius, speed, width, height, ready);
+            if (t.CompletedOrbit) try { FishAchievements.OnModernSchoolCompleted(); } catch { }
+            if (!wasPlaying && t.Playing)
+            {
+                // 按当下绕中心的角度分配队位，集合时保持环状顺序，避免横穿彼此。
+                group.Sort((a,b) => t.PlayAngleOf(a.PlayX,a.PlayY).CompareTo(t.PlayAngleOf(b.PlayX,b.PlayY)));
+                // 选使总集合距离最小的循环偏移（固定顺序，不交叉换位）。
+                double best = double.MaxValue; int offset = 0;
+                for (int k=0;k<group.Count;k++)
+                {
+                    double cost=0;
+                    for (int i=0;i<group.Count;i++)
+                    {
+                        t.PlayTarget((i+k)%group.Count, out double x, out double y, out _, out _);
+                        double dx=group[i].PlayX-x, dy=group[i].PlayY-y;
+                        cost += dx*dx+dy*dy;
+                    }
+                    if(cost<best) { best=cost; offset=k; }
+                }
+                for(int i=0;i<group.Count;i++) group[i].PlaySlot=(i+offset)%group.Count;
+            }
+        }
+    }
+
     private void UpdateEcology(float dt, float width, float height, float scale)
     {
         livingBuffer.Clear();
@@ -1279,7 +1331,7 @@ public sealed class TankView : MonoBehaviour
             for (int i = 0; i < livingBuffer.Count; i++)
             {
                 FishActor m = livingBuffer[i];
-                if (m.SchoolKey == tv.Key && m.IsHerbivore) { anyHerb = true; break; }
+                if (m.SchoolKey == tv.Key && m.IsHerbivore && m.SchoolCount >= 2) { anyHerb = true; break; }
             }
             if (!anyHerb) continue;
             FishActor intr = null;
@@ -1334,7 +1386,11 @@ public sealed class TankView : MonoBehaviour
                 float dx = ip.x - ap.x;
                 float dy = ip.y - ap.y;
                 float dist = Mathf.Sqrt(dx * dx + dy * dy);
-                a.SteerTo(ip.x, ip.y, 1.5f);
+                // 分散到入侵者四周的不同方位，围攻而不是所有鱼挤在同一个坐标。
+                float theta = a.SchoolSlot * (2f * Mathf.PI / Mathf.Max(2,a.SchoolCount));
+                float hx = (a.HalfWidth + intr.HalfWidth)*0.68f + 2f*scale;
+                float hy = (a.HalfHeight + intr.HalfHeight)*0.85f + 3f*scale;
+                a.SteerTo(ip.x + Mathf.Cos(theta)*hx, ip.y + Mathf.Sin(theta)*hy, 1.5f);
                 float reach = a.HalfWidth + intr.HalfWidth + 7f * scale;
                 if (dist <= reach && a.BiteCooldown <= 0f)
                 {
@@ -1373,6 +1429,7 @@ public sealed class TankView : MonoBehaviour
             }
 
             // 啃底部水草：草食 / 杂食鱼会游过去一口口把水草啃短，直到啃光。
+            if (a.Territory?.Playing == true) continue; // 嬉戏期间暂停啃草；抢食、逃跑、围攻仍优先。
             if (a.CanGraze && a.EatPause <= 0f && weeds.Count > 0)
             {
                 Vector2 ap = a.Position;

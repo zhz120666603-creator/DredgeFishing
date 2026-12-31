@@ -294,38 +294,39 @@ namespace DredgeFishing
             bg.color = Color.white;
             bg.raycastTarget = true;
 
-            Text title = LocalText(_panel, "Title", Loc.T("location.title"), -100f, 214f, 470f, 48f, 40, LightGold, TextAnchor.MiddleLeft, true);
+            // Keep the center below the frame's hanging brass ornament.
+            Text title = LocalText(_panel, "Title", Loc.T("location.title"), 0f, 198f, 744f, 43f, 39, LightGold, TextAnchor.MiddleCenter, true);
             AddShadow(title, new Color(0f, 0f, 0f, 0.85f), new Vector2(2f, -2f));
-            Text sub = LocalText(_panel, "Sub", Loc.T("gf.riskSubtitle"), -100f, 174f, 660f, 34f, 28, SoftWhite, TextAnchor.MiddleLeft, true);
+            BestFit(title, 22, 39);
+            Text sub = LocalText(_panel, "Sub", Loc.T("gf.riskSubtitle"), 0f, 158f, 670f, 30f, 25, Muted, TextAnchor.MiddleCenter, false);
             AddShadow(sub, new Color(0f, 0f, 0f, 0.7f), new Vector2(1.5f, -1.5f));
-            BestFit(sub, 18, 28);
+            BestFit(sub, 15, 25);
+            LocalImage(_panel, "HeaderRuleL", -365f, 151f, 38f, 2f, null, new Color(0.75f, 0.60f, 0.34f, 0.72f));
+            LocalImage(_panel, "HeaderRuleR", 365f, 151f, 38f, 2f, null, new Color(0.75f, 0.60f, 0.34f, 0.72f));
 
-            // v3.34.0：不再创建右上角 × 按钮（主面板只能通过「返回」或 Esc 离开，保证一定回到当铺）。
+            // Two tiers of matching inlaid, non-interactive nautical instrument cards.
+            RectTransform costCard = InlaidCard(_panel, "CostCard", -205f, 101f, 386f, 78f, Gold);
+            Text costLabel = LocalText(costCard, "Label", Loc.T("gf.costLabel"), 0f, 19f, 346f, 29f, 25, Muted, TextAnchor.MiddleCenter, true);
+            BestFit(costLabel, 16, 25);
+            _costValue = LocalText(costCard, "Value", "", 0f, -15f, 346f, 32f, 31, Gold, TextAnchor.MiddleCenter, true);
+            BestFit(_costValue, 17, 31);
 
-            // 卡片一：每次抛竿消耗
-            RectTransform costCard = LocalNode(_panel, "CostCard", -205f, 112f, 390f, 86f);
-            Image costBg = costCard.gameObject.AddComponent<Image>();
-            costBg.sprite = _spRow; costBg.type = Image.Type.Sliced; costBg.color = new Color(1f, 1f, 1f, 0.9f); costBg.raycastTarget = false;
-            LocalText(costCard, "Label", Loc.T("gf.costLabel"), 0f, 24f, 350f, 34f, 28, SoftWhite, TextAnchor.MiddleCenter, true);
-            _costValue = LocalText(costCard, "Value", "", 0f, -12f, 350f, 36f, 32, Gold, TextAnchor.MiddleCenter, true);
+            RectTransform remainCard = InlaidCard(_panel, "RemainCard", 205f, 101f, 386f, 78f, Teal);
+            Text remainLabel = LocalText(remainCard, "Label", Loc.T("gf.castCountLabel"), 0f, 19f, 346f, 29f, 25, Muted, TextAnchor.MiddleCenter, true);
+            BestFit(remainLabel, 16, 25);
+            _remainValue = LocalText(remainCard, "Value", "", 0f, -15f, 346f, 32f, 31, Teal, TextAnchor.MiddleCenter, true);
+            BestFit(_remainValue, 14, 31);
 
-            // 卡片二：今日已抛竿次数与超量理智提醒
-            RectTransform remainCard = LocalNode(_panel, "RemainCard", 205f, 112f, 390f, 86f);
-            Image remainBg = remainCard.gameObject.AddComponent<Image>();
-            remainBg.sprite = _spRow; remainBg.type = Image.Type.Sliced; remainBg.color = new Color(1f, 1f, 1f, 0.9f); remainBg.raycastTarget = false;
-            LocalText(remainCard, "Label", Loc.T("gf.castCountLabel"), 0f, 24f, 350f, 34f, 28, SoftWhite, TextAnchor.MiddleCenter, true);
-            _remainValue = LocalText(remainCard, "Value", "", 0f, -12f, 350f, 36f, 32, Teal, TextAnchor.MiddleCenter, true);
-            BestFit(_remainValue, 14, 32);
-
-            // 卡片三：鱼竿 / 鱼箱等级
-            RectTransform toolCard = LocalNode(_panel, "ToolCard", 0f, 16f, 810f, 86f);
-            Image toolBg = toolCard.gameObject.AddComponent<Image>();
-            toolBg.sprite = _spRow; toolBg.type = Image.Type.Sliced; toolBg.color = new Color(1f, 1f, 1f, 0.9f); toolBg.raycastTarget = false;
-            LocalImage(toolCard, "Divider", 0f, 0f, 2f, 56f, null, new Color(0.85f, 0.72f, 0.45f, 0.35f));
-            _rodTitle = LocalText(toolCard, "RodTitle", "", -200f, 17f, 360f, 34f, 27, Gold, TextAnchor.MiddleCenter, true);
-            _rodSub = LocalText(toolCard, "RodSub", "", -200f, -17f, 360f, 34f, 28, SoftWhite, TextAnchor.MiddleCenter, true);
-            _basketTitle = LocalText(toolCard, "BasketTitle", "", 200f, 17f, 360f, 34f, 27, Gold, TextAnchor.MiddleCenter, true);
-            _basketSub = LocalText(toolCard, "BasketSub", "", 200f, -17f, 360f, 34f, 28, SoftWhite, TextAnchor.MiddleCenter, true);
+            RectTransform rodCard = InlaidCard(_panel, "RodCard", -205f, 8f, 386f, 85f, Gold);
+            _rodTitle = LocalText(rodCard, "RodTitle", "", 0f, 19f, 346f, 29f, 27, Gold, TextAnchor.MiddleCenter, true);
+            _rodSub = LocalText(rodCard, "RodSub", "", 0f, -14f, 354f, 36f, 25, SoftWhite, TextAnchor.MiddleCenter, true);
+            BestFit(_rodTitle, 16, 27);
+            BestFit(_rodSub, 14, 25);
+            RectTransform basketCard = InlaidCard(_panel, "BasketCard", 205f, 8f, 386f, 85f, Teal);
+            _basketTitle = LocalText(basketCard, "BasketTitle", "", 0f, 19f, 346f, 29f, 27, Gold, TextAnchor.MiddleCenter, true);
+            _basketSub = LocalText(basketCard, "BasketSub", "", 0f, -14f, 354f, 36f, 25, SoftWhite, TextAnchor.MiddleCenter, true);
+            BestFit(_basketTitle, 16, 27);
+            BestFit(_basketSub, 14, 25);
 
             _castBtn = AddButton(_panel, "CastBtn", "", 0f, -80f, 640f, 74f, GalaxyFishingLocation.CastFromUI, 36, LightGold);
             _recycleBtn = AddButton(_panel, "RecycleBtn", Loc.T("gf.recycleButton"), -200f, -162f, 396f, 54f, OpenRecycle, 26, Teal);
@@ -333,6 +334,33 @@ namespace DredgeFishing
 
             _recycleSummary = LocalText(_panel, "RecycleSummary", "", 0f, -210f, 800f, 34f, 28, SoftWhite, TextAnchor.MiddleCenter, true);
             BestFit(_recycleSummary, 18, 28);
+        }
+
+        // Reuses native UI Images only, no generated bitmap and no per-frame updates.
+        // A muted aged-brass bevel plus dark glass, soft top wash and four
+        // inset corner brackets echo the existing ornate seafaring frame.
+        private static RectTransform InlaidCard(Transform parent, string name, float x, float y, float w, float h, Color accent)
+        {
+            RectTransform card = LocalNode(parent, name, x, y, w, h);
+            Color bronze = new Color(0.40f, 0.32f, 0.18f, 0.95f);
+            Color bevel = new Color(0.82f, 0.67f, 0.39f, 0.54f);
+            LocalImage(card, "Shadow", 1f, -3f, w, h, null, new Color(0.015f, 0.028f, 0.043f, 0.80f));
+            LocalImage(card, "OuterFrame", 0f, 0f, w, h, null, bronze);
+            LocalImage(card, "Bevel", 0f, 0f, w - 4f, h - 4f, null, bevel);
+            LocalImage(card, "DarkGlass", 0f, 0f, w - 8f, h - 8f, null, new Color(0.038f, 0.092f, 0.137f, 0.98f));
+            LocalImage(card, "UpperWash", 0f, h * 0.22f, w - 10f, h * 0.36f, null, new Color(0.15f, 0.26f, 0.29f, 0.16f));
+            Color glint = new Color(accent.r, accent.g, accent.b, 0.63f);
+            LocalImage(card, "Accent", 0f, h * 0.5f - 4f, 48f, 2f, null, glint);
+            for (int i = 0; i < 4; i++)
+            {
+                float sx = (i & 1) == 0 ? -1f : 1f;
+                float sy = (i & 2) == 0 ? -1f : 1f;
+                float edgeX = sx * (w * 0.5f - 6f);
+                float edgeY = sy * (h * 0.5f - 6f);
+                LocalImage(card, "CornerH" + i, edgeX - sx * 9f, edgeY, 18f, 2.5f, null, bevel);
+                LocalImage(card, "CornerV" + i, edgeX, edgeY - sy * 7f, 2.5f, 14f, null, bevel);
+            }
+            return card;
         }
 
         private void BuildRecyclePanel()
@@ -815,12 +843,14 @@ namespace DredgeFishing
             FishAchievements.Trophy bestFish = default;
             int bestPaid = 0;
             long saleIncome = 0;
+            int recycledEggs = 0;
             for (int i = 0; i < targets.Count; i++)
             {
                 GameItem fish = targets[i];
                 if (fish == null || fish.parentInventory == null) continue;
                 long price = RecyclePrice(fish);
-                var specimen = IsRecycleEgg(fish) ? default(FishAchievements.Trophy) : FishAchievements.Trophy.Capture(fish);
+                bool isEgg = IsRecycleEgg(fish);
+                var specimen = isEgg ? default(FishAchievements.Trophy) : FishAchievements.Trophy.Capture(fish);
                 try
                 {
                     GeneralHelper.SetItemOwned(fish, false);
@@ -829,6 +859,7 @@ namespace DredgeFishing
                 catch { continue; }
                 count++;
                 int paid = (int)Math.Min(price, Math.Max(0L, 2000000000L-total));
+                if (isEgg && paid > 0) recycledEggs++;
                 if (specimen.Id != null)
                 {
                     saleIncome += paid;
@@ -842,6 +873,7 @@ namespace DredgeFishing
                 {
                     PlayerStore.Instance.playerCash += (int)Math.Min(2000000000L, total);
                     FishAchievements.RecordSale(saleIncome,bestPaid,bestFish);
+                    FishAchievements.OnModernEggsRecycled(recycledEggs);
                 } } catch { }
                 try { AudioManager.Instance.Play2("click_vintage"); } catch { }
                 try { StoreUIManager.Instance.Notify(Loc.T("gf.recycleToast", count, total)); } catch { }

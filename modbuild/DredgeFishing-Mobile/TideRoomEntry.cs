@@ -11,10 +11,13 @@ namespace DredgeFishing
     {
         // v3.11.5：默认位置改到当铺右墙「Eat more Nutrifruit」海报右侧、线缆旁的墙面空白处，
         // 这是玩家反馈中指定的位置；旧默认位（0.29,0.70 / 0.075,0.60）读档时一次性迁移。
-        public float entryX = 0.9368f;
-        public float entryY = 0.7056f;
+        public const float DefaultEntryX = 0.9368f;
+        public const float DefaultEntryY = 0.7056f;
+        public const int CurrentLayoutRev = 2;
+        public float entryX = DefaultEntryX;
+        public float entryY = DefaultEntryY;
         // 布局版本：0 / 缺失 = 最初默认位，1 = 左侧墙默认位，2 = 右墙默认位。
-        public int layoutRev = 2;
+        public int layoutRev = CurrentLayoutRev;
         // 是否已展示过「金枪鱼就是收藏室入口」的首次引导提示。
         public bool hintSeen = false;
     }
@@ -62,8 +65,8 @@ namespace DredgeFishing
         private Sprite _spEntry;
         private Sprite _spPanelDark;
 
-        private float _nx = 0.9368f;
-        private float _ny = 0.7056f;
+        private float _nx = RoomUiPrefs.DefaultEntryX;
+        private float _ny = RoomUiPrefs.DefaultEntryY;
         private bool _pressing;
         private bool _dragging;
         private int _dragButton;
@@ -73,8 +76,8 @@ namespace DredgeFishing
         private Vector2 _pressLocal;
         private bool _visible;
         private float _hoverStart = -1f;
+        private float _retrySpriteAt;
         private float _scale = 1f;
-        private float _nextVisibilityCheck;
         private bool _canShow;
         private float _appliedCanvasW;
         private float _appliedCanvasH;
@@ -88,13 +91,18 @@ namespace DredgeFishing
 
         public static void EnsureCreated()
         {
-            if (_instance != null && _instance._root != null) {
-                _instance.gameObject.SetActive(true);
+            if (_instance != null && _instance._root != null && _instance._img != null)
+            {
+                // Load/new-game runs even while the shop is not yet ready. Wake the controller
+                // first, with the icon hidden, so it can detect the actual own store next frame.
+                _instance.SetVisible(false, true);
+                if (!_instance.gameObject.activeSelf) _instance.gameObject.SetActive(true);
                 _instance.enabled = true;
                 RefreshVisibilityImmediate();
                 return;
             }
             if (_instance != null) UnityEngine.Object.Destroy(_instance.gameObject);
+            _instance = null;
             GameObject go = null;
             try
             {
@@ -195,15 +203,117 @@ namespace DredgeFishing
             }
         }
 
-        private static void SavePrefs()
+        private static bool SavePrefs()
         {
             try
             {
                 ModHelper.WriteModDataFileText(DredgeFishingMod.ModId, "room_ui.json", JsonUtility.ToJson(_prefs, true));
+                return true;
             }
             catch (Exception e)
             {
                 Debug.LogWarning("[DredgeFishing] room ui prefs save failed: " + e.Message);
+                return false;
+            }
+        }
+
+        // Explicit, independent action: never called on ordinary game/config load.
+        // Keep the hint flag and every other setting intact; write before moving the live icon.
+        internal static bool ResetEntryPosition()
+        {
+            LoadPrefs();
+            float previousX = _prefs.entryX, previousY = _prefs.entryY;
+            int previousRev = _prefs.layoutRev;
+            _prefs.entryX = RoomUiPrefs.DefaultEntryX;
+            _prefs.entryY = RoomUiPrefs.DefaultEntryY;
+            _prefs.layoutRev = RoomUiPrefs.CurrentLayoutRev;
+            if (!SavePrefs())
+            {
+                _prefs.entryX = previousX;
+                _prefs.entryY = previousY;
+                _prefs.layoutRev = previousRev;
+                return false;
+            }
+            if (_instance != null)
+            {
+                _instance._nx = _prefs.entryX;
+                _instance._ny = _prefs.entryY;
+                _instance._pressing = _instance._dragging = false;
+                _instance._dragButton = 0;
+                _instance._blockedAtPress = false;
+                _instance._hoverStart = -1f;
+                _instance.SetTooltip(false);
+                _instance.ApplyPosition();
+                RefreshVisibilityImmediate(); // never force an entrance into another player's shop or an outside scene
+            }
+            return true;
+        }
+
+        // Add a genuine native button, not a config value. The game will neither
+        // Apply nor ResetWidgets this action, and repeated presses always work.
+        internal static void AddResetSetting(CustomUIWindow window, string anchorId = "label_fishPrice")
+        {
+            if (window == null || !window.IsAlive || CustomUIManager.Instance == null) return;
+            var anchor = window.Get(anchorId);
+            var container = anchor?.Rect?.parent?.parent as RectTransform;
+            if (container == null || container.Find("DredgeRoomEntryTools") != null) return;
+
+            var builder = new CustomUIBuilder(CustomUIManager.Instance, window, container);
+            builder.BeginColumn(8f, TextAnchor.MiddleLeft);
+            var section = builder.CurrentContainer;
+            section.name = "DredgeRoomEntryTools";
+            section.SetAsFirstSibling(); // accessible before the economy options, in their native scroll content
+            builder.AddHeader(Loc.T("mod.name") + " · " + Loc.T("room.entry.reset.section"));
+            builder.AddSeparator(null, 2);
+            builder.BeginRow(8f, TextAnchor.MiddleCenter);
+            builder.AddFlexibleSpace();
+            CustomUIElement status = null;
+            builder.AddButton(Loc.T("room.entry.reset.button"), () =>
+            {
+                bool ok = ResetEntryPosition();
+                status?.SetText(Loc.T(ok ? "room.entry.reset.success" : "room.entry.reset.failure"));
+            }, "df_room_entry_reset_button");
+            builder.Last.SetFixedWidth(360f);
+            FitResetLabel(builder.Last);
+            builder.AddFlexibleSpace();
+            builder.End();
+            builder.BeginRow(0f, TextAnchor.MiddleCenter);
+            builder.AddFlexibleSpace();
+            builder.AddLabel(Loc.T("room.entry.reset.hint"), "df_room_entry_reset_status");
+            status = builder.Last;
+            status.SetFixedWidth(360f).SetPreferredSize(360f, 64f);
+            FitResetLabel(status);
+            builder.AddFlexibleSpace();
+            builder.End();
+            builder.AddSpace(12f);
+            builder.End();
+            CustomUIBuilder.RebuildLayout(container);
+        }
+
+        private static void FitResetLabel(CustomUIElement control)
+        {
+            var text = control?.text;
+            if (text == null) return;
+            float size = text.fontSize;
+            text.enableWordWrapping = true;
+            text.enableAutoSizing = true;
+            text.fontSizeMin = Mathf.Min(15f, size);
+            text.fontSizeMax = size;
+            text.alignment = TMPro.TextAlignmentOptions.Center;
+        }
+
+        // ESC > Settings opens GameOptionUIManager.OpenUI. Use its actual native
+        // window and the existing first vanilla option row as a scroll anchor.
+        // Do not register a GameOptionRegistry entry: the native Apply must not
+        // alter our button or fire the reset action.
+        [HarmonyLib.HarmonyPatch(typeof(GameOptionUIManager), nameof(GameOptionUIManager.OpenUI))]
+        private static class InSaveRoomEntryReset
+        {
+            private static void Postfix(GameOptionUIManager __instance, CustomUIWindow ___window)
+            {
+                if (StoreUIManager.Instance == null || !__instance.IsOpen) return;
+                try { AddResetSetting(___window, "label_auto_call_next"); }
+                catch (Exception e) { Debug.LogWarning("[DredgeFishing] in-save room entry reset setting failed: " + e.Message); }
             }
         }
 
@@ -367,16 +477,24 @@ namespace DredgeFishing
 
         // ------------------------------------------------------------------ visibility
 
-        internal static bool CanEnterFromCalendar() => ComputeCanShow();
         private static bool ComputeCanShow()
         {
             try
             {
-                if (EmporiumEntry.Instance == null || PlayerStore.Instance == null) return false;
+                EmporiumEntry shop = EmporiumEntry.Instance;
+                PlayerStore player = PlayerStore.Instance;
+                if (shop == null || player == null) return false;
+                // Native ownership/scene, not merely singleton existence. Multiplayer VisitShop.Show
+                // calls OnLeaveStore, enables the merchant backdrop and sets playerLocation=INVENTOR
+                // without changing MapUIManager.Current. Hosting a guest leaves our own shop active.
+                if (player.playerLocation != PlayerStore.PlayerLocation.IN_STORE) return false;
+                if (shop.storePhysical == null || !shop.storePhysical.activeInHierarchy ||
+                    shop.storeInteractables == null || !shop.storeInteractables.activeInHierarchy) return false;
                 // v3.11.20：鱼入口只挂在当铺店内墙上。外出（银河钓场等夜间地点）或正在出门/返回的转场期间，
                 // 当铺的 EmporiumEntry / PlayerStore 依然存在，必须按 MapUIManager 的外出状态一并隐藏。
                 MapUIManager map = MapUIManager.Instance;
                 if (map != null && (map.IsOutside || map.IsInTransit)) return false;
+                if (map != null && map.upgradeStoreScene != null && map.upgradeStoreScene.activeInHierarchy) return false;
                 // Destination selection is neither outside nor in transit yet.
                 if (TransitUI.IsOpen) return false;
                 // v3.11.7：不再因为「打开了某个界面」就把入口 SetActive(false)。
@@ -390,19 +508,63 @@ namespace DredgeFishing
             catch { return false; }
         }
 
-        // 到达夜间地点 / 离开夜间地点后立即刷新显隐，避免最长 0.15s 的轮询延迟让入口在场景切换时闪现。
+        // 到达夜间地点 / 离开夜间地点后立即刷新显隐，避免入口在场景切换时闪现。
         public static void RefreshVisibilityImmediate()
         {
-            if (_instance == null) return;
             try
             {
-                _instance._canShow = ComputeCanShow();
-                _instance._nextVisibilityCheck = Time.unscaledTime + 0.15f;
-                _instance.SetVisible(_instance._canShow);
+                bool show = ComputeCanShow();
+                if (_instance == null || _instance._root == null || _instance._img == null)
+                {
+                    if (!show) return;
+                    EnsureCreated();
+                }
+                if (_instance == null) return;
+                // The native restore or another UI may have disabled our persistent host object.
+                // Re-enable only in the player's own store; away scenes remain hidden and noninteractive.
+                if (show && !_instance.gameObject.activeSelf) _instance.gameObject.SetActive(true);
+                if (show && !_instance.enabled) _instance.enabled = true;
+                _instance._canShow = show;
+                _instance.SetVisible(show, true);
+                if (show)
+                {
+                    _instance.SyncCanvasMode();
+                    _instance.ApplyPosition();
+                    _instance.RepairEntryVisual(Time.unscaledTime);
+                }
             }
             catch { }
         }
 
+        // Every native shop departure/arrival, including Probably Multiplayer and other compatible
+        // mods using the ordinary lifecycle; no dependency/reflection into third-party assemblies.
+        [HarmonyLib.HarmonyPatch(typeof(EmporiumEntry), nameof(EmporiumEntry.OnLeaveStore))]
+        private static class OwnStoreEntryLeave
+        {
+            private static void Prefix()
+            {
+                try
+                {
+                    if (_instance == null) return;
+                    _instance._canShow = false;
+                    _instance.SetVisible(false, true);
+                }
+                catch { } // Never interfere with native or multiplayer departure.
+            }
+            private static void Postfix() => RefreshVisibilityImmediate();
+        }
+
+        [HarmonyLib.HarmonyPatch(typeof(EmporiumEntry), nameof(EmporiumEntry.OnArriveStore))]
+        private static class OwnStoreEntryArrive
+        {
+            private static void Postfix() => RefreshVisibilityImmediate();
+        }
+
+        [HarmonyLib.HarmonyPatch(typeof(EmporiumEntry), nameof(EmporiumEntry.RestoreStoreUIAfterReturn))]
+        private static class OwnStoreEntryRestore
+        {
+            private static void Postfix() => RefreshVisibilityImmediate();
+        }
 
         // TransitUI.Open runs inside the native asynchronous blackscreen callback.
         // Hide during that exact opening frame; do not depend on the polling delay.
@@ -424,7 +586,6 @@ namespace DredgeFishing
         // ScreenSpaceCamera；入口画布也要跟着切，才能在同一个排序体系里继续被所有界面盖住。
 
         private Rect _lastSafe;
-        private float _retrySpriteAt;
         private void SyncCanvasMode()
         {
             if (_canvas == null) return;
@@ -462,12 +623,25 @@ namespace DredgeFishing
 
         private void SetVisible(bool show, bool force = false)
         {
-            if (!force && show == _visible && _root != null && _root.gameObject.activeSelf == show && (!show || _canvasGroup.alpha > .99f))
+            // Cached desired state alone is not proof that Unity's actual node is still visible.
+            // Native or third-party UI restoration can turn nodes off/on independently.
+            bool rootMatches = _root != null && _root.gameObject.activeSelf == show;
+            bool entryMatches = !show || (_entryRoot != null && _entryRoot.gameObject.activeSelf &&
+                _canvas != null && _canvas.enabled);
+            bool groupMatches = _canvasGroup != null &&
+                Mathf.Approximately(_canvasGroup.alpha, show ? 1f : 0f) &&
+                _canvasGroup.blocksRaycasts == show && _canvasGroup.interactable == show;
+            if (!force && show == _visible && rootMatches && entryMatches && groupMatches)
             {
                 if (!show && _tooltip != null && _tooltip.gameObject.activeSelf) _tooltip.gameObject.SetActive(false);
                 return;
             }
             _visible = show;
+            if (show)
+            {
+                if (_canvas != null) _canvas.enabled = true;
+                if (_entryRoot != null) _entryRoot.gameObject.SetActive(true);
+            }
             if (_root != null) _root.gameObject.SetActive(show);
             if (_canvasGroup != null)
             {
@@ -488,6 +662,25 @@ namespace DredgeFishing
             }
         }
 
+        // Reload an invalid Unity texture after scene changes; also repair an independently
+        // disabled Image object, rather than trusting the controller's cached visible flag.
+        private void RepairEntryVisual(float now)
+        {
+            if (!_visible || _img == null) return;
+            if (!_img.gameObject.activeSelf) _img.gameObject.SetActive(true);
+            if (!_img.enabled) _img.enabled = true;
+            if ((_img.sprite == null || _img.sprite.texture == null) && now >= _retrySpriteAt)
+            {
+                _retrySpriteAt = now + 2f;
+                _spEntry = DredgeFishingMod.LoadUiSprite("tide_entry.png");
+                if (_spEntry != null && _spEntry.texture != null)
+                {
+                    _img.sprite = _spEntry;
+                    if (_shadow != null) _shadow.sprite = _spEntry;
+                }
+            }
+        }
+
         // ------------------------------------------------------------------ update
 
         private void Update()
@@ -502,17 +695,10 @@ namespace DredgeFishing
                     SetVisible(false);
                     return;
                 }
-                if (now >= _nextVisibilityCheck)
-                {
-                    _nextVisibilityCheck = now + 0.15f;
-                    _canShow = ComputeCanShow();
-                }
+                // Cheap native flags each frame; no stale 150ms window on scene switches.
+                _canShow = ComputeCanShow();
                 SetVisible(_canShow);
-                if (_visible && (_img.sprite == null || _img.sprite.texture == null) && now >= _retrySpriteAt) {
-                    _retrySpriteAt = now + 2f;
-                    _spEntry = DredgeFishingMod.LoadUiSprite("tide_entry.png");
-                    if (_spEntry != null) _img.sprite = _shadow.sprite = _spEntry;
-                }
+                RepairEntryVisual(now);
 
                 if (_visible && (Mathf.Abs(CanvasW - _appliedCanvasW) > 1f || Mathf.Abs(CanvasH - _appliedCanvasH) > 1f))
                     ApplyPosition();
@@ -640,7 +826,7 @@ namespace DredgeFishing
                             SavePrefs();
                             SetTooltip(false);
                         }
-                        else if (btn == 0 && !blocked && HitEntry(mouse) && TopHitIsOurs(mouse))
+                        else if (btn == 0 && !blocked && ComputeCanShow() && HitEntry(mouse) && TopHitIsOurs(mouse))
                         {
                             PlayClick();
                             MarkHintSeen();

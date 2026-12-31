@@ -2368,3 +2368,49 @@ room.mirror.status,Состояние тёмного течения
 room.mirror.rules,Правила рассудка
 gf.recycleRoeFert,Оплодотворённая икра
 gf.recycleRoeUnfert,Неоплодотворённая икра
+room.relicVaultHint,Выберите реликвию из инвентаря для выставки
+room.relicVaultEmptyNote,Вернитесь после получения новой реликвии.
+
+# Collection room entrance reset action
+room.entry.reset.section,Вход в коллекционную комнату
+room.entry.reset.button,Сбросить положение входа
+room.entry.reset.hint,Меняется только положение входа. Остальные настройки сохраняются.
+room.entry.reset.success,Вход возвращён на правую стену.
+room.entry.reset.failure,Не удалось сохранить; положение не изменилось. Повторите попытку.
+ach.tab.craft,Изделия
+ach.m_craft_1.title,Первое изделие
+ach.m_craft_1.desc,Создайте 1 изделие на производственном станке.
+ach.m_craft_10.title,Мастер прилива
+ach.m_craft_10.desc,Создайте 10 изделий.
+ach.m_craft_50.title,Мастерская бездны
+ach.m_craft_50.desc,Создайте 50 изделий.
+ach.m_craft_variety_5.title,Умелец
+ach.m_craft_variety_5.desc,Создайте 5 разных изделий.
+ach.m_craft_variety_12.title,Великий мастер
+ach.m_craft_variety_12.desc,Создайте 12 разных изделий.
+ach.m_seal_1.title,Запечатанное прошлое
+ach.m_seal_1.desc,Изготовьте 1 древний запечатанный ящик.
+ach.m_seal_10.title,Хранитель печатей
+ach.m_seal_10.desc,Изготовьте 10 древних запечатанных ящиков.
+ach.m_rod_max.title,Удочка мастера
+ach.m_rod_max.desc,Улучшите удочку до 5-го уровня.
+ach.m_tank_max.title,Глубоководная среда
+ach.m_tank_max.desc,Улучшите техноаквариум до 5-го уровня.
+ach.m_both_tools_max.title,Полная экипировка
+ach.m_both_tools_max.desc,Достигните 5-го уровня удочки и техноаквариума.
+ach.m_open_gold.title,Золотая печать
+ach.m_open_gold.desc,Откройте золотой сундук со дна моря.
+ach.m_open_aberrant.title,Безымянный сундук
+ach.m_open_aberrant.desc,Откройте аномальный морской сундук.
+ach.m_chest_types.title,Пять тайн глубин
+ach.m_chest_types.desc,Откройте все 5 видов морских сундуков по одному разу.
+ach.m_recycle_egg_1.title,Возвращение к приливу
+ach.m_recycle_egg_1.desc,Сдайте 1 икру на рыболовном участке.
+ach.m_recycle_egg_10.title,Ничего не пропадает
+ach.m_recycle_egg_10.desc,Сдайте 10 единиц икры на рыболовном участке.
+ach.m_school_ring.title,Круг друзей
+ach.m_school_ring.desc,"Увидьте, как стая одного вида завершит полный круг."
+ach.m_sanity_return.title,Возвращение ясности
+ach.m_sanity_return.desc,Иммуниваксом восстановите рассудок с менее 25 до 60 или выше.
+ach.m_ab_134.title,Свод бездны
+ach.m_ab_134.desc,Запишите 134 разных аномальных рыб в кодекс.

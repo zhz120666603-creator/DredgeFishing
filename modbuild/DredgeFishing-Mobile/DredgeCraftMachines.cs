@@ -780,11 +780,13 @@ namespace DredgeFishing
                 if (!placed) product.Destroy();
             }
             if (!placed) return false;
+            bool allConsumed = true;
             for (int i = 0; i < consume.Count; i++)
             {
                 try { consume[i].Destroy(); }
-                catch (Exception e) { Debug.LogWarning("[DredgeFishing] machine input removal: " + e.Message); }
+                catch (Exception e) { allConsumed = false; Debug.LogWarning("[DredgeFishing] machine input removal: " + e.Message); }
             }
+            if (allConsumed) try { FishAchievements.OnModernCraft(recipe.ProductId); } catch { }
             try { AudioManager.Instance.Play2("click_vintage"); } catch { }
             return true;
         }

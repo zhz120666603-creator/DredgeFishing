@@ -281,7 +281,6 @@ namespace DredgeFishing
         {
             // 贴图
             _spRoomBg = DredgeFishingMod.LoadUiSprite("room_bg.png");
-            _spChestOpen = DredgeFishingMod.LoadUiSprite("room_chest_open.png");
             _spPanel = DredgeFishingMod.LoadUiSprite("room_panel.png", new Vector4(22, 22, 22, 22));
             _spPanelDark = DredgeFishingMod.LoadUiSprite("room_panel_dark.png", new Vector4(20, 20, 20, 20));
             _spBtn = DredgeFishingMod.LoadUiSprite("room_button.png", new Vector4(14, 14, 14, 14));

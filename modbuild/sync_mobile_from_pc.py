@@ -221,7 +221,6 @@ start = t.index("        private void SyncCanvasMode()")
 end = t.index("        private void SetVisible(",start)
 t = t[:start] + """
         private Rect _lastSafe;
-        private float _retrySpriteAt;
         private void SyncCanvasMode()
         {
             if (_canvas == null) return;
@@ -261,24 +260,7 @@ t = t[:start] + """
 assert "LetterboxManager" not in t
 t = rep1(t, "            _root.anchoredPosition = new Vector2(x, y);",
          "            FitEntry(cw,ch,ref x,ref y);\n            _root.anchoredPosition = new Vector2(x, y);","fit mobile entry")
-t = rep1(t, "            if (!force && show == _visible)", "            if (!force && show == _visible && _root != null && _root.gameObject.activeSelf == show && (!show || _canvasGroup.alpha > .99f))","restore mobile root")
-t = rep1(t, "                SetVisible(_canShow);", """                SetVisible(_canShow);
-                if (_visible && (_img.sprite == null || _img.sprite.texture == null) && now >= _retrySpriteAt) {
-                    _retrySpriteAt = now + 2f;
-                    _spEntry = DredgeFishingMod.LoadUiSprite("tide_entry.png");
-                    if (_spEntry != null) _img.sprite = _shadow.sprite = _spEntry;
-                }""", "retry mobile entry texture")
-t = rep1(t, "            if (_instance != null) return;\n            try", """            if (_instance != null && _instance._root != null) {
-                _instance.gameObject.SetActive(true);
-                _instance.enabled = true;
-                RefreshVisibilityImmediate();
-                return;
-            }
-            if (_instance != null) UnityEngine.Object.Destroy(_instance.gameObject);
-            GameObject go = null;
-            try""", "restore mobile entry")
-t = rep1(t, 'GameObject go = new GameObject("DredgeFishing Tide Room Entry");','go = new GameObject("DredgeFishing Tide Room Entry", typeof(RectTransform));',"entry root")
-t = rep1(t,'Debug.LogWarning("[DredgeFishing] tide room entry create failed:', 'if (go != null) UnityEngine.Object.Destroy(go);\n                Debug.LogWarning("[DredgeFishing] tide room entry create failed:',"entry cleanup")
+# Universal native state/visual recovery is now implemented in PC source.
 t = rep1(t,"_pressNormX = _nx;\n                    _pressNormY = _ny;", "_pressNormX = .5f + _root.anchoredPosition.x / CanvasW;\n                    _pressNormY = .5f + _root.anchoredPosition.y / CanvasH;", "drag from visible mobile position")
 t = rep1(t,"Vector2 mouse = Input.mousePosition;", """bool touch=Input.touchCount==1;
                 Touch finger=touch?Input.GetTouch(0):default(Touch);

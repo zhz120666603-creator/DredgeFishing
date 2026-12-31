@@ -146,6 +146,9 @@ namespace DredgeFishing
             private static void Postfix(LoadedMod __0, CustomUIWindow __result)
             {
                 if (__result == null || __0?.Manifest?.ID != ModId) return;
+                // Independent native action: never part of the economy Apply/Reset controls.
+                try { TideRoomEntry.AddResetSetting(__result); }
+                catch (Exception e) { Debug.LogWarning("[DredgeFishing] room entry reset setting failed: " + e.Message); }
                 foreach (var key in new[] { "fishPrice", "highGrade", "fishMeat", "rareMeat" })
                 {
                     var slider = __result.Get(key);
@@ -2063,7 +2066,7 @@ namespace DredgeFishing
             if (string.IsNullOrEmpty(fileName)) return null;
             string key = UiSpriteCacheKey(fileName, border);
             Sprite cached;
-            if (_uiSpriteCache.TryGetValue(key, out cached) && cached != null) return cached;
+            if (_uiSpriteCache.TryGetValue(key, out cached) && cached != null && cached.texture != null) return cached;
             try
             {
                 byte[] bytes = LoadAssetBytes("UI/" + fileName);

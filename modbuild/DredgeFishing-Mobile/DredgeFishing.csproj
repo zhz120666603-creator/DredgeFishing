@@ -69,6 +69,7 @@
     <Compile Include="generated\FishData.g.cs" />
     <Compile Include="generated\ToolData.g.cs" />
     <Compile Include="FishAchievements.cs" />
+    <Compile Include="FishAchievements.Modern.cs" />
     <Compile Include="AchievementRewards.cs" />
     <Compile Include="FishingSeason.cs" />
     <Compile Include="FishExtraRuntime.cs" />

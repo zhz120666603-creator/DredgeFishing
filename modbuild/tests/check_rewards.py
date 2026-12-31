@@ -25,8 +25,8 @@ public static partial class FishAchievements{
  if(ClaimChest()!="ach.reward.space"||claimed!=0||GameItem.destroyed!=1)throw new Exception();
  DredgeMaterials.full=false;ClaimChest();ClaimChest();if(saved!=1)throw new Exception();
  TotalPoints=10000;for(int i=0;i<20;i++)ClaimChest();
- if(saved!=14||NextGate!=0||claimed!=14||TotalPoints!=10000)throw new Exception();
- Console.WriteLine("PASS 8 locales, locked, full, retry, duplicate, 14 gates, no point cost");
+ if(saved!=16||NextGate!=0||claimed!=16||TotalPoints!=10000)throw new Exception();
+ Console.WriteLine("PASS 8 locales, locked, full, retry, duplicate, 16 gates, no point cost");
  }
 }}
 """,encoding="utf8")

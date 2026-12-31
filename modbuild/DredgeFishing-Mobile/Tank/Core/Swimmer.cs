@@ -38,6 +38,18 @@ public sealed class Swimmer
         return (double)random / 4294967296.0;
     }
 
+    // 环形队列专用速度跟踪：切线前馈 + 位置误差校正，不沿用水平巡游的纵向限速。
+    public void StepPlay(double dt, double targetX, double targetY, double targetVX, double targetVY, double limit)
+    {
+        dt = Math.Max(0.0, Math.Min(0.05, dt));
+        double vx = targetVX + (targetX-X)*3.0, vy = targetVY + (targetY-Y)*3.0;
+        double mag = Math.Sqrt(vx*vx+vy*vy);
+        if (mag > limit) { vx *= limit/mag; vy *= limit/mag; }
+        double k = 1.0-Math.Exp(-8.0*dt);
+        VX += (vx-VX)*k; VY += (vy-VY)*k;
+        X += VX*dt; Y += VY*dt;
+    }
+
     public void Step(double dt, double width, double depth, double bodyWidth, double bodyHeight)
     {
         width = Math.Max(0.0, width);

@@ -55,7 +55,7 @@ namespace DredgeFishing
         public const string RelicAllId = "relic:all";
         public const string RelicIdPrefix = "relic:";
 
-        public static readonly string[] Categories = { "all", CatFirst, CatTen, CatAb, CatRelic, CatAltar, CatMile };
+        public static readonly string[] Categories = { "all", CatFirst, CatTen, CatAb, CatRelic, CatAltar, CatMile, CatCraft };
 
         private sealed class ExtraDef
         {
@@ -214,11 +214,12 @@ namespace DredgeFishing
         private static int _openedSeaChests;
         public static int OpenedSeaChests { get { EnsureLoaded(); return _openedSeaChests; } }
         public static int SacrificedFish { get { EnsureLoaded(); return _sacrifices; } }
-        public static void CountSeaChest()
+        public static void CountSeaChest(string kind = null)
         {
             if (SaveManager.IsDecoding || !TideRoomState.IsReadyForSave) return;
             EnsureLoaded();
             if (_openedSeaChests < int.MaxValue) _openedSeaChests++;
+            RecordModernChestKind(kind);
             SeasonAdd(5,1);
             Evaluate(false);
             SaveIfReady();
@@ -352,6 +353,7 @@ namespace DredgeFishing
                     Points = e.Points, Order = order++, IconKey = e.Icon
                 });
             }
+            AppendModernDefs(ref order);
         }
 
         private static void AddDef(AchDef def)
@@ -483,6 +485,16 @@ namespace DredgeFishing
                 if (sp != null) return sp;
                 return CustomIcon("ach_relics");
             }
+            if (!string.IsNullOrEmpty(d.IconKey) && d.IconKey.StartsWith("item:", StringComparison.Ordinal))
+            {
+                try
+                {
+                    Sprite item = DredgeFishingMod.GetModSprite(d.IconKey.Substring(5));
+                    if (item != null) return item;
+                }
+                catch { }
+                return CustomIcon("ach_trophy");
+            }
             return CustomIcon(d.IconKey);
         }
 
@@ -606,7 +618,7 @@ namespace DredgeFishing
                 case "blessRefreshEpic": return _refreshEpic >= 1 ? 1 : 0;
                 case "blessTransmute": return _transmuteCount;
             }
-            return 0;
+            return ModernStat(stat);
         }
 
         private static int CountUniqueSpecies()
@@ -756,6 +768,7 @@ namespace DredgeFishing
             _fedSpecies.Clear();
             _relics.Clear();
             _blessIds.Clear();
+            ResetModern();
             claimed=longest=0; ClearSeason(); Sales = 0; BestPrice = 0; _openedSeaChests = 0; RareExample = BestSale = default;
             _casts = 0; _caught = 0; _rare = 0; _legend = 0; _fed = 0; _gradeUps = 0;
             _seaBites = 0; _seaGrown = 0; _territory = 0; _deaths = 0; _maxDayCasts = 0;
@@ -975,7 +988,7 @@ namespace DredgeFishing
             {
                 EnsureLoaded();
                 return _openedSeaChests > 0 || Sales > 0 || _unlocked.Count > 0 || _casts > 0 || _caught > 0 || _fed > 0 || _bestCm > 0f
-                    || _sacrifices > 0 || _blessCount > 0 || TideRoomState.AltarTotal > 0;
+                    || _sacrifices > 0 || _blessCount > 0 || TideRoomState.AltarTotal > 0 || ModernHasData;
             }
         }
 
@@ -1025,6 +1038,7 @@ namespace DredgeFishing
                     sb.Append(bIds[i]);
                 }
                 sb.Append('|').Append(claimed).Append(';').Append(longest);
+                WriteModern(sb);
                 return sb.ToString();
             }
             catch (Exception e)
@@ -1041,6 +1055,7 @@ namespace DredgeFishing
             _fedSpecies.Clear();
             _relics.Clear();
             _blessIds.Clear();
+            ResetModern();
             claimed=longest=0; ClearSeason(); Sales = 0; BestPrice = 0; _openedSeaChests = 0; RareExample = BestSale = default;
             _casts = 0; _caught = 0; _rare = 0; _legend = 0; _fed = 0; _gradeUps = 0;
             _seaBites = 0; _seaGrown = 0; _territory = 0; _deaths = 0; _maxDayCasts = 0;
@@ -1054,6 +1069,7 @@ namespace DredgeFishing
             {
                 string[] p = raw.Split('|');
                 if (p.Length < 2) return;
+                if (p.Length > 8) ReadModern(p[8]);
                 if (p.Length>7)
                 {
                     var awards=p[7].Split(';');
@@ -1195,6 +1211,7 @@ namespace DredgeFishing
                 if (_caught > 0 && _casts < _caught) { _casts = _caught; changed = true; }
                 // v3.20.0：旧存档补算已持有 / 收藏室已摆放的遗物成就（不弹窗）。
                 if (ScanOwnedRelics(true)) changed = true;
+                if (BackfillModernTools()) changed = true;
                 // v3.21.0：把当前身上仍持有的祝福并入「已见祝福」兜底（旧档没有第 7 段），同时刷新同时持有记录。
                 try
                 {

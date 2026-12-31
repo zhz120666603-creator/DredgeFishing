@@ -72,7 +72,7 @@ namespace DredgeFishing
         private static Image _closeImg;
         private static Sprite _closeNormal, _closeHover;
 
-        private static readonly string[] CatKeys = { "ach.tab.all", "ach.tab.first", "ach.tab.ten", "ach.tab.ab", "ach.tab.relic", "ach.tab.altar", "ach.tab.mile" };
+        private static readonly string[] CatKeys = { "ach.tab.all", "ach.tab.first", "ach.tab.ten", "ach.tab.ab", "ach.tab.relic", "ach.tab.altar", "ach.tab.mile", "ach.tab.craft" };
         private static readonly string[] FilterKeys = { "ach.filter.all", "ach.filter.got", "ach.filter.lock" };
 
         private sealed class TabBtn
@@ -90,7 +90,7 @@ namespace DredgeFishing
             public float barW;
         }
 
-        private static readonly TabBtn[] _tabs = new TabBtn[7];
+        private static readonly TabBtn[] _tabs = new TabBtn[CatKeys.Length];
         private static readonly TabBtn[] _filters = new TabBtn[3];
         private static readonly CardSlot[] _cards = new CardSlot[PageSize];
         private static bool _subscribed;

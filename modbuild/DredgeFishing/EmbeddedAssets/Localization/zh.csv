@@ -2366,3 +2366,49 @@ room.mirror.status,暗涌状态
 room.mirror.rules,理智机制
 gf.recycleRoeFert,受精鱼卵
 gf.recycleRoeUnfert,未受精鱼卵
+room.relicVaultHint,选择背包中的遗物摆放至收藏室
+room.relicVaultEmptyNote,获得新的遗物后再回来选择摆放。
+
+# Collection room entrance reset action
+room.entry.reset.section,收藏室入口
+room.entry.reset.button,重置收藏室入口位置
+room.entry.reset.hint,仅恢复墙上入口位置，不改变其他设置。
+room.entry.reset.success,入口位置已恢复为右墙默认位置。
+room.entry.reset.failure,保存失败，位置未改变。请重试。
+ach.tab.craft,造物与装备
+ach.m_craft_1.title,初试造物
+ach.m_craft_1.desc,用造物机器成功制作 1 件造物成品。
+ach.m_craft_10.title,潮汐工匠
+ach.m_craft_10.desc,成功制作累计 10 件造物成品。
+ach.m_craft_50.title,深渊工坊
+ach.m_craft_50.desc,成功制作累计 50 件造物成品。
+ach.m_craft_variety_5.title,匠艺初探
+ach.m_craft_variety_5.desc,成功制作 5 种不同的造物成品。
+ach.m_craft_variety_12.title,百巧造物师
+ach.m_craft_variety_12.desc,成功制作 12 种不同的造物成品。
+ach.m_seal_1.title,封存旧日
+ach.m_seal_1.desc,成功制作 1 个旧日封箱。
+ach.m_seal_10.title,旧日封藏师
+ach.m_seal_10.desc,成功制作累计 10 个旧日封箱。
+ach.m_rod_max.title,百炼钓竿
+ach.m_rod_max.desc,钓鱼竿曾升级至 Lv.5。
+ach.m_tank_max.title,深海浮舱
+ach.m_tank_max.desc,科技鱼箱曾升级至 Lv.5。
+ach.m_both_tools_max.title,全副武装
+ach.m_both_tools_max.desc,钓鱼竿和科技鱼箱分别曾达到 Lv.5。
+ach.m_open_gold.title,金辉启封
+ach.m_open_gold.desc,首次成功开启黄金海底宝箱。
+ach.m_open_aberrant.title,不可名状之匣
+ach.m_open_aberrant.desc,首次成功开启畸变海底宝箱。
+ach.m_chest_types.title,深海五秘
+ach.m_chest_types.desc,成功开启全部 5 种海底宝箱各至少一次。
+ach.m_recycle_egg_1.title,卵归潮汐
+ach.m_recycle_egg_1.desc,在银河钓场现场回收 1 份鱼卵。
+ach.m_recycle_egg_10.title,潮水不弃
+ach.m_recycle_egg_10.desc,在银河钓场累计现场回收 10 份鱼卵。
+ach.m_school_ring.title,同游成环
+ach.m_school_ring.desc,观赏到同种鱼群完成一次完整绕圈嬉戏。
+ach.m_sanity_return.title,清醒归来
+ach.m_sanity_return.desc,使用免疫宁，将理智从低于 25 恢复至至少 60。
+ach.m_ab_134.title,深渊全录
+ach.m_ab_134.desc,在图鉴中记录 134 种畸变鱼。

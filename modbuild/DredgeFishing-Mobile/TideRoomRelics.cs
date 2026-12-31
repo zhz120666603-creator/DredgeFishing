@@ -512,7 +512,9 @@ namespace DredgeFishing
             Text closeT = MakeText(closeRt, "X", "×", 0f, 1f, 48f, 44f, 34, new Color(1f, 0.94f, 0.82f, 1f), TextAnchor.MiddleCenter, true, true);
             AddHitButton(closeRt, closeBg, _spBtn, _spBtnHover, closeT, () => { PlayClick(); CloseRelicChestModal(); });
 
-            // 打开的宝箱底图
+            // 临时恢复用户确认的原版大型遗物宝箱，使用现有高清原画。
+            if (_spChestOpen == null || _spChestOpen.texture == null)
+                _spChestOpen = DredgeFishingMod.LoadUiSprite("room_chest_open.png");
             if (_spChestOpen != null)
             {
                 Image chest = MakeImage(_relicChestRoot, "ChestBg", 1024f, 576f, RelicChestPanelW, RelicChestPanelH, _spChestOpen, Color.white);
@@ -524,7 +526,7 @@ namespace DredgeFishing
                 fallback.type = Image.Type.Sliced;
             }
 
-            // 宝箱内腔的大格子区域（5 列 × 2 行 = 每页 8 个）
+            // 宝箱内腔的大格子区域（5 列 × 2 行 = 每页 10 个）
             float panelLeft = 1024f - RelicChestPanelW * 0.5f;
             float panelTop = 576f - RelicChestPanelH * 0.5f;
             float gridX0 = panelLeft + RelicChestPanelW * 0.175f;

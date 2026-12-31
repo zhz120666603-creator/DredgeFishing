@@ -15,6 +15,76 @@ public sealed class SchoolTerritory
     public double Phase;
 
     private double dir = 1.0;
+    // 全群共享同一个周期和同一条环形轨道：集合 -> 首尾追逐 -> 散开。
+    public bool Playing { get; private set; }
+    public bool Orbiting { get; private set; }
+    public bool CompletedOrbit { get; private set; }
+    private double playRest = 4.0, playGather, playTravel, playAngle, playRadius, playCX, playCY, playOmega;
+    private int playCount;
+    public void CancelPlay()
+    {
+        if (Playing) playRest = 5.0;
+        Playing = Orbiting = false;
+    }
+
+    // 使用旋转后整条鱼的半对角作为安全边距，保证轨道不碰玻璃/缸底或相邻领地。
+    public void PreparePlay(double dt, int count, double bodyRadius, double speed, double width, double height, bool allReady)
+    {
+        CompletedOrbit = false;
+        if (dt <= 0.0) return;
+        double margin = bodyRadius + 3.0;
+        double left = Math.Max(X0, 0.0) + margin, right = Math.Min(X1, width) - margin;
+        double bottom = Math.Max(Y0, height * 0.072) + margin, top = Math.Min(Y1, height) - margin;
+        double available = Math.Min(right-left, top-bottom)*0.5;
+        double minimum = (bodyRadius*2.0 + 3.0) / (2.0*Math.Sin(Math.PI/Math.Max(3,count)));
+        if (count < 3 || count > 5 || available < minimum || speed <= 0.0)
+        {
+            CancelPlay(); return;
+        }
+        if (Playing && (count != playCount || playRadius > available+0.01 || playRadius < minimum))
+            CancelPlay();
+        if (!Playing)
+        {
+            playRest = Math.Max(0.0, playRest-dt);
+            if (playRest > 0.0) return;
+            playCount = count;
+            playCX = (left+right)*0.5; playCY = (bottom+top)*0.5;
+            playRadius = Math.Min(available, Math.Max(minimum*1.06, available*0.68));
+            playAngle = Phase;
+            playOmega = Math.Min(1.0, speed*1.7/playRadius) * dir;
+            playGather = playTravel = 0.0;
+            Playing = true; Orbiting = false;
+            return;
+        }
+        if (!Orbiting)
+        {
+            playGather += dt;
+            if (allReady && playGather > 0.7) Orbiting = true;
+            // 无法集合时不强制瞬移；让鱼恢复日常活动。
+            else if (playGather > 18.0) { CancelPlay(); return; }
+        }
+        if (Orbiting)
+        {
+            playAngle += playOmega*dt;
+            playTravel += Math.Abs(playOmega)*dt;
+            if (playTravel >= Math.PI*2.0) { CompletedOrbit = true; CancelPlay(); }
+        }
+    }
+
+    public double PlayAngleOf(double x, double y)
+    {
+        double angle = Math.Atan2(y-playCY,x-playCX)-playAngle;
+        return (angle % (Math.PI*2.0) + Math.PI*2.0) % (Math.PI*2.0);
+    }
+
+    public void PlayTarget(int slot, out double x, out double y, out double vx, out double vy)
+    {
+        double a = playAngle + slot*(Math.PI*2.0/Math.Max(1,playCount));
+        x = playCX + Math.Cos(a)*playRadius;
+        y = playCY + Math.Sin(a)*playRadius;
+        vx = Orbiting ? -Math.Sin(a)*playRadius*playOmega : 0.0;
+        vy = Orbiting ? Math.Cos(a)*playRadius*playOmega : 0.0;
+    }
 
     public double Width => Math.Max(1.0, X1 - X0);
     public double Height => Math.Max(1.0, Y1 - Y0);
@@ -26,6 +96,8 @@ public sealed class SchoolTerritory
         Y0 = y0;
         X1 = x1;
         Y1 = y1;
+        CancelPlay();
+        playRest = 3.0 + (seed & 7)*0.35;
         Phase = (Math.Abs(seed) % 628) * 0.01;
         dir = (seed & 1) == 0 ? 1.0 : -1.0;
         AnchorX = (x0 + x1) * 0.5 + dir * Width * 0.08;

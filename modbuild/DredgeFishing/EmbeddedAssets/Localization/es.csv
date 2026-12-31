@@ -2368,3 +2368,49 @@ room.mirror.status,Estado de la corriente oscura
 room.mirror.rules,Guía de cordura
 gf.recycleRoeFert,Huevas fecundadas
 gf.recycleRoeUnfert,Huevas sin fecundar
+room.relicVaultHint,Elige una reliquia del inventario para exhibir
+room.relicVaultEmptyNote,Vuelve cuando tengas una nueva reliquia.
+
+# Collection room entrance reset action
+room.entry.reset.section,Entrada de la sala de colección
+room.entry.reset.button,Restablecer posición de la entrada
+room.entry.reset.hint,Solo cambia la posición de la entrada en la pared. Los demás ajustes se conservan.
+room.entry.reset.success,Entrada restaurada a su posición inicial en la pared derecha.
+room.entry.reset.failure,No se pudo guardar; la posición no cambió. Inténtalo de nuevo.
+ach.tab.craft,Creación
+ach.m_craft_1.title,Primera creación
+ach.m_craft_1.desc,Fabrica 1 objeto en una máquina de creación.
+ach.m_craft_10.title,Artesano de las mareas
+ach.m_craft_10.desc,Fabrica 10 objetos en total.
+ach.m_craft_50.title,Taller abisal
+ach.m_craft_50.desc,Fabrica 50 objetos en total.
+ach.m_craft_variety_5.title,Artesano versátil
+ach.m_craft_variety_5.desc,Fabrica 5 objetos distintos.
+ach.m_craft_variety_12.title,Maestro fabricante
+ach.m_craft_variety_12.desc,Fabrica 12 objetos distintos.
+ach.m_seal_1.title,Sellar los viejos días
+ach.m_seal_1.desc,Fabrica 1 cofre antiguo sellado.
+ach.m_seal_10.title,Guardián de los sellos
+ach.m_seal_10.desc,Fabrica 10 cofres antiguos sellados.
+ach.m_rod_max.title,Caña magistral
+ach.m_rod_max.desc,Mejora una caña hasta el nivel 5.
+ach.m_tank_max.title,Hábitat abisal
+ach.m_tank_max.desc,Mejora un tanque tecnológico hasta el nivel 5.
+ach.m_both_tools_max.title,Equipo completo
+ach.m_both_tools_max.desc,Alcanza nivel 5 con la caña y el tanque.
+ach.m_open_gold.title,Apertura dorada
+ach.m_open_gold.desc,Abre un cofre dorado del lecho marino.
+ach.m_open_aberrant.title,Cofre innombrable
+ach.m_open_aberrant.desc,Abre un cofre marino aberrante.
+ach.m_chest_types.title,Cinco secretos del abismo
+ach.m_chest_types.desc,Abre los 5 tipos de cofres marinos al menos una vez.
+ach.m_recycle_egg_1.title,Regreso a la marea
+ach.m_recycle_egg_1.desc,Recicla 1 huevas en el caladero.
+ach.m_recycle_egg_10.title,Nada se desperdicia
+ach.m_recycle_egg_10.desc,Recicla 10 huevas en el caladero.
+ach.m_school_ring.title,Círculo de compañeros
+ach.m_school_ring.desc,Observa un banco de la misma especie completar una vuelta.
+ach.m_sanity_return.title,Regreso a la lucidez
+ach.m_sanity_return.desc,Usa Immunivax para recuperar cordura de menos de 25 a 60 o más.
+ach.m_ab_134.title,Compendio abisal
+ach.m_ab_134.desc,Registra 134 peces aberrantes distintos en el códice.

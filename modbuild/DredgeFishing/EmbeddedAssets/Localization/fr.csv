@@ -2368,3 +2368,49 @@ room.mirror.status,État du courant obscur
 room.mirror.rules,Guide de santé mentale
 gf.recycleRoeFert,Œufs fécondés
 gf.recycleRoeUnfert,Œufs non fécondés
+room.relicVaultHint,Choisissez une relique de votre inventaire
+room.relicVaultEmptyNote,Revenez après avoir obtenu une nouvelle relique.
+
+# Collection room entrance reset action
+room.entry.reset.section,Entrée de la salle de collection
+room.entry.reset.button,Réinitialiser la position de l’entrée
+room.entry.reset.hint,Seule l’entrée murale est déplacée. Les autres réglages restent inchangés.
+room.entry.reset.success,L’entrée a retrouvé sa position initiale sur le mur droit.
+room.entry.reset.failure,Échec de l’enregistrement ; position inchangée. Réessayez.
+ach.tab.craft,Créations
+ach.m_craft_1.title,Première création
+ach.m_craft_1.desc,Fabrique 1 objet avec une machine de création.
+ach.m_craft_10.title,Artisan des marées
+ach.m_craft_10.desc,Fabrique 10 objets au total.
+ach.m_craft_50.title,Atelier abyssal
+ach.m_craft_50.desc,Fabrique 50 objets au total.
+ach.m_craft_variety_5.title,Artisan polyvalent
+ach.m_craft_variety_5.desc,Fabrique 5 objets différents.
+ach.m_craft_variety_12.title,Maître de création
+ach.m_craft_variety_12.desc,Fabrique 12 objets différents.
+ach.m_seal_1.title,Jours anciens scellés
+ach.m_seal_1.desc,Fabrique 1 coffre ancien scellé.
+ach.m_seal_10.title,Gardien des sceaux
+ach.m_seal_10.desc,Fabrique 10 coffres anciens scellés.
+ach.m_rod_max.title,Canne magistrale
+ach.m_rod_max.desc,Améliore une canne à pêche au niv. 5.
+ach.m_tank_max.title,Habitat abyssal
+ach.m_tank_max.desc,Améliore un aquarium technologique au niv. 5.
+ach.m_both_tools_max.title,Équipement complet
+ach.m_both_tools_max.desc,Atteins le niv. 5 avec la canne et l'aquarium.
+ach.m_open_gold.title,Ouverture dorée
+ach.m_open_gold.desc,Ouvre un coffre doré des fonds marins.
+ach.m_open_aberrant.title,Coffre innommable
+ach.m_open_aberrant.desc,Ouvre un coffre marin aberrant.
+ach.m_chest_types.title,Cinq secrets des profondeurs
+ach.m_chest_types.desc,Ouvre chacun des 5 types de coffres marins au moins une fois.
+ach.m_recycle_egg_1.title,Retour à la marée
+ach.m_recycle_egg_1.desc,Recycle 1 œuf de poisson sur le lieu de pêche.
+ach.m_recycle_egg_10.title,Rien ne se perd
+ach.m_recycle_egg_10.desc,Recycle 10 œufs de poisson sur le lieu de pêche.
+ach.m_school_ring.title,Cercle de compagnons
+ach.m_school_ring.desc,Observe un banc de même espèce accomplir un tour complet.
+ach.m_sanity_return.title,Retour à la lucidité
+ach.m_sanity_return.desc,"Avec Immunivax, remonte de moins de 25 à au moins 60 de santé mentale."
+ach.m_ab_134.title,Compendium abyssal
+ach.m_ab_134.desc,Inscris 134 poissons aberrants différents au codex.

@@ -2366,3 +2366,49 @@ room.mirror.status,Deep Tide Status
 room.mirror.rules,Sanity Guide
 gf.recycleRoeFert,Fertilized roe
 gf.recycleRoeUnfert,Unfertilized roe
+room.relicVaultHint,Select a relic from your inventory to display
+room.relicVaultEmptyNote,Return here after obtaining a new relic.
+
+# Collection room entrance reset action
+room.entry.reset.section,Collection room entrance
+room.entry.reset.button,Reset entrance position
+room.entry.reset.hint,Only the wall entrance moves. Other settings stay unchanged.
+room.entry.reset.success,Entrance restored to its default position on the right wall.
+room.entry.reset.failure,Could not save; position unchanged. Please try again.
+ach.tab.craft,Craft & Gear
+ach.m_craft_1.title,First Craft
+ach.m_craft_1.desc,Successfully craft 1 artifact at a fabrication machine.
+ach.m_craft_10.title,Tide Artisan
+ach.m_craft_10.desc,Successfully craft 10 artifacts in total.
+ach.m_craft_50.title,Abyssal Workshop
+ach.m_craft_50.desc,Successfully craft 50 artifacts in total.
+ach.m_craft_variety_5.title,Versatile Maker
+ach.m_craft_variety_5.desc,Successfully craft 5 distinct artifacts.
+ach.m_craft_variety_12.title,Master Fabricator
+ach.m_craft_variety_12.desc,Successfully craft 12 distinct artifacts.
+ach.m_seal_1.title,Seal the Old Days
+ach.m_seal_1.desc,Successfully fabricate 1 Old Sealed Box.
+ach.m_seal_10.title,Keeper of Seals
+ach.m_seal_10.desc,Successfully fabricate 10 Old Sealed Boxes.
+ach.m_rod_max.title,Master Rod
+ach.m_rod_max.desc,Upgrade a fishing rod to Lv.5.
+ach.m_tank_max.title,Deep-Sea Habitat
+ach.m_tank_max.desc,Upgrade a tech fish tank to Lv.5.
+ach.m_both_tools_max.title,Fully Equipped
+ach.m_both_tools_max.desc,Reach Lv.5 on both the fishing rod and tech fish tank.
+ach.m_open_gold.title,Golden Unsealing
+ach.m_open_gold.desc,Successfully open a golden seabed chest.
+ach.m_open_aberrant.title,Nameless Coffer
+ach.m_open_aberrant.desc,Successfully open an aberrant seabed chest.
+ach.m_chest_types.title,Five Secrets of the Deep
+ach.m_chest_types.desc,Open each of the 5 seabed chest types at least once.
+ach.m_recycle_egg_1.title,Back to the Tide
+ach.m_recycle_egg_1.desc,Recycle 1 fish egg item at the fishing grounds.
+ach.m_recycle_egg_10.title,Nothing Wasted
+ach.m_recycle_egg_10.desc,Recycle 10 fish egg items at the fishing grounds.
+ach.m_school_ring.title,Circle of Companions
+ach.m_school_ring.desc,Witness a school of the same species complete a full playful orbit.
+ach.m_sanity_return.title,Return to Clarity
+ach.m_sanity_return.desc,Use Immunivax to restore sanity from below 25 to at least 60.
+ach.m_ab_134.title,Abyssal Compendium
+ach.m_ab_134.desc,Record 134 distinct aberrant fish in the codex.

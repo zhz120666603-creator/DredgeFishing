@@ -27,7 +27,7 @@ class FishExtraUi {public static string SizeText(float f)=>f.ToString(CultureInf
 class FishPricing {public static int PricePercent=100;}
 class FishAchievements {
 """+seg(read("FishingSeason"),"        const long Epoch=","\n    }\n}")+"""
-static void Evaluate(bool silent){} static void RecordNights(int n){} static void EnsureLoaded(){} static void SaveIfReady(){}
+static void RecordModernChestKind(string kind){} static void Evaluate(bool silent){} static void RecordNights(int n){} static void EnsureLoaded(){} static void SaveIfReady(){}
 static int _rare,_sacrifices=0; class SaveManager{ public static bool IsDecoding=false;} class TideRoomState{public static bool IsReadyForSave=true;}
 static void Catch(GameItem f,int grade,float cm){
 """+seg(a,'if (grade >= 5)\n            {\n                _rare++;','if (!f.Aberration && grade >= 6)').replace('f.Id','f.identifier')+'}'+seg(a,'internal struct Trophy','[HarmonyLib.HarmonyPatch(typeof(RunStats)')+seg(a,'private static int ParseInt','        /// <summary>')+seg(l,'internal static bool HasFish','public static int CurrentTab')+"""

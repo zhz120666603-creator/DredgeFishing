@@ -4,7 +4,7 @@ namespace DredgeFishing
     public static partial class FishAchievements
     {
         // Append only: saves store the count of consecutive claimed milestones.
-        static readonly int[] Gates={100,250,500,750,1000,1500,2000,2500,3000,4000,5000,6000,7000,8000};
+        static readonly int[] Gates={100,250,500,750,1000,1500,2000,2500,3000,4000,5000,6000,7000,8000,9000,9500};
         static int claimed, longest;
         static bool granting;
         internal static int NextGate => claimed<Gates.Length ? Gates[claimed] : 0;

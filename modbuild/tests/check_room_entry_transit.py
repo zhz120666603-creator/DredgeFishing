@@ -15,9 +15,10 @@ def body(name):
  raise AssertionError(name)
 code=r'''
 using System;
-class EmporiumEntry {public static EmporiumEntry Instance=new();}
-class PlayerStore {public static PlayerStore Instance=new();}
-class MapUIManager {public static MapUIManager Instance=new(); public bool IsOutside,IsInTransit;}
+class GameObject {public bool activeInHierarchy=true;}
+class EmporiumEntry {public static EmporiumEntry Instance=new(); public GameObject storePhysical=new(),storeInteractables=new();}
+class PlayerStore {public enum PlayerLocation {IN_STORE, INVENTOR} public static PlayerStore Instance=new(); public PlayerLocation playerLocation=PlayerLocation.IN_STORE;}
+class MapUIManager {public static MapUIManager Instance=new(); public bool IsOutside,IsInTransit; public GameObject upgradeStoreScene=new(){activeInHierarchy=false};}
 static class TransitUI {public static bool IsOpen;}
 static class TideRoomUI {public static bool IsOpen;}
 static class FishShowcaseController {public static int ActiveCount;}

@@ -326,8 +326,9 @@ namespace DredgeFishing
 
             BuildAnglerKitWindow(item, def);
 
-            // v3.34.0：套装自带一只科技鱼箱，v3.44 起可取出。
-            try { EnsureKitTankEmbedded(item); } catch (Exception e) { Debug.LogWarning("[DredgeFishing] embed kit tank failed: " + e.Message); }
+            // The registered factory must return an empty graph: DirectoryMaster.Item destroys
+            // child GameItems before returning. The post-creation hooks add the bundled tank only
+            // after the native cleanup, never here (and never during save decoding).
 
             // 委托不随存档序列化；读档后重新绑定贴图、重挂专属槽筛选与储藏规则。
             item.onLoaded = (Action<GameItem>)Delegate.Combine(
@@ -353,7 +354,7 @@ namespace DredgeFishing
 
         private static void RefreshKitTooltip(GameItem item, ToolData.ToolDef def)
         {
-            item.shortDescription = "<color=#FFFFFF>" + Loc.T("kit.desc") + "</color>\n" + Loc.T("kit.nightCarry");
+            item.shortDescription = Loc.T("kit.desc") + "\n" + Loc.T("kit.nightCarry");
         }
 
         private static void BuildAnglerKitWindow(GameItem item, ToolData.ToolDef def)
@@ -393,7 +394,7 @@ namespace DredgeFishing
             item.EnableTag(KitTag);
 
             ApplyKitRodSlot(rodSlot);
-            ApplyKitBasketSlot(basketSlot);
+            ApplyKitBasketSlot(item, basketSlot);
             if (storage != null)
             {
                 try { storage.EnableTag(KitStorageTag); } catch { }
@@ -415,12 +416,17 @@ namespace DredgeFishing
 
         // 科技鱼箱专属槽：2×3，仅允许已拥有的科技鱼箱；不走 InitContainerItem，避免嵌套规则把鱼箱本身挡掉。
         // v3.44.0：不再把鱼箱锁死在槽里，玩家可以把它拖到其它背包或储藏箱中收纳。
-        private static void ApplyKitBasketSlot(GameGridInventory slot)
+        private static void ApplyKitBasketSlot(GameItem kit, GameGridInventory slot)
         {
             if (slot == null) return;
             try { slot.EnableTag(KitBasketSlotTag); } catch { }
             slot.mayInventoryAddItemFunc = (GameItem it, GameInventory inv) =>
                 it != null && it.identifier == BasketId && GeneralHelper.IsItemOwned(it);
+            // Setter tracks present ownership, not creation-time ownership: withdraw only once
+            // the entire bundle is actually yours, including if a vendor kit is displayed open.
+            // After purchase or reloading an owned kit the removable tank works normally.
+            slot.mayInventoryRemoveItemFunc = (GameItem it, GameInventory inv) =>
+                kit != null && GeneralHelper.IsItemEffectivelyOwned(kit);
         }
 
         // ---------- v3.34.0 鱼箱与钓鱼佬套装捆绑 ----------
@@ -524,9 +530,16 @@ namespace DredgeFishing
                 if (tank == null) return;
                 try { GeneralHelper.SetItemOwned(tank, true); } catch { }
                 GraphUtils.TryAcceptAll(slot, tank);
-                if (tank.parentInventory == null)
+                if (tank.parentInventory != slot || !slot.childItems.Contains(tank))
                 {
-                    try { GraphUtils.DestroyIfUnplaced(tank, "kit_tank_embed_failed"); } catch { }
+                    // This is the brand new grant, not a player-owned existing tank.
+                    // Never stamp the grant tag unless that exact item reached the dedicated slot.
+                    try
+                    {
+                        if (tank.parentInventory == null) GraphUtils.DestroyIfUnplaced(tank, "kit_tank_embed_failed");
+                        else tank.Destroy();
+                    }
+                    catch { }
                     return;
                 }
                 MarkKitTankGiven(kit);
@@ -678,6 +691,7 @@ namespace DredgeFishing
 
             // 与原版升级一致：消耗材料（ tinkerer 天赋有概率不消耗），播放棘轮音。
             StartingPerkContent.ConsumeUpgradeMaterial(material);
+            try { FishAchievements.OnModernUpgrade(def.Id, next); } catch { }
             try { EmporiumAudioPlayer.Instance.ratchet.Play(); } catch { }
 
             RefreshTooltip(tool, def);
@@ -719,14 +733,14 @@ namespace DredgeFishing
             // v3.11.47：钓鱼竿介绍加一行说明——加成全局生效，无需把鱼竿带出店铺。
             string desc =
                 "<color=#6FD6D6>" + Loc.ToolName(def) + " Lv." + level + "/" + def.MaxLevel + "</color>\n" +
-                "<color=#FFFFFF>" + EffectText(def, level) + "</color>\n";
-            desc += "<color=#FFFFFF>" + Loc.T("tool.effect.chest", SeaChests.EquipmentChestBonusPercent(level, 0)) + "</color>\n";
+                EffectText(def, level) + "\n";
+            desc += Loc.T("tool.effect.chest", SeaChests.EquipmentChestBonusPercent(level, 0)) + "\n";
             if (def.Id == BasketId)
-                desc += "<color=#FFFFFF>" + Loc.T("tool.effect.chestTier", SeaChests.EquipmentHighTierBonusPercent(level)) + "</color>\n";
+                desc += Loc.T("tool.effect.chestTier", SeaChests.EquipmentHighTierBonusPercent(level)) + "\n";
             if (def.Id == RodId)
-                desc += "<color=#FFFFFF>" + Loc.T("tool.global") + "</color>\n";
+                desc += Loc.T("tool.global") + "\n";
             if (def.Id == BasketId)
-                desc += "<color=#FFFFFF>" + Loc.T("tool.tank.nestable") + "</color>\n";
+                desc += Loc.T("tool.tank.nestable") + "\n";
             desc += Loc.T("tool.upgradeHint", matName);
             item.shortDescription = desc;
         }
@@ -1172,6 +1186,24 @@ namespace DredgeFishing
                 return;
             }
 
+            // Never offer a freshly spawned incomplete kit if the tank could not be placed.
+            if (id == KitId)
+            {
+                EnsureKitTankEmbedded(item);
+                GameGridInventory basket = FindKitBasketSlot(item);
+                bool complete = false;
+                if (basket != null && basket.childItems != null)
+                    foreach (GameItem child in basket.childItems)
+                        if (child != null && child.identifier == BasketId && child.parentInventory == basket)
+                        { complete = true; break; }
+                if (!complete)
+                {
+                    GraphUtils.DestroyIfUnplaced(item, "kit_bundle_missing_tank");
+                    Debug.LogWarning("[DredgeFishing] farmer skipped incomplete angler kit");
+                    return;
+                }
+            }
+
             // 走原版“顾客向玩家出售货物”的正规入口：自动置为非玩家拥有、放入前台、处理满柜/分页。
             bool ok = false;
             try { ok = PlayerStore.Instance.TryAddDirectSellingItemToTable(item, false); }
@@ -1188,6 +1220,31 @@ namespace DredgeFishing
 
             StoreUIManager.Instance.Notify(Loc.T("npc.farmerOffer", displayName));
             Debug.Log("[DredgeFishing] offered to front counter: " + id);
+        }
+    }
+
+    // DirectoryMaster.Item(string,bool) destroys factory children by design. Postfix runs
+    // after cleanup and stable ID/ownership assignment, so our bundled tank survives.
+    // EnsureKitTankEmbedded is idempotent and exits while SaveManager.IsDecoding.
+    [HarmonyPatch(typeof(DirectoryMaster), "Item", new Type[] { typeof(string), typeof(bool) })]
+    internal static class FishingKitAfterDirectoryCreate
+    {
+        private static void Postfix(string __0, GameItem __result)
+        {
+            if (__0 == FishingTools.KitId && __result != null && !SaveManager.IsDecoding)
+                FishingTools.EnsureKitTankEmbedded(__result);
+        }
+    }
+
+    // ItemSpawner can return a prebuilt item without calling DirectoryMaster.Item.
+    // Normal spawns also hit this, but the grant marker and actual slot make it idempotent.
+    [HarmonyPatch(typeof(ItemSpawner), nameof(ItemSpawner.Spawn))]
+    internal static class FishingKitAfterSpawnerCreate
+    {
+        private static void Postfix(string __0, GameItem __result)
+        {
+            if (__0 == FishingTools.KitId && __result != null && !SaveManager.IsDecoding)
+                FishingTools.EnsureKitTankEmbedded(__result);
         }
     }
 

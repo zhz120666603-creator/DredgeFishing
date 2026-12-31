@@ -2368,3 +2368,49 @@ room.mirror.status,Stan mrocznego nurtu
 room.mirror.rules,Zasady poczytalności
 gf.recycleRoeFert,Zapłodniona ikra
 gf.recycleRoeUnfert,Niezapłodniona ikra
+room.relicVaultHint,Wybierz relikwię z ekwipunku do wystawienia
+room.relicVaultEmptyNote,Wróć po zdobyciu nowej relikwii.
+
+# Collection room entrance reset action
+room.entry.reset.section,Wejście do pokoju kolekcji
+room.entry.reset.button,Przywróć pozycję wejścia
+room.entry.reset.hint,Zmienia się tylko pozycja wejścia na ścianie. Pozostałe ustawienia pozostają bez zmian.
+room.entry.reset.success,Wejście wróciło na domyślne miejsce na prawej ścianie.
+room.entry.reset.failure,Nie zapisano zmian; pozycja bez zmian. Spróbuj ponownie.
+ach.tab.craft,Wytwarzanie
+ach.m_craft_1.title,Pierwsze dzieło
+ach.m_craft_1.desc,Wytwórz 1 przedmiot w maszynie wytwórczej.
+ach.m_craft_10.title,Rzemieślnik pływów
+ach.m_craft_10.desc,Wytwórz łącznie 10 przedmiotów.
+ach.m_craft_50.title,Warsztat otchłani
+ach.m_craft_50.desc,Wytwórz łącznie 50 przedmiotów.
+ach.m_craft_variety_5.title,Wszechstronny twórca
+ach.m_craft_variety_5.desc,Wytwórz 5 różnych przedmiotów.
+ach.m_craft_variety_12.title,Mistrz wytwarzania
+ach.m_craft_variety_12.desc,Wytwórz 12 różnych przedmiotów.
+ach.m_seal_1.title,Zapieczętowana przeszłość
+ach.m_seal_1.desc,Wytwórz 1 starą zapieczętowaną skrzynię.
+ach.m_seal_10.title,Strażnik pieczęci
+ach.m_seal_10.desc,Wytwórz 10 starych zapieczętowanych skrzyń.
+ach.m_rod_max.title,Wędka mistrza
+ach.m_rod_max.desc,Ulepsz wędkę do poziomu 5.
+ach.m_tank_max.title,Głębinowe siedlisko
+ach.m_tank_max.desc,Ulepsz akwarium technologiczne do poziomu 5.
+ach.m_both_tools_max.title,Pełne wyposażenie
+ach.m_both_tools_max.desc,Osiągnij poziom 5 wędki i akwarium.
+ach.m_open_gold.title,Złote odkrycie
+ach.m_open_gold.desc,Otwórz złotą skrzynię z dna morza.
+ach.m_open_aberrant.title,Nienazwana skrzynia
+ach.m_open_aberrant.desc,Otwórz zmutowaną skrzynię z dna morza.
+ach.m_chest_types.title,Pięć tajemnic głębin
+ach.m_chest_types.desc,Otwórz każdy z 5 rodzajów skrzyń morskich co najmniej raz.
+ach.m_recycle_egg_1.title,Powrót do przypływu
+ach.m_recycle_egg_1.desc,Oddaj 1 ikrę do recyklingu na łowisku.
+ach.m_recycle_egg_10.title,Nic się nie marnuje
+ach.m_recycle_egg_10.desc,Oddaj 10 sztuk ikry do recyklingu na łowisku.
+ach.m_school_ring.title,Krąg towarzyszy
+ach.m_school_ring.desc,Obserwuj ławicę jednego gatunku podczas pełnego okrążenia.
+ach.m_sanity_return.title,Powrót do jasności
+ach.m_sanity_return.desc,"Użyj Immunivax, by odzyskać poczytalność z poniżej 25 do co najmniej 60."
+ach.m_ab_134.title,Kompendium otchłani
+ach.m_ab_134.desc,Zarejestruj 134 różne zmutowane ryby w kodeksie.

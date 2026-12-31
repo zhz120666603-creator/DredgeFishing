@@ -1430,7 +1430,8 @@ namespace DredgeFishing
         private readonly List<AbyssArc> _abyssArcs = new List<AbyssArc>();
         private readonly List<AbyssMote> _abyssMotes = new List<AbyssMote>();
         private readonly List<AbyssDrip> _abyssDrips = new List<AbyssDrip>();
-        private readonly Vector2[] _abyssTipBuf = new Vector2[16];
+        private const int AbyssFarArmCount = 4, AbyssNearArmCount = 4;
+        private readonly Vector2[] _abyssTipBuf = new Vector2[AbyssFarArmCount + AbyssNearArmCount];
 
         // v2.7 棱彩档「棱光」舞台：PNG 贴图（彩晕 / 光柱 / 双飘带 / 宝石轨道环 / 刻度细环 / 彩虹主环 / 高光扫掠 / 棱镜水晶 / 法阵地 / 涟漪）
         private RectTransform _p5RayRoot;
@@ -2114,7 +2115,7 @@ namespace DredgeFishing
 
         private void BuildAbyss()
         {
-            // v2.9 畸变档舞台：PNG 贴图（心跳血色暗角 / 深渊漩涡 / 对飘雾带 / 暗处邪眼 / 地面光池 / 符文召唤阵双环 / 电弧 / 12 条触手 / 孢子 / 毒液滴）
+            // v2.9 畸变档舞台：PNG 贴图（心跳血色暗角 / 深渊漩涡 / 对飘雾带 / 暗处邪眼 / 地面光池 / 符文召唤阵双环 / 电弧 / 8 条触手 / 孢子 / 毒液滴）
             _abVeil = CImage(_motifRoot, "Abyss veil", 0f, 0f, PanelW + 80f, PanelH + 80f, new Color(0.55f, 0.05f, 0.30f, 0f));
             _abVeil.sprite = ShowcaseSprites.BloodVignette;
 
@@ -2162,37 +2163,29 @@ namespace DredgeFishing
             AddAbyssArc(95f, -128f, 260f, -72f, 1.07f, 2.6f, true);
             AddAbyssArc(0f, -150f, 170f, 176f, 0.47f, 3.1f, false);
 
-            // 12 条腐化章鱼触手（先远层 5 条，后近层 7 条）：直身锥形贴图 + 16 段 FK，自阵内钻出 → 弯曲、摇曳、卷尖、乱探
-            // v3.38.2：12 条触手根部在法阵内左右对称、近远交替排开（约每 37~43px 一根，最外到 ±230px），外圈向外扇开；
-            // 配合约再缩窄 30% 的触手贴图，彼此留出明显空隙、不再叠成一堆。
-            // 姿态原型 arch：0=claw 内卷利爪 / 1=fern 外展卷须 / 2=sway S形扭摆 / 3=lash 甩鞭乱探（与预览脚本 STAGE_ARMS 同表）
-            // (far, kind, x, y, k, rot, flip, sway, freq, ph, alpha, tr, tg, tb, delay, arch)
-            AddAbyssArm(true, 2, -230f, -102f, 0.200f, -44f, true, 10.0f, 1.35f, 1.6f, 0.64f, 0.52f, 0.44f, 0.82f, 0.20f, 1);
-            AddAbyssArm(true, 0, -155f, -108f, 0.215f, -29f, false, 8.5f, 1.05f, 2.4f, 0.72f, 0.60f, 0.52f, 0.88f, 0.14f, 2);
-            AddAbyssArm(true, 2, -75f, -106f, 0.225f, -14f, true, 8.0f, 1.25f, 4.2f, 0.68f, 0.54f, 0.46f, 0.84f, 0.18f, 3);
-            AddAbyssArm(true, 1, 75f, -110f, 0.225f, 14f, false, 9.0f, 1.15f, 0.6f, 0.72f, 0.60f, 0.52f, 0.88f, 0.10f, 2);
-            AddAbyssArm(true, 2, 155f, -104f, 0.215f, 29f, true, 9.5f, 1.10f, 5.1f, 0.66f, 0.54f, 0.46f, 0.84f, 0.22f, 1);
-            AddAbyssArm(true, 3, 230f, -102f, 0.200f, 44f, false, 10.0f, 1.30f, 3.1f, 0.64f, 0.52f, 0.44f, 0.82f, 0.24f, 1);
-            AddAbyssArm(false, 0, -196f, -92f, 0.265f, -38f, true, 12.0f, 1.35f, 1.2f, 0.98f, 1f, 1f, 1f, 0.02f, 1);
-            AddAbyssArm(false, 2, -112f, -100f, 0.255f, -24f, true, 12.5f, 1.70f, 3.4f, 0.92f, 0.96f, 0.94f, 1f, 0.06f, 2);
-            AddAbyssArm(false, 3, -32f, -109f, 0.240f, -8f, false, 11.0f, 1.45f, 2.9f, 0.95f, 0.92f, 0.90f, 1f, 0.11f, 3);
-            AddAbyssArm(false, 3, 32f, -113f, 0.235f, 8f, true, 10.0f, 1.40f, 3.9f, 0.88f, 0.90f, 0.88f, 1f, 0.13f, 3);
-            AddAbyssArm(false, 1, 112f, -110f, 0.255f, 24f, true, 11.5f, 1.55f, 5.6f, 0.95f, 0.92f, 0.90f, 1f, 0.08f, 0);
-            AddAbyssArm(false, 2, 196f, -94f, 0.265f, 38f, false, 12.0f, 1.20f, 4.4f, 0.92f, 0.96f, 0.94f, 1f, 0.05f, 0);
+            // Eight staggered arms, 4 per side (2 far + 2 near). Their
+            // bases are grouped near the ritual circle's center. Near arms
+            // begin slightly inside the rear arms and lean farther outward,
+            // giving visible crossed silhouettes instead of an even fan.
+            // All four near arms receive their own drip emitter.
+            AddAbyssArm(true, 2, -137f, -89f, 0.205f, -16f, true, 9.0f, 1.20f, 1.6f, 0.66f, 0.52f, 0.44f, 0.82f, 0.20f, 1);
+            AddAbyssArm(true, 0, -72f, -94f, 0.215f, -6f, false, 8.5f, 1.05f, 4.2f, 0.72f, 0.60f, 0.52f, 0.88f, 0.14f, 2);
+            AddAbyssArm(true, 2, 62f, -91f, 0.220f, 9f, true, 8.0f, 1.25f, 0.6f, 0.68f, 0.54f, 0.46f, 0.84f, 0.13f, 3);
+            AddAbyssArm(true, 1, 132f, -88f, 0.225f, 19f, false, 9.0f, 1.15f, 3.1f, 0.72f, 0.60f, 0.52f, 0.88f, 0.21f, 2);
+            AddAbyssArm(false, 0, -98f, -124f, 0.245f, -43f, true, 12.0f, 1.35f, 1.2f, 0.98f, 1f, 1f, 1f, 0.02f, 1);
+            AddAbyssArm(false, 3, -39f, -132f, 0.210f, -25f, false, 10.5f, 1.45f, 2.9f, 0.95f, 0.92f, 0.90f, 1f, 0.11f, 3);
+            AddAbyssArm(false, 3, 42f, -130f, 0.215f, 27f, true, 10.0f, 1.40f, 3.9f, 0.90f, 0.90f, 0.88f, 1f, 0.12f, 3);
+            AddAbyssArm(false, 2, 95f, -125f, 0.245f, 43f, false, 12.0f, 1.20f, 4.4f, 0.95f, 0.96f, 0.94f, 1f, 0.05f, 0);
 
-            // v3.43.1：触手根部柔雾/暗影遮罩（在全部触手之后、魔法阵与核心辉光之前绘制）：
-            // 贴图根部已做圆角+羽化柔焦，再叠一层暗紫柔边暗影与薄紫雾，让根部与地面融在一起、看不出从哪钻出。
-            AddAbyssRootHaze(-150f, -94f, 210f, 82f, 0.40f, new Color(0.36f, 0.20f, 0.58f), 4.1f, 5f);
-            AddAbyssRootHaze(-50f, -95f, 230f, 86f, 0.44f, new Color(0.36f, 0.20f, 0.58f), 5.6f, 5f);
-            AddAbyssRootHaze(60f, -95f, 230f, 86f, 0.44f, new Color(0.36f, 0.20f, 0.58f), 1.9f, 5f);
-            AddAbyssRootHaze(160f, -94f, 210f, 82f, 0.40f, new Color(0.36f, 0.20f, 0.58f), 3.3f, 5f);
-            AddAbyssRootHaze(0f, -100f, 520f, 105f, 0.72f, new Color(0.045f, 0.015f, 0.08f), 0.3f, 7f);
-            AddAbyssRootHaze(-186f, -98f, 150f, 72f, 0.86f, new Color(0.045f, 0.015f, 0.085f), 1.1f, 4f);
-            AddAbyssRootHaze(-116f, -101f, 160f, 76f, 0.88f, new Color(0.045f, 0.015f, 0.085f), 2.3f, 4f);
-            AddAbyssRootHaze(-46f, -104f, 166f, 80f, 0.90f, new Color(0.045f, 0.015f, 0.085f), 3.7f, 4f);
-            AddAbyssRootHaze(28f, -104f, 166f, 80f, 0.90f, new Color(0.045f, 0.015f, 0.085f), 5.1f, 4f);
-            AddAbyssRootHaze(102f, -101f, 160f, 76f, 0.88f, new Color(0.045f, 0.015f, 0.085f), 0.7f, 4f);
-            AddAbyssRootHaze(180f, -98f, 150f, 72f, 0.86f, new Color(0.045f, 0.015f, 0.085f), 2.9f, 4f);
+            // Compact root mist follows the clustered bases, still sandwiched
+            // below the ritual rings. Preserve the existing feathered textures.
+            AddAbyssRootHaze(-100f, -101f, 170f, 80f, 0.42f, new Color(0.36f, 0.20f, 0.58f), 4.1f, 5f);
+            AddAbyssRootHaze(100f, -101f, 170f, 80f, 0.42f, new Color(0.36f, 0.20f, 0.58f), 3.3f, 5f);
+            AddAbyssRootHaze(0f, -111f, 350f, 105f, 0.72f, new Color(0.045f, 0.015f, 0.08f), 0.3f, 7f);
+            AddAbyssRootHaze(-100f, -118f, 142f, 76f, 0.86f, new Color(0.045f, 0.015f, 0.085f), 1.1f, 4f);
+            AddAbyssRootHaze(-39f, -122f, 128f, 80f, 0.90f, new Color(0.045f, 0.015f, 0.085f), 3.7f, 4f);
+            AddAbyssRootHaze(42f, -121f, 128f, 80f, 0.90f, new Color(0.045f, 0.015f, 0.085f), 5.1f, 4f);
+            AddAbyssRootHaze(95f, -118f, 142f, 76f, 0.86f, new Color(0.045f, 0.015f, 0.085f), 2.9f, 4f);
 
             // v3.43.1：根部前景紫雾带（在触手/根部暗影之上、魔法阵之下缓慢飘动），进一步糊住触手根部与地面的交界
             _abRootMist = CImage(_motifRoot, "Abyss root mist", 0f, MagicY - 12f, 780f, 190f, new Color(0.72f, 0.58f, 1f, 0f));
@@ -2391,7 +2384,7 @@ namespace DredgeFishing
                 a.Img.color = Alpha(a.Tint, al);
             }
 
-            // 7) 触手群：12 条腐化触手自阵内钻出 → 软体 FK 狂舞（沿长度分段弯曲：逐段滞后行波 + 根稳梢甩 + 扑击脉冲 + 高频颤动）
+            // 7) 触手群：8 条腐化触手自阵内钻出 → 软体 FK 狂舞（沿长度分段弯曲：逐段滞后行波 + 根稳梢甩 + 扑击脉冲 + 高频颤动）
             int bands = ShowcaseSprites.AbyssArmBands;
             for (int i = 0; i < _abyssArms.Count; i++)
             {
@@ -2475,7 +2468,7 @@ namespace DredgeFishing
             for (int j = 0; j < _abyssDrips.Count; j++)
             {
                 AbyssDrip dr = _abyssDrips[j];
-                int ai = 5 + (j * 3) % 7;
+                int ai = AbyssFarArmCount + j % AbyssNearArmCount;
                 Vector2 tip = _abyssTipBuf[Mathf.Clamp(ai, 0, _abyssTipBuf.Length - 1)];
                 float dt = Mathf.Repeat(age * 0.85f + dr.Phase, 1f);
                 float dy2 = 170f * dt + 210f * dt * dt;

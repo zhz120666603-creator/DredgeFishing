@@ -40,6 +40,19 @@ internal sealed class FishActor
     private int schoolSlot;
     private int schoolCount;
     private bool playActive;
+    internal int PlaySlot;
+    internal bool PlayBlocked => overrideMove || IsCorpse;
+    internal bool CanJoinPlay => schoolCount >= 3 && schoolCount <= 5 && !graphic.RigidBody && !IsCorpse;
+    internal SchoolTerritory Territory => school;
+    internal double PlayX => motion.X;
+    internal double PlayY => motion.Y;
+    internal double PlaySpeed(float scale) => baseSpeed*scale;
+    internal bool AtPlaySlot()
+    {
+        if (school == null || !school.Playing) return false;
+        school.PlayTarget(PlaySlot, out double x, out double y, out _, out _);
+        return Math.Abs(motion.X-x)<2.0 && Math.Abs(motion.Y-y)<2.0;
+    }
 
     // 外部指令（追食 / 啃草 / 围攻 / 逃跑）：优先级高于鱼群巡游。
     private bool overrideMove;
@@ -50,7 +63,6 @@ internal sealed class FishActor
     // 进食后的短暂停顿，让抢食看起来有节奏（不会一瞬间吞掉整把）。
     private float eatPause;
     // 咬击/啃草冷却；受伤红闪。
-    private float biteCooldown;
     private float hurtFlash;
 
     // 死亡：沉底、翻肚、静止。
@@ -69,6 +81,7 @@ internal sealed class FishActor
     internal int SeedForOrder { get; }
     internal GameItem Item => item;
     internal int SchoolCount => schoolCount;
+    internal int SchoolSlot => schoolSlot;
 
     internal Vector2 Position => new Vector2(drawnX, drawnY);
 
@@ -107,6 +120,7 @@ internal sealed class FishActor
 
     internal void SetSchool(SchoolTerritory territory, int slot, int count)
     {
+        if (school != territory || schoolCount != count) { school?.CancelPlay(); territory?.CancelPlay(); }
         school = territory;
         schoolSlot = slot;
         schoolCount = count;
@@ -306,7 +320,7 @@ internal sealed class FishActor
             return;
         }
 
-        biteCooldown = Mathf.Max(0f, biteCooldown - dt);
+        BiteCooldown = Mathf.Max(0f, BiteCooldown - dt);
         eatPause = Mathf.Max(0f, eatPause - dt);
         hurtFlash = Mathf.Max(0f, hurtFlash - dt * 2.2f);
 
@@ -321,37 +335,21 @@ internal sealed class FishActor
         }
         else if (school != null && schoolCount > 0)
         {
-            // v3.12.0：同种 3~5 条成群时，周期性绕圈追逐嬉戏（共享相位 + 轻微错峰，约每 10 秒玩 4 秒）。
-            bool canPlay = schoolCount >= 3 && schoolCount <= 5;
-            if (canPlay)
-            {
-                double cyc = (school.Phase * 0.62 + (SeedForOrder & 7) * 0.085) % 4.6;
-                if (cyc < 0.0) cyc += 4.6;
-                playActive = cyc < 1.9;
-            }
+            playActive = CanJoinPlay && school.Playing;
             // v3.13.2：无论是否处于嬉戏阶段，只要追食/啃草/逃跑后游出了领地，
             // 都必须走平滑返航（SteerFree），不能直接进 StepTerritory（它会瞬移钳回领地边界）。
-            if (OutsideTerritory(x, y))
+            if (playActive)
+            {
+                school.PlayTarget(PlaySlot, out double tx, out double ty, out double vx, out double vy);
+                motion.StepPlay(dt, tx, ty, vx, vy, motion.Speed*1.7);
+            }
+            else if (OutsideTerritory(x, y))
             {
                 float hx = Mathf.Min((float)school.Width * 0.5f, x * 0.5f + 4f);
                 float hy = Mathf.Min((float)school.Height * 0.5f, y * 0.5f + 4f);
                 float gx = Mathf.Clamp((float)motion.X, (float)school.X0 + hx, (float)school.X1 - hx);
                 float gy = Mathf.Clamp((float)motion.Y, (float)school.Y0 + hy, (float)school.Y1 - hy);
                 SteerFree(dt, width, depth, x + 8f, y + 8f, gx, gy, 1.05f);
-            }
-            else if (playActive)
-            {
-                motion.Speed *= 1.7f;
-                double rx = Math.Min(school.Width * 0.22, 12.0 + schoolCount * 4.0);
-                double ry = Math.Min(school.Height * 0.20, 6.0 + schoolCount * 2.2);
-                double ang = school.Phase * 2.6 + schoolSlot * (Math.PI * 2.0 / schoolCount);
-                double tx = school.AnchorX + Math.Cos(ang) * rx;
-                double ty = school.AnchorY + Math.Sin(ang) * ry + Math.Sin(ang * 2.0 + schoolSlot) * 2.5;
-                double spin = 0.72 * 2.6;
-                double alignVX = -Math.Sin(ang) * rx * spin;
-                double alignVY = Math.Cos(ang) * ry * spin * 0.7;
-                motion.StepTerritory(dt, width, depth, x + 8f, y + 8f,
-                    school.X0, school.Y0, school.X1, school.Y1, tx, ty, alignVX, alignVY);
             }
             else
             {
@@ -375,7 +373,10 @@ internal sealed class FishActor
         turn = Mathf.Max(0f, turn - dt * 1.6f);
         pose.Step(dt, false);
 
-        float pitch = Mathf.Clamp((float)motion.VY * 0.5f, -4f, 4f) * facing;
+        // 追逐时鱼头朝实际游动切线，而不是水平贴图沿圈移动。
+        float pitch = playActive
+            ? Mathf.Atan2((float)motion.VY, Mathf.Max(0.001f, (float)Math.Abs(motion.VX))) * Mathf.Rad2Deg * facing
+            : Mathf.MoveTowards(lastTilt, Mathf.Clamp((float)motion.VY * 0.5f, -4f, 4f) * facing, dt*130f);
         float tilt = (float)VisualRules.FitAngle(width, height, x, y, pitch, 2.0);
         lastTilt = tilt;
         float num10 = (Mathf.Abs(Mathf.Sin(tilt * Mathf.PI / 180f)) * x + Mathf.Abs(Mathf.Cos(tilt * Mathf.PI / 180f)) * y) * 0.5f + 2f;

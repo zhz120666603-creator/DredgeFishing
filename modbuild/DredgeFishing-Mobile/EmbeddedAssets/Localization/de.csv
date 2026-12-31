@@ -2368,3 +2368,49 @@ room.mirror.status,Status der Tiefenströmung
 room.mirror.rules,Verstand: Regeln
 gf.recycleRoeFert,Befruchteter Rogen
 gf.recycleRoeUnfert,Unbefruchteter Rogen
+room.relicVaultHint,Wähle ein Relikt aus deinem Inventar aus
+room.relicVaultEmptyNote,Kehre mit einem neuen Relikt zurück.
+
+# Collection room entrance reset action
+room.entry.reset.section,Eingang zum Sammlungsraum
+room.entry.reset.button,Eingangsposition zurücksetzen
+room.entry.reset.hint,Nur die Position des Eingangs wird geändert. Andere Einstellungen bleiben erhalten.
+room.entry.reset.success,Der Eingang ist wieder an seiner Standardposition an der rechten Wand.
+room.entry.reset.failure,Speichern fehlgeschlagen; Position unverändert. Bitte erneut versuchen.
+ach.tab.craft,Werk & Ausrüstung
+ach.m_craft_1.title,Erstes Werk
+ach.m_craft_1.desc,Stelle 1 Artefakt an einer Fertigungsmaschine her.
+ach.m_craft_10.title,Gezeitenhandwerker
+ach.m_craft_10.desc,Stelle insgesamt 10 Artefakte her.
+ach.m_craft_50.title,Abgrundwerkstatt
+ach.m_craft_50.desc,Stelle insgesamt 50 Artefakte her.
+ach.m_craft_variety_5.title,Vielseitiger Meister
+ach.m_craft_variety_5.desc,Stelle 5 verschiedene Artefakte her.
+ach.m_craft_variety_12.title,Fertigungsmeister
+ach.m_craft_variety_12.desc,Stelle 12 verschiedene Artefakte her.
+ach.m_seal_1.title,Alte Tage versiegelt
+ach.m_seal_1.desc,Fertige 1 alte versiegelte Kiste.
+ach.m_seal_10.title,Hüter der Siegel
+ach.m_seal_10.desc,Fertige 10 alte versiegelte Kisten.
+ach.m_rod_max.title,Meisterangel
+ach.m_rod_max.desc,Verbessere eine Angelrute auf Stufe 5.
+ach.m_tank_max.title,Tiefseehabitat
+ach.m_tank_max.desc,Verbessere ein Tech-Aquarium auf Stufe 5.
+ach.m_both_tools_max.title,Voll ausgerüstet
+ach.m_both_tools_max.desc,Erreiche Stufe 5 mit Angelrute und Tech-Aquarium.
+ach.m_open_gold.title,Goldenes Siegel
+ach.m_open_gold.desc,Öffne eine goldene Truhe vom Meeresgrund.
+ach.m_open_aberrant.title,Namenlose Truhe
+ach.m_open_aberrant.desc,Öffne eine aberrante Tiefseetruhe.
+ach.m_chest_types.title,Fünf Tiefseegeheimnisse
+ach.m_chest_types.desc,Öffne jede der 5 Meerestruhenarten mindestens einmal.
+ach.m_recycle_egg_1.title,Zurück zur Flut
+ach.m_recycle_egg_1.desc,Verwerte 1 Fischrogen am Angelplatz.
+ach.m_recycle_egg_10.title,Nichts verschwendet
+ach.m_recycle_egg_10.desc,Verwerte 10 Fischrogen am Angelplatz.
+ach.m_school_ring.title,Kreis der Gefährten
+ach.m_school_ring.desc,Beobachte einen Schwarm derselben Art bei einem vollständigen Spielkreis.
+ach.m_sanity_return.title,Zurück zur Klarheit
+ach.m_sanity_return.desc,Erhole dich mit Immunivax von unter 25 auf mindestens 60 Verstand.
+ach.m_ab_134.title,Abgrundkompendium
+ach.m_ab_134.desc,Erfasse 134 verschiedene aberrante Fische im Kodex.

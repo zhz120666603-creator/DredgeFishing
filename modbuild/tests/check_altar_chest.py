@@ -29,7 +29,7 @@ class PlayerStore {public static PlayerStore Instance=new();public string runID=
 class SaveManager {public static bool IsDecoding=false;}
 class LockHelper {public static bool IsCurrentlyLocked(GameItem c)=>c.isLocked;}
 class GeneralHelper {public static bool IsItemOwned(GameItem c)=>true;}
-class FishAchievements {public static int count; public static void CountSeaChest()=>count++;}
+class FishAchievements {public static int count; public static void CountSeaChest(string kind=null)=>count++;}
 class Debug {public static void Log(string s){} public static void LogWarning(string s)=>Console.Error.WriteLine(s);}
 class DredgeFishingMod {public static int GetIntTag(GameItem c,string t,int d)=>c.seed;}
 class Test {

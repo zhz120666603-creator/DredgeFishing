@@ -147,7 +147,9 @@ namespace DredgeFishing
         {
             try
             {
+                int before = Value;
                 int now = Add(ImmunivaxRestore, null);
+                try { FishAchievements.OnModernSanityRestored(before, now); } catch { }
                 Notify(Loc.T("sanity.immunivax", now));
             }
             catch (Exception e) { Debug.LogWarning("[DredgeFishing] immunivax sanity failed: " + e.Message); }
